@@ -8,8 +8,9 @@
 - 에디션 프레임: 신문(시대 전환·대제목 입력) · 브로마이드 · 잡지 · 카세트 · 극장 포스터 · CD 라벨
 - 콜라주(분할): 15종 레이아웃 · 테두리 색/두께 · 모서리 · 칸 사진 교체 · 필터·저장 연동
 - 타임머신(PRO AI · 준비 중 티저): PRO · 곧 오픈 배지 · 화보 6장 갤러리 · 안내 카드 · 얼굴 슬라이더 0개 · 카드/썸네일 클릭은 안내 토스트만 · 메인 캔버스 불변
+- v7 워터마크 3종: 나만의 서명(타자기체·손글씨·오렌지 도장, 위치 4곳, 크기·투명도, localStorage) · 앱 로고 각인(기본 ON, PRO 맛보기 끄기) · 위치 QR(기본 OFF, 장소/좌표/GPS, 지도 3종, 실제 저장본 cv2 디코딩)
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
-- 대표 스크린샷 저장: retroon-eraser / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon
+- 대표 스크린샷 저장: retroon-eraser / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
 """
 import sys, os, json, re, time
 from playwright.sync_api import sync_playwright
@@ -125,6 +126,54 @@ def pil_mean(path):
         return ImageStat.Stat(Image.open(path).convert('RGB')).mean
     except Exception:
         return [0, 0, 0]
+
+def region_diff(a, b, box):
+    """두 이미지의 지정 영역(box) 평균 절대 픽셀 차이 (0~255)."""
+    try:
+        from PIL import Image, ImageChops, ImageStat
+        ia = Image.open(a).convert('RGB').crop(box)
+        ib = Image.open(b).convert('RGB').crop(box)
+        return sum(ImageStat.Stat(ImageChops.difference(ia, ib)).mean) / 3
+    except Exception:
+        return 0.0
+
+def decode_qr(path):
+    """저장된 이미지에서 실제 QR 코드를 디코딩한다 (cv2 우선, pyzbar 폴백)."""
+    try:
+        import cv2
+        img = cv2.imread(path)
+        if img is not None:
+            det = cv2.QRCodeDetector()
+            data, pts, _ = det.detectAndDecode(img)
+            if data:
+                return data, 'cv2'
+            gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+            data, pts, _ = det.detectAndDecode(gray)
+            if data:
+                return data, 'cv2-gray'
+            # 전체 프레임에서 위치를 놓친 경우: 실제 저장본의 네 모서리(스티커 후보)를 잘라 스캔
+            h, w = img.shape[:2]
+            for (x0, y0, x1, y1) in [(0, 0, int(w * 0.45), int(h * 0.45)), (int(w * 0.55), 0, w, int(h * 0.45)),
+                                     (0, int(h * 0.55), int(w * 0.45), h), (int(w * 0.55), int(h * 0.55), w, h)]:
+                crop = img[y0:y1, x0:x1]
+                data, pts, _ = det.detectAndDecode(crop)
+                if data:
+                    return data, 'cv2-corner'
+                big = cv2.resize(crop, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+                data, pts, _ = det.detectAndDecode(big)
+                if data:
+                    return data, 'cv2-corner2x'
+    except Exception:
+        pass
+    try:
+        from pyzbar.pyzbar import decode as zdecode
+        from PIL import Image
+        res = zdecode(Image.open(path))
+        if res:
+            return res[0].data.decode('utf-8'), 'pyzbar'
+    except Exception:
+        pass
+    return '', ''
 
 EDGE_JS = """() => {
   const c = document.getElementById('preview');
@@ -576,7 +625,7 @@ def main():
         check('타임머신 탭 — 얼굴 슬라이더·올리기 버튼 0개 (오버레이 UI 완전 제거)',
               face_ui['ranges'] == 0 and face_ui['ids'] == 0 and face_ui['upload'] == 0, face_ui)
         code_clean = page.evaluate("""async () => {
-          const t = await (await fetch('js/app.js?v=6')).text();
+          const t = await (await fetch('js/app.js?v=7')).text();
           return !/FACE_ANCHORS|drawTmFace|drawTmWork|tmFaceBtn|tmSizeRange|tmOpRange|destination-in/.test(t);
         }""")
         check('js/app.js — FACE_ANCHORS·얼굴 페더 오버레이 코드 제거 확인', code_clean, code_clean)
@@ -869,16 +918,292 @@ def main():
         ctoast = page.inner_text('#toast').strip(); cshow = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
         s_after_c = sig(page)
         check('AI 만화 카드 클릭 — “AI 만화 변환은 곧 업데이트됩니다!” 토스트만 · 캔버스 변화 없음', cshow and ctoast == 'AI 만화 변환은 곧 업데이트됩니다!' and s_after_c['h'] == s_before_c['h'], f"'{ctoast}' / {s_before_c['h']}→{s_after_c['h']}")
-        forbidden = page.evaluate("""async () => { const out = {}; const bad = /스즈메|디즈니|지브리|Suzume|Disney|Ghibli/i; const bad2 = /피클|Pickle|ピクル/i; for (const u of ['index.html', 'js/app.js?v=6', 'css/app.css?v=6', 'sw.js']) { const t = await (await fetch(u)).text(); out[u] = {trademark: bad.test(t), pickle: bad2.test(t)}; } return out; }""")
+        forbidden = page.evaluate("""async () => { const out = {}; const bad = /스즈메|디즈니|지브리|Suzume|Disney|Ghibli/i; const bad2 = /피클|Pickle|ピクル/i; for (const u of ['index.html', 'js/app.js?v=7', 'css/app.css?v=7', 'sw.js']) { const t = await (await fetch(u)).text(); out[u] = {trademark: bad.test(t), pickle: bad2.test(t)}; } return out; }""")
         check('금지어 0 — 실제 작품·회사 상표(스즈메·디즈니·지브리 등) · 피클 문구 없음', all(not v['trademark'] and not v['pickle'] for v in forbidden.values()), forbidden)
         close_sheet(page); page.wait_for_timeout(250)
+
+        # ───────── 17) v7: 워터마크 3종 (서명 · 로고 각인 · 위치 QR) ─────────
+        ctx.grant_permissions(['geolocation'])
+        ctx.set_geolocation({'latitude': 35.1905, 'longitude': 126.824})
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(300)
+        page.click('.tool[data-sheet="stamp"]'); page.wait_for_timeout(420)
+        wm_labels = page.evaluate("""() => ({
+          head: document.querySelector('.wm-head-title').innerText.trim(),
+          sigTitle: document.querySelector('#wmSigCard .wm-card-title').innerText.trim(),
+          logoTitle: document.querySelector('#wmLogoCard .wm-card-title').innerText.trim(),
+          logoOff: document.querySelector('#wmLogoCard .wm-switch-lbl').innerText.trim(),
+          qrTitle: document.querySelector('#wmQrCard .wm-card-title').innerText.trim(),
+          notice: document.querySelector('#qrNotice span').innerText.trim(),
+          gps: document.querySelector('#qrGpsBtn span').innerText.trim(),
+          styles: Array.from(document.querySelectorAll('#sigStyleSeg button')).map(b => b.innerText.trim()),
+          poss: Array.from(document.querySelectorAll('#sigPosSeg button')).map(b => b.innerText.trim()),
+          maps: Array.from(document.querySelectorAll('#qrMapSeg button')).map(b => b.innerText.trim()),
+          mapActive: document.querySelector('#qrMapSeg button.is-active').dataset.map,
+          sigMax: document.getElementById('sigInput').maxLength,
+          wm: JSON.parse(preview.dataset.wm),
+          logo: preview.dataset.logo, qr: preview.dataset.qrOn, sig: preview.dataset.sigCorner,
+          sigAria: document.getElementById('sigToggle').getAttribute('aria-checked'),
+          qrAria: document.getElementById('qrToggle').getAttribute('aria-checked'),
+          logoAria: document.getElementById('logoOffToggle').getAttribute('aria-checked'),
+        })""")
+        check('v7 워터마크 섹션 — 서명 · 로고 각인 · 위치 QR 3종 카드 · 칩 라벨(스타일 3·위치 4·지도 3) · 최대 24자',
+              wm_labels['head'] == '워터마크' and wm_labels['sigTitle'] == '나만의 서명' and wm_labels['logoTitle'] == '앱 로고 각인'
+              and wm_labels['logoOff'] == '로고 각인 끄기' and wm_labels['qrTitle'] == '위치 QR 워터마크'
+              and wm_labels['styles'] == ['타자기체', '손글씨', '오렌지 도장'] and wm_labels['poss'] == ['좌하', '우하', '좌상', '우상']
+              and wm_labels['maps'] == ['구글맵', '카카오맵', '네이버지도'] and wm_labels['mapActive'] == 'google' and wm_labels['sigMax'] == 24, wm_labels)
+        check('v7 기본 상태 — 로고 각인 ON · 서명 OFF · 위치 QR OFF + 안내 문구 정확',
+              wm_labels['notice'] == '기본은 꺼져 있어요. 카페·여행지에서만 켜 주세요.'
+              and wm_labels['sigAria'] == 'false' and wm_labels['qrAria'] == 'false' and wm_labels['logoAria'] == 'false'
+              and wm_labels['logo'] == 'on' and wm_labels['qr'] == 'off' and wm_labels['sig'] == ''
+              and wm_labels['wm'] == {'stamp': 'br', 'sig': '', 'qr': '', 'logo': 'bl'}, wm_labels)
+        wm_ov = page.evaluate("""() => {
+          const sheet = document.getElementById('sheet'); const bad = [];
+          sheet.querySelectorAll('button, input, label').forEach(b => {
+            const r = b.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return;
+            if (b.closest('.style-strip')) return;
+            if (r.right > 391 || r.left < -1) bad.push((b.id || b.innerText.trim() || b.tagName) + ':' + Math.round(r.left) + '..' + Math.round(r.right));
+            if (b.scrollWidth > b.clientWidth + 1) bad.push('clip ' + (b.id || b.innerText.trim()));
+          });
+          return {bad, pageW: document.documentElement.scrollWidth};
+        }""")
+        check('v7 워터마크 시트 — 버튼·입력칸 넘침/잘림 0 · 390px 가로 넘침 0', len(wm_ov['bad']) == 0 and wm_ov['pageW'] <= 390, wm_ov)
+
+        # ② 앱 로고 각인(기본 ON) — 저장본 반영 + 끄기(PRO 맛보기 1장) + PRO 모달
+        check('v7 앱 로고 각인 기본 ON — 날짜 스탬프(우하)와 겹치지 않게 좌하에 자동 배치 · 맛보기 안내',
+              wm_labels['wm']['logo'] == 'bl' and wm_labels['wm']['stamp'] == 'br' and '맛보기' in page.inner_text('#logoTryNote'), page.inner_text('#logoTryNote'))
+        close_sheet(page); page.wait_for_timeout(320)
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(750)
+        logo_on_path = os.path.join(SHOTDIR, '_tmp_v7_logo_on.jpg'); dl.value.save_as(logo_on_path)
+        close_saved(page); page.wait_for_timeout(220)
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(330)   # 저장 후 그레인 타일 동기화
+        s_before_off = sig(page)
+        page.click('.tool[data-sheet="stamp"]'); page.wait_for_timeout(350)
+        page.click('#logoOffToggle'); page.wait_for_timeout(420)
+        off_info = page.evaluate("() => ({aria: document.getElementById('logoOffToggle').getAttribute('aria-checked'), logo: preview.dataset.logo, toast: document.getElementById('toast').innerText, wm: JSON.parse(preview.dataset.wm)})")
+        s_after_off = sig(page)
+        check('v7 “로고 각인 끄기” 토글 — PRO 맛보기로 이번 한 장 끄기 · 미리보기 즉시 반영',
+              off_info['aria'] == 'true' and off_info['logo'] == 'off' and '맛보기' in off_info['toast'] and off_info['wm']['logo'] == ''
+              and s_after_off['h'] != s_before_off['h'], f"{off_info} / hash {s_before_off['h']}→{s_after_off['h']}")
+        close_sheet(page); page.wait_for_timeout(320)
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(850)
+        logo_off_path = os.path.join(SHOTDIR, '_tmp_v7_logo_off.jpg'); dl.value.save_as(logo_off_path)
+        t_logo_off = page.inner_text('#toast').strip()
+        after_off_save = page.evaluate("() => ({logo: preview.dataset.logo, aria: document.getElementById('logoOffToggle').getAttribute('aria-checked'), note: document.getElementById('logoTryNote').innerText.trim(), stored: localStorage.getItem('retroon_pro_logo_v1')})")
+        diff_logo = region_diff(logo_on_path, logo_off_path, (40, 1335, 250, 1385))
+        diff_ctrl = region_diff(logo_on_path, logo_off_path, (40, 800, 250, 850))
+        check('v7 로고 각인 끄기 저장본 — 좌하 로고 영역 픽셀 차이(대조군 대비 뚜렷) · 맛보기 저장 안내 · 소진 후 자동 복귀',
+              diff_logo > 12 and diff_logo > diff_ctrl * 1.6 and '로고 각인 끄기 맛보기' in t_logo_off
+              and after_off_save['logo'] == 'on' and after_off_save['aria'] == 'false' and after_off_save['stored'] == '1' and '썼어요' in after_off_save['note'],
+              f"logo box diff {round(diff_logo,1)} vs control {round(diff_ctrl,1)} / toast '{t_logo_off}' / {after_off_save}")
+        check('v7 로고 끄기 맛보기 저장 — 일반 저장 토스트 대신 전용 맛보기 안내 토스트', '저장 완료' in t_logo_off, t_logo_off)
+        close_saved(page); page.wait_for_timeout(240)
+        page.click('.tool[data-sheet="stamp"]'); page.wait_for_timeout(350)
+        page.click('#logoOffToggle'); page.wait_for_timeout(460)
+        pro_info = page.evaluate("""() => ({open: !document.getElementById('proBackdrop').hidden, text: document.querySelector('.pro-modal').innerText,
+          aria: document.getElementById('logoOffToggle').getAttribute('aria-checked'), logo: preview.dataset.logo,
+          logoNoteHidden: document.getElementById('proLogoNote').hidden, tryHidden: document.getElementById('proTryNote').hidden})""")
+        check('v7 로고 끄기 맛보기 소진 후 — PRO 안내 모달(로고 각인 끄기 혜택 · 월 2,500원) · 로고 각인은 ON 유지',
+              pro_info['open'] and '로고 각인 끄기' in pro_info['text'] and '2,500' in pro_info['text'] and '로고 각인 끄기부터' in pro_info['text']
+              and pro_info['aria'] == 'false' and pro_info['logo'] == 'on' and not pro_info['logoNoteHidden'] and pro_info['tryHidden'],
+              {k: v for k, v in pro_info.items() if k != 'text'})
+        page.click('#proLater'); page.wait_for_timeout(260)
+
+        # ① 나만의 서명 워터마크 — 기본 OFF · 입력 시 자동 ON · 스타일 3종 · 위치 4곳 · 크기/투명도 · localStorage
+        s_pre_sig = sig(page)
+        page.fill('#sigInput', '@giyeong'); page.wait_for_timeout(400)
+        sig_info = page.evaluate("() => ({on: document.getElementById('sigToggle').getAttribute('aria-checked'), text: document.getElementById('sigInput').value, count: document.getElementById('sigCount').innerText, style: preview.dataset.sigStyle, corner: preview.dataset.sigCorner, wm: JSON.parse(preview.dataset.wm)})")
+        s_after_sig = sig(page)
+        check('v7 서명 워터마크 — 입력하면 자동 ON · 타자기체 기본 · 좌하 배치 · 로고는 좌상으로 자동 분리',
+              sig_info['on'] == 'true' and sig_info['text'] == '@giyeong' and sig_info['count'] == '8/24' and sig_info['style'] == 'typewriter'
+              and sig_info['corner'] == 'bl' and sig_info['wm']['logo'] == 'tl' and sig_info['wm']['stamp'] == 'br'
+              and s_after_sig['h'] != s_pre_sig['h'], f"{sig_info} / hash {s_pre_sig['h']}→{s_after_sig['h']}")
+        style_hashes = {}
+        for st in ['typewriter', 'script', 'stamp']:
+            page.click(f'#sigStyleSeg button[data-style="{st}"]'); page.wait_for_timeout(330)
+            style_hashes[st] = (sig(page)['h'], page.evaluate("() => preview.dataset.sigStyle"))
+        check('v7 서명 스타일 3종(타자기체·손글씨·오렌지 도장) — 각각 다른 픽셀 · 스타일 반영',
+              len({v[0] for v in style_hashes.values()}) == 3 and [v[1] for v in style_hashes.values()] == ['typewriter', 'script', 'stamp'], style_hashes)
+        page.click('#sigStyleSeg button[data-style="typewriter"]'); page.wait_for_timeout(280)
+        pos_hashes = {}
+        for ps in ['bl', 'br', 'tl', 'tr']:
+            page.click(f'#sigPosSeg button[data-pos="{ps}"]'); page.wait_for_timeout(300)
+            pos_hashes[ps] = (sig(page)['h'], page.evaluate("() => preview.dataset.sigCorner"))
+        page.click('#sigPosSeg button[data-pos="br"]'); page.wait_for_timeout(330)
+        overlap_br = page.evaluate("""() => { const r = JSON.parse(preview.dataset.wmRects); const a = r.sig, b = r.stamp; if (!a || !b) return 0;
+          const x = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]));
+          const y = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1])); return x * y; }""")
+        check('v7 서명 위치 4곳(좌하·우하·좌상·우상) — 모두 다른 픽셀 · 우하는 날짜 스탬프 위로 자동 분리(겹침 0)',
+              len({v[0] for v in pos_hashes.values()}) == 4 and [v[1] for v in pos_hashes.values()] == ['bl', 'br', 'tl', 'tr'] and overlap_br == 0,
+              f"{pos_hashes} / overlap_br {overlap_br}")
+        page.click('#sigPosSeg button[data-pos="bl"]'); page.wait_for_timeout(280)
+        page.eval_on_selector('#sigSizeRange', "el => { el.value = 150; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(320)
+        s_size_big = sig(page)['h']
+        page.eval_on_selector('#sigSizeRange', "el => { el.value = 60; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(320)
+        s_size_small = sig(page)['h']
+        page.eval_on_selector('#sigSizeRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(260)
+        page.eval_on_selector('#sigOpacityRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(300)
+        s_op_big = sig(page)['h']
+        page.eval_on_selector('#sigOpacityRange', "el => { el.value = 30; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(300)
+        s_op_small = sig(page)['h']
+        page.eval_on_selector('#sigOpacityRange', "el => { el.value = 85; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(260)
+        check('v7 서명 크기·투명도 슬라이더 — 값에 따라 픽셀 반영 · 퍼센트 표시',
+              len({s_size_big, s_size_small}) == 2 and len({s_op_big, s_op_small}) == 2
+              and page.eval_on_selector('#sigSizeVal', 'el=>el.textContent').strip() == '100%'
+              and page.eval_on_selector('#sigOpacityVal', 'el=>el.textContent').strip() == '85%',
+              f"size {s_size_big}/{s_size_small} opacity {s_op_big}/{s_op_small}")
+        page.click('#sigToggle'); page.wait_for_timeout(320)
+        sig_off = page.evaluate("() => ({on: document.getElementById('sigToggle').getAttribute('aria-checked'), corner: preview.dataset.sigCorner, text: document.getElementById('sigInput').value, toast: document.getElementById('toast').innerText})")
+        page.click('#sigToggle'); page.wait_for_timeout(320)
+        sig_on = page.evaluate("() => ({on: document.getElementById('sigToggle').getAttribute('aria-checked'), corner: preview.dataset.sigCorner})")
+        check('v7 서명 토글 — 꺼도 문구 유지·사진에서 숨김 · 다시 켜면 복귀',
+              sig_off['on'] == 'false' and sig_off['corner'] == '' and sig_off['text'] == '@giyeong' and sig_on['on'] == 'true' and sig_on['corner'] == 'bl',
+              f"{sig_off} → {sig_on}")
+        prefs_sig = page.evaluate("() => JSON.parse(localStorage.getItem('retroon_prefs_v1')).sig")
+        check('v7 서명 입력값 localStorage 저장 (문구·스타일·위치·크기·투명도)',
+              prefs_sig.get('text') == '@giyeong' and prefs_sig.get('style') == 'typewriter' and prefs_sig.get('pos') == 'bl'
+              and prefs_sig.get('size') == 100 and prefs_sig.get('opacity') == 85 and prefs_sig.get('on') is True, prefs_sig)
+
+        # ③ 감성 위치 QR 워터마크 — 기본 OFF · 장소명/좌표 · 지도 3종 · 자동 위치 분리 · 실제 저장본 디코딩
+        page.fill('#qrLabelInput', '연남동 카페'); page.wait_for_timeout(180)
+        page.fill('#qrCoordInput', '35.1905, 126.8240'); page.wait_for_timeout(240)
+        qr_off_input = page.evaluate("() => ({on: preview.dataset.qrOn, toggle: document.getElementById('qrToggle').getAttribute('aria-checked'), url: preview.dataset.qrUrl})")
+        check('v7 위치 QR 기본 OFF — 장소·좌표를 입력만 해서는 켜지지 않음(실수 노출 방지)',
+              qr_off_input['on'] == 'off' and qr_off_input['toggle'] == 'false' and qr_off_input['url'] == '', qr_off_input)
+        s_pre_qr = sig(page)
+        page.click('#qrToggle'); page.wait_for_timeout(520)
+        qr_on = page.evaluate("() => ({on: preview.dataset.qrOn, toggle: document.getElementById('qrToggle').getAttribute('aria-checked'), url: preview.dataset.qrUrl, label: preview.dataset.qrLabel, corner: preview.dataset.qrCorner, wm: JSON.parse(preview.dataset.wm), toast: document.getElementById('toast').innerText, urlText: document.getElementById('qrUrlPreview').innerText, urlHidden: document.getElementById('qrUrlPreview').hidden})")
+        s_after_qr = sig(page)
+        check('v7 위치 QR 켜기 — Google 지도 URL · 장소 라벨 · 미리보기 픽셀 변경 · 안내 URL 표시',
+              qr_on['on'] == 'on' and qr_on['toggle'] == 'true' and qr_on['url'] == 'https://www.google.com/maps?q=35.190500,126.824000'
+              and qr_on['label'] == '연남동 카페' and qr_on['urlText'] == qr_on['url'] and not qr_on['urlHidden']
+              and s_after_qr['h'] != s_pre_qr['h'] and '위치 QR 워터마크를 켰어요' in qr_on['toast'], qr_on)
+        qr_overlaps = page.evaluate("""() => { const r = JSON.parse(preview.dataset.wmRects); const keys = Object.keys(r).filter(k => r[k]); const out = [];
+          for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) {
+            const a = r[keys[i]], b = r[keys[j]];
+            const x = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]));
+            const y = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
+            if (x * y > 0) out.push(keys[i] + '/' + keys[j] + ':' + x * y);
+          } return {keys, out}; }""")
+        wm_corners = [qr_on['wm']['stamp'], qr_on['wm']['sig'], qr_on['wm']['qr'], qr_on['wm']['logo']]
+        check('v7 모서리 4곳 자동 분리 — 날짜(우하)·서명(좌하)·QR(좌상)·로고(우상) 서로 겹침 0',
+              wm_corners == ['br', 'bl', 'tl', 'tr'] and len(set(wm_corners)) == 4 and qr_on['corner'] == 'tl' and len(qr_overlaps['out']) == 0,
+              f"{wm_corners} / overlaps {qr_overlaps['out']}")
+        map_urls = {}; map_hashes = {}
+        for m in ['kakao', 'naver', 'google']:
+            page.click(f'#qrMapSeg button[data-map="{m}"]'); page.wait_for_timeout(340)
+            map_urls[m] = page.evaluate("() => preview.dataset.qrUrl")
+            map_hashes[m] = sig(page)['h']
+        exp_urls = {
+            'google': 'https://www.google.com/maps?q=35.190500,126.824000',
+            'kakao': 'https://map.kakao.com/link/map/%EC%97%B0%EB%82%A8%EB%8F%99%20%EC%B9%B4%ED%8E%98,35.190500,126.824000',
+            'naver': 'https://map.naver.com/p?c=126.824000,35.190500,16',
+        }
+        check('v7 지도 선택 칩 3종(구글맵·카카오맵·네이버지도) — 표준 지도 URL 정확 · QR 렌더 픽셀 3종 모두 다름',
+              map_urls == exp_urls and len(set(map_hashes.values())) == 3, f"{map_urls} / unique {len(set(map_hashes.values()))}")
+        page.fill('#qrLabelInput', ''); page.wait_for_timeout(320)
+        coord_only = page.evaluate("() => ({label: preview.dataset.qrLabel, url: preview.dataset.qrUrl})")
+        page.fill('#qrCoordInput', ''); page.wait_for_timeout(320)
+        auto_off = page.evaluate("() => ({on: preview.dataset.qrOn, toggle: document.getElementById('qrToggle').getAttribute('aria-checked')})")
+        page.fill('#qrLabelInput', '연남동 카페'); page.wait_for_timeout(220)
+        page.click('#qrToggle'); page.wait_for_timeout(380)
+        label_only = page.evaluate("() => ({on: preview.dataset.qrOn, label: preview.dataset.qrLabel, url: preview.dataset.qrUrl})")
+        page.fill('#qrCoordInput', '35.1905, 126.8240'); page.wait_for_timeout(320)
+        check('v7 위치 QR — 좌표만(라벨=좌표 표시) · 값 모두 비우면 자동 OFF · 장소명만(검색 URL) 모두 동작',
+              coord_only['label'] == '35.1905, 126.8240' and coord_only['url'] == 'https://www.google.com/maps?q=35.190500,126.824000'
+              and auto_off['on'] == 'off' and auto_off['toggle'] == 'false'
+              and label_only['on'] == 'on' and label_only['label'] == '연남동 카페'
+              and label_only['url'] == 'https://www.google.com/maps?q=%EC%97%B0%EB%82%A8%EB%8F%99%20%EC%B9%B4%ED%8E%98',
+              f"{coord_only} / {auto_off} / {label_only}")
+        # 현재 위치(GPS) 버튼 — Playwright geolocation(35.1905, 126.8240)
+        page.fill('#qrLabelInput', ''); page.fill('#qrCoordInput', ''); page.wait_for_timeout(300)
+        page.click('#qrGpsBtn')
+        try:
+            page.wait_for_function("() => preview.dataset.qrOn === 'on' && preview.dataset.qrUrl.indexOf('35.190500') !== -1", timeout=8000)
+        except Exception:
+            pass
+        page.wait_for_timeout(250)
+        gps_info = page.evaluate("() => ({on: preview.dataset.qrOn, toggle: document.getElementById('qrToggle').getAttribute('aria-checked'), url: preview.dataset.qrUrl, label: preview.dataset.qrLabel, coord: document.getElementById('qrCoordInput').value, toast: document.getElementById('toast').innerText})")
+        check('v7 현재 위치(GPS) 버튼 — navigator.geolocation으로 좌표를 채우고 위치 QR 자동 ON',
+              gps_info['on'] == 'on' and gps_info['toggle'] == 'true' and gps_info['url'] == 'https://www.google.com/maps?q=35.190500,126.824000'
+              and '35.1905' in gps_info['coord'] and gps_info['label'].startswith('35.1905') and '현재 위치로' in gps_info['toast'], gps_info)
+        page.fill('#qrLabelInput', '연남동 카페'); page.fill('#qrCoordInput', '35.1905, 126.8240'); page.wait_for_timeout(320)
+        # 폴라로이드·에디션(특수 프레임)에서도 워터마크 3종 렌더 + 모서리 자동 분리 유지
+        close_sheet(page); page.wait_for_timeout(320)
+        open_frame(page, 'basic'); page.wait_for_timeout(220)
+        page.click('#ratioGrid button[data-ratio="polaroid"]'); page.wait_for_timeout(560)
+        pol_wm = page.evaluate("() => ({logo: preview.dataset.logo, qr: preview.dataset.qrOn, wm: JSON.parse(preview.dataset.wm)})")
+        open_frame(page, 'edition'); page.wait_for_timeout(200)
+        page.click('#editionGrid button[data-ratio="newspaper"]'); page.wait_for_timeout(700)
+        ed_wm = page.evaluate("() => ({logo: preview.dataset.logo, qr: preview.dataset.qrOn, wm: JSON.parse(preview.dataset.wm), url: preview.dataset.qrUrl})")
+        open_frame(page, 'basic'); page.wait_for_timeout(220)
+        page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(560)
+        check('v7 폴라로이드·신문 에디션에서도 워터마크 3종 렌더 · 모서리 4곳 분리 유지',
+              pol_wm['logo'] == 'on' and pol_wm['qr'] == 'on' and len({v for v in pol_wm['wm'].values() if v}) == 4
+              and ed_wm['logo'] == 'on' and ed_wm['qr'] == 'on' and len({v for v in ed_wm['wm'].values() if v}) == 4
+              and ed_wm['url'] == 'https://www.google.com/maps?q=35.190500,126.824000',
+              f"{pol_wm['wm']} / {ed_wm['wm']}")
+        # 실제 저장본 QR 디코딩 검증 — 배달용 JPG + 검수용 PNG
+        close_sheet(page); page.wait_for_timeout(380)
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(850)
+        qr_jpg = os.path.join(SHOTDIR, 'retroon-v7-saved-qr.jpg'); dl.value.save_as(qr_jpg)
+        saved_meta = page.inner_text('#savedMeta')
+        qr_jpg_size, qr_jpg_ok = pil_verify(qr_jpg)
+        dec_jpg, dec_jpg_how = decode_qr(qr_jpg)
+        check('v7 저장본 JPG — 실제 QR 디코딩 성공(cv2) · 올바른 Google 지도 URL · 1080×1440 JPEG',
+              dec_jpg == 'https://www.google.com/maps?q=35.190500,126.824000' and qr_jpg_size == (1080, 1440) and qr_jpg_ok and magic_hex(qr_jpg, 3) == 'ffd8ff',
+              f"decoded '{dec_jpg}' ({dec_jpg_how}) / {qr_jpg_size} / {magic_hex(qr_jpg, 3)}")
+        check('v7 저장 완료 미리보기 — 세 가지 워터마크가 반영된 저장본(1080×1440) · 메타 표시',
+              not page.eval_on_selector('#savedBackdrop', 'el => el.hidden')
+              and page.eval_on_selector('#savedImg', 'el => el.src.slice(0, 23)') == 'data:image/jpeg;base64,'
+              and page.eval_on_selector('#savedImg', 'el => el.complete && el.naturalWidth') == 1080 and '1080×1440' in saved_meta,
+              f"{saved_meta}")
+        close_saved(page); page.wait_for_timeout(260)
+        page.click('#formatBtn'); page.wait_for_timeout(220)   # JPG → PNG
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(950)
+        qr_png = os.path.join(SHOTDIR, 'retroon-v7-qr-photo.png'); dl.value.save_as(qr_png)
+        qr_png_size, qr_png_ok = pil_verify(qr_png)
+        dec_png, dec_png_how = decode_qr(qr_png)
+        check('v7 검수 사진(PNG) — 위치 QR + 내 서명 + 기본 로고가 실제로 찍힌 저장본 · QR 디코딩 일치 · 1080×1440 PNG',
+              dec_png == 'https://www.google.com/maps?q=35.190500,126.824000' and qr_png_size == (1080, 1440) and qr_png_ok and magic_hex(qr_png, 8) == '89504e470d0a1a0a',
+              f"decoded '{dec_png}' ({dec_png_how}) / {qr_png_size}")
+        close_saved(page); page.wait_for_timeout(220)
+        page.click('#formatBtn'); page.wait_for_timeout(220)   # PNG → JPG 복구
+
+        # 새로고침 — 서명 입력값은 유지(localStorage), 위치 QR은 OFF·좌표 비저장(개인정보), 로고 각인 기본 ON
+        page.goto(URL, wait_until='networkidle'); wait_ready(page); page.wait_for_timeout(650)
+        after_reload = page.evaluate("""() => ({sig: document.getElementById('sigInput').value, sigOn: document.getElementById('sigToggle').getAttribute('aria-checked'),
+          sigStyle: preview.dataset.sigStyle, sigCorner: preview.dataset.sigCorner, logo: preview.dataset.logo, qrOn: preview.dataset.qrOn,
+          qrToggle: document.getElementById('qrToggle').getAttribute('aria-checked'), qrUrl: preview.dataset.qrUrl,
+          qrLabel: document.getElementById('qrLabelInput').value, qrCoord: document.getElementById('qrCoordInput').value,
+          logoAria: document.getElementById('logoOffToggle').getAttribute('aria-checked'), logoTry: document.getElementById('logoTryNote').innerText.trim()})""")
+        check('v7 새로고침 — 서명 문구·스타일·위치 localStorage 복원 · 로고 각인 기본 ON · 맛보기 소진 상태 유지',
+              after_reload['sig'] == '@giyeong' and after_reload['sigOn'] == 'true' and after_reload['sigStyle'] == 'typewriter'
+              and after_reload['sigCorner'] == 'bl' and after_reload['logo'] == 'on' and after_reload['logoAria'] == 'false'
+              and '썼어요' in after_reload['logoTry'], after_reload)
+        check('v7 새로고침 — 위치 QR은 기본 OFF로 돌아오고 장소·좌표는 저장되지 않음(개인정보 안전)',
+              after_reload['qrOn'] == 'off' and after_reload['qrToggle'] == 'false' and after_reload['qrUrl'] == ''
+              and after_reload['qrLabel'] == '' and after_reload['qrCoord'] == '', after_reload)
+        page.click('.tool[data-sheet="stamp"]'); page.wait_for_timeout(350)
+        page.click('#logoOffToggle'); page.wait_for_timeout(430)
+        pro2 = page.evaluate("() => ({open: !document.getElementById('proBackdrop').hidden, note: document.getElementById('proLogoNote').innerText})")
+        check('v7 새로고침 후에도 로고 끄기 맛보기 소진 유지 — 다시 누르면 PRO 안내 모달', pro2['open'] and '로고 각인 끄기' in pro2['note'], pro2)
+        page.click('#proLater'); page.wait_for_timeout(220)
+        close_sheet(page); page.wait_for_timeout(220)
 
         sw_ok = page.evaluate("""async () => {
           try { const r = await navigator.serviceWorker.ready; return !!(r && r.active); } catch (e) { return false; }
         }""")
         check('서비스 워커 등록·활성', sw_ok, '')
         sw_cache = page.evaluate("async () => await caches.keys()")
-        check('서비스 워커 캐시 retroon-shell-v6 적용', 'retroon-shell-v6' in sw_cache, sw_cache)
+        check('서비스 워커 캐시 retroon-shell-v7 적용', 'retroon-shell-v7' in sw_cache, sw_cache)
         check('콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
         check('pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])
         check('HTTP 4xx/5xx · 이미지 404 0', len(logs['bad']) == 0, logs['bad'][:5])
@@ -1016,6 +1341,30 @@ def main():
         print('saved', os.path.join(SHOTDIR, 'retroon-youth-retouch.png'))
         c.close()
 
+        # ⑤ v7: 워터마크 3종 설정 시트 (390px 모바일 · 세 카드가 한눈에 보이도록 긴 뷰포트)
+        lwm = {'console': [], 'pageerror': [], 'bad': [], 'failed': [], 'downloads': []}
+        cwm = browser.new_context(viewport={'width': 390, 'height': 1400}, device_scale_factor=2, locale='ko-KR', timezone_id='Asia/Seoul', accept_downloads=True)
+        pwm = cwm.new_page()
+        pwm.on('console', lambda m: lwm['console'].append({'type': m.type, 'text': m.text}) if m.type == 'error' else None)
+        pwm.on('pageerror', lambda e: lwm['pageerror'].append(str(e)))
+        pwm.on('response', lambda r: lwm['bad'].append(f'{r.status} {r.url}') if r.status >= 400 else None)
+        pwm.on('requestfailed', lambda r: lwm['failed'].append(f'{r.url} {r.failure}'))
+        shot_logs.append(lwm)
+        pwm.goto(URL, wait_until='networkidle'); wait_ready(pwm); pwm.wait_for_timeout(900)
+        pwm.click('.tool[data-sheet="stamp"]'); pwm.wait_for_timeout(450)
+        pwm.fill('#sigInput', '@giyeong'); pwm.wait_for_timeout(220)
+        pwm.click('#sigStyleSeg button[data-style="script"]'); pwm.wait_for_timeout(220)
+        pwm.fill('#qrLabelInput', '연남동 카페'); pwm.wait_for_timeout(140)
+        pwm.fill('#qrCoordInput', '35.1905, 126.8240'); pwm.wait_for_timeout(180)
+        pwm.click('#qrToggle'); pwm.wait_for_timeout(520)
+        pwm.wait_for_timeout(3300)   # 토스트 사라진 뒤
+        pwm.evaluate("""() => { const body = document.querySelector('.sheet-body'); const hr = document.querySelector('.wm-head').getBoundingClientRect(); const br = body.getBoundingClientRect(); body.scrollTop += (hr.top - br.top) - 6; }""")
+        pwm.wait_for_timeout(350)
+        wm_shot = os.path.join(SHOTDIR, 'retroon-v7-watermark-sheet.png')
+        pwm.screenshot(path=wm_shot)
+        print('saved', wm_shot)
+        cwm.close()
+
         check('스크린샷 컨텍스트 콘솔·pageerror·404 0',
               all(not (l['console'] or l['pageerror'] or l['bad'] or l['failed']) for l in shot_logs),
               [l['console'][:1] + l['pageerror'][:1] + l['bad'][:1] for l in shot_logs if (l['console'] or l['pageerror'] or l['bad'] or l['failed'])][:2])
@@ -1023,7 +1372,8 @@ def main():
 
     # 임시 파일 정리
     for tmp in ['_tmp_eraser_paint.png', '_tmp_erased_bw.jpg', '_tmp_newspaper.jpg', '_tmp_collage.jpg', '_tmp_redl.jpg', '_tmp_save.png',
-                '_tmp_face.jpg', '_tmp_tm.jpg', '_tmp_y0.jpg', '_tmp_y70.jpg', '_tmp_base_v6.jpg', '_tmp_tap_v6.jpg']:
+                '_tmp_face.jpg', '_tmp_tm.jpg', '_tmp_y0.jpg', '_tmp_y70.jpg', '_tmp_base_v6.jpg', '_tmp_tap_v6.jpg',
+                '_tmp_v7_logo_on.jpg', '_tmp_v7_logo_off.jpg']:
         try: os.remove(os.path.join(SHOTDIR, tmp))
         except OSError: pass
 

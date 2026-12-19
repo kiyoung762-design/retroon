@@ -95,6 +95,7 @@
   const MAX_ROLL = 24;
   const LS_PREFS = 'retroon_prefs_v1';
   const LS_TASTE = 'retroon_pro_taste_v1';
+  const LS_LOGO_TASTE = 'retroon_pro_logo_v1';
   const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', top: '상단', diag: '대각선', random: '랜덤' };
   const LEAK_SIDES = ['left', 'right', 'top', 'diag'];
   function randomLeakSide(exclude) {
@@ -151,6 +152,23 @@
       'stamp.hint': '사진 오른쪽 아래에 오렌지 LCD 도트로 날짜가 새겨져요.',
       'stamp.aria': '날짜 스탬프',
       'stamp.sub.98': '1998 디카 감성', 'stamp.sub.26': '2026 요즘 감성', 'stamp.sub.today': '오늘 날짜 자동', 'stamp.sub.off': '스탬프 끄기',
+      'wm.head': '워터마크', 'wm.headSub': '서명 · 로고 각인 · 위치 QR',
+      'wm.sig.title': '나만의 서명', 'wm.sig.toggleAria': '서명 워터마크 켜기·끄기',
+      'wm.sig.label': '서명 문구', 'wm.sig.ph': '예: @myid · 짧은 시그니처',
+      'wm.sig.style': '스타일', 'wm.sig.style.typewriter': '타자기체', 'wm.sig.style.script': '손글씨', 'wm.sig.style.stamp': '오렌지 도장',
+      'wm.sig.pos': '위치', 'wm.pos.bl': '좌하', 'wm.pos.br': '우하', 'wm.pos.tl': '좌상', 'wm.pos.tr': '우상',
+      'wm.sig.size': '크기', 'wm.sig.opacity': '투명도',
+      'wm.sig.hint': '비워 두면 사진에 새겨지지 않아요. 입력한 서명은 이 기기에만 저장돼요.',
+      'wm.logo.title': '앱 로고 각인', 'wm.logo.off': '로고 각인 끄기', 'wm.logo.toggleAria': '로고 각인 끄기 (PRO)',
+      'wm.logo.desc': "'98 필름 카메라 각인처럼 작고 세련되게 모서리에 새겨져요.",
+      'wm.logo.try': '끄기는 PRO 혜택 · 지금은 맛보기로 1장까지 끌 수 있어요.',
+      'wm.logo.used': '맛보기 1장을 썼어요 · PRO에서 제한 없이 끌 수 있어요.',
+      'wm.qr.title': '위치 QR 워터마크', 'wm.qr.toggleAria': '위치 QR 워터마크 켜기·끄기',
+      'wm.qr.notice': '기본은 꺼져 있어요. 카페·여행지에서만 켜 주세요.',
+      'wm.qr.place': '장소명', 'wm.qr.placePh': '예: 연남동 카페', 'wm.qr.coord': '좌표 (선택)',
+      'wm.qr.gps': '현재 위치(GPS)로 켜기', 'wm.qr.map': '지도 앱',
+      'wm.qr.map.google': '구글맵', 'wm.qr.map.kakao': '카카오맵', 'wm.qr.map.naver': '네이버지도',
+      'wm.qr.hint': '켠 동안에만 사진에 새겨지고 위치 정보는 저장되지 않아요 · 서버 전송 0',
       'ftabs.aria': '프레임 종류',
       'ftab.basic': '일반', 'ftab.edition': '에디션', 'ftab.collage': '분할', 'ftab.timemachine': '타임머신', 'ftab.timemachine.aria': '타임머신 (PRO · 곧 오픈)',
       'ratio.aria': '사진 비율', 'ratio.polaroid': '폴라로이드',
@@ -205,12 +223,15 @@
       'comic.aria': 'AI 만화·웹툰 변환 곧 오픈 안내',
       'pro.close': '닫기',
       'pro.title': 'PRO 필름 5종을<br>제한 없이 저장하세요',
+      'pro.titleLogo': '로고 각인 끄기부터<br>PRO 필름까지 제한 없이',
       'pro.desc': '미리보기는 무료예요. 저장할 때만 이용권이 필요해요.',
       'pro.plan.monthly': '월 구독', 'pro.plan.monthlySub': 'PRO 필름 5종 무제한 저장', 'pro.price.monthly': '2,500<span>원 / 월</span>',
       'pro.plan.lifetime': '평생 소장', 'pro.plan.lifetimeSub': '한 번 결제로 평생 사용', 'pro.plan.lifetimePrice': '1회 결제',
       'pro.foot': '다온소프트 · 결제와 이용권은 앱스토어 정식 출시와 함께 열려요.',
       'pro.later': '무료 필름으로 계속하기',
       'pro.try': 'PRO 필름 맛보기 저장 1회를 이미 썼어요.',
+      'pro.perks': 'PRO 필름 5종 무제한 저장 · 로고 각인 끄기',
+      'pro.logoNote': '로고 각인 끄기는 PRO 혜택이에요. 맛보기 1장을 이미 썼어요.',
       'roll.title': '내 필름롤',
       'roll.total': (n) => n + '장',
       'roll.empty': '아직 필름롤이 비어 있어요.<br>마음에 드는 샷을 <b>저장</b>하면 여기에 담겨요.',
@@ -275,6 +296,19 @@
       'toast.photoSavedDevice': '사진을 기기에 저장했어요.',
       'toast.cannotResave': '이 사진은 다시 저장할 수 없어요.',
       'toast.rollRemoved': '필름롤에서 지웠어요.',
+      'toast.sigEmpty': '서명 문구를 입력하면 사진에 새겨져요.',
+      'toast.sigOn': '서명 워터마크를 켰어요.', 'toast.sigOff': '서명 워터마크를 껐어요.',
+      'toast.logoTaste': 'PRO 맛보기 · 이번 한 장은 로고 각인 없이 저장돼요.',
+      'toast.logoSavedTaste': (fmt, dims) => `로고 각인 끄기 맛보기 저장 완료 · ${fmt} ${dims} · 다음 저장부터는 기본 각인이 들어가요`,
+      'toast.logoPro': '로고 각인 끄기는 PRO 혜택이에요.',
+      'toast.qrOn': (map) => `위치 QR 워터마크를 켰어요 · ${map}`,
+      'toast.qrOff': '위치 QR 워터마크를 껐어요.',
+      'toast.qrNeed': '장소명이나 좌표를 입력하거나 현재 위치(GPS)를 눌러 주세요.',
+      'toast.qrBadCoord': '좌표는 35.1905, 126.8240 형식으로 입력해 주세요.',
+      'toast.qrGpsOn': '현재 위치로 위치 QR 워터마크를 켰어요.',
+      'toast.qrGpsDenied': '위치 권한이 없어 GPS를 쓸 수 없어요. 장소명이나 좌표를 직접 입력해 주세요.',
+      'toast.qrGpsFail': '현재 위치를 가져오지 못했어요. 잠시 후 다시 시도해 주세요.',
+      'toast.qrGpsUnsupported': '이 브라우저에서는 GPS를 쓸 수 없어요.',
     },
     en: {
       'meta.title': 'RetroON — Retro Film Camera',
@@ -318,6 +352,23 @@
       'stamp.hint': 'The date is stamped at the bottom right in orange LCD dots.',
       'stamp.aria': 'Date stamp',
       'stamp.sub.98': '1998 Digicam Vibe', 'stamp.sub.26': '2026 Modern Vibe', 'stamp.sub.today': 'Today’s Date (Auto)', 'stamp.sub.off': 'Turn Stamp Off',
+      'wm.head': 'Watermark', 'wm.headSub': 'Signature · Logo Engraving · Location QR',
+      'wm.sig.title': 'My Signature', 'wm.sig.toggleAria': 'Toggle signature watermark',
+      'wm.sig.label': 'Signature text', 'wm.sig.ph': 'e.g. @myid · short signature',
+      'wm.sig.style': 'Style', 'wm.sig.style.typewriter': 'Typewriter', 'wm.sig.style.script': 'Handwriting', 'wm.sig.style.stamp': 'Orange Stamp',
+      'wm.sig.pos': 'Position', 'wm.pos.bl': 'Bottom Left', 'wm.pos.br': 'Bottom Right', 'wm.pos.tl': 'Top Left', 'wm.pos.tr': 'Top Right',
+      'wm.sig.size': 'Size', 'wm.sig.opacity': 'Opacity',
+      'wm.sig.hint': 'Leave it blank and nothing is added. Your signature is saved only on this device.',
+      'wm.logo.title': 'Logo Engraving', 'wm.logo.off': 'Turn Off Logo', 'wm.logo.toggleAria': 'Turn off logo engraving (PRO)',
+      'wm.logo.desc': 'A tiny, classy ’98 film-camera style engraving sits in the corner.',
+      'wm.logo.try': 'Turning it off is a PRO perk · one free trial photo for now.',
+      'wm.logo.used': 'Trial photo used · turn it off freely with PRO.',
+      'wm.qr.title': 'Location QR Watermark', 'wm.qr.toggleAria': 'Toggle location QR watermark',
+      'wm.qr.notice': 'Off by default. Turn it on only at a café or travel spot.',
+      'wm.qr.place': 'Place name', 'wm.qr.placePh': 'e.g. Yeonnam-dong cafe', 'wm.qr.coord': 'Coordinates (optional)',
+      'wm.qr.gps': 'Turn On with Current Location (GPS)', 'wm.qr.map': 'Map app',
+      'wm.qr.map.google': 'Google Maps', 'wm.qr.map.kakao': 'Kakao Maps', 'wm.qr.map.naver': 'Naver Map',
+      'wm.qr.hint': 'Only added while on — your location is never saved · Zero uploads',
       'ftabs.aria': 'Frame type',
       'ftab.basic': 'Classic', 'ftab.edition': 'Edition', 'ftab.collage': 'Collage', 'ftab.timemachine': 'Time Machine', 'ftab.timemachine.aria': 'Time Machine (PRO · Coming Soon)',
       'ratio.aria': 'Photo ratio', 'ratio.polaroid': 'Polaroid',
@@ -372,12 +423,15 @@
       'comic.aria': 'AI Comic & Anime coming soon notice',
       'pro.close': 'Close',
       'pro.title': 'Save all 5 PRO films<br>without limits',
+      'pro.titleLogo': 'From turning off the logo<br>to all 5 PRO films',
       'pro.desc': 'Previewing is free. A pass is only needed when you save.',
       'pro.plan.monthly': 'Monthly Plan', 'pro.plan.monthlySub': 'Unlimited saves with 5 PRO films', 'pro.price.monthly': '₩2,500<span> / month</span>',
       'pro.plan.lifetime': 'Lifetime Ownership', 'pro.plan.lifetimeSub': 'One-time payment, yours forever', 'pro.plan.lifetimePrice': 'One-time',
       'pro.foot': 'DaonSoft · Payments and passes open with the official app store release.',
       'pro.later': 'Continue with Free Films',
       'pro.try': 'You’ve already used your one-time PRO film trial save.',
+      'pro.perks': 'Unlimited saves with 5 PRO films · Turn off logo engraving',
+      'pro.logoNote': 'Turning off the logo engraving is a PRO perk. You’ve already used the one-time trial photo.',
       'roll.title': 'My Film Roll',
       'roll.total': (n) => n + (n === 1 ? ' photo' : ' photos'),
       'roll.empty': 'Your film roll is still empty.<br>Tap <b>Save</b> on a shot you like and it will land here.',
@@ -442,6 +496,19 @@
       'toast.photoSavedDevice': 'Photo saved to your device.',
       'toast.cannotResave': 'This photo can’t be saved again.',
       'toast.rollRemoved': 'Removed from Film Roll.',
+      'toast.sigEmpty': 'Type a signature and it will be stamped on your photo.',
+      'toast.sigOn': 'Signature watermark on.', 'toast.sigOff': 'Signature watermark off.',
+      'toast.logoTaste': 'PRO trial · this photo saves without the logo engraving.',
+      'toast.logoSavedTaste': (fmt, dims) => `Logo-off trial save · ${fmt} ${dims} · engraving returns on your next save`,
+      'toast.logoPro': 'Turning off the logo engraving is a PRO perk.',
+      'toast.qrOn': (map) => `Location QR watermark on · ${map}`,
+      'toast.qrOff': 'Location QR watermark off.',
+      'toast.qrNeed': 'Enter a place name or coordinates, or tap Current Location (GPS).',
+      'toast.qrBadCoord': 'Enter coordinates like 35.1905, 126.8240.',
+      'toast.qrGpsOn': 'Location QR watermark turned on with your current location.',
+      'toast.qrGpsDenied': 'Location permission is blocked. Enter a place name or coordinates instead.',
+      'toast.qrGpsFail': 'Couldn’t get your current location. Please try again.',
+      'toast.qrGpsUnsupported': 'GPS is not available in this browser.',
     },
     ja: {
       'meta.title': 'レトロON — エモいフィルムカメラ',
@@ -485,6 +552,23 @@
       'stamp.hint': '写真の右下にオレンジのLCDドットで日付が焼き込まれます。',
       'stamp.aria': '日付スタンプ',
       'stamp.sub.98': '1998 デジカメ感', 'stamp.sub.26': '2026 いま風', 'stamp.sub.today': '今日の日付を自動で', 'stamp.sub.off': 'スタンプをオフ',
+      'wm.head': 'ウォーターマーク', 'wm.headSub': 'サイン · ロゴ刻印 · 位置QR',
+      'wm.sig.title': 'マイサイン', 'wm.sig.toggleAria': 'サインウォーターマークのオン・オフ',
+      'wm.sig.label': 'サイン文字', 'wm.sig.ph': '例：@myid · ひとことサイン',
+      'wm.sig.style': 'スタイル', 'wm.sig.style.typewriter': 'タイプライター', 'wm.sig.style.script': '手書き', 'wm.sig.style.stamp': 'オレンジ判子',
+      'wm.sig.pos': '位置', 'wm.pos.bl': '左下', 'wm.pos.br': '右下', 'wm.pos.tl': '左上', 'wm.pos.tr': '右上',
+      'wm.sig.size': 'サイズ', 'wm.sig.opacity': '不透明度',
+      'wm.sig.hint': '空欄なら写真に入りません。入力したサインはこの端末にのみ保存されます。',
+      'wm.logo.title': 'ロゴ刻印', 'wm.logo.off': 'ロゴ刻印オフ', 'wm.logo.toggleAria': 'ロゴ刻印をオフにする (PRO)',
+      'wm.logo.desc': '’98フィルムカメラの刻印のように、小さく上品に隅へ入ります。',
+      'wm.logo.try': 'オフはPRO特典 · 今はお試しで1枚だけ無料',
+      'wm.logo.used': 'お試し1枚を使いました · PROなら無制限にオフできます',
+      'wm.qr.title': '位置QRウォーターマーク', 'wm.qr.toggleAria': '位置QRウォーターマークのオン・オフ',
+      'wm.qr.notice': '初期設定はオフです。カフェや旅先でだけオンにしてください。',
+      'wm.qr.place': '場所名', 'wm.qr.placePh': '例：代官山カフェ', 'wm.qr.coord': '座標（任意）',
+      'wm.qr.gps': '現在地(GPS)でオンにする', 'wm.qr.map': '地図アプリ',
+      'wm.qr.map.google': 'Googleマップ', 'wm.qr.map.kakao': 'Kakaoマップ', 'wm.qr.map.naver': 'NAVERマップ',
+      'wm.qr.hint': 'オンの間だけ写真に入り、位置情報は保存されません · サーバー送信 0',
       'ftabs.aria': 'フレームの種類',
       'ftab.basic': 'クラシック', 'ftab.edition': 'エディション', 'ftab.collage': 'コラージュ', 'ftab.timemachine': 'タイムマシン', 'ftab.timemachine.aria': 'タイムマシン（PRO · まもなく公開）',
       'ratio.aria': '写真の比率', 'ratio.polaroid': 'ポラロイド',
@@ -539,12 +623,15 @@
       'comic.aria': 'AIマンガ・アニメ変換まもなく公開のお知らせ',
       'pro.close': '閉じる',
       'pro.title': 'PROフィルム5種を<br>制限なく保存できます',
+      'pro.titleLogo': 'ロゴ刻印オフから<br>PROフィルムまで制限なく',
       'pro.desc': 'プレビューは無料です。保存するときだけ利用券が必要です。',
       'pro.plan.monthly': '月額プラン', 'pro.plan.monthlySub': 'PROフィルム5種を無制限に保存', 'pro.price.monthly': '₩2,500<span> / 月</span>',
       'pro.plan.lifetime': '買い切り', 'pro.plan.lifetimeSub': '一度の支払いでずっと使える', 'pro.plan.lifetimePrice': '1回払い',
       'pro.foot': 'ダオンソフト · 決済と利用券はアプリストアの正式リリースとともに開きます。',
       'pro.later': '無料フィルムで続ける',
       'pro.try': 'PROフィルムのお試し保存1回はすでに使いました。',
+      'pro.perks': 'PROフィルム5種を無制限に保存 · ロゴ刻印オフ',
+      'pro.logoNote': 'ロゴ刻印オフはPROの特典です。お試し1枚はすでに使いました。',
       'roll.title': 'マイフィルムロール',
       'roll.total': (n) => n + '枚',
       'roll.empty': 'まだフィルムロールは空です。<br>気に入ったショットを<b>保存</b>するとここにたまります。',
@@ -609,6 +696,19 @@
       'toast.photoSavedDevice': '写真を端末に保存しました。',
       'toast.cannotResave': 'この写真はもう一度保存できません。',
       'toast.rollRemoved': 'フィルムロールから消しました。',
+      'toast.sigEmpty': 'サインを入力すると写真に入ります。',
+      'toast.sigOn': 'サインウォーターマークをオンにしました。', 'toast.sigOff': 'サインウォーターマークをオフにしました。',
+      'toast.logoTaste': 'PROお試し · この1枚はロゴ刻印なしで保存されます。',
+      'toast.logoSavedTaste': (fmt, dims) => `ロゴ刻印オフの体験保存 · ${fmt} ${dims} · 次の保存からは刻印が入ります`,
+      'toast.logoPro': 'ロゴ刻印オフはPROの特典です。',
+      'toast.qrOn': (map) => `位置QRウォーターマークをオンにしました · ${map}`,
+      'toast.qrOff': '位置QRウォーターマークをオフにしました。',
+      'toast.qrNeed': '場所名か座標を入力するか、現在地(GPS)を押してください。',
+      'toast.qrBadCoord': '座標は 35.1905, 126.8240 の形式で入力してください。',
+      'toast.qrGpsOn': '現在地で位置QRウォーターマークをオンにしました。',
+      'toast.qrGpsDenied': '位置情報の権限がありません。場所名や座標を直接入力してください。',
+      'toast.qrGpsFail': '現在地を取得できませんでした。もう一度お試しください。',
+      'toast.qrGpsUnsupported': 'このブラウザではGPSを使えません。',
     },
   };
 
@@ -818,10 +918,17 @@
     cinema: { style: 'classic', title: '겨울의 기적', cast: '주연 오늘의 주인공', copy: '웃음과 감동의 초대작!' },
     cd: { style: 'winter', title: '겨울 믹스테이프', line: '2026.12 · 나만의 선곡' },
     collage: { layout: 'full', gap: 8, color: '#FFFFFF', borderName: '화이트', radius: 8, custom: {} },
+    /* v7 워터마크 3종 — 서명(기본 OFF · 입력값만 localStorage 저장) · 로고 각인(기본 ON) · 위치 QR(기본 OFF · 비저장) */
+    wm: {
+      sig: { on: false, text: '', style: 'typewriter', pos: 'bl', size: 100, opacity: 85 },
+      logoOn: true,
+      qr: { on: false, label: '', coordText: '', lat: null, lng: null, map: 'google' },
+    },
   };
 
   let pipe = null;
   let proTasteUsed = false;
+  let logoOffTasteUsed = false;
 
   /* ════════════════════════════ DOM ════════════════════════════ */
   const $ = (id) => document.getElementById(id);
@@ -966,6 +1073,15 @@
   const viewerDownload = $('viewerDownload');
   const viewerDelete = $('viewerDelete');
   const viewerClose = $('viewerClose');
+  /* v7 워터마크 3종 컨트롤 */
+  const wmSigToggle = $('sigToggle'), wmSigInput = $('sigInput'), wmSigCount = $('sigCount');
+  const wmSigStyleSeg = $('sigStyleSeg'), wmSigPosSeg = $('sigPosSeg');
+  const wmSigSizeRange = $('sigSizeRange'), wmSigSizeVal = $('sigSizeVal');
+  const wmSigOpacityRange = $('sigOpacityRange'), wmSigOpacityVal = $('sigOpacityVal');
+  const wmLogoOffToggle = $('logoOffToggle'), wmLogoTryNote = $('logoTryNote');
+  const wmQrToggle = $('qrToggle'), wmQrLabelInput = $('qrLabelInput'), wmQrCoordInput = $('qrCoordInput');
+  const wmQrGpsBtn = $('qrGpsBtn'), wmQrMapSeg = $('qrMapSeg'), wmQrUrlPreview = $('qrUrlPreview');
+  const proTryNote = $('proTryNote'), proLogoNote = $('proLogoNote');
 
   /* ════════════════════════════ 작은 유틸 ════════════════════════════ */
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -1034,14 +1150,25 @@
         if (p.cassette && typeof p.cassette === 'object') Object.assign(state.cassette, sanitizeTexts(p.cassette, { style: ['gayo', 'drive', 'indie', 'citypop', 'ballad'] }));
         if (p.cinema && typeof p.cinema === 'object') Object.assign(state.cinema, sanitizeTexts(p.cinema, { style: ['classic', 'romance', 'noir', 'action', 'indie'] }));
         if (p.cd && typeof p.cd === 'object') Object.assign(state.cd, sanitizeTexts(p.cd, { style: ['winter', 'holo', 'crystal', 'mono', 'gold'] }));
+        if (p.sig && typeof p.sig === 'object') {
+          const sg = p.sig;
+          if (typeof sg.text === 'string') state.wm.sig.text = sg.text.slice(0, 24);
+          if (['typewriter', 'script', 'stamp'].indexOf(sg.style) >= 0) state.wm.sig.style = sg.style;
+          if (['bl', 'br', 'tl', 'tr'].indexOf(sg.pos) >= 0) state.wm.sig.pos = sg.pos;
+          if (typeof sg.size === 'number' && isFinite(sg.size)) state.wm.sig.size = clamp(Math.round(sg.size), 60, 160);
+          if (typeof sg.opacity === 'number' && isFinite(sg.opacity)) state.wm.sig.opacity = clamp(Math.round(sg.opacity), 20, 100);
+          state.wm.sig.on = !!sg.on && !!state.wm.sig.text.trim();
+        }
       }
       proTasteUsed = localStorage.getItem(LS_TASTE) === '1';
+      logoOffTasteUsed = localStorage.getItem(LS_LOGO_TASTE) === '1';
     } catch (e) { /* 저장된 설정이 없거나 막혀 있으면 기본값 */ }
   }
   function savePrefs() {
     try {
       localStorage.setItem(LS_PREFS, JSON.stringify({ format: state.format, sound: state.sound, stamp: state.stamp, ratio: state.ratio, memo: state.memo,
-        news: state.news, bromide: state.bromide, magazine: state.magazine, cassette: state.cassette, cinema: state.cinema, cd: state.cd }));
+        news: state.news, bromide: state.bromide, magazine: state.magazine, cassette: state.cassette, cinema: state.cinema, cd: state.cd,
+        sig: { on: state.wm.sig.on, text: state.wm.sig.text, style: state.wm.sig.style, pos: state.wm.sig.pos, size: state.wm.sig.size, opacity: state.wm.sig.opacity } }));
     } catch (e) { /* 무시 */ }
   }
   function setTasteUsed(v) {
@@ -4915,6 +5042,360 @@
   if (tapBrushRange) tapBrushRange.addEventListener('input', () => { tapGlow.brush = Number(tapBrushRange.value); tapUpdateUI(); });
   if (tapStrengthRange) tapStrengthRange.addEventListener('input', () => { tapGlow.strength = Number(tapStrengthRange.value); tapUpdateUI(); });
 
+  /* ════════════════════════════ v7: 워터마크 3종 (서명 · 로고 각인 · 위치 QR) ════════════════════════════
+     모두 브라우저 안(Canvas)에서만 그린다. QR도 repo 안의 로컬 라이브러리(vendor/qrcode.js)로 만들고 외부 API를 쓰지 않는다. */
+  let qrMatCache = { key: '', qr: null };
+  function wmQrMatrix(text) {
+    if (!text) return null;
+    if (qrMatCache.key === text) return qrMatCache.qr;
+    try {
+      const qc = window.qrcode;
+      if (!qc) return null;
+      if (qc.stringToBytesFuncs && qc.stringToBytesFuncs['UTF-8']) qc.stringToBytes = qc.stringToBytesFuncs['UTF-8'];
+      const qr = qc(0, 'M');
+      qr.addData(text, 'Byte');
+      qr.make();
+      qrMatCache = { key: text, qr };
+      return qr;
+    } catch (e) { return null; }
+  }
+
+  function parseCoordText(raw) {
+    const s = String(raw == null ? '' : raw).trim().replace(/[°]/g, ' ').replace(/\s+/g, ' ');
+    if (!s) return { empty: true, lat: null, lng: null };
+    const m = s.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)$/);
+    if (!m) return { empty: false, lat: null, lng: null };
+    const lat = Number(m[1]), lng = Number(m[2]);
+    if (!isFinite(lat) || !isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return { empty: false, lat: null, lng: null };
+    return { empty: false, lat, lng };
+  }
+
+  function qrPayload() {
+    const q = state.wm.qr;
+    if (!q || !q.on) return null;
+    const label = String(q.label || '').trim();
+    const hasCoords = typeof q.lat === 'number' && isFinite(q.lat) && typeof q.lng === 'number' && isFinite(q.lng);
+    if (!label && !hasCoords) return null;
+    const latS = hasCoords ? q.lat.toFixed(6) : '';
+    const lngS = hasCoords ? q.lng.toFixed(6) : '';
+    const disp = label || `${q.lat.toFixed(4)}, ${q.lng.toFixed(4)}`;
+    const map = q.map === 'kakao' || q.map === 'naver' ? q.map : 'google';
+    let url;
+    if (map === 'kakao') {
+      const kn = label || disp.replace(/[,\s]+/g, ' ').trim();
+      url = hasCoords ? `https://map.kakao.com/link/map/${encodeURIComponent(kn)},${latS},${lngS}` : `https://map.kakao.com/link/search/${encodeURIComponent(label)}`;
+    } else if (map === 'naver') {
+      url = hasCoords ? `https://map.naver.com/p?c=${lngS},${latS},16` : `https://map.naver.com/p/search/${encodeURIComponent(label)}`;
+    } else {
+      url = hasCoords ? `https://www.google.com/maps?q=${latS},${lngS}` : `https://www.google.com/maps?q=${encodeURIComponent(label)}`;
+    }
+    return { url, label: disp, map };
+  }
+
+  /* drawStamp와 같은 식으로 오렌지 날짜 스탬프가 차지하는 사각형을 구한다 (겹침 자동 분리용) */
+  function wmStampRect(L) {
+    const str = stampText(state.stamp);
+    if (!str) return null;
+    const h = L.pw * 0.044, w = h * 0.55, gap = h * 0.17, space = h * 0.5, primeW = h * 0.2;
+    let cx = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "'") cx += primeW + gap * 0.3;
+      else if (ch === ' ') cx += space;
+      else cx += w + gap;
+    }
+    const totalW = cx - gap;
+    const right = L.px + L.pw - L.pw * 0.055;
+    const bottom = L.py + L.ph - L.ph * 0.05;
+    return { x: right - totalW, y: bottom - h, w: totalW, h: h };
+  }
+
+  /* 모서리 배치 — 날짜 스탬프(BR) > 사용자가 고른 서명 > 위치 QR(자동) > 로고 각인(자동, 가장 작음) 순으로
+     빈 모서리를 골라 서로 겹치지 않게 한다. 서명을 우하에 두면 스탬프 위로 비켜 쌓는다. */
+  function wmLayoutFor(L) {
+    const wm = state.wm;
+    const sigText = String(wm.sig.text || '').trim();
+    const sigOn = !!wm.sig.on && !!sigText;
+    const qrData = qrPayload();
+    const qrOn = !!(qrData && qrData.url);
+    const stampRect = wmStampRect(L);
+    const out = { stamp: stampRect, stampCorner: stampRect ? 'br' : '', sig: null, qr: null, logo: null };
+    const used = {};
+    if (stampRect) used.br = 'stamp';
+    if (sigOn) {
+      const c = wm.sig.pos || 'bl';
+      out.sig = { corner: c, text: sigText, style: wm.sig.style, size: wm.sig.size, opacity: wm.sig.opacity };
+      used[c] = used[c] ? used[c] + '+sig' : 'sig';
+    }
+    if (qrOn) {
+      let c = ['bl', 'tl', 'tr', 'br'].find((x) => !used[x]);
+      if (!c) c = 'tl';
+      out.qr = { corner: c, url: qrData.url, label: qrData.label, map: qrData.map };
+      used[c] = 'qr';
+    }
+    if (wm.logoOn) {
+      const c = ['bl', 'br', 'tl', 'tr'].find((x) => !used[x]);
+      if (c) { out.logo = { corner: c }; used[c] = 'logo'; }
+    }
+    return out;
+  }
+
+  function wmCornerPoint(corner, L, w, h, mx, my) {
+    const x0 = L.px, y0 = L.py, pw = L.pw, ph = L.ph;
+    if (corner === 'tl') return { x: x0 + mx, y: y0 + my };
+    if (corner === 'tr') return { x: x0 + pw - mx - w, y: y0 + my };
+    if (corner === 'br') return { x: x0 + pw - mx - w, y: y0 + ph - my - h };
+    return { x: x0 + mx, y: y0 + ph - my - h };
+  }
+
+  /* ② 앱 기본 감성 로고 각인 — 작은 카메라 글리프 + 레트로ON '98 (반투명 크림 각인) */
+  function drawWmLogo(ctx2d, L, layout, k) {
+    const corner = layout.logo.corner;
+    const brand = lang === 'ja' ? 'レトロON' : lang === 'en' ? 'RetroON' : '레트로ON';
+    const year = "'98";
+    const iconW = 28 * k, iconH = 22 * k;
+    const fs = Math.max(9, 21 * k);
+    const yearFs = Math.max(8, 19 * k);
+    const trk = 1.1 * k;
+    ctx2d.save();
+    ctx2d.font = sansFont(700, fs);
+    const chars = Array.from(brand);
+    const bw = chars.reduce((a, ch) => a + ctx2d.measureText(ch).width, 0) + trk * Math.max(0, chars.length - 1);
+    ctx2d.font = sansFont(800, yearFs);
+    const yw = ctx2d.measureText(year).width;
+    const gap1 = 9 * k, gap2 = 7 * k;
+    const totalW = iconW + gap1 + bw + gap2 + yw;
+    const mx = 56 * k;
+    const cy = (corner === 'tl' || corner === 'tr') ? L.py + 76 * k : L.py + L.ph - 78 * k;
+    const x = (corner === 'br' || corner === 'tr') ? L.px + L.pw - mx - totalW : L.px + mx;
+
+    ctx2d.globalAlpha = 0.86;
+    ctx2d.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx2d.shadowBlur = Math.max(2, 5 * k);
+    ctx2d.shadowOffsetY = 1.2 * k;
+    const gx = x, gy = cy - iconH * 0.5;
+    ctx2d.strokeStyle = 'rgba(244,239,230,0.86)';
+    ctx2d.lineWidth = Math.max(1, 1.9 * k);
+    ctx2d.lineJoin = 'round';
+    ctx2d.lineCap = 'round';
+    roundRect(ctx2d, gx, gy + 5 * k, iconW, 17 * k, 4.5 * k); ctx2d.stroke();
+    ctx2d.beginPath(); ctx2d.moveTo(gx + 7.5 * k, gy + 5.2 * k); ctx2d.lineTo(gx + 10 * k, gy + 1.6 * k); ctx2d.lineTo(gx + 17.5 * k, gy + 1.6 * k); ctx2d.lineTo(gx + 20 * k, gy + 5.2 * k); ctx2d.stroke();
+    ctx2d.beginPath(); ctx2d.arc(gx + 13.5 * k, gy + 13.4 * k, 5.3 * k, 0, Math.PI * 2); ctx2d.stroke();
+    ctx2d.beginPath(); ctx2d.arc(gx + 13.5 * k, gy + 13.4 * k, 2.1 * k, 0, Math.PI * 2); ctx2d.fillStyle = 'rgba(244,239,230,0.8)'; ctx2d.fill();
+    ctx2d.beginPath(); ctx2d.arc(gx + 23 * k, gy + 8.4 * k, 1.4 * k, 0, Math.PI * 2); ctx2d.fillStyle = '#FF9A4C'; ctx2d.fill();
+
+    ctx2d.font = sansFont(700, fs);
+    ctx2d.textBaseline = 'middle';
+    ctx2d.fillStyle = 'rgba(244,239,230,0.86)';
+    drawTracked(ctx2d, brand, x + iconW + gap1, cy + 0.8 * k, trk, 'left');
+    ctx2d.font = sansFont(800, yearFs);
+    ctx2d.fillStyle = 'rgba(255,154,76,0.94)';
+    ctx2d.textAlign = 'left';
+    ctx2d.fillText(year, x + iconW + gap1 + bw + gap2, cy + 0.8 * k);
+    ctx2d.restore();
+    layout.logo.rect = { x: x, y: cy - iconH / 2, w: totalW, h: iconH };
+  }
+
+  /* ① 나만의 서명 워터마크 — 타자기체 / 손글씨 / 오렌지 작은 도장 */
+  function drawWmSignature(ctx2d, L, layout, k) {
+    const sg = layout.sig;
+    const pct = clamp(Number(sg.size) || 100, 60, 160) / 100;
+    const alpha = clamp(Number(sg.opacity) || 85, 20, 100) / 100;
+    const mx = 58 * k;
+    const p = L.px, q = L.py, pw = L.pw, ph = L.ph;
+    const corner = sg.corner;
+    const fontFor = (size) => {
+      if (sg.style === 'script') return `700 ${Math.max(8, size)}px Gaegu,"Nanum Pen Script","Comic Sans MS",cursive`;
+      if (sg.style === 'stamp') return sansFont(800, size);
+      return `600 ${Math.max(8, size)}px "Courier New",Courier,"Liberation Mono","DejaVu Sans Mono",ui-monospace,monospace`;
+    };
+    const baseFs = sg.style === 'script' ? 48 : sg.style === 'stamp' ? 27 : 30;
+    let fs = baseFs * k * pct;
+    const maxW = pw * 0.52;
+    ctx2d.save();
+    ctx2d.font = fontFor(fs);
+    const chars = Array.from(sg.text);
+    const trk = sg.style === 'typewriter' ? 1.6 * k : 0;
+    const measureTw = () => chars.reduce((a, ch) => a + ctx2d.measureText(ch).width, 0) + trk * Math.max(0, chars.length - 1);
+    const extra = sg.style === 'stamp' ? fs * 0.55 * 2 : 0;
+    const avail = Math.max(40 * k, maxW - extra);
+    let tw = measureTw();
+    if (tw > avail) {
+      fs = Math.max(8, fs * (avail / tw));
+      ctx2d.font = fontFor(fs);
+      tw = measureTw();
+    }
+    const padX = fs * 0.55, padY = fs * 0.34;
+    const boxW = sg.style === 'stamp' ? tw + padX * 2 : tw;
+    const boxH = sg.style === 'stamp' ? fs + padY * 2 : fs * 1.15;
+    let cy = (corner === 'tl' || corner === 'tr') ? q + 92 * k : q + ph - 92 * k;
+    if (corner === 'br' && layout.stamp) cy = layout.stamp.y - 18 * k - boxH / 2;
+    let cx = (corner === 'bl' || corner === 'tl') ? p + mx + boxW / 2 : p + pw - mx - boxW / 2;
+    cx = clamp(cx, p + mx + boxW / 2, Math.max(p + mx + boxW / 2, p + pw - mx - boxW / 2));
+
+    ctx2d.globalAlpha = alpha;
+    ctx2d.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx2d.shadowBlur = Math.max(2, 5 * k);
+    ctx2d.shadowOffsetY = 1.6 * k;
+    ctx2d.textBaseline = 'middle';
+    if (sg.style === 'stamp') {
+      ctx2d.translate(cx, cy);
+      ctx2d.rotate(-5 * Math.PI / 180);
+      const col = '#FF8B2C';
+      ctx2d.strokeStyle = col;
+      ctx2d.fillStyle = col;
+      ctx2d.lineWidth = Math.max(1.4, fs * 0.1);
+      roundRect(ctx2d, -boxW / 2, -boxH / 2, boxW, boxH, fs * 0.3); ctx2d.stroke();
+      ctx2d.lineWidth = Math.max(0.8, fs * 0.042);
+      ctx2d.globalAlpha = alpha * 0.78;
+      roundRect(ctx2d, -boxW / 2 + fs * 0.2, -boxH / 2 + fs * 0.2, boxW - fs * 0.4, boxH - fs * 0.4, fs * 0.18); ctx2d.stroke();
+      ctx2d.globalAlpha = alpha;
+      ctx2d.font = fontFor(fs);
+      ctx2d.textAlign = 'center';
+      ctx2d.fillText(sg.text, 0, fs * 0.06);
+    } else if (sg.style === 'script') {
+      ctx2d.translate(cx, cy);
+      ctx2d.rotate(-3.5 * Math.PI / 180);
+      ctx2d.font = fontFor(fs);
+      ctx2d.fillStyle = 'rgba(255,244,224,0.96)';
+      ctx2d.textAlign = 'center';
+      ctx2d.fillText(sg.text, 0, fs * 0.02);
+    } else {
+      ctx2d.font = fontFor(fs);
+      ctx2d.fillStyle = 'rgba(246,238,224,0.95)';
+      drawTracked(ctx2d, sg.text, cx, cy, trk, 'center');
+    }
+    ctx2d.restore();
+    layout.sig.rect = { x: cx - boxW / 2, y: cy - boxH / 2, w: boxW, h: boxH };
+  }
+
+  function fitEllipsis(ctx2d, text, maxW) {
+    let t = String(text);
+    if (ctx2d.measureText(t).width <= maxW) return t;
+    while (t.length > 1 && ctx2d.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function drawMapPin(ctx2d, x, cy, size, color) {
+    ctx2d.save();
+    ctx2d.fillStyle = color;
+    const r = size * 0.34;
+    const cyc = cy - size * 0.1;
+    ctx2d.beginPath();
+    ctx2d.arc(x, cyc, r, Math.PI * 0.78, Math.PI * 0.22, false);
+    ctx2d.lineTo(x, cy + size * 0.48);
+    ctx2d.closePath();
+    ctx2d.fill();
+    ctx2d.beginPath();
+    ctx2d.arc(x, cyc, r * 0.42, 0, Math.PI * 2);
+    ctx2d.fillStyle = 'rgba(255,253,248,0.96)';
+    ctx2d.fill();
+    ctx2d.restore();
+  }
+
+  /* ③ 감성 위치 QR 워터마크 — 흰색 반투명 폴라로이드 스티커 + 짧은 장소 라벨(핀 아이콘) */
+  function drawWmQr(ctx2d, L, layout, k) {
+    const qr = wmQrMatrix(layout.qr.url);
+    if (!qr) { layout.qr = null; return; }
+    const n = qr.getModuleCount();
+    const quiet = 4;
+    const total = n + quiet * 2;
+    const target = 268 * k;
+    let cell = Math.floor(target / total);
+    const minCell = k >= 0.9 ? 4 : 2;
+    if (cell < minCell) cell = minCell;
+    const qSize = cell * total;
+    const padTop = Math.round(10 * k), padSide = Math.round(10 * k), padBottom = Math.round(8 * k);
+    const labelH = Math.round(40 * k);
+    const gapLabel = Math.round(6 * k);
+    const sw = qSize + padSide * 2;
+    const sh = padTop + qSize + gapLabel + labelH + padBottom;
+    const mx = 46 * k, my = 46 * k;
+    const pos = wmCornerPoint(layout.qr.corner, L, sw, sh, mx, my);
+    const x = Math.round(pos.x), y = Math.round(pos.y);
+    const radius = Math.max(2, Math.round(11 * k));
+
+    ctx2d.save();
+    ctx2d.shadowColor = 'rgba(0,0,0,0.42)';
+    ctx2d.shadowBlur = Math.max(3, 14 * k);
+    ctx2d.shadowOffsetY = Math.max(1, 5 * k);
+    ctx2d.fillStyle = 'rgba(251,248,241,0.93)';
+    roundRect(ctx2d, x, y, sw, sh, radius);
+    ctx2d.fill();
+    ctx2d.shadowColor = 'transparent';
+    ctx2d.shadowBlur = 0;
+    ctx2d.shadowOffsetY = 0;
+    const qx = x + padSide, qy = y + padTop;
+    ctx2d.fillStyle = 'rgba(255,254,250,0.97)';
+    roundRect(ctx2d, qx, qy, qSize, qSize, Math.max(1, Math.round(4 * k)));
+    ctx2d.fill();
+    ctx2d.fillStyle = 'rgba(16,14,12,0.98)';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) ctx2d.fillRect(qx + (quiet + c) * cell, qy + (quiet + r) * cell, cell, cell);
+      }
+    }
+    ctx2d.strokeStyle = 'rgba(40,32,24,0.10)';
+    ctx2d.lineWidth = Math.max(0.7, 1 * k);
+    roundRect(ctx2d, x + 0.5 * k, y + 0.5 * k, sw - 1 * k, sh - 1 * k, radius);
+    ctx2d.stroke();
+    const fs = Math.max(8, Math.round(20 * k));
+    ctx2d.font = sansFont(700, fs);
+    ctx2d.textBaseline = 'middle';
+    const ly = qy + qSize + gapLabel + labelH / 2 + 0.5 * k;
+    const pinSize = fs * 1.15;
+    const gapPin = Math.max(2, 5 * k);
+    const maxLabelW = sw - padSide * 2 - pinSize - gapPin;
+    const label = fitEllipsis(ctx2d, layout.qr.label || '', maxLabelW);
+    const lw = ctx2d.measureText(label).width;
+    const totalW = pinSize + gapPin + lw;
+    const lx = x + (sw - totalW) / 2;
+    drawMapPin(ctx2d, lx + pinSize / 2, ly - 0.5 * k, pinSize, 'rgba(255,122,47,0.95)');
+    ctx2d.fillStyle = 'rgba(42,36,30,0.93)';
+    ctx2d.textAlign = 'left';
+    ctx2d.fillText(label, lx + pinSize + gapPin, ly + 0.5 * k);
+    ctx2d.restore();
+    layout.qr.rect = { x: x, y: y, w: sw, h: sh, qx: qx, qy: qy, qSize: qSize, cell: cell, modules: n };
+  }
+
+  function publishWmData(L, layout) {
+    try {
+      const el = preview;
+      if (!el) return;
+      el.dataset.logo = layout.logo ? 'on' : 'off';
+      el.dataset.logoCorner = layout.logo ? layout.logo.corner : '';
+      el.dataset.sigCorner = layout.sig ? layout.sig.corner : '';
+      el.dataset.sigStyle = layout.sig ? layout.sig.style : '';
+      el.dataset.qrOn = layout.qr ? 'on' : 'off';
+      el.dataset.qrCorner = layout.qr ? layout.qr.corner : '';
+      el.dataset.qrUrl = layout.qr ? layout.qr.url : '';
+      el.dataset.qrLabel = layout.qr ? layout.qr.label : '';
+      el.dataset.wm = JSON.stringify({
+        stamp: layout.stampCorner || '', sig: layout.sig ? layout.sig.corner : '',
+        qr: layout.qr ? layout.qr.corner : '', logo: layout.logo ? layout.logo.corner : '',
+      });
+      const sc = L.scale || 1;
+      el.dataset.qrRect = layout.qr && layout.qr.rect ? [layout.qr.rect.x, layout.qr.rect.y, layout.qr.rect.w, layout.qr.rect.h].map((v) => Math.round(v / sc)).join(',') : '';
+      el.dataset.wmRects = JSON.stringify({
+        stamp: layout.stamp ? [layout.stamp.x, layout.stamp.y, layout.stamp.w, layout.stamp.h].map((v) => Math.round(v / sc)) : null,
+        sig: layout.sig && layout.sig.rect ? [layout.sig.rect.x, layout.sig.rect.y, layout.sig.rect.w, layout.sig.rect.h].map((v) => Math.round(v / sc)) : null,
+        qr: layout.qr && layout.qr.rect ? [layout.qr.rect.x, layout.qr.rect.y, layout.qr.rect.w, layout.qr.rect.h].map((v) => Math.round(v / sc)) : null,
+        logo: layout.logo && layout.logo.rect ? [layout.logo.rect.x, layout.logo.rect.y, layout.logo.rect.w, layout.logo.rect.h].map((v) => Math.round(v / sc)) : null,
+      });
+      if (layout.qr) document.documentElement.setAttribute('data-qr-url', layout.qr.url);
+      else document.documentElement.removeAttribute('data-qr-url');
+    } catch (e) { /* 무시 */ }
+  }
+
+  function drawWatermarks(ctx2d, L) {
+    const k = L.pw / 1080;
+    const layout = wmLayoutFor(L);
+    if (layout.sig) drawWmSignature(ctx2d, L, layout, k);
+    if (layout.qr) drawWmQr(ctx2d, L, layout, k);
+    if (layout.logo) drawWmLogo(ctx2d, L, layout, k);
+    publishWmData(L, layout);
+  }
+
   /* ════════════════════════════ 메인 렌더 ════════════════════════════ */
   function renderScene(out, scale, opts) {
     const options = opts || {};
@@ -4930,6 +5411,7 @@
 
     if (!compare && SPECIAL_FRAMES[state.ratio]) {
       drawSpecialFrame(ctx2d, L, getSource());
+      drawWatermarks(ctx2d, L);
       return;
     }
 
@@ -4969,6 +5451,7 @@
       drawStamp(ctx2d, L);
     }
     if (L.polaroid) drawPolaroidMemo(ctx2d, L);
+    if (src && !compare) drawWatermarks(ctx2d, L);
   }
 
   function fitViewfinder() {
@@ -5068,7 +5551,8 @@
     const f = currentFilter();
     const fxDirty = state.fx.grain !== f.fx.grain || state.fx.vignette !== f.fx.vignette || state.fx.bloom !== f.fx.bloom || state.fx.leak !== f.fx.leak || (state.fx.halation || 0) !== (f.fx.halation == null ? 30 : f.fx.halation);
     const grDirty = !!(state.grade.exposure || state.grade.contrast || state.grade.saturation || state.grade.temperature || state.grade.youth);
-    const stampDot = state.stamp !== '98';
+    const wmDirty = (state.wm.sig.on && !!String(state.wm.sig.text || '').trim()) || !!state.wm.qr.on || !state.wm.logoOn;
+    const stampDot = state.stamp !== '98' || wmDirty;
     const frameDot = state.ratio !== '3:4' || !!state.memo.trim() || collageOn();
     const map = { fx: fxDirty, grade: grDirty, stamp: stampDot, frame: frameDot };
     toolButtons.forEach((b) => {
@@ -5076,6 +5560,38 @@
       if (dot) dot.hidden = !map[b.dataset.sheet];
     });
     updateEraserDot();
+  }
+
+  function syncRadioSeg(seg, attr, val) {
+    if (!seg) return;
+    Array.from(seg.querySelectorAll('button')).forEach((b) => {
+      const on = b.dataset[attr] === val;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  /* v7 워터마크 컨트롤 상태 반영 */
+  function updateWmUI() {
+    const wm = state.wm;
+    if (wmSigToggle) wmSigToggle.setAttribute('aria-checked', wm.sig.on ? 'true' : 'false');
+    if (wmSigInput && wmSigInput.value !== wm.sig.text) wmSigInput.value = wm.sig.text;
+    if (wmSigCount) wmSigCount.textContent = wm.sig.text.length + '/24';
+    syncRadioSeg(wmSigStyleSeg, 'style', wm.sig.style);
+    syncRadioSeg(wmSigPosSeg, 'pos', wm.sig.pos);
+    if (wmSigSizeRange) { wmSigSizeRange.value = wm.sig.size; wmSigSizeVal.textContent = wm.sig.size + '%'; setRangeFill(wmSigSizeRange); }
+    if (wmSigOpacityRange) { wmSigOpacityRange.value = wm.sig.opacity; wmSigOpacityVal.textContent = wm.sig.opacity + '%'; setRangeFill(wmSigOpacityRange); }
+    if (wmLogoOffToggle) wmLogoOffToggle.setAttribute('aria-checked', wm.logoOn ? 'false' : 'true');
+    if (wmLogoTryNote) wmLogoTryNote.textContent = logoOffTasteUsed ? t('wm.logo.used') : t('wm.logo.try');
+    if (wmQrToggle) wmQrToggle.setAttribute('aria-checked', wm.qr.on ? 'true' : 'false');
+    syncRadioSeg(wmQrMapSeg, 'map', wm.qr.map || 'google');
+    if (wmQrLabelInput && wmQrLabelInput.value !== wm.qr.label) wmQrLabelInput.value = wm.qr.label;
+    if (wmQrCoordInput && wmQrCoordInput.value !== wm.qr.coordText) wmQrCoordInput.value = wm.qr.coordText;
+    if (wmQrUrlPreview) {
+      const pl = qrPayload();
+      if (pl && pl.url) { wmQrUrlPreview.textContent = pl.url; wmQrUrlPreview.hidden = false; }
+      else { wmQrUrlPreview.textContent = ''; wmQrUrlPreview.hidden = true; }
+    }
   }
 
   function syncUI() {
@@ -5228,6 +5744,7 @@
     app.classList.toggle('tm-tab', tmTab);
     // 형식
     formatBtn.textContent = state.format.toUpperCase();
+    updateWmUI();
     updateToolDots();
     updateCompareUI();
   }
@@ -5298,6 +5815,8 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     panelEls.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tab));
+    if (sheet) sheet.classList.toggle('stamp-tab', tab === 'stamp');
+    if (app) app.classList.toggle('stamp-tab', tab === 'stamp');
     if (sheetBody) sheetBody.scrollTop = 0;
     // 보정(편집·핀치 줌) 탭에서는 스테이지를 직접 만질 수 있게 배경 레이어가 포인터를 통과시킨다
     if (sheetBackdrop) sheetBackdrop.classList.toggle('pass-stage', tab === 'grade');
@@ -5324,6 +5843,8 @@
     app.classList.remove('sheet-open');
     sheet.classList.remove('tm-tab');
     app.classList.remove('tm-tab');
+    sheet.classList.remove('stamp-tab');
+    app.classList.remove('stamp-tab');
     requestAnimationFrame(() => fitViewfinder());
     applyZoomTransform();
   }
@@ -5381,6 +5902,147 @@
       syncUI();
       schedulePreview();
     });
+  });
+
+  /* ── v7 워터마크 3종 컨트롤 (서명 · 로고 각인 · 위치 QR) ── */
+  function wmRefresh(save) {
+    if (save) savePrefs();
+    updateWmUI();
+    updateToolDots();
+    schedulePreview();
+  }
+  if (wmSigInput) wmSigInput.addEventListener('input', () => {
+    const v = wmSigInput.value.slice(0, 24);
+    state.wm.sig.text = v;
+    state.wm.sig.on = !!v.trim();
+    if (wmSigToggle) wmSigToggle.setAttribute('aria-checked', state.wm.sig.on ? 'true' : 'false');
+    if (wmSigCount) wmSigCount.textContent = v.length + '/24';
+    savePrefs();
+    updateToolDots();
+    schedulePreview();
+  });
+  if (wmSigToggle) wmSigToggle.addEventListener('click', () => {
+    if (state.wm.sig.on) {
+      state.wm.sig.on = false;
+      wmRefresh(true);
+      toast(t('toast.sigOff'));
+    } else {
+      if (!String(state.wm.sig.text || '').trim()) {
+        toast(t('toast.sigEmpty'));
+        try { wmSigInput.focus(); } catch (e) { /* 무시 */ }
+        return;
+      }
+      state.wm.sig.on = true;
+      wmRefresh(true);
+      toast(t('toast.sigOn'));
+    }
+  });
+  if (wmSigStyleSeg) Array.from(wmSigStyleSeg.querySelectorAll('button')).forEach((b) => b.addEventListener('click', () => {
+    state.wm.sig.style = b.dataset.style || 'typewriter';
+    wmRefresh(true);
+  }));
+  if (wmSigPosSeg) Array.from(wmSigPosSeg.querySelectorAll('button')).forEach((b) => b.addEventListener('click', () => {
+    state.wm.sig.pos = b.dataset.pos || 'bl';
+    wmRefresh(true);
+  }));
+  if (wmSigSizeRange) wmSigSizeRange.addEventListener('input', () => {
+    state.wm.sig.size = clamp(Number(wmSigSizeRange.value) || 100, 60, 160);
+    if (wmSigSizeVal) wmSigSizeVal.textContent = state.wm.sig.size + '%';
+    setRangeFill(wmSigSizeRange);
+    wmRefresh(true);
+  });
+  if (wmSigOpacityRange) wmSigOpacityRange.addEventListener('input', () => {
+    state.wm.sig.opacity = clamp(Number(wmSigOpacityRange.value) || 85, 20, 100);
+    if (wmSigOpacityVal) wmSigOpacityVal.textContent = state.wm.sig.opacity + '%';
+    setRangeFill(wmSigOpacityRange);
+    wmRefresh(true);
+  });
+
+  /* ② 로고 각인 끄기 — 기본 ON, 끄기는 PRO 혜택(맛보기 1장) */
+  if (wmLogoOffToggle) wmLogoOffToggle.addEventListener('click', () => {
+    if (!state.wm.logoOn) {
+      state.wm.logoOn = true;
+      updateWmUI(); updateToolDots(); schedulePreview();
+      return;
+    }
+    if (logoOffTasteUsed) {
+      openProModal(null, 'logo');
+      toast(t('toast.logoPro'), 3200);
+      return;
+    }
+    state.wm.logoOn = false;
+    updateWmUI(); updateToolDots(); schedulePreview();
+    toast(t('toast.logoTaste'), 3200);
+  });
+
+  /* ③ 위치 QR — 기본 OFF · 장소명/좌표 직접 입력 또는 GPS */
+  function qrHasData() {
+    const qr = state.wm.qr;
+    return !!(String(qr.label || '').trim() || (typeof qr.lat === 'number' && typeof qr.lng === 'number' && isFinite(qr.lat) && isFinite(qr.lng)));
+  }
+  function qrMapName(map) { return t('wm.qr.map.' + (map === 'kakao' || map === 'naver' ? map : 'google')); }
+  function qrApplyFromInputs() {
+    const qr = state.wm.qr;
+    qr.label = wmQrLabelInput ? wmQrLabelInput.value.slice(0, 20) : '';
+    const rawCoord = wmQrCoordInput ? wmQrCoordInput.value.slice(0, 24) : '';
+    qr.coordText = rawCoord;
+    const pc = parseCoordText(rawCoord);
+    qr.lat = pc.lat;
+    qr.lng = pc.lng;
+    if (qr.on && !qrHasData()) qr.on = false;
+    updateWmUI();
+    updateToolDots();
+    schedulePreview();
+  }
+  if (wmQrLabelInput) wmQrLabelInput.addEventListener('input', qrApplyFromInputs);
+  if (wmQrCoordInput) wmQrCoordInput.addEventListener('input', qrApplyFromInputs);
+  if (wmQrToggle) wmQrToggle.addEventListener('click', () => {
+    const qr = state.wm.qr;
+    if (qr.on) {
+      qr.on = false;
+      updateWmUI(); updateToolDots(); schedulePreview();
+      toast(t('toast.qrOff'));
+      return;
+    }
+    if (!qrHasData()) {
+      const pc = parseCoordText(qr.coordText || '');
+      toast((!pc.empty && pc.lat === null) ? t('toast.qrBadCoord') : t('toast.qrNeed'), 3200);
+      return;
+    }
+    qr.on = true;
+    updateWmUI(); updateToolDots(); schedulePreview();
+    toast(t('toast.qrOn', qrMapName(qr.map || 'google')), 3000);
+  });
+  if (wmQrMapSeg) Array.from(wmQrMapSeg.querySelectorAll('button')).forEach((b) => b.addEventListener('click', () => {
+    const m = b.dataset.map;
+    state.wm.qr.map = (m === 'kakao' || m === 'naver') ? m : 'google';
+    updateWmUI(); updateToolDots(); schedulePreview();
+  }));
+  if (wmQrGpsBtn) wmQrGpsBtn.addEventListener('click', () => {
+    if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
+      toast(t('toast.qrGpsUnsupported'), 3200);
+      return;
+    }
+    wmQrGpsBtn.disabled = true;
+    const done = () => { try { wmQrGpsBtn.disabled = false; } catch (e) { /* 무시 */ } };
+    try {
+      navigator.geolocation.getCurrentPosition((pos) => {
+        done();
+        const c = pos && pos.coords;
+        if (!c || !isFinite(c.latitude) || !isFinite(c.longitude)) { toast(t('toast.qrGpsFail'), 3200); return; }
+        const qr = state.wm.qr;
+        qr.lat = Number(c.latitude);
+        qr.lng = Number(c.longitude);
+        qr.coordText = qr.lat.toFixed(5) + ', ' + qr.lng.toFixed(5);
+        qr.on = true;
+        updateWmUI(); updateToolDots(); schedulePreview();
+        toast(t('toast.qrGpsOn'), 3200);
+      }, (err) => {
+        done();
+        const denied = err && err.code === 1;
+        toast(denied ? t('toast.qrGpsDenied') : t('toast.qrGpsFail'), 3600);
+      }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 });
+    } catch (e) { done(); toast(t('toast.qrGpsFail'), 3200); }
   });
 
   /* 프레임 컨트롤은 아래 '에디션·분할 컨트롤'에서 배선한다 */
@@ -5893,6 +6555,7 @@
     const out = makeCanvas();
     noiseIdx = (noiseIdx + 1) % noiseTiles.length;
     renderScene(out, 1, { compare: false });
+    const logoOffSaved = !state.wm.logoOn;
 
     const isPng = state.format === 'png';
     const mime = isPng ? 'image/png' : 'image/jpeg';
@@ -5933,10 +6596,20 @@
     await refreshRoll();
     flash();
     openSavedModal(enc, filename, out.width, out.height);
+    if (logoOffSaved) {
+      logoOffTasteUsed = true;
+      try { localStorage.setItem(LS_LOGO_TASTE, '1'); } catch (e) { /* 무시 */ }
+      state.wm.logoOn = true;
+      updateWmUI();
+      updateToolDots();
+      schedulePreview();
+    }
     const dims = out.width + '×' + out.height;
     const fmtTag = isPng ? 'PNG' : 'JPG';
     if (isTaste) {
       toast(t('toast.proTaste', fmtTag, dims), 3600);
+    } else if (logoOffSaved) {
+      toast(t('toast.logoSavedTaste', fmtTag, dims), 3800);
     } else {
       toast(t('toast.saved', fmtTag, dims));
     }
@@ -5946,8 +6619,13 @@
     const proFilters = FILTERS.filter((x) => x.pro);
     proList.innerHTML = proFilters.map((x) => `<span class="pro-chip"><i style="--s1:${x.sw[0]};--s2:${x.sw[1]};--s3:${x.sw[2]}"></i>${filterName(x)}</span>`).join('');
   }
-  function openProModal(f) {
+  function openProModal(f, source) {
     renderProList();
+    const fromLogo = source === 'logo';
+    const proTitleEl = $('proTitle');
+    if (proTitleEl) proTitleEl.innerHTML = fromLogo ? t('pro.titleLogo') : t('pro.title');
+    if (proTryNote) proTryNote.hidden = fromLogo;
+    if (proLogoNote) proLogoNote.hidden = !fromLogo;
     proBackdrop.hidden = false;
     setTimeout(() => { try { proLater.focus(); } catch (e) { /* 무시 */ } }, 30);
   }

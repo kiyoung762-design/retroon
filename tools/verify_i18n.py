@@ -8,6 +8,7 @@
 - 헤더/도구/시트/모달 넘침·잘림 0 · 한 줄 유지 · 390px 페이지 가로 넘침 0
 - 에디션 6종 기본 프리셋(신문 DAILY RETRO / 思い出日報 등) 언어별 전환 + 직접 수정값은 유지
 - 타임머신 PRO · Coming Soon / PRO · まもなく公開 + 6종 라벨 + 안내 토스트
+- v7 워터마크 3종: 서명 · 로고 각인 · 위치 QR 번역 라벨, 한글 0자, 기본값(로고 ON · 서명/QR OFF · EN/JA 기본 구글맵)
 - JPG/PNG 저장(매직 바이트 · PIL verify · 1080×1440) · 저장 완료 미리보기 · PRO 모달 · 필름롤
 - KO → EN → JA → KO 순환 토글 · localStorage 유지 · URL ?lang= 우선순위 · navigator.language 추론
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
@@ -61,6 +62,13 @@ SPEC = {
         'rollTotal': '3 photos',
         'eraserNote': 'Local eraser for simple backgrounds, blemishes, and small objects · Zero uploads',
         'savedDesc': 'press and hold',
+        'wm': {
+            'head': 'Watermark', 'sigTitle': 'My Signature', 'logoTitle': 'Logo Engraving', 'logoOff': 'Turn Off Logo', 'qrTitle': 'Location QR Watermark',
+            'notice': 'Off by default. Turn it on only at a café or travel spot.', 'gps': 'Turn On with Current Location (GPS)',
+            'styles': ['Typewriter', 'Handwriting', 'Orange Stamp'], 'poss': ['Bottom Left', 'Bottom Right', 'Top Left', 'Top Right'],
+            'maps': ['Google Maps', 'Kakao Maps', 'Naver Map'],
+            'qrToast': 'Location QR watermark on · Google Maps',
+        },
         'deleteArmed': 'Tap Again to Delete',
     },
     'ja': {
@@ -95,6 +103,13 @@ SPEC = {
         'rollTotal': '3枚',
         'eraserNote': 'カンタンな背景・シミ・小さなモノ向けのローカル消しゴム · サーバー送信 0',
         'savedDesc': '長押しして',
+        'wm': {
+            'head': 'ウォーターマーク', 'sigTitle': 'マイサイン', 'logoTitle': 'ロゴ刻印', 'logoOff': 'ロゴ刻印オフ', 'qrTitle': '位置QRウォーターマーク',
+            'notice': '初期設定はオフです。カフェや旅先でだけオンにしてください。', 'gps': '現在地(GPS)でオンにする',
+            'styles': ['タイプライター', '手書き', 'オレンジ判子'], 'poss': ['左下', '右下', '左上', '右上'],
+            'maps': ['Googleマップ', 'Kakaoマップ', 'NAVERマップ'],
+            'qrToast': '位置QRウォーターマークをオンにしました · Googleマップ',
+        },
         'deleteArmed': 'もう一度押すと削除',
     },
 }
@@ -537,6 +552,62 @@ def lang_flow(browser, L, spec):
           before['h'] != after['h'] and v_sw != spec['news']['masthead'] and v_kept == 'MY OWN SHOT',
           f"hash {before['h']}→{after['h']} / 전환된 제호 '{v_sw}' / 직접 입력 유지 '{v_kept}'")
     close_sheet(page); page.wait_for_timeout(250)
+
+    # ── 14) v7: 워터마크 3종 — 번역 · 기본값 · 입력/토글 · 한글 0자 · 넘침 0
+    page.click('.tool[data-sheet="stamp"]'); page.wait_for_timeout(380)
+    wm = page.evaluate("""() => ({
+      head: document.querySelector('.wm-head-title').innerText.trim(),
+      sigTitle: document.querySelector('#wmSigCard .wm-card-title').innerText.trim(),
+      logoTitle: document.querySelector('#wmLogoCard .wm-card-title').innerText.trim(),
+      logoOff: document.querySelector('#wmLogoCard .wm-switch-lbl').innerText.trim(),
+      qrTitle: document.querySelector('#wmQrCard .wm-card-title').innerText.trim(),
+      notice: document.querySelector('#qrNotice span').innerText.trim(),
+      gps: document.querySelector('#qrGpsBtn span').innerText.trim(),
+      styles: Array.from(document.querySelectorAll('#sigStyleSeg button')).map(b => b.innerText.trim()),
+      poss: Array.from(document.querySelectorAll('#sigPosSeg button')).map(b => b.innerText.trim()),
+      maps: Array.from(document.querySelectorAll('#qrMapSeg button')).map(b => b.innerText.trim()),
+      mapActive: document.querySelector('#qrMapSeg button.is-active').dataset.map,
+      logo: preview.dataset.logo, qr: preview.dataset.qrOn, sig: preview.dataset.sigCorner,
+      sigAria: document.getElementById('sigToggle').getAttribute('aria-checked'),
+      qrAria: document.getElementById('qrToggle').getAttribute('aria-checked'),
+      logoAria: document.getElementById('logoOffToggle').getAttribute('aria-checked'),
+      sigPh: document.getElementById('sigInput').placeholder, placePh: document.getElementById('qrLabelInput').placeholder,
+    })""")
+    nW, hW = hangul_scan(page)
+    wm_ov = page.evaluate(OVERFLOW_JS, '#sheet')
+    ws = spec['wm']
+    check(f'[{L}] v7 워터마크 3종 카드 — 제목·안내·칩 라벨 번역 · 한글 0자 · 넘침 0',
+          wm['head'] == ws['head'] and wm['sigTitle'] == ws['sigTitle'] and wm['logoTitle'] == ws['logoTitle'] and wm['logoOff'] == ws['logoOff']
+          and wm['qrTitle'] == ws['qrTitle'] and wm['notice'] == ws['notice'] and wm['gps'] == ws['gps']
+          and wm['styles'] == ws['styles'] and wm['poss'] == ws['poss'] and wm['maps'] == ws['maps']
+          and nW == 0 and not wm_ov['bad'] and wm_ov['pageW'] <= 390,
+          f"{wm['head']} / {wm['styles']} / {wm['maps']} / {wm['sigPh']} / hangul {hW if nW else 0} / ov {wm_ov['bad']}")
+    check(f'[{L}] v7 워터마크 기본값 — 로고 각인 ON · 서명 OFF · 위치 QR OFF · EN/JA 기본 지도 구글맵',
+          wm['mapActive'] == 'google' and wm['logo'] == 'on' and wm['qr'] == 'off' and wm['sig'] == ''
+          and wm['sigAria'] == 'false' and wm['qrAria'] == 'false' and wm['logoAria'] == 'false', wm)
+    page.fill('#sigInput', '@myid'); page.wait_for_timeout(340)
+    sh = {}
+    for st in ['typewriter', 'script', 'stamp']:
+        page.click(f'#sigStyleSeg button[data-style="{st}"]'); page.wait_for_timeout(300)
+        sh[st] = sig(page)['h']
+    sig_ui = page.evaluate("() => ({on: document.getElementById('sigToggle').getAttribute('aria-checked'), style: preview.dataset.sigStyle, corner: preview.dataset.sigCorner, count: document.getElementById('sigCount').innerText})")
+    nS, hS = hangul_scan(page)
+    check(f'[{L}] v7 서명 워터마크 — 입력 자동 ON · 스타일 3종 픽셀 변화 · 한글 0자',
+          sig_ui['on'] == 'true' and sig_ui['style'] == 'stamp' and sig_ui['corner'] == 'bl' and sig_ui['count'] == '5/24'
+          and len(set(sh.values())) == 3 and nS == 0, f"{sig_ui} / hashes {sh} / hangul {hS if nS else 0}")
+    place = 'Yeonnam' if L == 'en' else '代官山'
+    page.fill('#qrLabelInput', place); page.wait_for_timeout(150)
+    page.fill('#qrCoordInput', '35.1905, 126.8240'); page.wait_for_timeout(200)
+    off_q = page.evaluate("() => preview.dataset.qrOn")
+    page.click('#qrToggle'); page.wait_for_timeout(480)
+    q = page.evaluate("() => ({on: preview.dataset.qrOn, url: preview.dataset.qrUrl, label: preview.dataset.qrLabel, toast: document.getElementById('toast').innerText, wm: JSON.parse(preview.dataset.wm)})")
+    nQ, hQ = hangul_scan(page)
+    corners = [q['wm']['stamp'], q['wm']['sig'], q['wm']['qr'], q['wm']['logo']]
+    check(f'[{L}] v7 위치 QR — 입력만으로는 OFF · 켜면 Google 지도 URL · 번역 토스트 · 모서리 자동 분리 · 한글 0자',
+          off_q == 'off' and q['on'] == 'on' and q['url'] == 'https://www.google.com/maps?q=35.190500,126.824000' and q['label'] == place
+          and q['toast'].strip() == ws['qrToast'] and len(set(corners)) == 4 and nQ == 0,
+          f"{q} / corners {corners} / hangul {hQ if nQ else 0}")
+    close_sheet(page); page.wait_for_timeout(260)
 
     check(f'[{L}] 콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
     check(f'[{L}] pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])

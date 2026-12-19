@@ -1,11 +1,12 @@
 /* 레트로ON 서비스 워커 — 앱 껍데기와 샘플 사진을 캐시해 오프라인에서도 열린다.
    사진은 이 기기의 브라우저 안에서만 처리되고 서버로 보내지 않는다. */
-const CACHE = 'retroon-shell-v6';
+const CACHE = 'retroon-shell-v7';
 const FILES = [
   './',
   './index.html',
-  './css/app.css?v=6',
-  './js/app.js?v=6',
+  './css/app.css?v=7',
+  './vendor/qrcode.js?v=7',
+  './js/app.js?v=7',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

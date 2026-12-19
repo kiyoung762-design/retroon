@@ -134,7 +134,7 @@ button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
 .vf-chip:active{transform:scale(.96)}
 .vf-chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vf-foot{
-  position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:flex-start;
+  position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:center;
   align-items:flex-end;gap:8px;pointer-events:none;
 }
 .vf-dots{
@@ -870,3 +870,47 @@ html[lang="en"] .seg.leak-seg button,html[lang="ja"] .seg.leak-seg button{font-s
 
 /* 보정(편집) 탭에서는 확대·이동을 위해 스테이지가 배경 레이어를 통과해 직접 만져진다 */
 .sheet-backdrop.pass-stage{pointer-events:none}
+
+/* ══════════════════════════ v7 — 워터마크 3종 (서명 · 로고 각인 · 위치 QR) ══════════════════════════ */
+.sheet.stamp-tab{max-height:64dvh}
+.app.stamp-tab.sheet-open .stage{height:min(30vh,250px)}
+.wm-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.wm-head-title{font-size:13px;font-weight:800;color:var(--cream);letter-spacing:-.02em}
+.wm-head-sub{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.wm-card{margin-top:9px;padding:11px 12px 10px;border-radius:16px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.wm-card-head{display:flex;align-items:center;gap:8px;min-height:24px}
+.wm-card-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(255,122,47,.14);color:var(--amber-hi)}
+.wm-card-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wm-card-title{font-size:12.5px;font-weight:800;color:var(--cream);letter-spacing:-.02em;white-space:nowrap}
+.wm-card-head > .wm-switch{margin-left:auto}
+.wm-card-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.wm-switch-lbl{font-size:11px;font-weight:700;color:var(--cream-dim);letter-spacing:-.02em;white-space:nowrap}
+.wm-pro-pill{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:999px;background:linear-gradient(180deg,#ffa15a,var(--amber));color:#1d0e04;font-size:9px;font-weight:800;letter-spacing:.05em;flex:none}
+.wm-switch{position:relative;flex:none;width:42px;height:24px;border-radius:999px;border:1px solid var(--line2);background:#131316;transition:background .15s,border-color .15s}
+.wm-switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#8b857a;transition:transform .18s,background .18s}
+.wm-switch[aria-checked="true"]{background:rgba(255,122,47,.24);border-color:var(--amber)}
+.wm-switch[aria-checked="true"]::after{transform:translateX(18px);background:var(--amber)}
+.wm-input-ctl{margin-top:8px}
+.wm-card input[type=text]{width:100%;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);background:#101013;color:var(--cream);font-size:12px;font-weight:600;letter-spacing:-.01em;outline:none}
+.wm-card input[type=text]:focus{border-color:var(--amber)}
+.wm-card input[type=text]::placeholder{color:#6e6960;font-weight:500}
+.wm-sub-ctl{margin-top:8px}
+.wm-sub-ctl .ctl-head{margin-bottom:5px}
+.wm-seg button{font-size:11px;letter-spacing:-.025em;white-space:nowrap;padding:0 4px;min-width:0}
+.wm-sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wm-sliders .ctl{margin-top:8px}
+.wm-hint{margin-top:6px !important}
+.wm-desc{font-size:11px;line-height:1.5;color:var(--cream-dim);margin-top:6px;letter-spacing:-.01em}
+.wm-try{font-size:10.5px;line-height:1.45;color:var(--amber-hi);font-weight:700;margin-top:3px;letter-spacing:-.01em}
+.wm-notice{display:flex;align-items:flex-start;gap:5px;margin-top:7px;padding:7px 9px;border-radius:10px;background:rgba(255,122,47,.08);border:1px solid rgba(255,122,47,.26);font-size:10.5px;font-weight:700;color:#ffd0ac;line-height:1.4;letter-spacing:-.01em}
+.wm-notice svg{flex:none;width:12px;height:12px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wm-qr-inputs{display:grid;grid-template-columns:1.05fr .95fr;gap:7px;margin-top:8px}
+.wm-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wm-field label{font-size:10.5px;font-weight:700;color:var(--cream-dim);letter-spacing:-.01em}
+.wm-gps-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;margin-top:8px;border-radius:11px;border:1px solid rgba(255,122,47,.45);background:rgba(255,122,47,.1);color:var(--amber-hi);font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+.wm-gps-btn:active{transform:scale(.98);background:rgba(255,122,47,.2)}
+.wm-gps-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wm-url{margin-top:7px;padding:6px 8px;border-radius:9px;background:#0e0e11;border:1px solid var(--line);color:#bfb9ad;font-size:9.5px;line-height:1.4;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+html[lang="en"] .wm-seg button,html[lang="ja"] .wm-seg button{font-size:10px;letter-spacing:-.02em}
+html[lang="en"] .wm-card-title,html[lang="ja"] .wm-card-title{font-size:12px}
+.pro-perks{font-size:11px;font-weight:700;color:var(--cream-dim);margin-top:10px;line-height:1.5;letter-spacing:-.01em}
