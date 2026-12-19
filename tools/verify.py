@@ -923,6 +923,10 @@ def main():
         close_sheet(page); page.wait_for_timeout(250)
 
         # ───────── 17) v7: 워터마크 3종 (서명 · 로고 각인 · 위치 QR) ─────────
+        # 앞선 지우개 테스트가 남긴 편집을 초기화해 깨끗한 샘플로 검수 사진(저장본)을 만든다
+        page.click('#eraserToolBtn'); page.wait_for_timeout(420)
+        page.click('#eraseReset'); page.wait_for_timeout(480)
+        page.click('#eraseCloseBtn'); page.wait_for_timeout(400)
         ctx.grant_permissions(['geolocation'])
         ctx.set_geolocation({'latitude': 35.1905, 'longitude': 126.824})
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(300)
