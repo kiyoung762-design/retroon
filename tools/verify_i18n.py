@@ -141,7 +141,7 @@ HEADER_JS = """() => {
     const label = b.innerText.trim() || b.id;
     if (r.height > 37) btnBad.push(label + ':tall ' + Math.round(r.height));
     if (b.scrollWidth > b.clientWidth + 1) btnBad.push(label + ':clip ' + b.scrollWidth + '>' + b.clientWidth);
-    if ((b.innerText || '').trim().indexOf('\n') !== -1) btnBad.push(label + ':multiline');
+    if ((b.innerText || '').trim().indexOf(String.fromCharCode(10)) !== -1) btnBad.push(label + ':multiline');
     const cs = getComputedStyle(b);
     if (cs.whiteSpace !== 'nowrap' && b.classList.contains('fmt-btn')) btnBad.push(label + ':wrap');
     const range = document.createRange(); range.selectNodeContents(b);
