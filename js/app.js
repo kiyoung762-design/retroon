@@ -118,6 +118,10 @@
       'meta.ogDesc': '90년대 올드폰·필름 감성 필터 10종과 날짜 스탬프·폴라로이드 프레임',
       'lang.aria': '언어 바꾸기 (한국어 → English → 日本語)',
       'lang.title': '언어',
+      'splash.aria': '레트로ON 표지 — 탭하면 닫기',
+      'splash.alt': '골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습',
+      'splash.tag': '90년대 필름 감성 카메라',
+      'brand.title': '표지 다시 보기',
       'format.aria': '저장 형식 바꾸기 (JPG / PNG)',
       'format.title': '저장 형식',
       'rollBtn.aria': '내 필름롤 열기',
@@ -300,6 +304,10 @@
       'meta.ogDesc': '10 retro film filters with date stamps and Polaroid frames',
       'lang.aria': 'Change language: English → Japanese → Korean',
       'lang.title': 'Language',
+      'splash.aria': 'RetroON cover — tap to close',
+      'splash.alt': 'A photographer holding a silver film camera shoots a passing woman in a golden-hour Seoul alley',
+      'splash.tag': '90s Film Camera',
+      'brand.title': 'Replay cover',
       'format.aria': 'Change save format (JPG / PNG)',
       'format.title': 'Save format',
       'rollBtn.aria': 'Open my film roll',
@@ -482,6 +490,10 @@
       'meta.ogDesc': '90年代のガラケー・フィルム感フィルター10種と日付スタンプ・ポラロイドフレーム',
       'lang.aria': '言語を切り替える：日本語 → 英語 → 韓国語',
       'lang.title': '言語',
+      'splash.aria': 'レトロON カバー — タップで閉じる',
+      'splash.alt': 'ゴールデンアワーのソウルの路地で、シルバーのフィルムカメラを構える写真家と通りすがりの女性',
+      'splash.tag': '90年代フィルムカメラ',
+      'brand.title': 'カバーをもう一度見る',
       'format.aria': '保存形式を切り替える (JPG / PNG)',
       'format.title': '保存形式',
       'rollBtn.aria': 'マイフィルムロールを開く',
@@ -884,6 +896,8 @@
   const langBtn = $('langBtn');
   const brandEl = $('brand');
   const brandNameEl = $('brandName');
+  const splashEl = $('splash');
+  const splashWordEl = $('splashWord');
   const preview = $('preview');
   const stage = $('stage');
   const vf = $('vf');
@@ -6138,6 +6152,7 @@
     setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
     if (brandNameEl) brandNameEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
     if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
+    if (splashWordEl) splashWordEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
@@ -6192,6 +6207,60 @@
     setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
   });
 
+  /* ════════════════════════════ v9 앱 실행 표지 (스플래시) ════════════════════════════
+     앱을 열면 1.4초 동안 표지를 보여 주고 부드럽게 사라진다. 화면을 탭하면 즉시 닫히고,
+     헤더의 로고를 누르면 다시 볼 수 있다. */
+  const SPLASH_MS = 1400;
+  const SPLASH_FADE_MS = 540;
+  let splashTimer = 0;
+  let splashHideTimer = 0;
+
+  function hideSplash(instant) {
+    if (!splashEl || splashEl.hidden) return;
+    clearTimeout(splashTimer);
+    clearTimeout(splashHideTimer);
+    splashTimer = 0;
+    if (instant) {
+      splashHideTimer = 0;
+      splashEl.classList.remove('live', 'closing');
+      splashEl.hidden = true;
+      return;
+    }
+    splashEl.classList.add('closing');
+    splashHideTimer = setTimeout(() => {
+      splashHideTimer = 0;
+      splashEl.hidden = true;
+      splashEl.classList.remove('live', 'closing');
+    }, SPLASH_FADE_MS);
+  }
+
+  function showSplash(autoClose) {
+    if (!splashEl) return;
+    clearTimeout(splashTimer);
+    clearTimeout(splashHideTimer);
+    splashTimer = 0;
+    splashHideTimer = 0;
+    splashEl.classList.remove('live', 'closing');
+    splashEl.hidden = false;
+    void splashEl.offsetWidth;   // 애니메이션(mark) 다시 시작
+    splashEl.classList.add('live');
+    if (autoClose !== false) splashTimer = setTimeout(() => hideSplash(false), SPLASH_MS);
+  }
+
+  if (splashEl) {
+    splashEl.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); hideSplash(true); });
+    splashEl.addEventListener('click', (e) => { e.preventDefault(); hideSplash(true); });
+    splashEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); hideSplash(true); }
+    });
+  }
+  if (brandEl) {
+    brandEl.addEventListener('click', () => showSplash(true));
+    brandEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showSplash(true); }
+    });
+  }
+
   /* ════════════════════════════ 샘플 로딩 & 시작 ════════════════════════════ */
   function allSamplesReady() {
     if (samplesReady) return Promise.resolve();
@@ -6215,6 +6284,7 @@
     applyDynamicLanguage();
     fitViewfinder();
     drawPreview();
+    showSplash(true);   // v9 앱 실행 표지
 
     allSamplesReady().then(() => { if (!state.live) drawPreview(); });
 
