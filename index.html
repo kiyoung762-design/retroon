@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=7" />
+  <link rel="stylesheet" href="css/app.css?v=8" />
 </head>
 <body>
   <div id="app" class="app">
@@ -48,7 +48,6 @@
       <section class="stage" id="stage" data-i18n-aria="stage.aria" aria-label="미리보기">
         <div class="vf" id="vf">
           <canvas id="preview" width="540" height="720" data-i18n-aria="preview.aria" aria-label="필터가 적용된 사진 미리보기"></canvas>
-          <canvas id="eraseMask" aria-hidden="true"></canvas>
           <div class="vf-top">
             <button type="button" id="sourceBtn" class="vf-chip" aria-label="샘플 사진 바꾸기"><span id="sourceLabel">샘플 1/4 · 카페 라떼</span></button>
             <div class="vf-top-right">
@@ -63,7 +62,6 @@
             <div class="vf-dots" id="sampleDots" aria-hidden="true"></div>
           </div>
           <div id="flash" class="flash" aria-hidden="true"></div>
-          <div id="puffLayer" class="puff-layer" aria-hidden="true"></div>
           <div class="vf-zoom" id="vfZoom" role="group" data-i18n-aria="zoom.aria" aria-label="편집 화면 확대 (핀치 줌 1×~3×)" hidden>
             <button type="button" data-zoom="1" aria-pressed="true" aria-label="1×로 되돌리기">1×</button>
             <button type="button" data-zoom="2" aria-pressed="false" aria-label="2배로 확대">2×</button>
@@ -81,7 +79,7 @@
         <button type="button" class="tool" data-sheet="grade"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2.1"/><circle cx="15" cy="12" r="2.1"/><circle cx="8" cy="17" r="2.1"/></svg></span><span data-i18n="tool.grade">보정</span><i class="tool-dot" hidden></i></button>
         <button type="button" class="tool" data-sheet="stamp"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><path d="M8 14h2M11 14h2M14 14h2"/></svg></span><span data-i18n="tool.stamp">날짜</span><i class="tool-dot" hidden></i></button>
         <button type="button" class="tool" data-sheet="frame"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v14a2 2 0 0 1-2 2h14M3 7h14a2 2 0 0 1 2 2v12"/></svg></span><span data-i18n="tool.frame">프레임</span><i class="tool-dot" hidden></i></button>
-        <button type="button" class="tool tool-eraser" id="eraserToolBtn"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15.2 4.2 4.6 4.6a1.6 1.6 0 0 1 0 2.3l-7.2 7.2H7.2l-3-3a1.6 1.6 0 0 1 0-2.3l8.7-8.8a1.6 1.6 0 0 1 2.3 0Z"/><path d="m9.6 9.8 4.6 4.6M11.8 19.5H20"/></svg></span><span data-i18n="tool.eraser">지우개</span><i class="tool-dot" hidden></i></button>
+        <button type="button" class="tool tool-eraser" id="eraserToolBtn"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15.2 4.2 4.6 4.6a1.6 1.6 0 0 1 0 2.3l-7.2 7.2H7.2l-3-3a1.6 1.6 0 0 1 0-2.3l8.7-8.8a1.6 1.6 0 0 1 2.3 0Z"/><path d="m9.6 9.8 4.6 4.6M11.8 19.5H20"/></svg></span><span data-i18n="tool.eraser">지우개</span></button>
       </nav>
 
       <section class="dock" data-i18n-aria="dock.aria" aria-label="촬영과 저장">
@@ -160,11 +158,6 @@
           <input type="range" id="youthRange" class="youth-range" min="0" max="100" step="1" value="0" />
           <p class="hint small" data-i18n="grade.youthHint">피부결 정돈 · 화사한 톤업 · 생기 글로우 · 미세 윤곽 선명도 (로컬 처리)</p>
         </div>
-        <button type="button" class="tap-entry" id="tapGlowEntry" data-i18n-aria="tap.aria" aria-label="톡톡 보정 시작 (퍼프 브러쉬)">
-          <span class="tap-entry-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M18.6 4.2l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z"/><path d="M4.2 16.4l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6.6-1.3Z"/></svg></span>
-          <span class="tap-entry-txt"><strong data-i18n="tap.btn">톡톡 보정</strong><span data-i18n="tap.desc">얼굴에 퍼프를 톡톡 두드리듯 밝고 매끈하게</span></span>
-          <span class="tap-entry-go" aria-hidden="true">›</span>
-        </button>
         <div class="ctl">
           <div class="ctl-head"><label for="exposureRange" data-i18n="grade.exposure">노출</label><output id="exposureVal" for="exposureRange">0.0 EV</output></div>
           <input type="range" id="exposureRange" min="-100" max="100" step="5" value="0" />
@@ -602,53 +595,24 @@
     </div>
   </div>
 
-  <!-- 간편 지우개 시트 -->
-  <section class="sheet eraser-sheet" id="eraserSheet" role="dialog" aria-labelledby="eraserTitle" hidden>
+  <!-- AI 지우개 (PRO · 곧 오픈 티저) -->
+  <section class="sheet ai-eraser-sheet" id="eraserSheet" role="dialog" aria-labelledby="eraserTitle" hidden>
     <div class="sheet-grip" aria-hidden="true"></div>
     <header class="sheet-head">
-      <h2 id="eraserTitle" data-i18n="eraser.title">간편 지우개</h2>
+      <h2 id="eraserTitle" data-i18n="eraser.title">AI 지우개</h2>
       <button type="button" class="sheet-close" id="eraserClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
     </header>
-    <p class="eraser-lead" data-i18n-html="eraser.lead">지울 곳을 사진 위에 손가락으로 문질러 칠하고 <b>적용</b>을 누르세요.</p>
-    <div class="ctl eraser-ctl">
-      <div class="ctl-head"><label for="brushRange" data-i18n="eraser.brush">브러쉬 크기</label><output id="brushVal" for="brushRange">중간</output></div>
-      <input type="range" id="brushRange" min="10" max="60" step="1" value="30" />
-      <div class="brush-scale" aria-hidden="true"><span data-i18n="eraser.small">작게</span><span data-i18n="eraser.medium">중간</span><span data-i18n="eraser.large">크게</span></div>
+    <div class="tm-head ai-eraser-head">
+      <span class="tm-head-title" data-i18n="eraser.head">AI 지우개 미리보기</span>
+      <span class="tm-badge" id="eraserBadge" data-i18n="eraser.badge">PRO · 곧 오픈</span>
     </div>
-    <div class="eraser-actions">
-      <button type="button" class="ebtn" id="eraseUndo" data-i18n="eraser.undo">되돌리기</button>
-      <button type="button" class="ebtn" id="eraseReset" data-i18n="eraser.reset">초기화</button>
-      <button type="button" class="ebtn primary" id="eraseApply" data-i18n="eraser.apply">적용</button>
-      <button type="button" class="ebtn ghost" id="eraseCloseBtn" data-i18n="eraser.close">닫기</button>
-    </div>
-    <p class="eraser-note" data-i18n="eraser.note">단순 배경·잡티·작은 물체용 로컬 지우개 · 서버 전송 0</p>
-  </section>
-
-  <!-- 톡톡 보정 (파운데이션 퍼프 브러쉬) 시트 -->
-  <section class="sheet tap-sheet" id="tapGlowSheet" role="dialog" aria-labelledby="tapGlowTitle" hidden>
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <header class="sheet-head">
-      <h2 id="tapGlowTitle" data-i18n="tap.title">톡톡 보정</h2>
-      <button type="button" class="sheet-close" id="tapGlowClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
-    </header>
-    <p class="eraser-lead" data-i18n-html="tap.lead">보정할 곳을 <b>톡톡</b> 두드리거나 문지르세요. 핀치로 확대하면 더 정밀하게!</p>
-    <div class="tap-ctls">
-      <div class="ctl tap-ctl">
-        <div class="ctl-head"><label for="tapBrushRange" data-i18n="tap.brush">퍼프 크기</label><output id="tapBrushVal" for="tapBrushRange">34</output></div>
-        <input type="range" id="tapBrushRange" min="12" max="80" step="1" value="34" />
-      </div>
-      <div class="ctl tap-ctl">
-        <div class="ctl-head"><label for="tapStrengthRange" data-i18n="tap.strength">강도</label><output id="tapStrengthVal" for="tapStrengthRange">60%</output></div>
-        <input type="range" id="tapStrengthRange" min="10" max="100" step="1" value="60" />
-      </div>
-    </div>
-    <div class="eraser-actions tap-actions">
-      <button type="button" class="ebtn" id="tapUndo" data-i18n="tap.undo">되돌리기</button>
-      <button type="button" class="ebtn" id="tapReset" data-i18n="tap.reset">초기화</button>
-      <button type="button" class="ebtn primary" id="tapDone" data-i18n="tap.done">적용</button>
-      <button type="button" class="ebtn ghost" id="tapCloseBtn" data-i18n="tap.close">닫기</button>
-    </div>
-    <p class="eraser-note" data-i18n="tap.note">얼굴·피부 톡톡 보정 · 저장본에 그대로 반영 · 서버 전송 0</p>
+    <button type="button" class="tm-card ai-eraser-card" id="eraserCard" data-i18n-aria="eraser.card.aria" aria-label="AI 지우개 PRO 오픈 예정 안내">
+      <span class="tm-card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15.2 4.2 4.6 4.6a1.6 1.6 0 0 1 0 2.3l-7.2 7.2H7.2l-3-3a1.6 1.6 0 0 1 0-2.3l8.7-8.8a1.6 1.6 0 0 1 2.3 0Z"/><path d="m9.6 9.8 4.6 4.6M11.8 19.5H20"/></svg></span>
+      <span class="tm-card-txt">
+        <strong data-i18n="eraser.card.title">AI 지우개</strong>
+        <span data-i18n="eraser.card.desc">사람·전봇대·원치 않는 물체를 AI로 감쪽같이 지워요. 곧 PRO에서 열려요.</span>
+      </span>
+    </button>
   </section>
 
   <!-- 저장 완료 미리보기 (모바일 저장 폴백: 길게 눌러 저장 · 공유하기) -->
@@ -671,7 +635,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">레트로ON은 자바스크립트가 필요해요.</p></noscript>
-  <script src="vendor/qrcode.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="vendor/qrcode.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>

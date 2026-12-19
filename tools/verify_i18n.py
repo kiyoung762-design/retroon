@@ -8,6 +8,7 @@
 - 헤더/도구/시트/모달 넘침·잘림 0 · 한 줄 유지 · 390px 페이지 가로 넘침 0
 - 에디션 6종 기본 프리셋(신문 DAILY RETRO / 思い出日報 등) 언어별 전환 + 직접 수정값은 유지
 - 타임머신 PRO · Coming Soon / PRO · まもなく公開 + 6종 라벨 + 안내 토스트
+- v8 AI 지우개(PRO · Soon / PRO · 公開予定) 티저 시트 번역 · 토스트 · 한글 0자 · 톡톡 보정 0건
 - v7 워터마크 3종: 서명 · 로고 각인 · 위치 QR 번역 라벨, 한글 0자, 기본값(로고 ON · 서명/QR OFF · EN/JA 기본 구글맵)
 - JPG/PNG 저장(매직 바이트 · PIL verify · 1080×1440) · 저장 완료 미리보기 · PRO 모달 · 필름롤
 - KO → EN → JA → KO 순환 토글 · localStorage 유지 · URL ?lang= 우선순위 · navigator.language 추론
@@ -49,7 +50,6 @@ SPEC = {
         'tmToast': 'AI Time Machine is coming soon!',
         'comicBadge': 'PRO · Coming Soon', 'comicTitle': '3D Storybook · Cinema Anime', 'comicToast': 'AI Comic & Anime is coming soon!',
         'halation': 'Halation', 'leakLabels': ['None', 'Left', 'Right', 'Top', 'Diag', 'Random'],
-        'tapTitle': 'Tap Glow', 'tapBtn': 'Tap Glow',
         'styleLabels': {
             'nstyle': ['Classic Broadsheet', 'Sports Scoop', 'Extra Edition', '90s Weekend Color', 'Retro Tabloid'],
             'bstyle': ['90s Teen', '80s Idol', 'Youth Romance', 'Concert Special', 'B&W Portrait'],
@@ -60,7 +60,7 @@ SPEC = {
         },
         'proTexts': ['Monthly Plan', 'Lifetime Ownership', '₩2,500', 'Continue with Free Films'],
         'rollTotal': '3 photos',
-        'eraserNote': 'Local eraser for simple backgrounds, blemishes, and small objects · Zero uploads',
+        'aiEraser': {'title': 'AI Eraser', 'badge': 'PRO · Soon', 'head': 'AI Eraser Preview', 'desc': 'Remove people, poles & distractions seamlessly with AI. Coming soon to PRO.', 'aria': 'AI Eraser coming soon to PRO notice', 'toast': 'AI Eraser is coming soon to PRO!'},
         'savedDesc': 'press and hold',
         'wm': {
             'head': 'Watermark', 'sigTitle': 'My Signature', 'logoTitle': 'Logo Engraving', 'logoOff': 'Turn Off Logo', 'qrTitle': 'Location QR Watermark',
@@ -90,7 +90,6 @@ SPEC = {
         'tmToast': 'AIタイムマシンはまもなくアップデート予定です！',
         'comicBadge': 'PRO · まもなく公開', 'comicTitle': 'シネマアニメ風 · 光と夕焼け', 'comicToast': 'AIアニメ変換はまもなくアップデート予定です！',
         'halation': 'ハレーション', 'leakLabels': ['なし', '左', '右', '上', '斜め', 'ランダム'],
-        'tapTitle': 'ポンポン補正', 'tapBtn': 'ポンポン補正',
         'styleLabels': {
             'nstyle': ['王道朝刊', 'スポーツ特ダネ', '緊急号外 特報', '90s 週末カラー版', 'レトロタブロイド'],
             'bstyle': ['90s ティーン', '80s アイドル', '青春ムービー', 'コンサート記念', 'モノクログラビア'],
@@ -101,7 +100,7 @@ SPEC = {
         },
         'proTexts': ['月額プラン', '買い切り', '₩2,500', '無料フィルムで続ける'],
         'rollTotal': '3枚',
-        'eraserNote': 'カンタンな背景・シミ・小さなモノ向けのローカル消しゴム · サーバー送信 0',
+        'aiEraser': {'title': 'AI消しゴム', 'badge': 'PRO · 公開予定', 'head': 'AI消しゴム プレビュー', 'desc': '人・電柱・不要なものをAIで自然に消去。PROで近日公開予定です。', 'aria': 'AI消しゴム PRO公開予定のお知らせ', 'toast': 'AI消しゴムは近日PROで公開予定です！'},
         'savedDesc': '長押しして',
         'wm': {
             'head': 'ウォーターマーク', 'sigTitle': 'マイサイン', 'logoTitle': 'ロゴ刻印', 'logoOff': 'ロゴ刻印オフ', 'qrTitle': '位置QRウォーターマーク',
@@ -336,7 +335,7 @@ def lang_flow(browser, L, spec):
         n3, h3 = hangul_scan(page)
         if n3: ed_hangul[rid] = h3
     check(f'[{L}] 에디션 6종 렌더링 · 서로 다른 픽셀 · 한글 0자',
-          len(set(v['h'] for v in ed_sigs.values())) == 6 and ed_sigs['cd']['w'] == 540 and ed_sigs['newspaper']['w'] == 540 and not ed_hangul,
+          len(set(v['h'] for v in ed_sigs.values())) == 6 and ed_sigs['cd']['w'] == ed_sigs['cd']['hh'] and ed_sigs['newspaper']['w'] >= 600 and abs(ed_sigs['newspaper']['w'] / ed_sigs['newspaper']['hh'] - 0.75) < 0.01 and not ed_hangul,
           f"unique {len(set(v['h'] for v in ed_sigs.values()))} / hangul {ed_hangul}")
 
     page.click('#editionGrid button[data-ratio="newspaper"]'); page.wait_for_timeout(800)
@@ -418,31 +417,39 @@ def lang_flow(browser, L, spec):
           f"{comic} / '{c_toast}' / hangul {hC if nC else 0}")
     page.wait_for_timeout(2600)
 
-    # ── 7) 기본 탭 복귀 → 일반 3:4 → 지우개 시트
+    # ── 7) 기본 탭 복귀 → 일반 3:4 → v8 AI 지우개(PRO 티저) 시트 · 톡톡 보정 0건
     open_frame(page, 'basic'); page.wait_for_timeout(200)
     page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(400)
     close_sheet(page); page.wait_for_timeout(250)
-    page.click('#eraserToolBtn'); page.wait_for_timeout(420)
-    er = page.evaluate("""() => ({note: document.querySelector('.eraser-note').innerText.trim(), title: eraserTitle.innerText.trim(), brush: brushVal.innerText.trim()})""")
+    s_before_er = sig(page)
+    page.click('#eraserToolBtn'); page.wait_for_timeout(450)
+    er = page.evaluate("""() => ({
+      open: !document.getElementById('eraserSheet').hidden,
+      title: document.getElementById('eraserTitle').innerText.trim(),
+      badge: document.getElementById('eraserBadge').innerText.trim(),
+      head: document.querySelector('.ai-eraser-head .tm-head-title').innerText.trim(),
+      strong: document.querySelector('#eraserCard strong').innerText.trim(),
+      desc: document.querySelector('#eraserCard .tm-card-txt span').innerText.trim(),
+      aria: document.getElementById('eraserCard').getAttribute('aria-label'),
+      legacy: ['brushRange','eraseUndo','eraseReset','eraseApply','eraseCloseBtn','tapGlowSheet','tapGlowEntry','puffLayer','retouchSurface'].filter(id => document.getElementById(id)).length,
+      tapEls: document.querySelectorAll('.tap-entry, .tap-btn, .tap-actions, #puffLayer').length,
+    })""")
     n6, h6 = hangul_scan(page)
     er_ov = page.evaluate(OVERFLOW_JS, '#eraserSheet')
-    check(f'[{L}] 간편 지우개 시트 — 안내 문구 정확 · 한글 0자 · 넘침 0',
-          er['note'] == spec['eraserNote'] and n6 == 0 and not er_ov['bad'], f"'{er['note']}' / {er['title']} / {er['brush']} / {er_ov['bad']}")
-    page.click('#eraseCloseBtn'); page.wait_for_timeout(320)
-
-    # ── 7-b) v6: 톡톡 보정 (Tap Glow / ポンポン補正) 시트 번역·한글 0자
-    page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(320)
-    tap_entry = page.inner_text('#tapGlowEntry').replace('\n', ' | ')
-    nT0, hT0 = hangul_scan(page)
-    check(f'[{L}] 보정 시트 — “{spec["tapBtn"]}” 진입 버튼 번역 · 한글 0자', tap_entry.startswith(spec['tapBtn']) and nT0 == 0, f"'{tap_entry[:40]}' / hangul {hT0 if nT0 else 0}")
-    page.click('#tapGlowEntry'); page.wait_for_timeout(420)
-    tap = page.evaluate("() => ({title: tapGlowTitle.innerText.trim(), open: !tapGlowSheet.hidden, buttons: Array.from(document.querySelectorAll('.tap-actions button')).map(b => b.innerText.trim()), zoom: !vfZoom.hidden, zoomLabels: Array.from(document.querySelectorAll('#vfZoom button')).map(b => b.getAttribute('aria-label'))})")
-    nT, hT = hangul_scan(page)
-    tap_ov = page.evaluate(OVERFLOW_JS, '#tapGlowSheet')
-    check(f'[{L}] 톡톡 보정 시트 — 제목·버튼·확대 버튼 번역 · 한글 0자 · 넘침 0',
-          tap['open'] and tap['title'] == spec['tapTitle'] and tap['zoom'] and nT == 0 and not tap_ov['bad'] and all(re.search(r'[\uac00-\ud7a3]', z) is None for z in tap['zoomLabels']),
-          f"{tap} / hangul {hT if nT else 0} / ov {tap_ov['bad']}")
-    page.click('#tapCloseBtn'); page.wait_for_timeout(320)
+    es = spec['aiEraser']
+    check(f'[{L}] AI 지우개 시트 — “{es["title"]}” · 배지 “{es["badge"]}” · 설명 문구 번역 정확 · 한글 0자 · 넘침 0',
+          er['open'] and er['title'] == es['title'] and er['badge'] == es['badge'] and er['head'] == es['head']
+          and er['strong'] == es['title'] and er['desc'] == es['desc'] and er['aria'] == es['aria']
+          and n6 == 0 and not er_ov['bad'] and er_ov['pageW'] <= 390,
+          f"{er['title']} / {er['badge']} / {er['head']} / '{er['desc']}' / hangul {h6 if n6 else 0} / ov {er_ov['bad']}")
+    page.click('#eraserCard'); page.wait_for_timeout(260)
+    er_toast = page.inner_text('#toast').strip()
+    s_after_er = sig(page)
+    check(f'[{L}] AI 지우개 카드 클릭 — 번역 안내 토스트만 · 픽셀 불변 · 로컬 지우개/톡톡 보정 UI 0건',
+          er_toast == es['toast'] and s_after_er['h'] == s_before_er['h'] and er['legacy'] == 0 and er['tapEls'] == 0,
+          f"'{er_toast}' / {s_before_er['h']}→{s_after_er['h']} / legacy {er['legacy']} / tap {er['tapEls']}")
+    page.wait_for_timeout(2500)
+    page.click('#eraserClose'); page.wait_for_timeout(320)
 
     # ── 8) JPG 저장 → 저장 완료 모달 · 매직 바이트 · PIL
     with page.expect_download() as dl:

@@ -4,13 +4,14 @@
     python3 tools/verify.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 
 - 기존: 샘플 로드 · 필터 10종 · 날짜 스탬프 · 빛샘 · 폴라로이드 · 원본 비교 · PRO · 필름롤 · PWA
-- 간편 지우개: 마스크 칠하기 → 적용(픽셀 변경) → 되돌리기(복원) → 필터·저장 연동
+- v8 AI 지우개(PRO · 곧 오픈 티저): 로컬 지우개·인페인팅 0 · 배지·안내 카드 문구 정확 · 카드 클릭은 안내 토스트만 · 캔버스 불변
+- v8 화질: v5 필터 수치 복원(할레이션 기본 0 · 빛샘 기본 OFF) · 프리뷰 DPR 반영(고해상도) · JPG 품질 0.95 · 톡톡 보정 0건 · 로컬 지우개 소스 0건
 - 에디션 프레임: 신문(시대 전환·대제목 입력) · 브로마이드 · 잡지 · 카세트 · 극장 포스터 · CD 라벨
 - 콜라주(분할): 15종 레이아웃 · 테두리 색/두께 · 모서리 · 칸 사진 교체 · 필터·저장 연동
 - 타임머신(PRO AI · 준비 중 티저): PRO · 곧 오픈 배지 · 화보 6장 갤러리 · 안내 카드 · 얼굴 슬라이더 0개 · 카드/썸네일 클릭은 안내 토스트만 · 메인 캔버스 불변
 - v7 워터마크 3종: 나만의 서명(타자기체·손글씨·오렌지 도장, 위치 4곳, 크기·투명도, localStorage) · 앱 로고 각인(기본 ON, PRO 맛보기 끄기) · 위치 QR(기본 OFF, 장소/좌표/GPS, 지도 3종, 실제 저장본 cv2 디코딩)
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
-- 대표 스크린샷 저장: retroon-eraser / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
+- 대표 스크린샷 저장: retroon-v8-ai-eraser / retroon-v8-clean-photo / retroon-v8-qr-slim / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
 """
 import sys, os, json, re, time
 from playwright.sync_api import sync_playwright
@@ -189,16 +190,6 @@ EDGE_JS = """() => {
   return +(g / n).toFixed(2);
 }"""
 
-def erase_stroke(page, fx=0.58, fy=0.56):
-    bb = page.eval_on_selector('#eraseMask', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
-    x0 = bb['x'] + bb['w'] * fx; y0 = bb['y'] + bb['h'] * fy
-    page.mouse.move(x0, y0); page.mouse.down()
-    for i in range(1, 12):
-        page.mouse.move(x0 + i * 4, y0 + i * 1.5)
-        page.wait_for_timeout(12)
-    page.mouse.up(); page.wait_for_timeout(160)
-    return bb
-
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -278,7 +269,7 @@ def main():
         memo_visible = not page.eval_on_selector('#memoWrap', 'el => el.hidden')
         page.fill('#memoInput', '2026 겨울, 우리 동네'); page.wait_for_timeout(450)
         pol = sig(page)
-        check('폴라로이드 프레임 전환 + 캔버스 비율 변화', pol['w'] == 600 and pol['hh'] == 700, f"{pol['w']}x{pol['hh']}")
+        check('폴라로이드 프레임 전환 + 캔버스 비율 변화 (1200:1400 = 6:7 · 고해상도 프리뷰)', pol['w'] >= 700 and abs(pol['w'] / pol['hh'] - 6 / 7) < 0.01, f"{pol['w']}x{pol['hh']}")
         check('폴라로이드 메모 입력칸 표시 · 메모 픽셀 반영', memo_visible and pol['h'] != leak_sig['h'], f"hash {leak_sig['h']}→{pol['h']}")
         close_sheet(page)
 
@@ -298,60 +289,63 @@ def main():
         # memo 지우기(폴라로이드 메모가 프레임 dot에 남지 않게)
         close_sheet(page)
 
-        # ───────── 4) 간편 지우개 ─────────
+        # ───────── 4) AI 지우개 — PRO · 곧 오픈 티저 (로컬 지우개 없음) ─────────
         s_pre = sig(page)
         page.click('#eraserToolBtn'); page.wait_for_timeout(450)
-        er_open = not page.eval_on_selector('#eraserSheet', 'el => el.hidden')
-        hint = page.inner_text('.eraser-note')
-        apply_disabled0 = page.eval_on_selector('#eraseApply', 'el => el.disabled')
-        check('지우개 버튼 → 시트 열림 · 안내 문구 정확', er_open and hint.strip() == '단순 배경·잡티·작은 물체용 로컬 지우개 · 서버 전송 0' and apply_disabled0,
-              f"open {er_open} / '{hint.strip()}'")
-        erase_stroke(page)
-        apply_disabled1 = page.eval_on_selector('#eraseApply', 'el => el.disabled')
-        s_paint = sig(page)
-        page.screenshot(path=os.path.join(SHOTDIR, '_tmp_eraser_paint.png'))
-        page.click('#eraseApply')
-        page.wait_for_function("() => document.getElementById('toast').textContent.includes('지웠어요')", timeout=8000)
-        page.wait_for_timeout(320)
-        s_erased = sig(page)
-        toast_er = page.inner_text('#toast')
-        check('지우개 — 마스크 칠하기(적용 전 미리보기 불변) → 적용 후 캔버스 픽셀 실제 변경',
-              (not apply_disabled1) and s_paint['h'] == s_pre['h'] and s_erased['h'] != s_pre['h'] and '픽셀 메움' in toast_er,
-              f"{toast_er} / hash {s_pre['h']}→{s_erased['h']}")
-        page.click('#eraseUndo'); page.wait_for_timeout(650)
-        s_undone = sig(page)
-        check('지우개 되돌리기(Undo) — 이전 픽셀로 정확히 복원', s_undone['h'] == s_pre['h'], f"hash {s_erased['h']}→{s_undone['h']} (원본 {s_pre['h']})")
-        # 다시 지우고 결과 유지
-        erase_stroke(page)
-        page.click('#eraseApply')
-        page.wait_for_function("() => document.getElementById('toast').textContent.includes('지웠어요')", timeout=8000)
-        page.wait_for_timeout(300)
-        s_erased2 = sig(page)
-        check('지우개 재적용 — 되돌리기 스택 유지', s_erased2['h'] == s_erased['h'], f"hash {s_erased2['h']}")
-        # 지운 상태에서 필터·비교 연동
-        page.click('#eraseCloseBtn'); page.wait_for_timeout(400)
+        er = page.evaluate("""() => ({
+          open: !document.getElementById('eraserSheet').hidden,
+          title: document.getElementById('eraserTitle').innerText.trim(),
+          badge: document.getElementById('eraserBadge').innerText.trim(),
+          head: document.querySelector('.ai-eraser-head .tm-head-title').innerText.trim(),
+          strong: document.querySelector('#eraserCard strong').innerText.trim(),
+          desc: document.querySelector('#eraserCard .tm-card-txt span').innerText.trim(),
+          aria: document.getElementById('eraserCard').getAttribute('aria-label'),
+          legacy: ['brushRange','eraseUndo','eraseReset','eraseApply','eraseCloseBtn','eraseMask','retouchSurface','tapGlowSheet','tapGlowEntry','puffLayer'].filter(id => document.getElementById(id)).length,
+          ranges: document.querySelectorAll('#eraserSheet input[type=range]').length,
+          buttons: Array.from(document.querySelectorAll('#eraserSheet button')).map(b => b.id || b.innerText.trim()),
+          pageW: document.documentElement.scrollWidth,
+        })""")
+        check('AI 지우개 시트 — “AI 지우개” · 배지 “PRO · 곧 오픈” · 설명 문구 정확',
+              er['open'] and er['title'] == 'AI 지우개' and er['badge'] == 'PRO · 곧 오픈' and er['strong'] == 'AI 지우개'
+              and er['desc'] == '사람·전봇대·원치 않는 물체를 AI로 감쪽같이 지워요. 곧 PRO에서 열려요.'
+              and er['aria'] == 'AI 지우개 PRO 오픈 예정 안내' and er['pageW'] <= 390,
+              f"{er['title']} / {er['badge']} / {er['desc']} / {er['aria']}")
+        check('AI 지우개 — 로컬 지우개·브러쉬·되돌리기·인페인팅 UI 0 (PRO 티저 카드만)',
+              er['legacy'] == 0 and er['ranges'] == 0 and er['buttons'] == ['eraserClose', 'eraserCard'], er)
+        er_card = page.evaluate("""() => { const c = document.getElementById('eraserCard').getBoundingClientRect(); const b = document.getElementById('eraserBadge').getBoundingClientRect(); const body = document.getElementById('eraserSheet').getBoundingClientRect(); return {cardIn: c.bottom <= body.bottom + 1 && c.top >= body.top - 1 && c.left >= 0 && c.right <= 391, badgeRight: b.right <= 391 && b.left >= 0, fits: body.bottom <= innerHeight + 1 && body.top >= 0}; }""")
+        check('AI 지우개 시트 — 배지·카드가 화면 안에 가지런히 (넘침·겹침 0)', er_card['cardIn'] and er_card['badgeRight'] and er_card['fits'], er_card)
+        page.click('#eraserCard'); page.wait_for_timeout(280)
+        er_toast = page.inner_text('#toast').strip()
+        er_show = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
+        s_after_er = sig(page)
+        check('AI 지우개 카드 클릭 — 안내 토스트만 · 미리보기 픽셀 변화 0(가짜 지우기 없음)',
+              er_show and er_toast == 'AI 지우개는 곧 PRO에서 열려요!' and s_after_er['h'] == s_pre['h'],
+              f"'{er_toast}' / {s_pre['h']}→{s_after_er['h']}")
+        page.wait_for_timeout(2500)
+        page.click('#eraserClose'); page.wait_for_timeout(420)
+        er_closed = page.eval_on_selector('#eraserSheet', 'el => el.hidden')
         page.click('.fchip[data-id="bw400"]'); page.wait_for_timeout(320)
-        s_er_bw = sig(page)
+        s_bw_f = sig(page)
         page.click('#compareBtn'); page.wait_for_timeout(350)
-        s_er_cmp = sig(page)
+        s_cmp_f = sig(page)
         page.click('#compareBtn'); page.wait_for_timeout(300)
-        s_er_bw2 = sig(page)
-        check('지운 사진에 필름 필터 적용 · 원본 비교(지운 결과 ↔ 지우기 전 원본) · 복귀',
-              s_er_bw['h'] != s_erased2['h'] and s_er_cmp['h'] != s_er_bw['h'] and s_er_bw2['h'] == s_er_bw['h'],
-              f"erased {s_erased2['h']} / erased+bw {s_er_bw['h']} / compare {s_er_cmp['h']}")
-        # 지운 상태 저장(JPG) + 필름롤
+        s_back_f = sig(page)
+        check('AI 지우개 닫힘 · 필름 필터(흑백 400) 적용 · 원본 비교 토글 복귀',
+              er_closed and s_bw_f['h'] != s_pre['h'] and s_cmp_f['h'] != s_bw_f['h'] and s_back_f['h'] == s_bw_f['h'],
+              f"closed {er_closed} / hash {s_pre['h']}→{s_bw_f['h']} / cmp {s_cmp_f['h']}")
+        # 고화질 저장(JPG) + 필름롤
         with page.expect_download() as dl:
             page.click('#shutterBtn')
         page.wait_for_timeout(500)
         roll_n = int(page.inner_text('#rollCount'))
-        dpath = os.path.join(SHOTDIR, '_tmp_erased_bw.jpg')
+        dpath = os.path.join(SHOTDIR, '_tmp_bw_save.jpg')
         dl.value.save_as(dpath)
         dname = dl.value.suggested_filename
         dsize, dok = pil_verify(dpath)
-        check('지운 상태 고화질 저장 + 필름롤 담김', '저장했어요' in page.inner_text('#toast') and roll_n == 1 and os.path.getsize(dpath) > 50000, f"roll {roll_n}")
-        check('저장 파일 검증 — 파일명 retroon_YYYYMMDD_HHMMSS.jpg · 매직 FF D8 FF · PIL verify · 1080×1440',
-              bool(re.match(r'^retroon_\d{8}_\d{6}\.jpg$', dname)) and magic_hex(dpath, 3) == 'ffd8ff' and dok and dsize == (1080, 1440),
-              f"{dname} / {magic_hex(dpath)} / {dsize} / verify {dok}")
+        check('고화질 저장 + 필름롤 담김', '저장했어요' in page.inner_text('#toast') and roll_n == 1 and os.path.getsize(dpath) > 50000, f"roll {roll_n} / {os.path.getsize(dpath)}B")
+        check('저장 파일 검증 — 파일명 retroon_YYYYMMDD_HHMMSS.jpg · 매직 FF D8 FF · PIL verify · 1080×1440 · JPG 품질 0.95(대용량)',
+              bool(re.match(r'^retroon_\d{8}_\d{6}\.jpg$', dname)) and magic_hex(dpath, 3) == 'ffd8ff' and dok and dsize == (1080, 1440) and os.path.getsize(dpath) >= 200000,
+              f"{dname} / {magic_hex(dpath)} / {dsize} / {os.path.getsize(dpath)}B / verify {dok}")
         saved_open = not page.eval_on_selector('#savedBackdrop', 'el => el.hidden')
         saved_src = page.eval_on_selector('#savedImg', 'el => el.src.slice(0, 32)')
         saved_nw = page.eval_on_selector('#savedImg', 'el => el.complete && el.naturalWidth')
@@ -390,8 +384,8 @@ def main():
         for rid in ['newspaper', 'bromide', 'magazine', 'cassette', 'cinema', 'cd']:
             page.click(f'#editionGrid button[data-ratio="{rid}"]'); page.wait_for_timeout(650)
             ed_sigs[rid] = sig(page)
-        check('에디션 6종 모두 렌더링 · 서로 다른 픽셀 (CD는 1:1)',
-              len(set(v['h'] for v in ed_sigs.values())) == 6 and ed_sigs['cd']['w'] == 540 and ed_sigs['cd']['hh'] == 540 and ed_sigs['newspaper']['w'] == 540 and ed_sigs['newspaper']['hh'] == 720,
+        check('에디션 6종 모두 렌더링 · 서로 다른 픽셀 (CD는 1:1 · 신문은 3:4)',
+              len(set(v['h'] for v in ed_sigs.values())) == 6 and ed_sigs['cd']['w'] == ed_sigs['cd']['hh'] and abs(ed_sigs['newspaper']['w'] / ed_sigs['newspaper']['hh'] - 0.75) < 0.01 and ed_sigs['newspaper']['w'] >= 600,
               {k: (v['h'], v['w'], v['hh']) for k, v in ed_sigs.items()})
 
         # 신문: 시대 전환 + 대제목 직접 입력
@@ -488,7 +482,7 @@ def main():
         page.click('.cbtn[data-layout="top3bot1"]'); page.wait_for_timeout(550)
         s_c_t3b1 = sig(page)
         check('콜라주 — 사선 2분할 · 상2+하1 · 상3+하1 전환 시 캔버스 픽셀 변경',
-              len({s_c_diag['h'], s_c_t2b1['h'], s_c_t3b1['h']}) == 3 and s_c_diag['w'] == 540 and s_c_diag['hh'] == 720,
+              len({s_c_diag['h'], s_c_t2b1['h'], s_c_t3b1['h']}) == 3 and s_c_diag['w'] >= 600 and abs(s_c_diag['w'] / s_c_diag['hh'] - 0.75) < 0.01,
               f"{s_c_diag['h']} / {s_c_t2b1['h']} / {s_c_t3b1['h']}")
         # 사선 2분할 실제 픽셀 좌표 검증(대각선 양쪽 색 다름)
         diag_ok = page.evaluate("""() => {
@@ -540,7 +534,7 @@ def main():
         page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(400)
         close_sheet(page); page.wait_for_timeout(300)
         s_back = sig(page)
-        check('일반 3:4로 돌아오면 기본 사진 미리보기 복귀', s_back['h'] != s_c_98['h'] and s_back['w'] == 540, f"{s_back['h']}")
+        check('일반 3:4로 돌아오면 기본 사진 미리보기 복귀', s_back['h'] != s_c_98['h'] and s_back['w'] >= 600 and abs(s_back['w'] / s_back['hh'] - 0.75) < 0.01, f"{s_back['h']} / {s_back['w']}x{s_back['hh']}")
 
         # ───────── 7) PRO · 필름롤 · 서비스 워커 ─────────
         page.click('.fchip[data-id="cream"]'); page.wait_for_timeout(300)
@@ -625,7 +619,7 @@ def main():
         check('타임머신 탭 — 얼굴 슬라이더·올리기 버튼 0개 (오버레이 UI 완전 제거)',
               face_ui['ranges'] == 0 and face_ui['ids'] == 0 and face_ui['upload'] == 0, face_ui)
         code_clean = page.evaluate("""async () => {
-          const t = await (await fetch('js/app.js?v=7')).text();
+          const t = await (await fetch('js/app.js?v=8')).text();
           return !/FACE_ANCHORS|drawTmFace|drawTmWork|tmFaceBtn|tmSizeRange|tmOpRange|destination-in/.test(t);
         }""")
         check('js/app.js — FACE_ANCHORS·얼굴 페더 오버레이 코드 제거 확인', code_clean, code_clean)
@@ -669,7 +663,7 @@ def main():
         page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(350)
         close_sheet(page); page.wait_for_timeout(280)
         s_back_tm = sig(page)
-        check('타임머신 탭 → 일반 3:4 복귀 — 메인 사진 그대로', s_back_tm['h'] == s_before_tm['h'] and s_back_tm['w'] == 540, f"{s_back_tm['h']} / {s_back_tm['w']}x{s_back_tm['hh']}")
+        check('타임머신 탭 → 일반 3:4 복귀 — 메인 사진 그대로', s_back_tm['h'] == s_before_tm['h'] and s_back_tm['w'] == s_before_tm['w'] and s_back_tm['w'] >= 600, f"{s_back_tm['h']} / {s_back_tm['w']}x{s_back_tm['hh']}")
 
         # ───────── 10) 동안 보정 (0~100% 로컬 픽셀 처리) ─────────
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(350)
@@ -767,7 +761,7 @@ def main():
         leak_labels = page.eval_on_selector_all('#leakSeg button', 'els => els.map(e => e.innerText.trim())')
         check('빛샘 6버튼 — 없음·좌·우·상단·대각선·랜덤', leak_labels == ['없음', '왼쪽', '오른쪽', '상단', '대각선', '랜덤'], leak_labels)
         hal_default = page.evaluate("() => ({v: document.getElementById('halationRange').value, txt: document.getElementById('halationVal').innerText.trim(), range: document.getElementById('halationRange').min + '-' + document.getElementById('halationRange').max})")
-        check('할레이션 슬라이더(0~100%) 표시 · 필름별 기본 강도', hal_default['txt'] == hal_default['v'] + '%' and int(hal_default['v']) > 0 and hal_default['range'] == '0-100', hal_default)
+        check('할레이션 슬라이더(0~100%) 표시 · 기본 0% (선택형 — 필요할 때만 켜기)', hal_default['txt'] == hal_default['v'] + '%' and int(hal_default['v']) == 0 and hal_default['range'] == '0-100', hal_default)
         page.eval_on_selector('#halationRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(320)
         h0 = sig(page)
         page.evaluate("""() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); window.__h0 = x.getImageData(0,0,c.width,c.height).data.slice(); }""")
@@ -794,7 +788,7 @@ def main():
         page.evaluate("""() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); window.__g0 = x.getImageData(0,0,c.width,c.height).data.slice(); }""")
         page.eval_on_selector('#grainRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
         gr = page.evaluate("""() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); const d = x.getImageData(0,0,c.width,c.height).data; const g0 = window.__g0; let dk=0,dn=0,br=0,bn=0; for (let i=0;i<d.length;i+=4){ const lum = g0[i]*0.299+g0[i+1]*0.587+g0[i+2]*0.114; const df = Math.abs((d[i]+d[i+1]+d[i+2])-(g0[i]+g0[i+1]+g0[i+2]))/3; if (lum<80){ dk+=df; dn++; } else if (lum>190){ br+=df; bn++; } } return {dark: +(dk/Math.max(1,dn)).toFixed(2), bright: +(br/Math.max(1,bn)).toFixed(2), dn, bn}; }""")
-        check('리얼 35mm 필름 그레인 — 어두운 영역·중간톤에 더 잘 살아나는 유기적 입자', gr['dn'] > 500 and gr['bn'] > 500 and gr['dark'] > gr['bright'] * 1.15 and gr['dark'] > 3, gr)
+        check('v5 필름 그레인 — 0→100 슬라이더로 부드러운 오버레이 입자 강도 조절(어두운·밝은 영역 고르게)', gr['dn'] > 500 and gr['bn'] > 500 and gr['dark'] > 3 and gr['bright'] > 3 and abs(gr['dark'] - gr['bright']) < gr['dark'] * 0.4, gr)
         page.eval_on_selector('#grainRange', "el => { el.value = 44; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(260)
         close_sheet(page); page.wait_for_timeout(260)
 
@@ -813,8 +807,8 @@ def main():
         check('보정 시트(편집) — 1×/2×/3× 배율 버튼 표시', (not zb['hidden']) and zb['labels'] == ['1×', '2×', '3×'], zb)
         base_rect = page.eval_on_selector('#preview', 'el => { const r = el.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height)}; }')
         page.click('#vfZoom button[data-zoom="2"]'); page.wait_for_timeout(200)
-        z2 = page.evaluate("() => { const p = document.getElementById('preview'); const r = p.getBoundingClientRect(); return {tf: p.style.transform, w: Math.round(r.width), h: Math.round(r.height), mTf: document.getElementById('eraseMask').style.transform}; }")
-        check('2× 버튼 — 미리보기·마스크 캔버스가 2배 확대(동일 변환)', 'scale(2' in z2['tf'] and z2['w'] == base_rect['w'] * 2 and z2['mTf'] == z2['tf'], f"{base_rect} → {z2}")
+        z2 = page.evaluate("() => { const p = document.getElementById('preview'); const r = p.getBoundingClientRect(); return {tf: p.style.transform, w: Math.round(r.width), h: Math.round(r.height)}; }")
+        check('2× 버튼 — 미리보기 캔버스가 2배 확대', 'scale(2' in z2['tf'] and z2['w'] == base_rect['w'] * 2, f"{base_rect} → {z2}")
         vfr = page.eval_on_selector('#vf', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
         cx, cy = vfr['x'] + vfr['w'] / 2, vfr['y'] + vfr['h'] * 0.3
         page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx + 40, cy + 10, steps=6); page.mouse.up(); page.wait_for_timeout(200)
@@ -830,81 +824,32 @@ def main():
         check('1× 버튼 — 확대·이동 초기화', page.evaluate("() => document.getElementById('preview').style.transform") == '', page.evaluate("() => document.getElementById('preview').style.transform"))
         close_sheet(page); page.wait_for_timeout(260)
 
-        # ───────── 15) v6: 톡톡 보정 (파운데이션 퍼프 브러쉬) ─────────
-        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(300)
-        with page.expect_download() as dl:
-            page.click('#shutterBtn')
-        page.wait_for_timeout(500)
-        base_path = os.path.join(SHOTDIR, '_tmp_base_v6.jpg'); dl.value.save_as(base_path); close_saved(page)
-        # 저장이 그레인 타일을 바꿔 두었으니 미리보기를 한 번 동기화
-        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(380)
-        page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(350)
-        entry = page.evaluate("() => { const y = document.querySelector('.youth-ctl').getBoundingClientRect(); const t = document.getElementById('tapGlowEntry').getBoundingClientRect(); return {below: t.top >= y.bottom - 1, text: document.getElementById('tapGlowEntry').innerText.trim(), w: Math.round(t.width)}; }")
-        check('보정 시트 동안 보정 바로 아래 “톡톡 보정” 진입 버튼', entry['below'] and entry['text'].startswith('톡톡 보정') and entry['w'] > 200, entry)
-        page.click('#tapGlowEntry'); page.wait_for_timeout(450)
-        ts = page.evaluate("() => ({open: !document.getElementById('tapGlowSheet').hidden, title: document.getElementById('tapGlowTitle').innerText.trim(), zoom: !document.getElementById('vfZoom').hidden, undoDisabled: document.getElementById('tapUndo').disabled, resetDisabled: document.getElementById('tapReset').disabled, sliders: document.querySelectorAll('#tapGlowSheet input[type=range]').length, buttons: Array.from(document.querySelectorAll('.tap-actions button')).map(b => b.innerText.trim())})")
-        check('톡톡 보정 모드 — 시트(퍼프 크기·강도·되돌리기·초기화·적용) + 확대 버튼 표시', ts['open'] and ts['title'] == '톡톡 보정' and ts['zoom'] and ts['undoDisabled'] and ts['resetDisabled'] and ts['sliders'] == 2 and ts['buttons'] == ['되돌리기', '초기화', '적용', '닫기'], ts)
-        page.click('#vfZoom button[data-zoom="2"]'); page.wait_for_timeout(200)
-        def local_mean():
-            return page.evaluate("() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); const W = c.width, H = c.height; const d = x.getImageData(W/2-16, H/2-16, 32, 32).data; let s = 0; for (let i=0;i<d.length;i+=4) s += d[i]+d[i+1]+d[i+2]; return +(s/(d.length/4)/3).toFixed(1); }")
-        before_t = sig(page); before_local = local_mean()
-        page.evaluate("() => { window.__vib = []; navigator.vibrate = (p) => { window.__vib.push(p); return true; }; }")
-        bb = page.eval_on_selector('#eraseMask', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
-        def tap_center_once(ms=420):
-            page.mouse.move(bb['x'] + bb['w'] * 0.5, bb['y'] + bb['h'] * 0.5); page.mouse.down(); page.wait_for_timeout(65); page.mouse.up(); page.wait_for_timeout(ms)
-        page.mouse.move(bb['x'] + bb['w'] * 0.5, bb['y'] + bb['h'] * 0.5); page.mouse.down(); page.wait_for_timeout(70)
-        puff = page.evaluate("() => { const els = document.querySelectorAll('#puffLayer .puff'); const core = els[0] ? els[0].querySelector('.puff-core') : null; const ring = els[0] ? els[0].querySelector('.puff-ring') : null; return {n: els.length, core: !!core, ring: !!ring, sparks: els[0] ? els[0].querySelectorAll('.spark').length : 0, anim: core ? getComputedStyle(core).animationName : '', dur: core ? getComputedStyle(core).animationDuration : '', inCanvas: false}; }")
-        page.mouse.up(); page.wait_for_timeout(520)
-        after_t = sig(page); after_local = local_mean(); vib_tap = page.evaluate("() => window.__vib")
-        check('톡톡 — 탭한 원형 영역만 밝고 매끈해짐(미리보기 픽셀 변경 + 국소 밝기 상승)', before_t['h'] != after_t['h'] and after_local >= before_local + 4, f"local {before_local}→{after_local} / hash {before_t['h']}→{after_t['h']}")
-        check('톡톡 오버레이 — 퍼프 코어·링·반짝이 4개가 0.45초 파동 애니메이션(DOM 전용 · 저장본 미포함)', puff['n'] >= 1 and puff['core'] and puff['ring'] and puff['sparks'] == 4 and 'puff' in puff['anim'].lower() and puff['dur'].startswith('0.45'), puff)
-        check('톡톡 햅틱 — navigator.vibrate(10)', 10 in vib_tap, vib_tap)
-        check('퍼프 오버레이 자동 소멸(0.45초 후 DOM 정리)', page.evaluate("() => document.querySelectorAll('#puffLayer .puff').length") == 0, '')
-        page.click('#tapUndo'); page.wait_for_timeout(350)
-        undone = sig(page)
-        check('톡톡 되돌리기(Undo) — 탭 전 픽셀로 정확히 복원', undone['h'] == before_t['h'], f"{after_t['h']}→{undone['h']} (원본 {before_t['h']})")
-        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(120)
-        tap_center_once(); hi_local = local_mean()
-        page.click('#tapUndo'); page.wait_for_timeout(300)
-        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 20; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(120)
-        tap_center_once(); lo_local = local_mean()
-        check('강도 슬라이더 — 100%가 20%보다 더 화사하게 보정', hi_local > lo_local + 2 and hi_local > before_local, f"before {before_local} / 20% {lo_local} / 100% {hi_local}")
-        page.click('#tapReset'); page.wait_for_timeout(380)
-        reset_sig = sig(page)
-        check('톡톡 초기화 — 처음 상태로 복원 · 되돌리기 비활성', reset_sig['h'] == before_t['h'] and page.eval_on_selector('#tapUndo', 'el => el.disabled'), reset_sig)
-        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 60; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(100)
-        def diff_count():
-            return page.evaluate("() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); const d = x.getImageData(0,0,c.width,c.height).data; const g = window.__tb; let n = 0; for (let i=0;i<d.length;i+=4){ if (Math.abs(d[i]-g[i])+Math.abs(d[i+1]-g[i+1])+Math.abs(d[i+2]-g[i+2]) > 6) n++; } return n; }")
-        page.evaluate("() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); window.__tb = x.getImageData(0,0,c.width,c.height).data.slice(); }")
-        page.eval_on_selector('#tapBrushRange', "el => { el.value = 14; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(100)
-        tap_center_once(); small_n = diff_count()
-        page.click('#tapReset'); page.wait_for_timeout(350)
-        page.eval_on_selector('#tapBrushRange', "el => { el.value = 76; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(100)
-        tap_center_once(); large_n = diff_count()
-        check('퍼프 크기 슬라이더 — 큰 퍼프가 작은 퍼프보다 넓은 영역 보정', large_n > small_n * 2.2 and small_n > 30, f"small {small_n}px / large {large_n}px")
-        # 적용 → 3× 확대 상태에서 저장 (원본 전체 화질 유지 검증)
-        page.click('#tapReset'); page.wait_for_timeout(320)
-        page.eval_on_selector('#tapBrushRange', "el => { el.value = 44; el.dispatchEvent(new Event('input', {bubbles:true})); }")
-        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }")
-        page.click('#vfZoom button[data-zoom="3"]'); page.wait_for_timeout(200)
-        tap_center_once()
-        page.click('#tapDone'); page.wait_for_timeout(280)
-        done_toast = page.inner_text('#toast').strip()
-        zoom_after = page.evaluate("() => document.getElementById('preview').style.transform")
-        check('톡톡 적용 — 시트 닫힘 + 적용 토스트', page.eval_on_selector('#tapGlowSheet', 'el => el.hidden') and done_toast == '톡톡 보정을 적용했어요.', done_toast)
-        with page.expect_download() as dl:
-            page.click('#shutterBtn')
-        page.wait_for_timeout(550)
-        tap_path = os.path.join(SHOTDIR, '_tmp_tap_v6.jpg'); dl.value.save_as(tap_path); close_saved(page)
-        tsize, tok = pil_verify(tap_path)
-        from PIL import Image, ImageStat
-        def region_mean(p, box):
-            return sum(ImageStat.Stat(Image.open(p).convert('RGB').crop(box)).mean) / 3
-        base_c = region_mean(base_path, (510, 690, 570, 750)); tap_c = region_mean(tap_path, (510, 690, 570, 750))
-        base_corner = region_mean(base_path, (0, 0, 120, 120)); tap_corner = region_mean(tap_path, (0, 0, 120, 120))
-        check('확대(3×) 상태에서 저장 — 1080×1440 원본 전체 화질·비율 그대로(크롭 없음)', zoom_after != '' and tsize == (1080, 1440) and tok and abs(tap_corner - base_corner) < 8, f"size {tsize} / zoom '{zoom_after}' / corner {base_corner:.1f}→{tap_corner:.1f}")
-        check('톡톡 보정이 저장본(JPG 1080×1440) 중앙 영역에 실제 반영(더 화사)', tap_c > base_c + 4, f"center {base_c:.1f} → {tap_c:.1f}")
-        page.click('#vfZoom button[data-zoom="1"]'); page.wait_for_timeout(180)
+        # ───────── 15) v8: 사진 화질 — 처음 버전(v1~v5) 필터·그레인 복원 + 소스 정리 확인 ─────────
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(340)
+        d98info = page.evaluate("""() => ({
+          grain: +document.getElementById('grainRange').value,
+          halation: +document.getElementById('halationRange').value,
+          leak: document.querySelector('#leakSeg button.is-active').dataset.leak,
+          bloom: +document.getElementById('bloomRange').value,
+          vignette: +document.getElementById('vignetteRange').value,
+          pw: preview.width, ph: preview.height, dpr: devicePixelRatio,
+        })""")
+        check('v8 기본 필터(98 디카) — v5 수치 복원 · 할레이션 기본 0 · 빛샘 기본 OFF · 프리뷰 DPR 반영(≥600px)',
+              d98info['grain'] == 44 and d98info['halation'] == 0 and d98info['leak'] == 'none' and d98info['bloom'] == 26 and d98info['vignette'] == 30 and d98info['pw'] >= 600 and d98info['dpr'] >= 1,
+              d98info)
+        src_clean = page.evaluate("""async () => {
+          const out = {};
+          for (const u of ['index.html', 'js/app.js?v=8', 'css/app.css?v=8', 'sw.js']) {
+            const t = await (await fetch(u)).text();
+            out[u] = {
+              legacyEraser: /inpaintMask|rasterizeEraseMask|applyErase|undoErase|eraseMask|brushRange|eraseApply|drawMaskOverlay|is-erasing|[.]strokes/.test(t),
+              tapGlow: /tapGlow|spawnPuff|puffLayer|tapStroke|applyTapPuffAt|tapGlowSheet|tapGlowEntry|Tap Glow|ポンポン|톡톡|puff/i.test(t),
+            };
+          }
+          return out;
+        }""")
+        check('v8 소스 정리 — 로컬 지우개·인페인팅 0건 · 톡톡 보정(Tap Glow/ポンポン) 0건',
+              all(not v['legacyEraser'] and not v['tapGlow'] for v in src_clean.values()), src_clean)
 
         # ───────── 16) v6: AI 만화·웹툰 변환 부록 티저 (PRO · 곧 오픈) ─────────
         s_before_c = sig(page)
@@ -918,15 +863,11 @@ def main():
         ctoast = page.inner_text('#toast').strip(); cshow = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
         s_after_c = sig(page)
         check('AI 만화 카드 클릭 — “AI 만화 변환은 곧 업데이트됩니다!” 토스트만 · 캔버스 변화 없음', cshow and ctoast == 'AI 만화 변환은 곧 업데이트됩니다!' and s_after_c['h'] == s_before_c['h'], f"'{ctoast}' / {s_before_c['h']}→{s_after_c['h']}")
-        forbidden = page.evaluate("""async () => { const out = {}; const bad = /스즈메|디즈니|지브리|Suzume|Disney|Ghibli/i; const bad2 = /피클|Pickle|ピクル/i; for (const u of ['index.html', 'js/app.js?v=7', 'css/app.css?v=7', 'sw.js']) { const t = await (await fetch(u)).text(); out[u] = {trademark: bad.test(t), pickle: bad2.test(t)}; } return out; }""")
+        forbidden = page.evaluate("""async () => { const out = {}; const bad = /스즈메|디즈니|지브리|Suzume|Disney|Ghibli/i; const bad2 = /피클|Pickle|ピクル/i; for (const u of ['index.html', 'js/app.js?v=8', 'css/app.css?v=8', 'sw.js']) { const t = await (await fetch(u)).text(); out[u] = {trademark: bad.test(t), pickle: bad2.test(t)}; } return out; }""")
         check('금지어 0 — 실제 작품·회사 상표(스즈메·디즈니·지브리 등) · 피클 문구 없음', all(not v['trademark'] and not v['pickle'] for v in forbidden.values()), forbidden)
         close_sheet(page); page.wait_for_timeout(250)
 
-        # ───────── 17) v7: 워터마크 3종 (서명 · 로고 각인 · 위치 QR) ─────────
-        # 앞선 지우개 테스트가 남긴 편집을 초기화해 깨끗한 샘플로 검수 사진(저장본)을 만든다
-        page.click('#eraserToolBtn'); page.wait_for_timeout(420)
-        page.click('#eraseReset'); page.wait_for_timeout(480)
-        page.click('#eraseCloseBtn'); page.wait_for_timeout(400)
+        # ───────── 17) v7~v8: 워터마크 3종 (서명 · 로고 각인 · 위치 QR) ─────────
         ctx.grant_permissions(['geolocation'])
         ctx.set_geolocation({'latitude': 35.1905, 'longitude': 126.824})
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(300)
@@ -1085,6 +1026,9 @@ def main():
               qr_on['on'] == 'on' and qr_on['toggle'] == 'true' and qr_on['url'] == 'https://www.google.com/maps?q=35.190500,126.824000'
               and qr_on['label'] == '연남동 카페' and qr_on['urlText'] == qr_on['url'] and not qr_on['urlHidden']
               and s_after_qr['h'] != s_pre_qr['h'] and '위치 QR 워터마크를 켰어요' in qr_on['toast'], qr_on)
+        qr_rect_norm = page.evaluate("() => { const r = preview.dataset.qrRect ? preview.dataset.qrRect.split(',').map(Number) : [0,0,0,0]; return {x: r[0]||0, y: r[1]||0, w: r[2]||0, h: r[3]||0}; }")
+        check('v8 슬림 위치 QR 스티커 — 가로 210px·세로 245px 이하 (기존 266×310 대비 25% 이상 축소)',
+              qr_rect_norm['w'] >= 120 and qr_rect_norm['w'] <= 210 and qr_rect_norm['h'] <= 245, qr_rect_norm)
         qr_overlaps = page.evaluate("""() => { const r = JSON.parse(preview.dataset.wmRects); const keys = Object.keys(r).filter(k => r[k]); const out = [];
           for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) {
             const a = r[keys[i]], b = r[keys[j]];
@@ -1207,7 +1151,7 @@ def main():
         }""")
         check('서비스 워커 등록·활성', sw_ok, '')
         sw_cache = page.evaluate("async () => await caches.keys()")
-        check('서비스 워커 캐시 retroon-shell-v7 적용', 'retroon-shell-v7' in sw_cache, sw_cache)
+        check('서비스 워커 캐시 retroon-shell-v8 적용', 'retroon-shell-v8' in sw_cache, sw_cache)
         check('콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
         check('pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])
         check('HTTP 4xx/5xx · 이미지 404 0', len(logs['bad']) == 0, logs['bad'][:5])
@@ -1223,17 +1167,11 @@ def main():
             shot_logs.append(l)
             return c, pg
 
-        # ① 지우개 — 한 번 지운 결과 위에 새 마스크를 칠한 상태
+        # ① v8 AI 지우개 — PRO · 곧 오픈 티저 시트
         c, pg = shot_ctx()
-        pg.click('#eraserToolBtn'); pg.wait_for_timeout(400)
-        erase_stroke(pg)
-        pg.click('#eraseApply')
-        pg.wait_for_function("() => document.getElementById('toast').textContent.includes('지웠어요')", timeout=8000)
-        pg.wait_for_timeout(2900)  # 토스트 사라진 뒤
-        erase_stroke(pg, 0.34, 0.42)
-        pg.click('#brushRange'); pg.wait_for_timeout(200)
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-eraser.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-eraser.png'))
+        pg.click('#eraserToolBtn'); pg.wait_for_timeout(500)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v8-ai-eraser.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-v8-ai-eraser.png'))
         c.close()
 
         # ② 에디션: 신문 / 브로마이드 / 잡지 / 카세트 / 극장 / CD
@@ -1315,15 +1253,37 @@ def main():
         print('saved', os.path.join(SHOTDIR, 'retroon-v6-comic-teaser.png'))
         c.close()
 
-        # ④-f v6: 톡톡 보정 (퍼프 + 반짝이 파동 순간)
+        # ④-g v8: 기본 저장본(QR 없음 · 깨끗한 사진) + 슬림 QR 켠 저장본 (cv2 디코딩 검증)
         c, pg = shot_ctx()
-        pg.click('.tool[data-sheet="grade"]'); pg.wait_for_timeout(320)
-        pg.click('#tapGlowEntry'); pg.wait_for_timeout(450)
-        pg.click('#vfZoom button[data-zoom="2"]'); pg.wait_for_timeout(220)
-        bb = pg.eval_on_selector('#eraseMask', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
-        pg.mouse.move(bb['x'] + bb['w'] * 0.5, bb['y'] + bb['h'] * 0.42); pg.mouse.down(); pg.wait_for_timeout(45); pg.mouse.up(); pg.wait_for_timeout(110)
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v6-tap-glow.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-v6-tap-glow.png'))
+        pg.click('#formatBtn'); pg.wait_for_timeout(200)   # JPG → PNG
+        with pg.expect_download() as dl:
+            pg.click('#shutterBtn')
+        pg.wait_for_timeout(900)
+        clean_png = os.path.join(SHOTDIR, 'retroon-v8-clean-photo.png'); dl.value.save_as(clean_png)
+        clean_dec, clean_how = decode_qr(clean_png)
+        clean_size, clean_ok = pil_verify(clean_png)
+        clean_state = pg.evaluate("() => ({qr: preview.dataset.qrOn, logo: preview.dataset.logo, wm: JSON.parse(preview.dataset.wm), pw: preview.width, ph: preview.height})")
+        check('v8 기본 저장본(clean-photo) — QR 기본 OFF(디코딩 0) · 로고 각인만 · 1080×1440 PNG 고화질 · 프리뷰 DPR 반영',
+              clean_state['qr'] == 'off' and clean_dec == '' and clean_ok and clean_size == (1080, 1440) and clean_state['pw'] >= 600
+              and magic_hex(clean_png, 8) == '89504e470d0a1a0a',
+              f"qr {clean_state['qr']} / decoded '{clean_dec}' / {clean_size} / {os.path.getsize(clean_png)}B / preview {clean_state['pw']}px")
+        pg.click('#savedClose'); pg.wait_for_timeout(220)
+        pg.click('.tool[data-sheet="stamp"]'); pg.wait_for_timeout(420)
+        pg.fill('#qrLabelInput', '연남동 카페'); pg.fill('#qrCoordInput', '35.1905, 126.8240'); pg.wait_for_timeout(220)
+        pg.click('#qrToggle'); pg.wait_for_timeout(620)
+        qr_shot_rect = pg.evaluate("() => preview.dataset.qrRect")
+        pg.click('#sheetClose'); pg.wait_for_timeout(340)
+        with pg.expect_download() as dl:
+            pg.click('#shutterBtn')
+        pg.wait_for_timeout(950)
+        qr_slim_png = os.path.join(SHOTDIR, 'retroon-v8-qr-slim.png'); dl.value.save_as(qr_slim_png)
+        qr_slim_dec, qr_slim_how = decode_qr(qr_slim_png)
+        qr_slim_size, qr_slim_ok = pil_verify(qr_slim_png)
+        check('v8 슬림 QR 저장본(qr-slim) — cv2 디코딩 통과 · Google 지도 URL · 1080×1440 PNG · 로고와 자동 분리',
+              qr_slim_dec == 'https://www.google.com/maps?q=35.190500,126.824000' and qr_slim_ok and qr_slim_size == (1080, 1440)
+              and magic_hex(qr_slim_png, 8) == '89504e470d0a1a0a',
+              f"decoded '{qr_slim_dec}' ({qr_slim_how}) / {qr_slim_size} / rect {qr_shot_rect} / {os.path.getsize(qr_slim_png)}B")
+        pg.click('#savedClose'); pg.wait_for_timeout(200)
         c.close()
 
         # ⑤ 동안 보정 70% — 보정 시트 + 화사해진 미리보기 (인물 사진 = 화보 크롭)
@@ -1375,8 +1335,8 @@ def main():
         browser.close()
 
     # 임시 파일 정리
-    for tmp in ['_tmp_eraser_paint.png', '_tmp_erased_bw.jpg', '_tmp_newspaper.jpg', '_tmp_collage.jpg', '_tmp_redl.jpg', '_tmp_save.png',
-                '_tmp_face.jpg', '_tmp_tm.jpg', '_tmp_y0.jpg', '_tmp_y70.jpg', '_tmp_base_v6.jpg', '_tmp_tap_v6.jpg',
+    for tmp in ['_tmp_bw_save.jpg', '_tmp_newspaper.jpg', '_tmp_collage.jpg', '_tmp_redl.jpg', '_tmp_save.png',
+                '_tmp_face.jpg', '_tmp_tm.jpg', '_tmp_y0.jpg', '_tmp_y70.jpg',
                 '_tmp_v7_logo_on.jpg', '_tmp_v7_logo_off.jpg']:
         try: os.remove(os.path.join(SHOTDIR, tmp))
         except OSError: pass

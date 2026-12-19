@@ -27,62 +27,62 @@
     {
       id: 'd98', name: '98 디카', nameEn: '98 Digicam', nameJa: '98 デジカメ', pro: false,
       sw: ['#dbe6c8', '#c9b278', '#3d4a39'],
-      g: { sat: 0.94, exp: 0.1, con: -14, temp: 6, tint: 8, fade: 20, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
-      fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 28 },
+      g: { sat: 0.94, exp: 0.1, con: -14, temp: 9, tint: 8, fade: 20, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
+      fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 0 },
     },
     {
       id: 'seoul', name: '서울 필름', nameEn: 'Seoul Film', nameJa: 'ソウルフィルム', pro: false,
       sw: ['#f2b45f', '#3f7f86', '#12242a'],
       g: { sat: 1.04, exp: 0.0, con: 16, temp: 4, tint: -4, fade: 10, gam: [1.03, 1.02, 1.03], gain: [1.0, 0.99, 1.0], sh: [-0.55, 0.55, 1.0], hi: [1.0, 0.42, -0.35], mat: null },
-      fx: { grain: 34, leak: 'none', vignette: 24, bloom: 18, halation: 40 },
+      fx: { grain: 34, leak: 'none', vignette: 24, bloom: 18, halation: 0 },
     },
     {
       id: 'dispo800', name: '일회용 800', nameEn: 'Disposable 800', nameJa: '使い捨て 800', pro: false,
       sw: ['#fff0d2', '#dc8a5c', '#1f1b24'],
       g: { sat: 1.18, exp: 0.14, con: 24, temp: -2, tint: -2, fade: 5, gam: [1.02, 1.0, 1.02], gain: [1.02, 1.0, 1.02], sh: [-0.1, 0.05, 0.45], hi: [0.55, 0.4, 0.35], mat: null },
-      fx: { grain: 58, leak: 'none', vignette: 44, bloom: 14, halation: 54 },
+      fx: { grain: 58, leak: 'none', vignette: 44, bloom: 14, halation: 0 },
     },
     {
       id: 'cafe400', name: '카페 400', nameEn: 'Cafe 400', nameJa: 'カフェ 400', pro: false,
       sw: ['#f8dcab', '#c88f5d', '#402b1f'],
-      g: { sat: 0.86, exp: 0.16, con: -8, temp: 15, tint: 4, fade: 17, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
-      fx: { grain: 30, leak: 'none', vignette: 16, bloom: 32, halation: 36 },
+      g: { sat: 0.86, exp: 0.16, con: -8, temp: 22, tint: 4, fade: 17, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
+      fx: { grain: 30, leak: 'none', vignette: 16, bloom: 32, halation: 0 },
     },
     {
       id: 'bw400', name: '흑백 400', nameEn: 'B&W 400', nameJa: 'モノクロ 400', pro: false,
       sw: ['#ececec', '#8a8a8a', '#121212'],
       g: { sat: 0, exp: -0.02, con: 34, temp: 0, tint: 0, fade: 5, gam: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], sh: [-0.1, 0.0, 0.2], hi: [0.2, 0.2, 0.25], mat: null },
-      fx: { grain: 56, leak: 'none', vignette: 32, bloom: 8, halation: 20 },
+      fx: { grain: 56, leak: 'none', vignette: 32, bloom: 8, halation: 0 },
     },
     {
       id: 'cream', name: '크림 웨딩', nameEn: 'Cream Wedding', nameJa: 'クリームウェディング', pro: true,
       sw: ['#fff7ec', '#f4cbc4', '#a89390'],
       g: { sat: 0.82, exp: 0.42, con: -12, temp: 10, tint: -4, fade: 26, gam: [1.13, 1.09, 1.07], gain: [1.03, 1.0, 0.98], sh: [0.5, 0.3, 0.6], hi: [0.55, 0.45, 0.45], mat: null },
-      fx: { grain: 20, leak: 'none', vignette: 8, bloom: 52, halation: 46 },
+      fx: { grain: 20, leak: 'none', vignette: 8, bloom: 52, halation: 0 },
     },
     {
       id: 'hongdae', name: '홍대 밤', nameEn: 'Hongdae Night', nameJa: '弘大の夜', pro: true,
       sw: ['#ff5fb6', '#5b4bff', '#0d0b28'],
       g: { sat: 1.26, exp: -0.18, con: 30, temp: -24, tint: -6, fade: 0, gam: [0.96, 0.98, 1.12], gain: [0.98, 0.96, 1.06], sh: [-0.7, 0.05, 1.0], hi: [1.0, 0.15, 0.95], mat: null },
-      fx: { grain: 42, leak: 'none', vignette: 44, bloom: 36, halation: 56 },
+      fx: { grain: 42, leak: 'none', vignette: 44, bloom: 36, halation: 0 },
     },
     {
       id: 'summer', name: '여름 바닷가', nameEn: 'Summer Beach', nameJa: '夏の海辺', pro: true,
       sw: ['#c4f4ec', '#22bcc8', '#075c7c'],
       g: { sat: 1.3, exp: 0.3, con: 12, temp: 4, tint: 10, fade: 4, gam: [1.02, 1.09, 1.09], gain: [0.98, 1.01, 1.04], sh: [-0.55, 0.9, 0.95], hi: [0.75, 0.7, 0.15], mat: null },
-      fx: { grain: 28, leak: 'none', vignette: 14, bloom: 26, halation: 30 },
+      fx: { grain: 28, leak: 'none', vignette: 14, bloom: 26, halation: 0 },
     },
     {
       id: 'europe', name: '유럽 200', nameEn: 'Europe 200', nameJa: 'ヨーロッパ 200', pro: true,
       sw: ['#ebdcae', '#8e9c62', '#35321f'],
-      g: { sat: 0.92, exp: 0.06, con: 4, temp: 10, tint: 8, fade: 18, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
-      fx: { grain: 36, leak: 'none', vignette: 24, bloom: 14, halation: 28 },
+      g: { sat: 0.92, exp: 0.06, con: 4, temp: 14, tint: 8, fade: 18, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
+      fx: { grain: 36, leak: 'none', vignette: 24, bloom: 14, halation: 0 },
     },
     {
       id: 'sunset160', name: '노을 160', nameEn: 'Sunset 160', nameJa: '夕焼け 160', pro: true,
       sw: ['#ffd57e', '#ff7a2f', '#5c1e30'],
       g: { sat: 1.22, exp: 0.1, con: 14, temp: 36, tint: -2, fade: 10, gam: [1.09, 0.98, 0.9], gain: [1.05, 0.98, 0.9], sh: [0.65, -0.05, 0.45], hi: [1.0, 0.55, 0.0], mat: null },
-      fx: { grain: 38, leak: 'none', vignette: 30, bloom: 56, halation: 62 },
+      fx: { grain: 38, leak: 'none', vignette: 30, bloom: 56, halation: 0 },
     },
   ];
 
@@ -90,7 +90,9 @@
   const BASE_DIMS = { '3:4': [1080, 1440], '1:1': [1080, 1080], '9:16': [1080, 1920], 'polaroid': [1200, 1400], 'newspaper': [1080, 1440], 'bromide': [1080, 1440], 'magazine': [1080, 1440], 'cassette': [1080, 1440], 'cinema': [1080, 1440], 'cd': [1080, 1080] };
   const POL_MARGIN = 60;   // 폴라로이드 여백(1080 기준)
   const POL_PHOTO = 1080;
-  const PREVIEW_SCALE = 0.5;
+  const PREVIEW_SCALE_MIN = 0.5;
+  const PREVIEW_SCALE_MAX = 1;
+  let previewScaleNow = 0.5;   // 화면 DPR 에 맞춰 drawPreview 가 갱신
   const LIVE_SCALE = 0.34;
   const MAX_ROLL = 24;
   const LS_PREFS = 'retroon_prefs_v1';
@@ -142,13 +144,7 @@
       'grade.youth': '동안 보정',
       'grade.youthHint': '피부결 정돈 · 화사한 톤업 · 생기 글로우 · 미세 윤곽 선명도 (로컬 처리)',
       'grade.exposure': '노출', 'grade.contrast': '대비', 'grade.saturation': '채도', 'grade.temperature': '색온도', 'grade.reset': '보정 초기화',
-      'tap.btn': '톡톡 보정', 'tap.desc': '얼굴에 퍼프를 톡톡 두드리듯 밝고 매끈하게', 'tap.aria': '톡톡 보정 시작 (퍼프 브러쉬)',
-      'tap.title': '톡톡 보정', 'tap.lead': '보정할 곳을 <b>톡톡</b> 두드리거나 문지르세요. 핀치로 확대하면 더 정밀하게!',
-      'tap.brush': '퍼프 크기', 'tap.strength': '강도', 'tap.undo': '되돌리기', 'tap.reset': '초기화', 'tap.done': '적용', 'tap.close': '닫기',
-      'tap.note': '얼굴·피부 톡톡 보정 · 저장본에 그대로 반영 · 서버 전송 0',
       'zoom.aria': '편집 화면 확대 (핀치 줌 1×~3×)', 'zoom.to': (n) => n + '배로 확대', 'zoom.reset': '1×로 되돌리기',
-      'toast.tapApplied': '톡톡 보정을 적용했어요.', 'toast.tapUndo': '톡톡 보정을 되돌렸어요.', 'toast.tapReset': '톡톡 보정을 초기화했어요.', 'toast.tapNoUndo': '되돌릴 톡톡 기록이 없어요.',
-      'toast.tapLive': '카메라 화면에서는 톡톡 보정을 쓸 수 없어요.', 'toast.tapBlocked': '이 프레임에서는 톡톡 보정을 쓸 수 없어요. 일반 프레임에서 먼저 톡톡 해 주세요.', 'toast.tapNoPhoto': '사진을 아직 불러오지 못했어요.',
       'stamp.hint': '사진 오른쪽 아래에 오렌지 LCD 도트로 날짜가 새겨져요.',
       'stamp.aria': '날짜 스탬프',
       'stamp.sub.98': '1998 디카 감성', 'stamp.sub.26': '2026 요즘 감성', 'stamp.sub.today': '오늘 날짜 자동', 'stamp.sub.off': '스탬프 끄기',
@@ -240,12 +236,11 @@
       'viewer.aria': '필름롤 사진', 'viewerImg.alt': '필름롤에 저장한 사진',
       'viewer.download': '기기에 저장', 'viewer.delete': '삭제', 'viewer.deleteArmed': '한 번 더 누르면 삭제', 'viewer.close': '닫기',
       'viewerRatio.polaroid': '폴라로이드', 'viewerRatio.newspaper': '신문 1면', 'viewerRatio.bromide': '브로마이드', 'viewerRatio.magazine': '잡지 표지', 'viewerRatio.cassette': '카세트 자켓', 'viewerRatio.cinema': '극장 포스터', 'viewerRatio.cd': 'CD 라벨', 'viewerRatio.timemachine': '타임머신',
-      'eraser.title': '간편 지우개',
-      'eraser.lead': '지울 곳을 사진 위에 손가락으로 문질러 칠하고 <b>적용</b>을 누르세요.',
-      'eraser.brush': '브러쉬 크기', 'eraser.small': '작게', 'eraser.medium': '중간', 'eraser.large': '크게',
-      'eraser.undo': '되돌리기', 'eraser.reset': '초기화', 'eraser.apply': '적용', 'eraser.close': '닫기',
-      'eraser.note': '단순 배경·잡티·작은 물체용 로컬 지우개 · 서버 전송 0',
-      'brush.fmt': (l, v) => l + ' · ' + v,
+      'eraser.title': 'AI 지우개',
+      'eraser.head': 'AI 지우개 미리보기', 'eraser.badge': 'PRO · 곧 오픈',
+      'eraser.card.title': 'AI 지우개',
+      'eraser.card.desc': '사람·전봇대·원치 않는 물체를 AI로 감쪽같이 지워요. 곧 PRO에서 열려요.',
+      'eraser.card.aria': 'AI 지우개 PRO 오픈 예정 안내',
       'saved.badge': '저장 완료', 'saved.title': '사진을 저장했어요',
       'saved.desc': '파일이 안 열리면 아래 사진을 <b>길게 눌러 “이미지 저장”</b>을 누르거나 <b>공유하기</b>를 눌러 주세요.',
       'saved.imgAlt': '저장한 사진 미리보기', 'saved.download': '기기에 다시 저장', 'saved.share': '공유하기',
@@ -258,18 +253,7 @@
       'layout.top2bot1': '상 2 + 하 1', 'layout.top1bot2': '상 1 + 하 2', 'layout.left1right2': '좌 1 + 우 2', 'layout.left2right1': '좌 2 + 우 1',
       'layout.rows3': '가로 3단', 'layout.cols3': '세로 3단', 'layout.lambda3': '사선 3분할 (Λ)',
       'layout.rows4': '가로 4단', 'layout.cols4': '세로 4단', 'layout.left3right1': '좌 3 + 우 1', 'layout.top3bot1': '상 3 + 하 1',
-      'toast.erasePaintFirst': '지울 곳을 먼저 사진 위에 칠해 주세요.',
-      'toast.eraseLive': '카메라 화면에서는 지우개를 쓸 수 없어요.',
-      'toast.photoNotLoaded': '사진을 아직 불러오지 못했어요.',
-      'toast.erasing': '지우는 중…',
-      'toast.eraseTooSmall': '지울 영역이 너무 작아요. 조금 더 크게 칠해 주세요.',
-      'toast.erased': (n) => `지웠어요 · ${n}픽셀 메움 · 되돌리기로 되살릴 수 있어요`,
-      'toast.eraseFailed': '지우기에 실패했어요. 다시 한 번 시도해 주세요.',
-      'toast.eraseNoUndo': '되돌릴 지우개 기록이 없어요.',
-      'toast.undone': '되돌렸어요.',
-      'toast.eraseLiveFirst': '카메라 화면에서는 지우개를 쓸 수 없어요. 먼저 사진을 찍어 주세요.',
-      'toast.eraseFrameBlocked': '이 프레임에서는 지우개를 쓸 수 없어요. 일반(3:4 등) 프레임에서 지운 뒤 다시 골라 주세요.',
-      'toast.eraseReset': '지우개를 초기화했어요.',
+      'toast.aiEraserSoon': 'AI 지우개는 곧 PRO에서 열려요!',
       'toast.tmSoon': 'AI 타임머신은 곧 업데이트됩니다!',
       'toast.comicSoon': 'AI 만화 변환은 곧 업데이트됩니다!',
       'toast.onlyImages': '사진 파일만 불러올 수 있어요.',
@@ -342,13 +326,7 @@
       'grade.youth': 'Youth Glow',
       'grade.youthHint': 'Smoothed skin · bright tone-up · healthy glow · subtle definition (on-device)',
       'grade.exposure': 'Exposure', 'grade.contrast': 'Contrast', 'grade.saturation': 'Saturation', 'grade.temperature': 'Warmth', 'grade.reset': 'Reset Adjustments',
-      'tap.btn': 'Tap Glow', 'tap.desc': 'Dab a puff brush to brighten and smooth your face', 'tap.aria': 'Start Tap Glow (puff brush)',
-      'tap.title': 'Tap Glow', 'tap.lead': 'Tap or rub <b>tap-tap</b> where you want a soft glow. Pinch to zoom for precision!',
-      'tap.brush': 'Puff Size', 'tap.strength': 'Strength', 'tap.undo': 'Undo', 'tap.reset': 'Reset', 'tap.done': 'Apply', 'tap.close': 'Close',
-      'tap.note': 'Tap Glow for face & skin · baked into the saved photo · Zero uploads',
       'zoom.aria': 'Zoom editing view (pinch 1× to 3×)', 'zoom.to': (n) => 'Zoom ' + n + '×', 'zoom.reset': 'Back to 1×',
-      'toast.tapApplied': 'Tap Glow applied.', 'toast.tapUndo': 'Tap Glow undone.', 'toast.tapReset': 'Tap Glow reset.', 'toast.tapNoUndo': 'Nothing to undo.',
-      'toast.tapLive': 'Tap Glow can’t be used on the live camera view.', 'toast.tapBlocked': 'Tap Glow isn’t available in this frame. Try it in a Classic frame first.', 'toast.tapNoPhoto': 'The photo hasn’t loaded yet.',
       'stamp.hint': 'The date is stamped at the bottom right in orange LCD dots.',
       'stamp.aria': 'Date stamp',
       'stamp.sub.98': '1998 Digicam Vibe', 'stamp.sub.26': '2026 Modern Vibe', 'stamp.sub.today': 'Today’s Date (Auto)', 'stamp.sub.off': 'Turn Stamp Off',
@@ -440,12 +418,11 @@
       'viewer.aria': 'Film roll photo', 'viewerImg.alt': 'Photo saved in the film roll',
       'viewer.download': 'Save to Device', 'viewer.delete': 'Delete', 'viewer.deleteArmed': 'Tap Again to Delete', 'viewer.close': 'Close',
       'viewerRatio.polaroid': 'Polaroid', 'viewerRatio.newspaper': 'Newspaper Front Page', 'viewerRatio.bromide': 'Bromide', 'viewerRatio.magazine': 'Magazine Cover', 'viewerRatio.cassette': 'Cassette Jacket', 'viewerRatio.cinema': 'Cinema Poster', 'viewerRatio.cd': 'CD Label', 'viewerRatio.timemachine': 'Time Machine',
-      'eraser.title': 'Simple Eraser',
-      'eraser.lead': 'Rub your finger over what you want to erase, then tap <b>Apply</b>.',
-      'eraser.brush': 'Brush Size', 'eraser.small': 'Small', 'eraser.medium': 'Medium', 'eraser.large': 'Large',
-      'eraser.undo': 'Undo', 'eraser.reset': 'Reset', 'eraser.apply': 'Apply', 'eraser.close': 'Close',
-      'eraser.note': 'Local eraser for simple backgrounds, blemishes, and small objects · Zero uploads',
-      'brush.fmt': (l, v) => l + ' · ' + v,
+      'eraser.title': 'AI Eraser',
+      'eraser.head': 'AI Eraser Preview', 'eraser.badge': 'PRO · Soon',
+      'eraser.card.title': 'AI Eraser',
+      'eraser.card.desc': 'Remove people, poles & distractions seamlessly with AI. Coming soon to PRO.',
+      'eraser.card.aria': 'AI Eraser coming soon to PRO notice',
       'saved.badge': 'Saved', 'saved.title': 'Photo Saved',
       'saved.desc': 'If the file won’t open, <b>press and hold</b> the photo below and choose <b>“Save Image”</b>, or tap <b>Share</b>.',
       'saved.imgAlt': 'Saved photo preview', 'saved.download': 'Save to Device Again', 'saved.share': 'Share',
@@ -458,18 +435,7 @@
       'layout.top2bot1': 'Top 2 + Bottom 1', 'layout.top1bot2': 'Top 1 + Bottom 2', 'layout.left1right2': 'Left 1 + Right 2', 'layout.left2right1': 'Left 2 + Right 1',
       'layout.rows3': '3 Rows', 'layout.cols3': '3 Columns', 'layout.lambda3': 'Diagonal 3 (Λ)',
       'layout.rows4': '4 Rows', 'layout.cols4': '4 Columns', 'layout.left3right1': 'Left 3 + Right 1', 'layout.top3bot1': 'Top 3 + Bottom 1',
-      'toast.erasePaintFirst': 'Paint over the area you want to erase first.',
-      'toast.eraseLive': 'The eraser can’t be used on the live camera view.',
-      'toast.photoNotLoaded': 'The photo hasn’t loaded yet.',
-      'toast.erasing': 'Erasing…',
-      'toast.eraseTooSmall': 'The area to erase is too small. Paint a little wider.',
-      'toast.erased': (n) => `Erased · ${n} pixels filled · tap Undo to bring it back`,
-      'toast.eraseFailed': 'Erase failed. Please try again.',
-      'toast.eraseNoUndo': 'Nothing to undo.',
-      'toast.undone': 'Undone.',
-      'toast.eraseLiveFirst': 'The eraser can’t be used on the live camera view. Take a photo first.',
-      'toast.eraseFrameBlocked': 'The eraser isn’t available in this frame. Erase in a Classic frame (3:4, etc.), then pick this frame again.',
-      'toast.eraseReset': 'Eraser reset.',
+      'toast.aiEraserSoon': 'AI Eraser is coming soon to PRO!',
       'toast.tmSoon': 'AI Time Machine is coming soon!',
       'toast.comicSoon': 'AI Comic & Anime is coming soon!',
       'toast.onlyImages': 'Only image files can be loaded.',
@@ -542,13 +508,7 @@
       'grade.youth': '青春グロウ',
       'grade.youthHint': '肌のキメを整え · 明るくトーンアップ · 血色グロウ · 輪郭をほんのりシャープに（ローカル処理）',
       'grade.exposure': '露出', 'grade.contrast': 'コントラスト', 'grade.saturation': '彩度', 'grade.temperature': '色温度', 'grade.reset': '補正をリセット',
-      'tap.btn': 'ポンポン補正', 'tap.desc': 'パフでポンポンと叩くように明るくなめらかに', 'tap.aria': 'ポンポン補正を開始（パフブラシ）',
-      'tap.title': 'ポンポン補正', 'tap.lead': '明るくしたい所を<b>ポンポン</b>とタップかドラッグ。ピンチで拡大するとより精密に！',
-      'tap.brush': 'パフの大きさ', 'tap.strength': '強さ', 'tap.undo': '元に戻す', 'tap.reset': 'リセット', 'tap.done': '適用', 'tap.close': '閉じる',
-      'tap.note': '顔・肌のポンポン補正 · 保存写真にも反映 · サーバー送信 0',
       'zoom.aria': '編集画面のズーム（ピンチ 1×〜3×）', 'zoom.to': (n) => n + '倍に拡大', 'zoom.reset': '1×に戻す',
-      'toast.tapApplied': 'ポンポン補正を適用しました。', 'toast.tapUndo': 'ポンポン補正を元に戻しました。', 'toast.tapReset': 'ポンポン補正をリセットしました。', 'toast.tapNoUndo': '戻せるポンポンの記録がありません。',
-      'toast.tapLive': 'カメラ表示中はポンポン補正を使えません。', 'toast.tapBlocked': 'このフレームではポンポン補正を使えません。クラシックフレームで先に試してください。', 'toast.tapNoPhoto': '写真をまだ読み込めていません。',
       'stamp.hint': '写真の右下にオレンジのLCDドットで日付が焼き込まれます。',
       'stamp.aria': '日付スタンプ',
       'stamp.sub.98': '1998 デジカメ感', 'stamp.sub.26': '2026 いま風', 'stamp.sub.today': '今日の日付を自動で', 'stamp.sub.off': 'スタンプをオフ',
@@ -640,12 +600,11 @@
       'viewer.aria': 'フィルムロールの写真', 'viewerImg.alt': 'フィルムロールに保存した写真',
       'viewer.download': '端末に保存', 'viewer.delete': '削除', 'viewer.deleteArmed': 'もう一度押すと削除', 'viewer.close': '閉じる',
       'viewerRatio.polaroid': 'ポラロイド', 'viewerRatio.newspaper': '新聞1面', 'viewerRatio.bromide': 'ブロマイド', 'viewerRatio.magazine': '雑誌カバー', 'viewerRatio.cassette': 'カセットジャケット', 'viewerRatio.cinema': '映画ポスター', 'viewerRatio.cd': 'CDラベル', 'viewerRatio.timemachine': 'タイムマシン',
-      'eraser.title': 'かんたん消しゴム',
-      'eraser.lead': '消したいところを写真の上で指でなぞって塗り、<b>適用</b>を押してください。',
-      'eraser.brush': 'ブラシの大きさ', 'eraser.small': '小さく', 'eraser.medium': 'ふつう', 'eraser.large': '大きく',
-      'eraser.undo': '元に戻す', 'eraser.reset': 'リセット', 'eraser.apply': '適用', 'eraser.close': '閉じる',
-      'eraser.note': 'カンタンな背景・シミ・小さなモノ向けのローカル消しゴム · サーバー送信 0',
-      'brush.fmt': (l, v) => l + ' · ' + v,
+      'eraser.title': 'AI消しゴム',
+      'eraser.head': 'AI消しゴム プレビュー', 'eraser.badge': 'PRO · 公開予定',
+      'eraser.card.title': 'AI消しゴム',
+      'eraser.card.desc': '人・電柱・不要なものをAIで自然に消去。PROで近日公開予定です。',
+      'eraser.card.aria': 'AI消しゴム PRO公開予定のお知らせ',
       'saved.badge': '保存完了', 'saved.title': '写真を保存しました',
       'saved.desc': 'ファイルが開かないときは、下の写真を<b>長押しして「画像を保存」</b>を選ぶか、<b>共有</b>を押してください。',
       'saved.imgAlt': '保存した写真のプレビュー', 'saved.download': '端末にもう一度保存', 'saved.share': '共有',
@@ -658,18 +617,7 @@
       'layout.top2bot1': '上2 + 下1', 'layout.top1bot2': '上1 + 下2', 'layout.left1right2': '左1 + 右2', 'layout.left2right1': '左2 + 右1',
       'layout.rows3': '横3段', 'layout.cols3': '縦3段', 'layout.lambda3': '斜め3分割（Λ）',
       'layout.rows4': '横4段', 'layout.cols4': '縦4段', 'layout.left3right1': '左3 + 右1', 'layout.top3bot1': '上3 + 下1',
-      'toast.erasePaintFirst': '消したいところを、まず写真の上で塗ってください。',
-      'toast.eraseLive': 'カメラ表示中は消しゴムを使えません。',
-      'toast.photoNotLoaded': '写真をまだ読み込めていません。',
-      'toast.erasing': '消しています…',
-      'toast.eraseTooSmall': '消す範囲が小さすぎます。もう少し大きく塗ってください。',
-      'toast.erased': (n) => `消しました · ${n}ピクセル補完 · 元に戻すで復活できます`,
-      'toast.eraseFailed': '消しゴムに失敗しました。もう一度お試しください。',
-      'toast.eraseNoUndo': '戻せる消しゴムの記録がありません。',
-      'toast.undone': '元に戻しました。',
-      'toast.eraseLiveFirst': 'カメラ表示中は消しゴムを使えません。先に写真を撮ってください。',
-      'toast.eraseFrameBlocked': 'このフレームでは消しゴムを使えません。クラシック（3:4など）のフレームで消してから選び直してください。',
-      'toast.eraseReset': '消しゴムをリセットしました。',
+      'toast.aiEraserSoon': 'AI消しゴムは近日PROで公開予定です！',
       'toast.tmSoon': 'AIタイムマシンはまもなくアップデート予定です！',
       'toast.comicSoon': 'AIアニメ変換はまもなくアップデート予定です！',
       'toast.onlyImages': '写真ファイルだけ読み込めます。',
@@ -898,7 +846,7 @@
   /* ════════════════════════════ 상태 ════════════════════════════ */
   const state = {
     filterId: 'd98',
-    fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 28 },
+    fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 0 },
     leakSide: 'none',
     grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 },
     stamp: '98',
@@ -976,14 +924,8 @@
   const vignetteRange = $('vignetteRange'), vignetteVal = $('vignetteVal');
   const bloomRange = $('bloomRange'), bloomVal = $('bloomVal');
   const leakSeg = $('leakSeg'), leakVal = $('leakVal');
-  const tapGlowEntry = $('tapGlowEntry');
-  const tapGlowSheet = $('tapGlowSheet'), tapGlowClose = $('tapGlowClose');
-  const tapBrushRange = $('tapBrushRange'), tapBrushVal = $('tapBrushVal');
-  const tapStrengthRange = $('tapStrengthRange'), tapStrengthVal = $('tapStrengthVal');
-  const tapUndoBtn = $('tapUndo'), tapResetBtn = $('tapReset'), tapDoneBtn = $('tapDone'), tapCloseBtn = $('tapCloseBtn');
   const vfZoomEl = $('vfZoom');
   const zoomButtons = vfZoomEl ? Array.from(vfZoomEl.querySelectorAll('button')) : [];
-  const puffLayer = $('puffLayer');
   const newsStyleStrip = $('newsStyleStrip'), newsStyleVal = $('newsStyleVal');
   const newsDecadeCtl = $('newsDecadeCtl'), newsPrintCtl = $('newsPrintCtl');
   const cinemaStyleStrip = $('cinemaStyleStrip'), cinemaStyleVal = $('cinemaStyleVal');
@@ -1044,9 +986,7 @@
   const eraserToolBtn = $('eraserToolBtn');
   const eraserSheet = $('eraserSheet');
   const eraserClose = $('eraserClose');
-  const eraseCloseBtn = $('eraseCloseBtn');
-  const brushRange = $('brushRange'), brushVal = $('brushVal');
-  const eraseUndo = $('eraseUndo'), eraseReset = $('eraseReset'), eraseApply = $('eraseApply');
+  const eraserCard = $('eraserCard');
 
   const proBackdrop = $('proBackdrop');
   const proClose = $('proClose');
@@ -1258,7 +1198,6 @@
       halation: clamp(fx.halation == null ? 0 : fx.halation, 0, 100),
       leakSide: state.leakSide,
       mono: sat < 0.06,
-      skinProtect: sat >= 0.06,
     };
   }
 
@@ -1268,7 +1207,6 @@
     const m = pipe.m;
     const m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7], m8 = m[8];
     const lr = pipe.luts[0], lg = pipe.luts[1], lb = pipe.luts[2];
-    const protect = pipe.skinProtect;
     for (let i = 0, n = d.length; i < n; i += 4) {
       const r = d[i], g = d[i + 1], b = d[i + 2];
       let rr = m0 * r + m1 * g + m2 * b;
@@ -1277,27 +1215,36 @@
       rr = rr < 0 ? 0 : rr > 255 ? 255 : rr | 0;
       gg = gg < 0 ? 0 : gg > 255 ? 255 : gg | 0;
       bb = bb < 0 ? 0 : bb > 255 ? 255 : bb | 0;
-      let or = lr[rr], og = lg[gg], ob = lb[bb];
-      if (protect) {
-        // 인물 피부톤 보호: 노란끼·칙칙함을 덜어 내고 화사하게 (피부 영역만 미세 보정)
-        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-        if (cr > 132 && cr < 180 && cb > 74 && cb < 130 && r > g && r > b) {
-          const dcb = Math.max(0, Math.abs(cb - 104) - 14);
-          const dcr = Math.max(0, Math.abs(cr - 152) - 12);
-          const k = clamp(1 - (dcb + dcr) / 26, 0, 1);
-          if (k > 0.01) {
-            // 화사한 톤업 + 과도한 노란끼 완화(푸른 채널 미세 보강 · 붉은 채널 미세 완화)
-            const lift = 1 + 0.05 * k;
-            or = or * lift - or * 0.014 * k;
-            og = og * lift + (255 - og) * 0.006 * k;
-            ob = ob * lift + (255 - ob) * 0.03 * k;
+      d[i] = lr[rr];
+      d[i + 1] = lg[gg];
+      d[i + 2] = lb[bb];
+    }
+    ctx2d.putImageData(img, 0, 0);
+  }
+
+  /* 은은한 디테일 보존 — 작은 반경 언샤프 마스크(헤일로 없이 또렷하게).
+     색감·명암은 건드리지 않고 윤곽의 고주파만 아주 살짝 되살린다. */
+  function applyDetail(ctx2d, w, h) {
+    if (w < 4 || h < 4) return;
+    const img = ctx2d.getImageData(0, 0, w, h);
+    const d = img.data;
+    const src = new Uint8ClampedArray(d);
+    const amount = 0.16, factor = 1.5, thresh = 3;
+    const stride = w * 4;
+    for (let y = 1; y < h - 1; y++) {
+      let i = (y * w + 1) * 4;
+      for (let x = 1; x < w - 1; x++, i += 4) {
+        const up = i - stride, dn = i + stride;
+        for (let c = 0; c < 3; c++) {
+          const center = src[i + c];
+          const blur = (src[up + c] + src[dn + c] + src[i - 4 + c] + src[i + 4 + c] + center * 2) / 6;
+          const diff = center - blur;
+          if (diff > thresh || diff < -thresh) {
+            const v = center + diff * amount * factor;
+            d[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
           }
         }
       }
-      d[i] = or;
-      d[i + 1] = og;
-      d[i + 2] = ob;
     }
     ctx2d.putImageData(img, 0, 0);
   }
@@ -1459,48 +1406,6 @@
   for (let i = 0; i < 3; i++) noiseTiles.push(makeNoiseTile(911 + i * 7919));
   let noiseIdx = 0;
 
-  /* 35mm 필름 그레인 필드 — 미세 입자 + 유기적 뭉침(coarse clump) + 약한 색 잔차.
-     밝기(루마)에 따라 가중치를 줘서 어두운 영역·중간톤에 더 잘 살아난다. */
-  const GRAIN_N = 256;
-  const GRAIN_MASK = GRAIN_N - 1;
-  const grainFields = [];
-  const GRAIN_WT = new Float32Array(256);
-  for (let i = 0; i < 256; i++) {
-    const lum = i / 255;
-    // 그림자~중간톤에서 가장 살아나고, 하이라이트에서는 잦아든다 (깊은 암부에선 살짝 눌러줌)
-    const mid = 1 - Math.pow(Math.abs(lum - 0.32) / 0.68, 1.35);
-    GRAIN_WT[i] = 0.30 + 0.98 * clamp(mid, 0, 1) * (lum < 0.06 ? 0.72 : 1);
-  }
-  function makeGrainField(seed) {
-    const N = GRAIN_N, n = N * N;
-    let s = seed || 1;
-    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-    const white = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      // 대략적인 가우시안 느낌(두 균등분포 합)
-      white[i] = (rnd() + rnd() + rnd() - 1.5) * 1.15;
-    }
-    // 3x3 블러 -> 유기적 뭉침(coarse)
-    const coarse = new Float32Array(n);
-    for (let y = 0; y < N; y++) {
-      const y0 = ((y - 1) & GRAIN_MASK) * N, y1 = y * N, y2 = ((y + 1) & GRAIN_MASK) * N;
-      for (let x = 0; x < N; x++) {
-        const xm = (x - 1) & GRAIN_MASK, xp = (x + 1) & GRAIN_MASK, x1 = x & GRAIN_MASK;
-        const sum = white[y0 + xm] + white[y0 + x] + white[y0 + xp] + white[y1 + xm] + white[y1 + x] + white[y1 + xp] + white[y2 + xm] + white[y2 + x] + white[y2 + xp];
-        coarse[y1 + x1] = (sum / 9) * 1.9;
-      }
-    }
-    // 유기적 입자: 미세 입자 + 뭉침 + 약한 색 채널 잔차(셰도우/미드톤에서 색이 살짝 숨쉬게)
-    const fine = new Float32Array(n);
-    const chroma = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      fine[i] = white[i] * 0.62 + coarse[i] * 0.72;
-      chroma[i] = (rnd() * 2 - 1);
-    }
-    return { fine, chroma };
-  }
-  for (let i = 0; i < 3; i++) grainFields.push(makeGrainField(4217 + i * 6151));
-
   /* ════════════════════════════ 소스 ════════════════════════════ */
   const sampleImgs = SAMPLES.map((s) => {
     const img = new Image();
@@ -1511,9 +1416,6 @@
   let samplesReady = false;
 
   function getSource() {
-    if (!state.live && eraser.edited && eraser.editedCv && eraser.ew && eraser.eh) {
-      return { el: eraser.editedCv, w: eraser.ew, h: eraser.eh, mirror: false };
-    }
     return getRawSource();
   }
 
@@ -1754,42 +1656,24 @@
     ctx2d.restore();
   }
 
-  /* 리얼 35mm 필름 그레인 — 픽셀 단위(어두운 영역·중간톤 가중)로 유기적 입자를 입힌다.
-     캔버스 픽셀 기준 1:1이라 미리보기와 저장본(1080×1440)의 입자 비율이 같다. */
+  /* 필름 그레인 — 처음 버전(v1~v5)의 부드러운 오버레이 노이즈 패턴.
+     캔버스 픽셀 기준 1:1이라 미리보기와 저장본의 입자 비율이 같다. */
   function drawGrain(ctx2d, L) {
     const a = pipe.grain / 100;
     if (a <= 0.001) return;
-    const w = L.pw, h = L.ph;
-    if (w < 2 || h < 2) return;
-    const field = grainFields[noiseIdx % grainFields.length];
-    const fine = field.fine, chroma = field.chroma;
-    let img;
-    try { img = ctx2d.getImageData(L.px, L.py, w, h); } catch (e) { return; }
-    const d = img.data;
-    const amp = a * 62;                    // 100% 기준 최대 진폭
-    const ox = (noiseIdx * 53) & GRAIN_MASK, oy = (noiseIdx * 97) & GRAIN_MASK;
-    const ox2 = (ox + 71) & GRAIN_MASK, oy2 = (oy + 43) & GRAIN_MASK;
-    for (let y = 0, i = 0; y < h; y++) {
-      const gy = ((y + oy) & GRAIN_MASK) * GRAIN_N;
-      const gy2 = ((y + oy2) & GRAIN_MASK) * GRAIN_N;
-      for (let x = 0; x < w; x++, i += 4) {
-        const r = d[i], g = d[i + 1], b = d[i + 2];
-        const lum = (r * 77 + g * 150 + b * 29) >> 8;
-        const wt = GRAIN_WT[lum];
-        const idx = gy + ((x + ox) & GRAIN_MASK);
-        const n = fine[idx] * amp * wt;
-        // 흑백 필름은 순수 루마 입자만(색 잔차 0)
-        const c = pipe.mono ? 0 : chroma[gy2 + ((x + ox2) & GRAIN_MASK)] * amp * wt * 0.22;
-        // 입자 모양: 루마 중심의 그레인 + 약한 색 잔차(붉은·푸른 편차)
-        let nr = r + n + c;
-        let ng = g + n - c * 0.55;
-        let nb = b + n - c * 0.9;
-        d[i] = nr < 0 ? 0 : nr > 255 ? 255 : nr;
-        d[i + 1] = ng < 0 ? 0 : ng > 255 ? 255 : ng;
-        d[i + 2] = nb < 0 ? 0 : nb > 255 ? 255 : nb;
-      }
-    }
-    ctx2d.putImageData(img, L.px, L.py);
+    const pat = ctx2d.createPattern(noiseTiles[noiseIdx % noiseTiles.length], 'repeat');
+    if (!pat) return;
+    ctx2d.save();
+    ctx2d.beginPath();
+    ctx2d.rect(L.px, L.py, L.pw, L.ph);
+    ctx2d.clip();
+    const ox = (noiseIdx * 37) % 192, oy = (noiseIdx * 59) % 192;
+    ctx2d.translate(L.px - ox, L.py - oy);
+    ctx2d.globalCompositeOperation = 'overlay';
+    ctx2d.globalAlpha = a * 0.7;
+    ctx2d.fillStyle = pat;
+    ctx2d.fillRect(0, 0, L.pw + 192, L.ph + 192);
+    ctx2d.restore();
   }
 
   /* ── 날짜 스탬프 (오렌지 7세그먼트 LCD) ── */
@@ -4233,504 +4117,45 @@
     else if (state.ratio === 'cd') drawCdPage(ctx2d, L, src);
   }
 
-  /* ════════════════════════════ 간편 지우개 (로컬 인페인팅) ════════════════════════════ */
-  const ERASER_MAX_UNDO = 10;
-  const eraseMaskCv = $('eraseMask');
-  const eraseMaskCtx = eraseMaskCv.getContext('2d');
-  const eraser = {
-    open: false,
-    brush: 30,          // CSS px 반지름
-    strokes: [],        // [{ pts:[{u,v}], ru }] — 원본 정규화 좌표
-    drawing: null,
-    pointerId: null,
-    editedCv: null,
-    ew: 0, eh: 0,
-    undo: [],           // [{ x, y, img: ImageData }]
-    edits: 0,
-    edited: false,
-  };
-  let pendingCollageCell = -1;
-
-  function baseEditDims(raw) {
-    const k = Math.min(1, 1200 / Math.max(raw.w, raw.h));
-    return { ew: Math.max(2, Math.round(raw.w * k)), eh: Math.max(2, Math.round(raw.h * k)) };
-  }
-  function ensureEditedFromRaw(raw, dims) {
-    if (eraser.editedCv && eraser.ew === dims.ew && eraser.eh === dims.eh) return;
-    eraser.editedCv = ensureCanvas(eraser.editedCv || makeCanvas(), dims.ew, dims.eh);
-    eraser.ew = dims.ew; eraser.eh = dims.eh;
-    const c = eraser.editedCv.getContext('2d', { willReadFrequently: true });
-    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    c.clearRect(0, 0, dims.ew, dims.eh);
-    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    c.drawImage(raw.el, 0, 0, raw.w, raw.h, 0, 0, dims.ew, dims.eh);
-  }
-  function srcToCanvasMapper() {
-    const raw = getRawSource();
-    if (!raw) return null;
-    const L = layoutFor(state.ratio, PREVIEW_SCALE);
-    const sc = Math.max(L.pw / raw.w, L.ph / raw.h);
-    const cw = L.pw / sc, ch = L.ph / sc;
-    const sx = (raw.w - cw) / 2, sy = (raw.h - ch) / 2;
-    return {
-      L, raw, sc, sx, sy,
-      toCanvas(u, v) { return [L.px + (u * raw.w - sx) * sc, L.py + (v * raw.h - sy) * sc]; },
-      rToCanvas(ru) { return ru * raw.w * sc; },
-    };
-  }
-  function drawMaskOverlay() {
-    const W = preview.width, H = preview.height;
-    ensureCanvas(eraseMaskCv, W, H);
-    eraseMaskCtx.setTransform(1, 0, 0, 1, 0, 0);
-    eraseMaskCtx.clearRect(0, 0, W, H);
-    if (!eraser.open) return;
-    const mp = srcToCanvasMapper();
-    if (!mp) return;
-    const L = mp.L;
-    eraseMaskCtx.save();
-    eraseMaskCtx.beginPath();
-    eraseMaskCtx.rect(L.px, L.py, L.pw, L.ph);
-    eraseMaskCtx.clip();
-    eraseMaskCtx.lineCap = 'round'; eraseMaskCtx.lineJoin = 'round';
-    const drawStroke = (st, wMul, color) => {
-      const wpx = Math.max(1, mp.rToCanvas(st.ru) * 2 * wMul);
-      eraseMaskCtx.strokeStyle = color; eraseMaskCtx.fillStyle = color; eraseMaskCtx.lineWidth = wpx;
-      const pts = st.pts;
-      if (pts.length === 1) {
-        const p0 = mp.toCanvas(pts[0].u, pts[0].v);
-        eraseMaskCtx.beginPath(); eraseMaskCtx.arc(p0[0], p0[1], wpx / 2, 0, Math.PI * 2); eraseMaskCtx.fill();
-        return;
-      }
-      eraseMaskCtx.beginPath();
-      pts.forEach((p, i) => {
-        const c = mp.toCanvas(p.u, p.v);
-        if (i === 0) eraseMaskCtx.moveTo(c[0], c[1]); else eraseMaskCtx.lineTo(c[0], c[1]);
-      });
-      eraseMaskCtx.stroke();
-    };
-    for (const st of eraser.strokes) {
-      drawStroke(st, 1, 'rgba(255,255,255,0.34)');
-      drawStroke(st, 0.94, 'rgba(255,122,47,0.55)');
-    }
-    eraseMaskCtx.restore();
-  }
-  function eventToSource(e) {
-    const mp = srcToCanvasMapper();
-    if (!mp) return null;
-    const rect = eraseMaskCv.getBoundingClientRect();
-    if (!rect.width || !rect.height) return null;
-    const cx = (e.clientX - rect.left) * (preview.width / rect.width);
-    const cy = (e.clientY - rect.top) * (preview.height / rect.height);
-    const L = mp.L;
-    const wx = cx - L.px, wy = cy - L.py;
-    const inPhoto = wx >= 0 && wy >= 0 && wx <= L.pw && wy <= L.ph;
-    let u = (mp.sx + wx / mp.sc) / mp.raw.w;
-    let v = (mp.sy + wy / mp.sc) / mp.raw.h;
-    u = clamp(u, 0, 1); v = clamp(v, 0, 1);
-    const cssToCanvas = preview.width / rect.width;
-    const rCanvas = eraser.brush * cssToCanvas;
-    const ru = (rCanvas / mp.sc) / mp.raw.w;
-    return { u, v, ru, inPhoto };
-  }
-  eraseMaskCv.addEventListener('pointerdown', (e) => {
-    if (!eraser.open && !tapGlow.open) return;
-    e.preventDefault();
-    if (pz.pointers.has(e.pointerId)) return;
-    pz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pz.pointers.size === 2) {
-      // 두 손가락: 그리기·톡톡 취소 → 핀치 줌
-      if (eraser.drawing) {
-        const idx = eraser.strokes.indexOf(eraser.drawing);
-        if (idx >= 0) eraser.strokes.splice(idx, 1);
-        eraser.drawing = null; eraser.pointerId = null;
-        drawMaskOverlay(); updateEraserUI();
-      }
-      if (tapGlow.drawing) { tapGlow.drawing = null; tapGlow.pointerId = null; }
-      pzStartPinch();
-      return;
-    }
-    if (pz.pointers.size > 2) return;
-    if (eraser.open) {
-      const p = eventToSource(e);
-      if (!p || !p.inPhoto) return;
-      try { eraseMaskCv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
-      eraser.pointerId = e.pointerId;
-      eraser.drawing = { pts: [{ u: p.u, v: p.v }], ru: p.ru };
-      eraser.strokes.push(eraser.drawing);
-      drawMaskOverlay();
-      updateEraserUI();
-    } else if (tapGlow.open) {
-      const p = eventToSourceWithBrush(e, tapGlow.brush);
-      if (!p || !p.inPhoto) return;
-      tapStrokeStart(e, p);
-    }
-  });
-  eraseMaskCv.addEventListener('pointermove', (e) => {
-    if (!eraser.open && !tapGlow.open) return;
-    if (!pz.pointers.has(e.pointerId)) return;
-    pz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pz.pinch && pz.pointers.size >= 2) {
-      e.preventDefault();
-      pzMovePinch();
-      return;
-    }
-    if (eraser.open && eraser.drawing && e.pointerId === eraser.pointerId) {
-      e.preventDefault();
-      const p = eventToSource(e);
-      if (!p) return;
-      const mp = srcToCanvasMapper();
-      if (!mp) return;
-      const pts = eraser.drawing.pts;
-      const last = pts[pts.length - 1];
-      const a = mp.toCanvas(last.u, last.v), b = mp.toCanvas(p.u, p.v);
-      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1.5) return;
-      pts.push({ u: p.u, v: p.v });
-      drawMaskOverlay();
-    } else if (tapGlow.open && tapGlow.drawing && e.pointerId === tapGlow.pointerId) {
-      e.preventDefault();
-      const dr = tapGlow.drawing;
-      const dist = Math.hypot(e.clientX - dr.lastX, e.clientY - dr.lastY);
-      if (dist >= Math.max(8, tapGlow.brush * 0.42)) tapApplyFromEvent(e, null);
-    }
-  });
-  const endEraseStroke = (e) => {
-    if (e && e.pointerId !== undefined && pz.pointers.has(e.pointerId)) {
-      pz.pointers.delete(e.pointerId);
-      if (pz.pointers.size < 2) pz.pinch = null;
-    }
-    if (eraser.drawing) {
-      if (e && e.pointerId !== undefined && e.pointerId !== eraser.pointerId) return;
-      eraser.drawing = null; eraser.pointerId = null;
-      updateEraserUI();
-    }
-    if (tapGlow.drawing) {
-      if (e && e.pointerId !== undefined && e.pointerId !== tapGlow.drawing.pointerId) return;
-      tapStrokeEnd(e);
-    }
-  };
-  eraseMaskCv.addEventListener('pointerup', endEraseStroke);
-  eraseMaskCv.addEventListener('pointercancel', endEraseStroke);
-
-  function rasterizeEraseMask(ew, eh) {
-    const mcv = ensureCanvas(maskWorkCv, ew, eh);
-    const mx = maskWorkCtx;
-    mx.setTransform(1, 0, 0, 1, 0, 0);
-    mx.fillStyle = '#000'; mx.fillRect(0, 0, ew, eh);
-    mx.lineCap = 'round'; mx.lineJoin = 'round';
-    mx.strokeStyle = '#fff'; mx.fillStyle = '#fff';
-    for (const st of eraser.strokes) {
-      const r = Math.max(1, st.ru * ew);
-      mx.lineWidth = r * 2;
-      const pts = st.pts;
-      if (pts.length === 1) {
-        mx.beginPath(); mx.arc(pts[0].u * ew, pts[0].v * eh, r, 0, Math.PI * 2); mx.fill();
-      } else {
-        mx.beginPath();
-        pts.forEach((p, i) => { const x = p.u * ew, y = p.v * eh; if (i === 0) mx.moveTo(x, y); else mx.lineTo(x, y); });
-        mx.stroke();
-      }
-    }
-    const d = mx.getImageData(0, 0, ew, eh).data;
-    const mask = new Uint8Array(ew * eh);
-    let x0 = ew, y0 = eh, x1 = -1, y1 = -1;
-    for (let y = 0, i = 0; y < eh; y++) {
-      for (let x = 0; x < ew; x++, i++) {
-        if (d[i * 4] > 72) {
-          mask[i] = 1;
-          if (x < x0) x0 = x; if (x > x1) x1 = x;
-          if (y < y0) y0 = y; if (y > y1) y1 = y;
-        }
-      }
-    }
-    if (x1 < 0) return null;
-    return { mask, x0, y0, x1, y1 };
-  }
-
-  // 마스크 경계에서 안쪽으로 점진적으로 채우는 멀티패스 인페인팅
-  // (BFS 거리 순 onion-peel 가중 평균 → 라플라시안 확산 스무딩 → 경계 고주파 텍스처 노이즈 블렌딩)
-  function inpaintMask(imgData, W, H, mask, bx0, by0, bx1, by1) {
-    const pad = 18;
-    const x0 = Math.max(0, bx0 - pad), y0 = Math.max(0, by0 - pad);
-    const x1 = Math.min(W, bx1 + 1 + pad), y1 = Math.min(H, by1 + 1 + pad);
-    const rw = x1 - x0, rh = y1 - y0, N = rw * rh;
-    const buf = new Float32Array(N * 3);
-    const m = new Uint8Array(N);
-    const px = imgData.data;
-    for (let y = 0; y < rh; y++) {
-      const sy = y0 + y, srcRow = sy * W + x0;
-      for (let x = 0; x < rw; x++) {
-        const si = srcRow + x, di = y * rw + x;
-        buf[di * 3] = px[si * 4]; buf[di * 3 + 1] = px[si * 4 + 1]; buf[di * 3 + 2] = px[si * 4 + 2];
-        m[di] = mask[si];
-      }
-    }
-    const dist = new Int32Array(N);
-    let order = new Int32Array(N);
-    let tail = 0;
-    for (let y = 0; y < rh; y++) {
-      for (let x = 0; x < rw; x++) {
-        const i = y * rw + x;
-        if (!m[i]) continue;
-        let touch = false;
-        for (let dy = -1; dy <= 1 && !touch; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            if (!dx && !dy) continue;
-            const nx = x + dx, ny = y + dy;
-            if (nx < 0 || ny < 0 || nx >= rw || ny >= rh) continue;
-            if (!m[ny * rw + nx]) { touch = true; break; }
-          }
-        }
-        if (touch) { dist[i] = 1; order[tail++] = i; }
-      }
-    }
-    for (let h = 0; h < tail; h++) {
-      const i = order[h], x = i % rw, y = (i / rw) | 0, nd = dist[i] + 1;
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue;
-        const nx = x + dx, ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= rw || ny >= rh) continue;
-        const j = ny * rw + nx;
-        if (m[j] && dist[j] === 0) { dist[j] = nd; order[tail++] = j; }
-      }
-    }
-    const total = tail;
-    if (!total) {
-      // 마스크가 화면 전체를 덮은 경우: 남은 원본 평균색으로 채움
-      let ar = 0, ag = 0, ab = 0, an = 0;
-      for (let i = 0; i < N; i++) if (!m[i]) { ar += buf[i * 3]; ag += buf[i * 3 + 1]; ab += buf[i * 3 + 2]; an++; }
-      const fr = an ? ar / an : 128, fg = an ? ag / an : 124, fb = an ? ab / an : 118;
-      for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
-        const i = y * rw + x; if (!m[i]) continue;
-        const si = ((y0 + y) * W + (x0 + x)) * 4;
-        px[si] = fr; px[si + 1] = fg; px[si + 2] = fb;
-      }
-      return 0;
-    }
-    let maxDist = 1;
-    for (let k = 0; k < total; k++) if (dist[order[k]] > maxDist) maxDist = dist[order[k]];
-
-    // 1) onion-peel: 경계에서 안쪽으로 거리 역수 가중 평균
-    const filled = new Uint8Array(N);
-    for (let k = 0; k < total; k++) {
-      const i = order[k], x = i % rw, y = (i / rw) | 0;
-      let sr = 0, sg = 0, sb = 0, sw = 0;
-      for (let dy = -2; dy <= 2; dy++) {
-        const ny = y + dy; if (ny < 0 || ny >= rh) continue;
-        for (let dx = -2; dx <= 2; dx++) {
-          if (!dx && !dy) continue;
-          const nx = x + dx; if (nx < 0 || nx >= rw) continue;
-          const j = ny * rw + nx;
-          if (m[j] && !filled[j]) continue;
-          const w = 1 / (dx * dx + dy * dy);
-          const j3 = j * 3;
-          sr += buf[j3] * w; sg += buf[j3 + 1] * w; sb += buf[j3 + 2] * w; sw += w;
-        }
-      }
-      if (sw > 0) { const i3 = i * 3; buf[i3] = sr / sw; buf[i3 + 1] = sg / sw; buf[i3 + 2] = sb / sw; }
-      filled[i] = 1;
-    }
-    // 2) 라플라시안 확산 스무딩 (멀티패스)
-    const sweeps = clamp(Math.round(maxDist * 0.9), 4, 28);
-    for (let sw2 = 0; sw2 < sweeps; sw2++) {
-      const fwd = (sw2 & 1) === 0;
-      for (let t = 0; t < total; t++) {
-        const i = order[fwd ? t : total - 1 - t];
-        const x = i % rw, y = (i / rw) | 0;
-        let sr = 0, sg = 0, sb = 0, sw = 0;
-        if (x > 0) { const j = (i - 1) * 3; sr += buf[j]; sg += buf[j + 1]; sb += buf[j + 2]; sw++; }
-        if (x < rw - 1) { const j = (i + 1) * 3; sr += buf[j]; sg += buf[j + 1]; sb += buf[j + 2]; sw++; }
-        if (y > 0) { const j = (i - rw) * 3; sr += buf[j]; sg += buf[j + 1]; sb += buf[j + 2]; sw++; }
-        if (y < rh - 1) { const j = (i + rw) * 3; sr += buf[j]; sg += buf[j + 1]; sb += buf[j + 2]; sw++; }
-        if (sw) { const i3 = i * 3; buf[i3] = sr / sw; buf[i3 + 1] = sg / sw; buf[i3 + 2] = sb / sw; }
-      }
-    }
-    // 3) 경계 고주파 에너지 측정 → 텍스처 노이즈 블렌딩
-    let ringR = 0, ringG = 0, ringB = 0, ringN = 0;
-    for (let y = 1; y < rh - 1; y++) {
-      for (let x = 1; x < rw - 1; x++) {
-        const i = y * rw + x;
-        if (m[i]) continue;
-        let near = false;
-        for (let dy = -2; dy <= 2 && !near; dy++) for (let dx = -2; dx <= 2; dx++) {
-          const nx = x + dx, ny = y + dy;
-          if (nx >= 0 && ny >= 0 && nx < rw && ny < rh && m[ny * rw + nx]) { near = true; break; }
-        }
-        if (!near) continue;
-        const i3 = i * 3;
-        for (let c = 0; c < 3; c++) {
-          let av = 0;
-          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) av += buf[((y + dy) * rw + (x + dx)) * 3 + c];
-          const resid = buf[i3 + c] - av / 9;
-          if (c === 0) ringR += resid * resid; else if (c === 1) ringG += resid * resid; else ringB += resid * resid;
-        }
-        ringN++;
-      }
-    }
-    const ampR = ringN ? Math.sqrt(ringR / ringN) * 0.9 : 0;
-    const ampG = ringN ? Math.sqrt(ringG / ringN) * 0.9 : 0;
-    const ampB = ringN ? Math.sqrt(ringB / ringN) * 0.9 : 0;
-    let seed = (((bx0 + 7) * 73856093) ^ ((by0 + 13) * 19349663) ^ (total * 83492791) ^ ((bx1 - bx0 + 1) * 2654435761)) >>> 0 || 1;
-    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed + 0.5) / 4294967296; };
-    const gauss = () => { const u1 = rnd(), u2 = rnd(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(6.283185307 * u2); };
-    for (let k = 0; k < total; k++) {
-      const i = order[k], i3 = i * 3;
-      const g1 = gauss();
-      buf[i3] += g1 * ampR;
-      buf[i3 + 1] += g1 * ampG + gauss() * ampG * 0.18;
-      buf[i3 + 2] += g1 * ampB + gauss() * ampB * 0.16;
-    }
-    for (let y = 0; y < rh; y++) {
-      for (let x = 0; x < rw; x++) {
-        const i = y * rw + x;
-        if (!m[i]) continue;
-        const si = ((y0 + y) * W + (x0 + x)) * 4, i3 = i * 3;
-        px[si] = clamp(buf[i3] + 0.5, 0, 255) | 0;
-        px[si + 1] = clamp(buf[i3 + 1] + 0.5, 0, 255) | 0;
-        px[si + 2] = clamp(buf[i3 + 2] + 0.5, 0, 255) | 0;
-      }
-    }
-    return total;
-  }
-
-  async function applyErase() {
-    if (eraser.drawing) return;
-    if (!eraser.strokes.length) { toast(t('toast.erasePaintFirst')); return; }
-    if (state.live) { toast(t('toast.eraseLive')); return; }
-    const raw = getRawSource();
-    if (!raw) { toast(t('toast.photoNotLoaded')); return; }
-    const btn = $('eraseApply');
-    btn.disabled = true; btn.textContent = t('toast.erasing');
-    await new Promise((res) => setTimeout(res, 24));
-    try {
-      const dims = baseEditDims(raw);
-      ensureEditedFromRaw(raw, dims);
-      const ras = rasterizeEraseMask(eraser.ew, eraser.eh);
-      if (!ras) { toast(t('toast.eraseTooSmall')); return; }
-      const ectx = eraser.editedCv.getContext('2d', { willReadFrequently: true });
-      const img = ectx.getImageData(0, 0, eraser.ew, eraser.eh);
-      const padS = 18;
-      const sx0 = Math.max(0, ras.x0 - padS), sy0 = Math.max(0, ras.y0 - padS);
-      const sx1 = Math.min(eraser.ew, ras.x1 + 1 + padS), sy1 = Math.min(eraser.eh, ras.y1 + 1 + padS);
-      const snap = ectx.getImageData(sx0, sy0, sx1 - sx0, sy1 - sy0);
-      const n = inpaintMask(img, eraser.ew, eraser.eh, ras.mask, ras.x0, ras.y0, ras.x1, ras.y1);
-      ectx.putImageData(img, 0, 0);
-      eraser.undo.push({ x: sx0, y: sy0, img: snap });
-      if (eraser.undo.length > ERASER_MAX_UNDO) eraser.undo.shift();
-      eraser.edits++;
-      eraser.edited = true;
-      eraser.strokes = [];
-      drawMaskOverlay();
-      updateEraserUI();
-      schedulePreview();
-      updateEraserDot();
-      toast(t('toast.erased', n.toLocaleString()));
-    } catch (err) {
-      toast(t('toast.eraseFailed'));
-    } finally {
-      btn.disabled = false; btn.textContent = t('eraser.apply');
-      updateEraserUI();
-    }
-  }
-
-  function undoErase() {
-    if (eraser.drawing) return;
-    if (eraser.strokes.length) {
-      eraser.strokes.pop();
-      drawMaskOverlay(); updateEraserUI();
-      return;
-    }
-    if (!eraser.undo.length) { toast(t('toast.eraseNoUndo')); return; }
-    const snap = eraser.undo.pop();
-    if (eraser.editedCv) {
-      const ectx = eraser.editedCv.getContext('2d');
-      ectx.putImageData(snap.img, snap.x, snap.y);
-    }
-    eraser.edits = Math.max(0, eraser.edits - 1);
-    eraser.edited = eraser.edits > 0;
-    if (!eraser.edited) { eraser.editedCv = null; eraser.ew = 0; eraser.eh = 0; }
-    schedulePreview();
-    updateEraserUI();
-    updateEraserDot();
-    toast(t('toast.undone'));
-  }
-  function resetEraseEdits(close) {
-    eraser.undo = []; eraser.edits = 0; eraser.edited = false;
-    eraser.editedCv = null; eraser.ew = 0; eraser.eh = 0;
-    eraser.strokes = []; eraser.drawing = null; eraser.pointerId = null;
-    state.collage.custom = {};
-    if (close && eraser.open) closeEraser();
-    drawMaskOverlay(); updateEraserUI(); updateEraserDot();
-  }
-  function updateEraserDot() {
-    const dot = eraserToolBtn ? eraserToolBtn.querySelector('.tool-dot') : null;
-    if (dot) dot.hidden = !eraser.edited;
-  }
-  function brushLabel(v) { return v < 24 ? t('eraser.small') : v > 46 ? t('eraser.large') : t('eraser.medium'); }
-  function updateEraserUI() {
-    if (!brushRange || !brushVal) return;
-    brushRange.value = eraser.brush;
-    brushVal.textContent = t('brush.fmt', brushLabel(eraser.brush), eraser.brush);
-    setRangeFill(brushRange);
-    eraseUndo.disabled = !(eraser.strokes.length || eraser.undo.length);
-    eraseReset.disabled = !(eraser.edits > 0 || eraser.strokes.length);
-    eraseApply.disabled = !eraser.strokes.length;
-  }
-
-  function openEraser() {
-    if (state.live) { toast(t('toast.eraseLiveFirst')); return; }
-    if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast(t('toast.eraseFrameBlocked'), 3200); return; }
-    if (!getRawSource()) { toast(t('toast.photoNotLoaded')); return; }
-    if (tapGlow.open) closeTapGlow();
+  /* ════════════════════════════ AI 지우개 (PRO · 곧 오픈 티저) ════════════════════════════
+     로컬 지우개·인페인팅은 없다. AI 지우개는 PRO 오픈 예정 안내 카드만 보여 준다. */
+  let aiEraserOpen = false;
+  function openAiEraser() {
     closeSheet(); closeRoll();
-    eraser.open = true;
-    eraser.strokes = []; eraser.drawing = null; eraser.pointerId = null;
-    vf.classList.add('is-erasing');
-    app.classList.add('eraser-open');
+    aiEraserOpen = true;
+    app.classList.add('ai-eraser-open');
     eraserSheet.hidden = false;
     eraserToolBtn.classList.add('is-active');
     eraserToolBtn.setAttribute('aria-pressed', 'true');
-    requestAnimationFrame(() => { fitViewfinder(); drawMaskOverlay(); applyZoomTransform(); });
-    updateEraserUI();
-    applyZoomTransform();
+    requestAnimationFrame(() => { fitViewfinder(); applyZoomTransform(); });
   }
-  function closeEraser() {
-    if (!eraser.open) return;
-    eraser.open = false; eraser.drawing = null; eraser.pointerId = null; eraser.strokes = [];
-    pz.pointers.clear(); pz.pinch = null; pz.drag = null;
-    vf.classList.remove('is-erasing');
-    app.classList.remove('eraser-open');
+  function closeAiEraser() {
+    if (!aiEraserOpen) return;
+    aiEraserOpen = false;
+    app.classList.remove('ai-eraser-open');
     eraserSheet.hidden = true;
     eraserToolBtn.classList.remove('is-active');
     eraserToolBtn.setAttribute('aria-pressed', 'false');
-    drawMaskOverlay();
-    fitViewfinder(); schedulePreview();
-    applyZoomTransform();
+    fitViewfinder(); applyZoomTransform();
   }
-  eraserToolBtn.addEventListener('click', () => { if (eraser.open) closeEraser(); else openEraser(); });
-  eraserClose.addEventListener('click', closeEraser);
-  eraseCloseBtn.addEventListener('click', closeEraser);
-  brushRange.addEventListener('input', () => { eraser.brush = Number(brushRange.value); updateEraserUI(); });
-  eraseUndo.addEventListener('click', undoErase);
-  eraseReset.addEventListener('click', () => {
-    if (!(eraser.edits > 0 || eraser.strokes.length)) return;
-    resetEraseEdits(false);
-    schedulePreview();
-    toast(t('toast.eraseReset'));
-  });
-  eraseApply.addEventListener('click', applyErase);
+  eraserToolBtn.setAttribute('aria-pressed', 'false');
+  eraserToolBtn.addEventListener('click', () => { if (aiEraserOpen) closeAiEraser(); else openAiEraser(); });
+  eraserClose.addEventListener('click', closeAiEraser);
+  if (eraserCard) eraserCard.addEventListener('click', () => { toast(t('toast.aiEraserSoon')); });
+
+  let pendingCollageCell = -1;
 
   /* ════════════════════════════ 핀치 줌 (편집 화면 1×~3× · 표시용) ════════════════════════════ */
   const zoom = { z: 1, tx: 0, ty: 0 };
   const pz = { pointers: new Map(), pinch: null, drag: null };
 
   function zoomAllowed() {
-    return eraser.open || tapGlow.open || (sheetOpen && activeTab === 'grade') || zoom.z > 1.001;
+    return (sheetOpen && activeTab === 'grade') || zoom.z > 1.001;
   }
   function applyZoomTransform() {
     const tf = (zoom.z === 1 && zoom.tx === 0 && zoom.ty === 0)
       ? '' : `translate(${zoom.tx.toFixed(2)}px, ${zoom.ty.toFixed(2)}px) scale(${zoom.z.toFixed(4)})`;
     preview.style.transform = tf;
-    eraseMaskCv.style.transform = tf;
     const allowed = zoomAllowed();
     if (vfZoomEl) vfZoomEl.hidden = !allowed;
     vf.classList.toggle('zoom-active', allowed);
@@ -4786,7 +4211,6 @@
   }
   // 보정(grade) 시트·줌 상태에서 미리보기 핀치/드래그 이동
   preview.addEventListener('pointerdown', (e) => {
-    if (eraser.open || tapGlow.open) return;
     if (!((sheetOpen && activeTab === 'grade') || zoom.z > 1.001)) return;
     if (pz.pointers.has(e.pointerId)) return;
     pz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -4815,232 +4239,6 @@
   };
   preview.addEventListener('pointerup', previewPzEnd);
   preview.addEventListener('pointercancel', previewPzEnd);
-
-  /* ════════════════════════════ 톡톡 보정 (파운데이션 퍼프 브러쉬 · 로컬 픽셀) ════════════════════════════ */
-  const tapGlow = {
-    open: false, brush: 34, strength: 60,
-    drawing: null, pointerId: null,
-    undo: [], baseCv: null,
-  };
-
-  function tapUpdateUI() {
-    if (!tapBrushRange || !tapBrushVal || !tapStrengthRange) return;
-    tapBrushRange.value = tapGlow.brush;
-    tapBrushVal.textContent = String(tapGlow.brush);
-    setRangeFill(tapBrushRange);
-    tapStrengthRange.value = tapGlow.strength;
-    tapStrengthVal.textContent = tapGlow.strength + '%';
-    setRangeFill(tapStrengthRange);
-    if (tapUndoBtn) tapUndoBtn.disabled = tapGlow.undo.length === 0;
-    if (tapResetBtn) tapResetBtn.disabled = tapGlow.undo.length === 0 && !tapGlow.drawing;
-  }
-  function openTapGlow() {
-    if (state.live) { toast(t('toast.tapLive')); return; }
-    if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast(t('toast.tapBlocked'), 3200); return; }
-    if (!getRawSource()) { toast(t('toast.tapNoPhoto')); return; }
-    closeSheet(); closeEraser(); closeRoll();
-    tapGlow.baseCv = null;
-    if (eraser.edited && eraser.editedCv && eraser.ew && eraser.eh) {
-      tapGlow.baseCv = makeCanvas();
-      ensureCanvas(tapGlow.baseCv, eraser.ew, eraser.eh);
-      tapGlow.baseCv.getContext('2d').drawImage(eraser.editedCv, 0, 0);
-    }
-    tapGlow.undo = [];
-    tapGlow.drawing = null; tapGlow.pointerId = null;
-    pz.pointers.clear(); pz.pinch = null; pz.drag = null;
-    tapGlow.open = true;
-    vf.classList.add('is-tapglow');
-    app.classList.add('tap-open');
-    tapGlowSheet.hidden = false;
-    if (tapGlowEntry) tapGlowEntry.classList.add('is-active');
-    requestAnimationFrame(() => { fitViewfinder(); drawMaskOverlay(); applyZoomTransform(); });
-    tapUpdateUI();
-  }
-  function closeTapGlow(msg) {
-    if (!tapGlow.open) return;
-    if (tapGlow.drawing) tapStrokeEnd(null);
-    tapGlow.open = false;
-    tapGlow.drawing = null; tapGlow.pointerId = null;
-    pz.pointers.clear(); pz.pinch = null; pz.drag = null;
-    vf.classList.remove('is-tapglow');
-    app.classList.remove('tap-open');
-    tapGlowSheet.hidden = true;
-    if (tapGlowEntry) tapGlowEntry.classList.remove('is-active');
-    drawMaskOverlay();
-    fitViewfinder(); schedulePreview();
-    applyZoomTransform();
-    if (msg) toast(msg);
-  }
-  function spawnPuff(clientX, clientY, brush) {
-    if (!puffLayer) return;
-    const rect = vf.getBoundingClientRect();
-    const el = document.createElement('div');
-    el.className = 'puff';
-    el.style.left = (clientX - rect.left).toFixed(1) + 'px';
-    el.style.top = (clientY - rect.top).toFixed(1) + 'px';
-    el.style.setProperty('--pz', Math.max(30, Math.round(brush * 2.1)) + 'px');
-    el.innerHTML = '<i class="puff-core"></i><i class="puff-ring"></i><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>';
-    puffLayer.appendChild(el);
-    setTimeout(() => { try { el.remove(); } catch (err) { /* 무시 */ } }, 520);
-  }
-  function eventToSourceWithBrush(e, brushCss) {
-    const mp = srcToCanvasMapper();
-    if (!mp) return null;
-    const rect = eraseMaskCv.getBoundingClientRect();
-    if (!rect.width || !rect.height) return null;
-    const cx = (e.clientX - rect.left) * (preview.width / rect.width);
-    const cy = (e.clientY - rect.top) * (preview.height / rect.height);
-    const L = mp.L;
-    const wx = cx - L.px, wy = cy - L.py;
-    const inPhoto = wx >= 0 && wy >= 0 && wx <= L.pw && wy <= L.ph;
-    const u = clamp((mp.sx + wx / mp.sc) / mp.raw.w, 0, 1);
-    const v = clamp((mp.sy + wy / mp.sc) / mp.raw.h, 0, 1);
-    const cssToCanvas = preview.width / rect.width;
-    const rCanvas = brushCss * cssToCanvas;
-    const ru = (rCanvas / mp.sc) / mp.raw.w;
-    return { u, v, ru, inPhoto };
-  }
-
-  /* 터치한 원형 영역만 페더로 부드럽게: 로컬 소프트 블러 + 화사한 톤업(밝기·노란끼 완화) */
-  function applyTapPuffAt(u, v, ru) {
-    const raw = getRawSource();
-    if (!raw) return 0;
-    const dims = baseEditDims(raw);
-    ensureEditedFromRaw(raw, dims);
-    const ew = eraser.ew, eh = eraser.eh;
-    const cx = u * ew, cy = v * eh;
-    const R = Math.max(3, ru * ew);
-    const pad = Math.max(4, Math.round(R * 0.25));
-    const x0 = Math.max(0, Math.floor(cx - R) - pad), y0 = Math.max(0, Math.floor(cy - R) - pad);
-    const x1 = Math.min(ew, Math.ceil(cx + R) + pad), y1 = Math.min(eh, Math.ceil(cy + R) + pad);
-    const rw = x1 - x0, rh = y1 - y0;
-    if (rw < 2 || rh < 2) return 0;
-    const ectx = eraser.editedCv.getContext('2d', { willReadFrequently: true });
-    const img = ectx.getImageData(x0, y0, rw, rh);
-    const d = img.data;
-    const n = rw * rh;
-    const pR = new Float32Array(n), pG = new Float32Array(n), pB = new Float32Array(n);
-    for (let j = 0, i = 0; j < n; j++, i += 4) { pR[j] = d[i]; pG[j] = d[i + 1]; pB[j] = d[i + 2]; }
-    const rb = Math.max(1, Math.round(R * 0.2));
-    const tmp = new Float32Array(n);
-    const blur2 = (p) => {
-      const a = new Float32Array(n), b = new Float32Array(n);
-      boxBlurPlane(p, rw, rh, rb, tmp, a);
-      boxBlurPlane(a, rw, rh, rb, tmp, b);
-      return b;
-    };
-    const bR = blur2(pR), bG = blur2(pG), bB = blur2(pB);
-    const s = clamp(tapGlow.strength / 100, 0.05, 1);
-    let touched = 0;
-    for (let yy = 0; yy < rh; yy++) {
-      const py = y0 + yy;
-      for (let xx = 0; xx < rw; xx++) {
-        const dx = (x0 + xx) - cx, dy = py - cy;
-        const dd = Math.hypot(dx, dy);
-        if (dd >= R) continue;
-        const tt = 1 - dd / R;
-        const k = tt * tt * (3 - 2 * tt);          // 부드러운 페더(smoothstep)
-        const j = yy * rw + xx, i = j * 4;
-        // 1) 소프트 블러 — 피부결 매끈
-        const soft = k * s * 0.9;
-        let r1 = pR[j] + (bR[j] - pR[j]) * soft;
-        let g1 = pG[j] + (bG[j] - pG[j]) * soft;
-        let b1 = pB[j] + (bB[j] - pB[j]) * soft;
-        // 2) 화사한 톤업 — 밝기 리프트 + 노란끼 완화(푸른 채널 미세 보강)
-        const lift = (0.09 + 0.16 * s) * k;
-        r1 += (255 - r1) * lift * 0.96;
-        g1 += (255 - g1) * lift * 0.98;
-        b1 += (255 - b1) * lift * 1.07 + 2.8 * k * s;
-        d[i] = r1 < 0 ? 0 : r1 > 255 ? 255 : r1;
-        d[i + 1] = g1 < 0 ? 0 : g1 > 255 ? 255 : g1;
-        d[i + 2] = b1 < 0 ? 0 : b1 > 255 ? 255 : b1;
-        touched++;
-      }
-    }
-    ectx.putImageData(img, x0, y0);
-    return touched;
-  }
-
-  function tapApplyFromEvent(e, p) {
-    const dr = tapGlow.drawing;
-    if (!dr) return;
-    const src = p || eventToSourceWithBrush(e, tapGlow.brush);
-    if (!src || !src.inPhoto) return;
-    const touched = applyTapPuffAt(src.u, src.v, src.ru);
-    if (!touched) return;
-    eraser.edited = true;
-    dr.changed = true;
-    dr.lastX = e.clientX; dr.lastY = e.clientY;
-    spawnPuff(e.clientX, e.clientY, tapGlow.brush);
-    try { if (navigator.vibrate) navigator.vibrate(10); } catch (err) { /* 무시 */ }
-    schedulePreview();
-    updateEraserDot();
-  }
-  function tapStrokeStart(e, p) {
-    const raw = getRawSource();
-    if (!raw) return;
-    try { eraseMaskCv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
-    const dims = baseEditDims(raw);
-    ensureEditedFromRaw(raw, dims);
-    const ectx = eraser.editedCv.getContext('2d', { willReadFrequently: true });
-    const snap = ectx.getImageData(0, 0, eraser.ew, eraser.eh);
-    tapGlow.pointerId = e.pointerId;
-    tapGlow.drawing = { pointerId: e.pointerId, snap, lastX: e.clientX, lastY: e.clientY, changed: false };
-    tapApplyFromEvent(e, p);
-    tapUpdateUI();
-  }
-  function tapStrokeEnd(e) {
-    const dr = tapGlow.drawing;
-    if (!dr) return;
-    if (e && e.pointerId !== undefined && e.pointerId !== dr.pointerId) return;
-    tapGlow.drawing = null; tapGlow.pointerId = null;
-    if (dr.changed) {
-      tapGlow.undo.push(dr.snap);
-      if (tapGlow.undo.length > 8) tapGlow.undo.shift();
-      eraser.edits++;
-      eraser.edited = true;
-      updateEraserDot();
-      schedulePreview();
-    }
-    tapUpdateUI();
-  }
-  function tapUndoLast() {
-    if (tapGlow.drawing) return;
-    if (!tapGlow.undo.length) { toast(t('toast.tapNoUndo')); return; }
-    const snap = tapGlow.undo.pop();
-    if (eraser.editedCv) eraser.editedCv.getContext('2d').putImageData(snap, 0, 0);
-    eraser.edits = Math.max(0, eraser.edits - 1);
-    if (!tapGlow.undo.length && !tapGlow.baseCv && eraser.edits === 0 && !eraser.undo.length) {
-      eraser.edited = false; eraser.editedCv = null; eraser.ew = 0; eraser.eh = 0;
-    }
-    schedulePreview(); updateEraserDot(); tapUpdateUI();
-    toast(t('toast.tapUndo'));
-  }
-  function tapResetAll() {
-    if (!tapGlow.undo.length && !tapGlow.drawing) return;
-    tapGlow.drawing = null; tapGlow.pointerId = null;
-    if (tapGlow.baseCv) {
-      ensureEditedFromRaw(getRawSource(), { ew: tapGlow.baseCv.width, eh: tapGlow.baseCv.height });
-      const ectx = eraser.editedCv.getContext('2d');
-      ectx.clearRect(0, 0, eraser.ew, eraser.eh);
-      ectx.drawImage(tapGlow.baseCv, 0, 0);
-      eraser.edited = true;
-      eraser.edits = Math.max(1, eraser.edits - tapGlow.undo.length);
-    } else {
-      eraser.edited = false; eraser.editedCv = null; eraser.ew = 0; eraser.eh = 0; eraser.edits = 0; eraser.undo = [];
-    }
-    tapGlow.undo = [];
-    schedulePreview(); updateEraserDot(); tapUpdateUI();
-    toast(t('toast.tapReset'));
-  }
-  if (tapGlowEntry) tapGlowEntry.addEventListener('click', openTapGlow);
-  if (tapGlowClose) tapGlowClose.addEventListener('click', () => closeTapGlow());
-  if (tapCloseBtn) tapCloseBtn.addEventListener('click', () => closeTapGlow());
-  if (tapDoneBtn) tapDoneBtn.addEventListener('click', () => closeTapGlow(t('toast.tapApplied')));
-  if (tapUndoBtn) tapUndoBtn.addEventListener('click', tapUndoLast);
-  if (tapResetBtn) tapResetBtn.addEventListener('click', tapResetAll);
-  if (tapBrushRange) tapBrushRange.addEventListener('input', () => { tapGlow.brush = Number(tapBrushRange.value); tapUpdateUI(); });
-  if (tapStrengthRange) tapStrengthRange.addEventListener('input', () => { tapGlow.strength = Number(tapStrengthRange.value); tapUpdateUI(); });
 
   /* ════════════════════════════ v7: 워터마크 3종 (서명 · 로고 각인 · 위치 QR) ════════════════════════════
      모두 브라우저 안(Canvas)에서만 그린다. QR도 repo 안의 로컬 라이브러리(vendor/qrcode.js)로 만들고 외부 API를 쓰지 않는다. */
@@ -5300,17 +4498,17 @@
     const n = qr.getModuleCount();
     const quiet = 4;
     const total = n + quiet * 2;
-    const target = 268 * k;
+    const target = 190 * k;   // v8: 슬림 스티커(약 28% 축소) · QR 모듈은 스캔 가능한 최소 안전 크기 유지
     let cell = Math.floor(target / total);
     const minCell = k >= 0.9 ? 4 : 2;
     if (cell < minCell) cell = minCell;
     const qSize = cell * total;
-    const padTop = Math.round(10 * k), padSide = Math.round(10 * k), padBottom = Math.round(8 * k);
-    const labelH = Math.round(40 * k);
-    const gapLabel = Math.round(6 * k);
+    const padTop = Math.round(7 * k), padSide = Math.round(7 * k), padBottom = Math.round(6 * k);
+    const labelH = Math.round(30 * k);
+    const gapLabel = Math.round(4 * k);
     const sw = qSize + padSide * 2;
     const sh = padTop + qSize + gapLabel + labelH + padBottom;
-    const mx = 46 * k, my = 46 * k;
+    const mx = 40 * k, my = 40 * k;
     const pos = wmCornerPoint(layout.qr.corner, L, sw, sh, mx, my);
     const x = Math.round(pos.x), y = Math.round(pos.y);
     const radius = Math.max(2, Math.round(11 * k));
@@ -5339,12 +4537,12 @@
     ctx2d.lineWidth = Math.max(0.7, 1 * k);
     roundRect(ctx2d, x + 0.5 * k, y + 0.5 * k, sw - 1 * k, sh - 1 * k, radius);
     ctx2d.stroke();
-    const fs = Math.max(8, Math.round(20 * k));
+    const fs = Math.max(7, Math.round(16 * k));
     ctx2d.font = sansFont(700, fs);
     ctx2d.textBaseline = 'middle';
     const ly = qy + qSize + gapLabel + labelH / 2 + 0.5 * k;
     const pinSize = fs * 1.15;
-    const gapPin = Math.max(2, 5 * k);
+    const gapPin = Math.max(2, 4 * k);
     const maxLabelW = sw - padSide * 2 - pinSize - gapPin;
     const label = fitEllipsis(ctx2d, layout.qr.label || '', maxLabelW);
     const lw = ctx2d.measureText(label).width;
@@ -5423,12 +4621,14 @@
     wctx.setTransform(1, 0, 0, 1, 0, 0);
     wctx.globalAlpha = 1;
     wctx.globalCompositeOperation = 'source-over';
+    wctx.imageSmoothingEnabled = true;
+    wctx.imageSmoothingQuality = 'high';
     wctx.clearRect(0, 0, L.pw, L.ph);
 
     if (src) {
       if (collageOn() && !compare) drawCollageWork(wctx, L.pw, L.ph);
       else drawCover(wctx, src, 0, 0, L.pw, L.ph, src.mirror);
-      if (!compare) { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); }
+      if (!compare) { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); applyDetail(wctx, L.pw, L.ph); }
     } else {
       // 사진을 아직 못 불러온 순간의 안내
       wctx.fillStyle = '#18181c';
@@ -5476,12 +4676,24 @@
       drawPreview();
     });
   }
+  function computePreviewScale() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    // 시트를 여닫을 때 배율이 바뀌지 않도록 스테이지(최대 폭) 기준으로 계산
+    const cssW = stage.clientWidth || vf.clientWidth || 354;
+    const want = Math.round(cssW * dpr);
+    return clamp(want / BASE_DIMS['3:4'][0], PREVIEW_SCALE_MIN, PREVIEW_SCALE_MAX);
+  }
   function drawPreview() {
     buildPipeline();
-    const scale = state.live ? LIVE_SCALE : PREVIEW_SCALE;
-    renderScene(preview, scale, null);
+    if (state.live) {
+      renderScene(preview, LIVE_SCALE, null);
+      fitViewfinder();
+      return;
+    }
     fitViewfinder();
-    if (eraser.open) drawMaskOverlay();
+    previewScaleNow = computePreviewScale();
+    renderScene(preview, previewScaleNow, null);
+    fitViewfinder();
   }
 
   /* ════════════════════════════ UI 동기화 ════════════════════════════ */
@@ -5559,7 +4771,6 @@
       const dot = b.querySelector('.tool-dot');
       if (dot) dot.hidden = !map[b.dataset.sheet];
     });
-    updateEraserDot();
   }
 
   function syncRadioSeg(seg, attr, val) {
@@ -5780,7 +4991,7 @@
   }
 
   function applyFilterDefaults(f) {
-    state.fx = { grain: f.fx.grain, leak: f.fx.leak, vignette: f.fx.vignette, bloom: f.fx.bloom, halation: f.fx.halation == null ? 30 : f.fx.halation };
+    state.fx = { grain: f.fx.grain, leak: f.fx.leak, vignette: f.fx.vignette, bloom: f.fx.bloom, halation: f.fx.halation == null ? 0 : f.fx.halation };
     state.leakSide = f.fx.leak === 'random' ? randomLeakSide('') : f.fx.leak;
     state.grade = { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 };
   }
@@ -5824,8 +5035,7 @@
   }
 
   function openSheet(tab) {
-    if (tapGlow.open) closeTapGlow();
-    closeEraser();
+    closeAiEraser();
     closeRoll();
     switchTab(tab || 'fx');
     app.classList.add('sheet-open');
@@ -6205,10 +5415,10 @@
 
   // 콜라주 칸 탭 → 그 칸 사진 교체
   preview.addEventListener('click', (e) => {
-    if (!collageOn() || eraser.open || state.live) return;
+    if (!collageOn() || aiEraserOpen || state.live) return;
     if (state.ratio !== '3:4' && state.ratio !== '1:1') return;
     const rect = preview.getBoundingClientRect();
-    const L = layoutFor(state.ratio, PREVIEW_SCALE);
+    const L = layoutFor(state.ratio, previewScaleNow);
     const cx = (e.clientX - rect.left) * (preview.width / rect.width);
     const cy = (e.clientY - rect.top) * (preview.height / rect.height);
     const u = (cx - L.px) / L.pw, v = (cy - L.py) / L.ph;
@@ -6282,7 +5492,7 @@
       state.source = { kind: 'sample', index: 0 };
     }
     if (state.live) stopCamera(false);
-    resetEraseEdits(false);
+    state.collage.custom = {};
     updateSourceUI();
     updateLiveUI();
     allSamplesReady().then(() => drawPreview());
@@ -6312,7 +5522,7 @@
         img.src = url;
       });
       state.source = { kind: 'album', img, name: file.name || t('source.album') };
-      resetEraseEdits(false);
+      state.collage.custom = {};
       updateSourceUI();
       drawPreview();
       toast(t('toast.albumLoaded'));
@@ -6389,7 +5599,7 @@
     drawCover(cx, { el: video, w: video.videoWidth, h: video.videoHeight }, 0, 0, c.width, c.height, state.facing === 'user');
     stopCamera(false);
     state.source = { kind: 'captured', canvas: c };
-    resetEraseEdits(false);
+    state.collage.custom = {};
     playShutterSound();
     updateSourceUI();
     flash();
@@ -6559,7 +5769,7 @@
 
     const isPng = state.format === 'png';
     const mime = isPng ? 'image/png' : 'image/jpeg';
-    const enc = await encodeCanvas(out, mime, isPng ? undefined : 0.93);
+    const enc = await encodeCanvas(out, mime, isPng ? undefined : 0.95);
     if (!enc) { toast(t('toast.saveFailed')); return; }
     const blob = enc.blob;
 
@@ -6796,7 +6006,7 @@
   let rollOpen = false;
   function openRoll() {
     closeSheet();
-    closeEraser();
+    closeAiEraser();
     rollOpen = true;
     rollBackdrop.hidden = false;
     rollSheet.hidden = false;
@@ -6880,8 +6090,7 @@
       if (!viewerBackdrop.hidden) { closeViewer(); return; }
       if (!proBackdrop.hidden) { closePro(); return; }
       if (rollOpen) { closeRoll(); return; }
-      if (tapGlow.open) { closeTapGlow(); return; }
-      if (eraser.open) { closeEraser(); return; }
+      if (aiEraserOpen) { closeAiEraser(); return; }
       if (sheetOpen) closeSheet();
     }
   });
@@ -6957,7 +6166,6 @@
     updateLiveUI();
     updateCompareUI();
     updateSoundUI();
-    updateEraserUI();
     refreshRoll();
     if (proBackdrop && !proBackdrop.hidden) renderProList();
     renderViewerMeta();
@@ -7021,7 +6229,7 @@
       } catch (e) { /* 무시 */ }
     }
 
-    window.addEventListener('resize', () => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); });
+    window.addEventListener('resize', () => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); if (!state.live) schedulePreview(); });
     window.addEventListener('orientationchange', () => { setTimeout(() => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); }, 250); });
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
