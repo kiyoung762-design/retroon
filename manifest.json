@@ -1,0 +1,19 @@
+{
+  "name": "레트로ON — 90년대 올드폰·필름 카메라",
+  "short_name": "레트로ON",
+  "description": "90년대 올드폰·필름 감성 필터 10종과 그레인·빛샘·날짜 스탬프·폴라로이드 프레임까지. 사진은 브라우저에서만 보정되고 서버로 전송되지 않아요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101012",
+  "theme_color": "#101012",
+  "categories": ["photo", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
