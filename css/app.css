@@ -613,3 +613,69 @@ input[type=range]::-moz-range-thumb{
 /* 지우개 모드: 독 숨김 + 토스트를 시트 위로 */
 .app.eraser-open .dock,.app.eraser-open .local-note{display:none}
 .app.eraser-open ~ #toast{bottom:calc(296px + env(safe-area-inset-bottom))}
+
+/* ── 보정: 동안 보정 ── */
+.youth-ctl{margin-top:2px;padding:10px 12px 8px;border-radius:14px;border:1px solid rgba(255,122,47,.34);background:rgba(255,122,47,.06)}
+.youth-ctl .ctl-head{margin-bottom:4px}
+.youth-ctl .ctl-head label{color:var(--cream);font-weight:800}
+.youth-ctl .hint.small{margin-top:2px;font-size:10.5px}
+.youth-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffe3bd 0%,#ffb36b var(--fill),#2d2d34 var(--fill),#2d2d34 100%)}
+.youth-range::-moz-range-track{background:linear-gradient(90deg,#ffe3bd 0%,#ffb36b var(--fill),#2d2d34 var(--fill),#2d2d34 100%)}
+
+/* ── 프레임: 타임머신 ── */
+.tm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.tm-btn{
+  position:relative;display:block;width:100%;padding:0;border-radius:12px;overflow:hidden;
+  border:1.5px solid var(--line);background:#0c0c0f;aspect-ratio:3/4;text-align:left;
+}
+.tm-btn img{display:block;width:100%;height:100%;object-fit:cover}
+.tm-btn span{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;
+  font-size:10.5px;font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(transparent,rgba(8,8,10,.86));
+}
+.tm-btn.is-active{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 8px 18px -8px rgba(255,122,47,.6)}
+.tm-btn.is-active span{color:var(--amber-hi)}
+.tm-btn:active{transform:scale(.97)}
+.tm-lead b{color:var(--amber-hi);font-weight:800}
+.tm-upload{
+  width:100%;height:42px;margin-top:9px;border-radius:12px;border:1px dashed rgba(255,122,47,.65);
+  background:rgba(255,122,47,.12);color:var(--amber-hi);font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+}
+.tm-upload:active{transform:scale(.98);background:rgba(255,122,47,.22)}
+.tm-upload.has-face{border-style:solid;background:var(--panel);color:var(--cream-dim);border-color:var(--line2)}
+.tm-status{margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.45;letter-spacing:-.01em}
+.tm-status.ok{color:var(--amber-hi)}
+.tm-note{margin-top:10px;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:-.015em}
+.tm-preview-hint{
+  margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.45;
+}
+
+/* ── 저장 완료 미리보기 모달 ── */
+.saved-modal{text-align:center;padding-top:22px}
+.saved-badge{
+  display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;
+  background:rgba(255,122,47,.16);border:1px solid rgba(255,122,47,.55);color:var(--amber-hi);
+  font-size:10.5px;font-weight:800;letter-spacing:.04em;
+}
+.saved-modal h2{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:9px}
+.saved-desc{font-size:11.5px;color:var(--cream-dim);line-height:1.55;margin-top:6px}
+.saved-desc b{color:var(--amber-hi);font-weight:800}
+.saved-img{
+  display:block;width:auto;max-width:100%;max-height:44dvh;margin:12px auto 0;border-radius:12px;background:#000;
+  box-shadow:0 12px 30px rgba(0,0,0,.55);
+  -webkit-user-select:auto;user-select:auto;pointer-events:auto;-webkit-touch-callout:default;
+}
+.saved-meta{font-size:10.5px;color:var(--muted);margin-top:8px;letter-spacing:-.01em;word-break:break-all}
+.saved-actions{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;margin-top:12px}
+.sbtn{
+  height:46px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);
+  color:var(--cream);font-size:13px;font-weight:800;letter-spacing:-.02em;
+}
+.sbtn:active{transform:scale(.97);background:var(--panel2)}
+.sbtn.primary{border:0;background:linear-gradient(180deg,#ff8e47,var(--amber));color:#1d0e04;box-shadow:0 10px 22px -8px rgba(255,122,47,.65)}
+.saved-note{font-size:10px;color:var(--muted);margin-top:9px}
+
+/* 저장 완료 모달이 열려 있으면 토스트를 위로 올려 버튼을 가리지 않게 */
+#savedBackdrop:not([hidden]) ~ #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-10px)}
+#savedBackdrop:not([hidden]) ~ #toast.show{transform:translate(-50%,0)}

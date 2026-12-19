@@ -11,6 +11,25 @@
     { id: 'daily',  name: '햇살 산책', src: 'assets/samples/daily-walk.jpg',    alt: '햇살 좋은 골목을 걷는 사람' },
   ];
 
+  /* 타임머신 — 그 시절 교복·옛날 버스 창가·다방 화보 6장 (모두 오리지널 생성 이미지) */
+  const TM_SCENES = [
+    { id: 'uniform_70s_m', name: '70s 남자 교복', src: 'assets/timemachine/uniform_70s_m.jpg', alt: '1970년대 남자 검은 교복 차림의 청년' },
+    { id: 'uniform_70s_f', name: '70s 여자 교복', src: 'assets/timemachine/uniform_70s_f.jpg', alt: '1970년대 여자 교복 차림의 청춘' },
+    { id: 'uniform_90s_m', name: '90s 남자 교복', src: 'assets/timemachine/uniform_90s_m.jpg', alt: '1990년대 남자 교복 차림의 학생' },
+    { id: 'uniform_90s_f', name: '90s 여자 교복', src: 'assets/timemachine/uniform_90s_f.jpg', alt: '1990년대 여자 교복 차림의 학생' },
+    { id: 'bus_80s_window', name: '80s 시내버스', src: 'assets/timemachine/bus_80s_window.jpg', alt: '1980년대 시내버스 창가에 앉은 청년' },
+    { id: 'dabang_90s', name: '90s 다방 창가', src: 'assets/timemachine/dabang_90s.jpg', alt: '1990년대 다방 창가에 앉은 여성' },
+  ];
+  /* 각 장면 얼굴 타원 — 864×1152 원본에서 검출한 얼굴 중심(cx·cy)과 반지름(rx·ry), 이미지 너비/높이 기준 정규화 */
+  const FACE_ANCHORS = {
+    uniform_70s_m:  { cx: 0.4988, cy: 0.2957, rx: 0.1427, ry: 0.1423 },
+    uniform_70s_f:  { cx: 0.4999, cy: 0.3058, rx: 0.1445, ry: 0.1453 },
+    uniform_90s_m:  { cx: 0.4993, cy: 0.3407, rx: 0.1112, ry: 0.1206 },
+    uniform_90s_f:  { cx: 0.5059, cy: 0.3612, rx: 0.1162, ry: 0.1201 },
+    bus_80s_window: { cx: 0.5100, cy: 0.4455, rx: 0.1039, ry: 0.1136 },
+    dabang_90s:     { cx: 0.5146, cy: 0.3790, rx: 0.1130, ry: 0.1180 },
+  };
+
   /* 필름 10종 — 모두 오리지널 네이밍. g: 컬러 그레이드, fx: 기본 효과값 */
   const FILTERS = [
     {
@@ -76,7 +95,7 @@
   ];
 
   const SPECIAL_FRAMES = { newspaper: true, bromide: true, magazine: true, cassette: true, cinema: true, cd: true };
-  const BASE_DIMS = { '3:4': [1080, 1440], '1:1': [1080, 1080], '9:16': [1080, 1920], 'polaroid': [1200, 1400], 'newspaper': [1080, 1440], 'bromide': [1080, 1440], 'magazine': [1080, 1440], 'cassette': [1080, 1440], 'cinema': [1080, 1440], 'cd': [1080, 1080] };
+  const BASE_DIMS = { '3:4': [1080, 1440], '1:1': [1080, 1080], '9:16': [1080, 1920], 'polaroid': [1200, 1400], 'newspaper': [1080, 1440], 'bromide': [1080, 1440], 'magazine': [1080, 1440], 'cassette': [1080, 1440], 'cinema': [1080, 1440], 'cd': [1080, 1080], 'timemachine': [1080, 1440] };
   const POL_MARGIN = 60;   // 폴라로이드 여백(1080 기준)
   const POL_PHOTO = 1080;
   const PREVIEW_SCALE = 0.5;
@@ -92,7 +111,8 @@
     filterId: 'd98',
     fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26 },
     leakSide: 'none',
-    grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0 },
+    grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 },
+    tm: { scene: 'uniform_70s_m', size: 100, x: 0, y: 0, opacity: 100 },
     stamp: '98',
     ratio: '3:4',
     memo: '',
@@ -145,6 +165,7 @@
   const toastEl = $('toast');
 
   const sheet = $('sheet');
+  const sheetBody = sheet ? sheet.querySelector('.sheet-body') : null;
   const sheetBackdrop = $('sheetBackdrop');
   const sheetTitle = $('sheetTitle');
   const sheetClose = $('sheetClose');
@@ -156,6 +177,7 @@
   const vignetteRange = $('vignetteRange'), vignetteVal = $('vignetteVal');
   const bloomRange = $('bloomRange'), bloomVal = $('bloomVal');
   const leakSeg = $('leakSeg'), leakVal = $('leakVal');
+  const youthRange = $('youthRange'), youthVal = $('youthVal');
   const exposureRange = $('exposureRange'), exposureVal = $('exposureVal');
   const contrastRange = $('contrastRange'), contrastVal = $('contrastVal');
   const saturationRange = $('saturationRange'), saturationVal = $('saturationVal');
@@ -199,6 +221,13 @@
   const cdWrap = $('cdWrap');
   const cdTitle = $('cdTitle'), cdTitleCount = $('cdTitleCount');
   const cdLine = $('cdLine'), cdLineCount = $('cdLineCount');
+  const tmGrid = $('tmGrid');
+  const tmFaceBtn = $('tmFaceBtn'), tmFaceStatus = $('tmFaceStatus');
+  const tmSizeRange = $('tmSizeRange'), tmSizeVal = $('tmSizeVal');
+  const tmXRange = $('tmXRange'), tmXVal = $('tmXVal');
+  const tmYRange = $('tmYRange'), tmYVal = $('tmYVal');
+  const tmOpRange = $('tmOpRange'), tmOpVal = $('tmOpVal');
+  const tmReset = $('tmReset');
   const collageGrid = $('collageGrid'), collageName = $('collageName');
   const gapRange = $('gapRange'), gapVal = $('gapVal');
   const radiusRange = $('radiusRange'), radiusVal = $('radiusVal');
@@ -223,6 +252,13 @@
   const rollGrid = $('rollGrid');
   const rollEmpty = $('rollEmpty');
   const rollTotal = $('rollTotal');
+
+  const savedBackdrop = $('savedBackdrop');
+  const savedClose = $('savedClose');
+  const savedImg = $('savedImg');
+  const savedMeta = $('savedMeta');
+  const savedDownload = $('savedDownload');
+  const savedShare = $('savedShare');
 
   const viewerBackdrop = $('viewerBackdrop');
   const viewerImg = $('viewerImg');
@@ -395,6 +431,111 @@
       d[i] = lr[rr];
       d[i + 1] = lg[gg];
       d[i + 2] = lb[bb];
+    }
+    ctx2d.putImageData(img, 0, 0);
+  }
+
+  /* ════════════════════════════ 동안 보정 (로컬 픽셀 처리) ════════════════════════════ */
+  function boxBlurPlane(plane, w, h, r, tmp, out) {
+    const win = r * 2 + 1;
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      let sum = 0;
+      for (let i = -r; i <= r; i++) sum += plane[row + (i < 0 ? 0 : i >= w ? w - 1 : i)];
+      for (let x = 0; x < w; x++) {
+        tmp[row + x] = sum / win;
+        const addX = x + r + 1 < w ? x + r + 1 : w - 1;
+        const subX = x - r > 0 ? x - r : 0;
+        sum += plane[row + addX] - plane[row + subX];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      for (let i = -r; i <= r; i++) sum += tmp[(i < 0 ? 0 : i >= h ? h - 1 : i) * w + x];
+      for (let y = 0; y < h; y++) {
+        out[y * w + x] = sum / win;
+        const addY = y + r + 1 < h ? y + r + 1 : h - 1;
+        const subY = y - r > 0 ? y - r : 0;
+        sum += tmp[addY * w + x] - tmp[subY * w + x];
+      }
+    }
+  }
+
+  /* 0% = 원본 그대로 · 값이 올라갈수록 피부결 스무딩(에지 보존) → 화사한 톤업 → 생기 글로우 → 미세 윤곽 */
+  function applyYouth(ctx2d, w, h) {
+    const t = clamp((state.grade.youth || 0) / 100, 0, 1);
+    if (t <= 0.001) return;
+    const img = ctx2d.getImageData(0, 0, w, h);
+    const d = img.data;
+    const n = w * h;
+    const pR = new Float32Array(n), pG = new Float32Array(n), pB = new Float32Array(n);
+    for (let i = 0, j = 0; j < n; i += 4, j++) { pR[j] = d[i]; pG[j] = d[i + 1]; pB[j] = d[i + 2]; }
+    const tmp = new Float32Array(n);
+    const blur2 = (p, r) => {
+      const a = new Float32Array(n), b = new Float32Array(n);
+      boxBlurPlane(p, w, h, r, tmp, a);
+      boxBlurPlane(a, w, h, r, tmp, b);
+      return b;
+    };
+    const rSoft = Math.max(1, Math.round(Math.min(w, h) * 0.008));
+    const sR = blur2(pR, rSoft), sG = blur2(pG, rSoft), sB = blur2(pB, rSoft);
+
+    // 1) 에지 보존 피부결 스무딩 — 윤곽(눈·머리카락·배경 경계)은 거의 건드리지 않음
+    const wR = new Float32Array(n), wG = new Float32Array(n), wB = new Float32Array(n);
+    const sharpW = new Float32Array(n);
+    for (let j = 0; j < n; j++) {
+      const r = pR[j], g = pG[j], b = pB[j];
+      const br = sR[j], bg = sG[j], bb = sB[j];
+      const lumO = 0.299 * r + 0.587 * g + 0.114 * b;
+      const lumB = 0.299 * br + 0.587 * bg + 0.114 * bb;
+      const diff = Math.abs(lumO - lumB);
+      const edgeK = 1 / (1 + (diff * diff) / 420);
+      const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+      const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+      const dcb = Math.max(0, Math.abs(cb - 101) - 24);
+      const dcr = Math.max(0, Math.abs(cr - 151) - 20);
+      const skin = clamp(1 - (dcb + dcr) / 30, 0, 1);
+      const sm = t * edgeK * (0.34 + 0.66 * skin) * 0.94;
+      wR[j] = r + (br - r) * sm;
+      wG[j] = g + (bg - g) * sm;
+      wB[j] = b + (bb - b) * sm;
+      sharpW[j] = t * 0.42 * (1 - 0.6 * skin);
+    }
+
+    // 2) 미세 윤곽 선명도 (작은 반경 unsharp mask — 피부는 매끈하게, 눈·머리·옷은 또렷하게)
+    const applySharp = (src, wArr) => {
+      const f = blur2(src, 1);
+      for (let j = 0; j < n; j++) wArr[j] += (src[j] - f[j]) * sharpW[j];
+    };
+    applySharp(pR, wR); applySharp(pG, wG); applySharp(pB, wB);
+
+    // 3) 화사한 톤업 LUT — 감마 밝기 + 그림자 리프트 + 피치·크림 워밍
+    const gam = 1 - 0.18 * t;
+    const lift = 0.05 * t;
+    const gR = 1 + 0.05 * t, gG = 1 + 0.02 * t, gB = 1 - 0.04 * t;
+    const lutR = new Float32Array(256), lutG = new Float32Array(256), lutB = new Float32Array(256);
+    for (let v = 0; v < 256; v++) {
+      const x = v / 255;
+      let y = Math.pow(x, gam);
+      y += lift * Math.pow(1 - y, 2.2);
+      lutR[v] = clamp(y * gR, 0, 1) * 255;
+      lutG[v] = clamp(y * gG, 0, 1) * 255;
+      lutB[v] = clamp(y * gB, 0, 1) * 255;
+    }
+    const glow = t * 0.16;
+    for (let j = 0, i = 0; j < n; j++, i += 4) {
+      let r = lutR[wR[j] < 0 ? 0 : wR[j] > 255 ? 255 : Math.round(wR[j])];
+      let g = lutG[wG[j] < 0 ? 0 : wG[j] > 255 ? 255 : Math.round(wG[j])];
+      let b = lutB[wB[j] < 0 ? 0 : wB[j] > 255 ? 255 : Math.round(wB[j])];
+      // 4) 은은한 생기 글로우 (밝은 부분이 부드럽게 번지는 스크린 블렌드)
+      const br = sR[j] / 255, bg = sG[j] / 255, bb = sB[j] / 255;
+      const ar = glow * br * br, ag = glow * bg * bg * 0.9, ab = glow * bb * bb * 0.72;
+      r = 255 - (255 - r) * (1 - ar);
+      g = 255 - (255 - g) * (1 - ag);
+      b = 255 - (255 - b) * (1 - ab);
+      d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+      d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+      d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
     }
     ctx2d.putImageData(img, 0, 0);
   }
@@ -2521,6 +2662,7 @@
 
   function openEraser() {
     if (state.live) { toast('카메라 화면에서는 지우개를 쓸 수 없어요. 먼저 사진을 찍어 주세요.'); return; }
+    if (state.ratio === 'timemachine') { toast('타임머신 화보에서는 지우개 대신 얼굴 사진과 슬라이더를 써 보세요.', 3200); return; }
     if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast('이 프레임에서는 지우개를 쓸 수 없어요. 일반(3:4 등) 프레임에서 지운 뒤 다시 골라 주세요.', 3200); return; }
     if (!getRawSource()) { toast('사진을 아직 불러오지 못했어요.'); return; }
     closeSheet(); closeRoll();
@@ -2558,6 +2700,106 @@
   });
   eraseApply.addEventListener('click', applyErase);
 
+  /* ════════════════════════════ 타임머신 (교복·버스·다방 화보 + 내 얼굴 얹기 · 로컬) ════════════════════════════ */
+  const tmImgs = {};
+  /* 장면 이미지는 필요할 때만 불러온다 (모바일 데이터 절약 — 6장 약 4MB) */
+  function getTmImg(id) {
+    let im = tmImgs[id];
+    if (!im) {
+      const sc = TM_SCENES.find((x) => x.id === id) || TM_SCENES[0];
+      im = new Image();
+      im.decoding = 'async';
+      im.addEventListener('load', () => { if (state.ratio === 'timemachine' && !state.live) schedulePreview(); });
+      im.src = sc.src;
+      tmImgs[id] = im;
+    }
+    return im;
+  }
+  const faceCv = makeCanvas();
+  const faceCtx = faceCv.getContext('2d');
+
+  function currentTmScene() { return TM_SCENES.find((s) => s.id === state.tm.scene) || TM_SCENES[0]; }
+
+  /* 내 얼굴 사진 = 사용자가 지금 올린 앨범/촬영 사진 (샘플은 얼굴로 쓰지 않는다) */
+  function tmFaceSource() {
+    const s = state.source;
+    if (s.kind === 'album' && s.img && s.img.naturalWidth) return { el: s.img, w: s.img.naturalWidth, h: s.img.naturalHeight };
+    if (s.kind === 'captured' && s.canvas) return { el: s.canvas, w: s.canvas.width, h: s.canvas.height };
+    return null;
+  }
+
+  /* 정규화된 FACE_ANCHORS를 현재 작업 캔버스(L.pw×L.ph) 픽셀로 변환 */
+  function tmAnchorPx(sceneId, img, L) {
+    const a = FACE_ANCHORS[sceneId] || FACE_ANCHORS.uniform_70s_m;
+    const sc = Math.max(L.pw / img.naturalWidth, L.ph / img.naturalHeight);
+    const ox = (L.pw - img.naturalWidth * sc) / 2;
+    const oy = (L.ph - img.naturalHeight * sc) / 2;
+    return {
+      cx: ox + a.cx * img.naturalWidth * sc,
+      cy: oy + a.cy * img.naturalHeight * sc,
+      rx: a.rx * img.naturalWidth * sc,
+      ry: a.ry * img.naturalHeight * sc,
+    };
+  }
+
+  /* 부드러운 타원 + 페더 마스크로 내 얼굴 사진을 모델 얼굴 위에 자연스럽게 얹는다 */
+  function drawTmFace(ctx2d, L, img) {
+    const face = tmFaceSource();
+    if (!face) return;
+    const op = clamp(state.tm.opacity / 100, 0, 1);
+    if (op <= 0.001) return;
+    const A = tmAnchorPx(state.tm.scene, img, L);
+    const sizeK = clamp(state.tm.size / 100, 0.2, 3);
+    const dx = (state.tm.x / 100) * A.rx * 2.6;
+    const dy = (state.tm.y / 100) * A.ry * 2.6;
+    const fc = ensureCanvas(faceCv, L.pw, L.ph);
+    const fx = faceCtx;
+    fx.setTransform(1, 0, 0, 1, 0, 0);
+    fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
+    fx.clearRect(0, 0, L.pw, L.ph);
+    // 업로드 사진이 얼굴 타원의 약 2.1배 상자를 덮도록 cover 배치
+    const boxW = A.rx * 2 * 2.1 * sizeK, boxH = A.ry * 2 * 2.1 * sizeK;
+    const sc = Math.max(boxW / face.w, boxH / face.h);
+    const dw = face.w * sc, dh = face.h * sc;
+    fx.imageSmoothingEnabled = true; fx.imageSmoothingQuality = 'high';
+    fx.drawImage(face.el, A.cx + dx - dw / 2, A.cy + dy - dh / 2, dw, dh);
+    // 페더 타원 마스크 (가운데는 불투명, 가장자리로 부드럽게 사라짐)
+    fx.globalCompositeOperation = 'destination-in';
+    fx.save();
+    fx.translate(A.cx, A.cy);
+    fx.scale(A.rx, A.ry);
+    const g = fx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.64, 'rgba(0,0,0,1)');
+    g.addColorStop(0.82, 'rgba(0,0,0,0.8)');
+    g.addColorStop(0.94, 'rgba(0,0,0,0.3)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    fx.fillStyle = g;
+    fx.fillRect(-1.7, -1.7, 3.4, 3.4);
+    fx.restore();
+    fx.globalCompositeOperation = 'source-over';
+    ctx2d.save();
+    ctx2d.globalAlpha = op;
+    ctx2d.drawImage(fc, 0, 0);
+    ctx2d.restore();
+  }
+
+  function drawTmWork(wctx, L) {
+    const scene = currentTmScene();
+    const img = getTmImg(scene.id);
+    if (!img || !img.complete || !img.naturalWidth) {
+      wctx.fillStyle = '#18181c';
+      wctx.fillRect(0, 0, L.pw, L.ph);
+      wctx.fillStyle = '#8e887d';
+      wctx.font = `600 ${Math.round(L.pw * 0.045)}px Pretendard, sans-serif`;
+      wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
+      wctx.fillText('타임머신 장면을 불러오는 중…', L.pw / 2, L.ph / 2);
+      return;
+    }
+    drawCover(wctx, { el: img, w: img.naturalWidth, h: img.naturalHeight }, 0, 0, L.pw, L.ph, false);
+    drawTmFace(wctx, L, img);
+  }
+
   /* ════════════════════════════ 메인 렌더 ════════════════════════════ */
   function renderScene(out, scale, opts) {
     const options = opts || {};
@@ -2578,6 +2820,7 @@
 
     if (L.polaroid) drawPolaroidPaper(ctx2d, L);
 
+    const tmMode = state.ratio === 'timemachine' && !state.live;
     const src = compare ? getRawSource() : getSource();
     const work = ensureCanvas(workCv, L.pw, L.ph);
     const wctx = workCtx;
@@ -2586,10 +2829,14 @@
     wctx.globalCompositeOperation = 'source-over';
     wctx.clearRect(0, 0, L.pw, L.ph);
 
-    if (src) {
+    if (tmMode) {
+      // 타임머신: 장면 화보 + (있다면) 페더 타원으로 얹은 내 얼굴 → 필름·동안 보정이 통째로 적용된다
+      drawTmWork(wctx, L);
+      if (!compare) { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); }
+    } else if (src) {
       if (collageOn() && !compare) drawCollageWork(wctx, L.pw, L.ph);
       else drawCover(wctx, src, 0, 0, L.pw, L.ph, src.mirror);
-      if (!compare) applyGrade(wctx, L.pw, L.ph);
+      if (!compare) { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); }
     } else {
       // 사진을 아직 못 불러온 순간의 안내
       wctx.fillStyle = '#18181c';
@@ -2603,7 +2850,7 @@
 
     ctx2d.drawImage(work, L.px, L.py);
 
-    if (src && !compare) {
+    if ((tmMode && !compare) || (src && !compare)) {
       drawBloom(ctx2d, work, L);
       drawLeak(ctx2d, L);
       drawVignette(ctx2d, L);
@@ -2673,6 +2920,15 @@
 
   function updateSourceUI() {
     const s = state.source;
+    if (state.ratio === 'timemachine') {
+      const face = tmFaceSource();
+      sourceLabel.textContent = face ? (s.kind === 'captured' ? '내 얼굴 사진 · 촬영본' : '내 얼굴 사진 · 앨범에서 고름') : '내 얼굴 사진 없음';
+      sourceBtn.setAttribute('aria-label', '내 얼굴 사진 올리기');
+      sampleDots.innerHTML = '';
+      sampleDots.hidden = true;
+      updateTmUI();
+      return;
+    }
     if (s.kind === 'sample') {
       const smp = SAMPLES[s.index];
       sourceLabel.textContent = `샘플 ${s.index + 1}/${SAMPLES.length} · ${smp.name}`;
@@ -2695,12 +2951,13 @@
     } else {
       sampleDots.hidden = true;
     }
+    updateTmUI();
   }
 
   function updateToolDots() {
     const f = currentFilter();
     const fxDirty = state.fx.grain !== f.fx.grain || state.fx.vignette !== f.fx.vignette || state.fx.bloom !== f.fx.bloom || state.fx.leak !== f.fx.leak;
-    const grDirty = !!(state.grade.exposure || state.grade.contrast || state.grade.saturation || state.grade.temperature);
+    const grDirty = !!(state.grade.exposure || state.grade.contrast || state.grade.saturation || state.grade.temperature || state.grade.youth);
     const stampDot = state.stamp !== '98';
     const frameDot = state.ratio !== '3:4' || !!state.memo.trim() || collageOn();
     const map = { fx: fxDirty, grade: grDirty, stamp: stampDot, frame: frameDot };
@@ -2729,6 +2986,7 @@
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
     // 보정 슬라이더
+    youthRange.value = state.grade.youth; youthVal.textContent = state.grade.youth + '%'; setRangeFill(youthRange);
     exposureRange.value = state.grade.exposure;
     exposureVal.textContent = (state.grade.exposure / 50 >= 0 ? '+' : '') + (state.grade.exposure / 50).toFixed(2) + ' EV';
     setRangeFill(exposureRange);
@@ -2840,6 +3098,8 @@
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
     borderColorVal.textContent = state.collage.borderName || '화이트';
+    // 타임머신
+    updateTmUI();
     // 형식
     formatBtn.textContent = state.format.toUpperCase();
     updateToolDots();
@@ -2878,7 +3138,7 @@
   function applyFilterDefaults(f) {
     state.fx = { grain: f.fx.grain, leak: f.fx.leak, vignette: f.fx.vignette, bloom: f.fx.bloom };
     state.leakSide = f.fx.leak === 'random' ? (Math.random() < 0.5 ? 'left' : 'right') : f.fx.leak;
-    state.grade = { exposure: 0, contrast: 0, saturation: 0, temperature: 0 };
+    state.grade = { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 };
   }
 
   function selectFilter(id, scroll) {
@@ -2909,6 +3169,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     panelEls.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tab));
+    if (sheetBody) sheetBody.scrollTop = 0;
   }
 
   function openSheet(tab) {
@@ -2932,7 +3193,7 @@
 
   toolButtons.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.sheet === 'frame') {
-      state.frameTab = SPECIAL_FRAMES[state.ratio] ? 'edition' : (collageOn() ? 'collage' : 'basic');
+      state.frameTab = SPECIAL_FRAMES[state.ratio] ? 'edition' : (state.ratio === 'timemachine' ? 'timemachine' : (collageOn() ? 'collage' : 'basic'));
       syncUI();
     }
     openSheet(b.dataset.sheet);
@@ -2962,8 +3223,15 @@
   temperatureRange.addEventListener('input', () => { state.grade.temperature = Number(temperatureRange.value); temperatureVal.textContent = (state.grade.temperature > 0 ? '+' : '') + state.grade.temperature; setRangeFill(temperatureRange); updateToolDots(); schedulePreview(); });
 
   resetGrade.addEventListener('click', () => {
-    state.grade = { exposure: 0, contrast: 0, saturation: 0, temperature: 0 };
+    state.grade = { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 };
     syncUI();
+    schedulePreview();
+  });
+  youthRange.addEventListener('input', () => {
+    state.grade.youth = Number(youthRange.value);
+    youthVal.textContent = state.grade.youth + '%';
+    setRangeFill(youthRange);
+    updateToolDots();
     schedulePreview();
   });
 
@@ -2993,12 +3261,23 @@
     state.collage.layout = 'full';
     if (state.ratio === 'polaroid') state.frameTab = 'basic';
     savePrefs();
+    updateSourceUI();
     syncUI();
     fitViewfinder();
     schedulePreview();
   }
   ratioButtons.forEach((b) => b.addEventListener('click', () => selectRatio(b.dataset.ratio)));
-  ftabButtons.forEach((b) => b.addEventListener('click', () => { state.frameTab = b.dataset.ftab; syncUI(); }));
+  ftabButtons.forEach((b) => b.addEventListener('click', () => {
+    const tab = b.dataset.ftab;
+    if (tab === 'timemachine') {
+      if (state.ratio !== 'timemachine') selectTmScene(state.tm.scene, true);
+      else { state.frameTab = 'timemachine'; syncUI(); }
+      return;
+    }
+    if (state.ratio === 'timemachine') selectRatio('3:4');   // 타임머신 탭을 나가면 기본 3:4로 복귀
+    state.frameTab = tab;
+    syncUI();
+  }));
 
   function onTextInput(el, getter, setter, counter, max) {
     el.addEventListener('input', () => {
@@ -3082,6 +3361,68 @@
     state.collage.borderName = b.getAttribute('aria-label') || '화이트';
     syncUI(); schedulePreview();
   }));
+
+  /* ── 타임머신 컨트롤 ── */
+  function buildTmGrid() {
+    tmGrid.innerHTML = '';
+    TM_SCENES.forEach((s) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tm-btn'; b.dataset.tm = s.id;
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-label', s.alt); b.title = s.name;
+      const im = document.createElement('img');
+      im.src = s.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      const sp = document.createElement('span'); sp.textContent = s.name;
+      b.appendChild(im); b.appendChild(sp);
+      b.addEventListener('click', () => selectTmScene(s.id));
+      tmGrid.appendChild(b);
+    });
+  }
+
+  function selectTmScene(id, quiet) {
+    const s = TM_SCENES.find((x) => x.id === id);
+    if (!s) return;
+    state.tm.scene = id;
+    state.ratio = 'timemachine';
+    state.frameTab = 'timemachine';
+    state.collage.layout = 'full';
+    updateSourceUI();
+    syncUI();
+    fitViewfinder();
+    schedulePreview();
+    if (!quiet) toast(`타임머신 · ${s.name}${tmFaceSource() ? '' : ' — 내 얼굴 사진을 올려 보세요.'}`);
+  }
+
+  function updateTmUI() {
+    if (!tmSizeRange) return;
+    tmSizeRange.value = state.tm.size; tmSizeVal.textContent = state.tm.size + '%'; setRangeFill(tmSizeRange);
+    tmXRange.value = state.tm.x; tmXVal.textContent = (state.tm.x > 0 ? '+' : '') + state.tm.x; setRangeFill(tmXRange);
+    tmYRange.value = state.tm.y; tmYVal.textContent = (state.tm.y > 0 ? '+' : '') + state.tm.y; setRangeFill(tmYRange);
+    tmOpRange.value = state.tm.opacity; tmOpVal.textContent = state.tm.opacity + '%'; setRangeFill(tmOpRange);
+    Array.from(tmGrid.querySelectorAll('.tm-btn')).forEach((b) => {
+      const on = b.dataset.tm === state.tm.scene;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    const hasFace = !!tmFaceSource();
+    tmFaceBtn.classList.toggle('has-face', hasFace);
+    tmFaceStatus.classList.toggle('ok', hasFace);
+    tmFaceStatus.textContent = hasFace
+      ? '내 얼굴 사진이 적용됐어요 — 크기·상하·좌우로 딱 맞춰 보세요.'
+      : '아직 얼굴 사진이 없어요. 버튼을 눌러 얼굴이 잘 나온 사진을 올려 보세요.';
+  }
+
+  tmFaceBtn.addEventListener('click', () => { fileInput.click(); });
+  tmSizeRange.addEventListener('input', () => { state.tm.size = Number(tmSizeRange.value); tmSizeVal.textContent = state.tm.size + '%'; setRangeFill(tmSizeRange); schedulePreview(); });
+  tmXRange.addEventListener('input', () => { state.tm.x = Number(tmXRange.value); tmXVal.textContent = (state.tm.x > 0 ? '+' : '') + state.tm.x; setRangeFill(tmXRange); schedulePreview(); });
+  tmYRange.addEventListener('input', () => { state.tm.y = Number(tmYRange.value); tmYVal.textContent = (state.tm.y > 0 ? '+' : '') + state.tm.y; setRangeFill(tmYRange); schedulePreview(); });
+  tmOpRange.addEventListener('input', () => { state.tm.opacity = Number(tmOpRange.value); tmOpVal.textContent = state.tm.opacity + '%'; setRangeFill(tmOpRange); schedulePreview(); });
+  tmReset.addEventListener('click', () => {
+    state.tm.size = 100; state.tm.x = 0; state.tm.y = 0; state.tm.opacity = 100;
+    updateTmUI();
+    schedulePreview();
+    toast('얼굴 위치를 초기화했어요.');
+  });
 
   // 콜라주 칸 탭 → 그 칸 사진 교체
   preview.addEventListener('click', (e) => {
@@ -3168,7 +3509,10 @@
     allSamplesReady().then(() => drawPreview());
     toast('샘플 사진을 바꿨어요.');
   }
-  sourceBtn.addEventListener('click', cycleSource);
+  sourceBtn.addEventListener('click', () => {
+    if (state.ratio === 'timemachine') { fileInput.click(); return; }
+    cycleSource();
+  });
 
   albumBtn.addEventListener('click', () => {
     if (state.live) stopCamera(false);
@@ -3195,7 +3539,8 @@
       resetEraseEdits(false);
       updateSourceUI();
       drawPreview();
-      toast('앨범 사진을 불러왔어요. 필름을 골라 보세요.');
+      if (state.ratio === 'timemachine') toast('얼굴 사진을 불러왔어요. 크기·상하·좌우로 얼굴을 딱 맞춰 보세요.');
+      else toast('앨범 사진을 불러왔어요. 필름을 골라 보세요.');
     } catch (e) {
       toast('이 사진은 열지 못했어요. 다른 사진을 골라 보세요.');
     }
@@ -3291,19 +3636,54 @@
   });
 
   /* ════════════════════════════ 저장 & PRO ════════════════════════════ */
-  function canvasToBlob(canvas, mime, q) {
-    return new Promise((resolve) => {
-      if (canvas.toBlob) canvas.toBlob((b) => resolve(b), mime, q);
-      else {
-        try {
-          const dataUrl = canvas.toDataURL(mime, q);
-          const bin = atob(dataUrl.split(',')[1]);
-          const arr = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-          resolve(new Blob([arr], { type: mime }));
-        } catch (e) { resolve(null); }
-      }
-    });
+  /* 매직 넘버 검증: JPG = FF D8 FF, PNG = 89 50 4E 47 0D 0A 1A 0A */
+  function bytesMatchMagic(b, mime) {
+    if (!b || b.length < 8) return false;
+    if (mime === 'image/png') {
+      return b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47 && b[4] === 0x0D && b[5] === 0x0A && b[6] === 0x1A && b[7] === 0x0A;
+    }
+    return b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF;
+  }
+  function dataUrlToBytes(dataUrl) {
+    const i = dataUrl.indexOf(',');
+    if (i < 0) return null;
+    const bin = atob(dataUrl.slice(i + 1));
+    const arr = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+    return arr;
+  }
+  function bytesToDataUrl(bytes, mime) {
+    let s = '';
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    }
+    return `data:${mime};base64,` + btoa(s);
+  }
+
+  /* Canvas → 실제 바이트. JPG/PNG 매직 넘버까지 확인하고 MIME을 명시한 Blob을 만든다.
+     (toBlob이 빈 파일·다른 형식을 내면 toDataURL 경로로 폴백) */
+  async function encodeCanvas(canvas, mime, q) {
+    const type = mime === 'image/png' ? 'image/png' : 'image/jpeg';
+    let bytes = null;
+    if (typeof canvas.toBlob === 'function') {
+      try {
+        const b = await new Promise((resolve) => {
+          let done = false;
+          const fin = (v) => { if (!done) { done = true; resolve(v); } };
+          try { canvas.toBlob((bb) => fin(bb), type, q); } catch (e) { fin(null); }
+          setTimeout(() => fin(null), 5000);
+        });
+        if (b && b.size > 0) bytes = new Uint8Array(await b.arrayBuffer());
+      } catch (e) { bytes = null; }
+    }
+    if (!bytes || !bytesMatchMagic(bytes, type)) {
+      try { bytes = dataUrlToBytes(canvas.toDataURL(type, q)); } catch (e) { bytes = null; }
+    }
+    if (!bytes || !bytesMatchMagic(bytes, type)) return null;
+    const blob = new Blob([bytes], { type });
+    const dataUrl = bytesToDataUrl(bytes, type);
+    return { blob, bytes, dataUrl, type, ext: type === 'image/png' ? 'png' : 'jpg' };
   }
 
   function stampForFile(d) {
@@ -3316,11 +3696,61 @@
     a.href = url;
     a.download = filename;
     a.rel = 'noopener';
+    a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 20000);
+    // 안드로이드 다운로드 매니저가 파일을 다 받을 때까지 blob URL을 유지한다 (즉시 revoke 금지 → 0바이트/깨진 파일 방지)
+    setTimeout(() => {
+      try { a.remove(); } catch (e) { /* 무시 */ }
+      URL.revokeObjectURL(url);
+    }, 60000);
   }
+
+  /* blob: 다운로드가 막히는 인앱 웹뷰용 data: URL 다운로드 폴백 */
+  function triggerDataUrlDownload(dataUrl, filename) {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { a.remove(); } catch (e) { /* 무시 */ } }, 2000);
+  }
+
+  /* ── 저장 완료 미리보기 모달: 길게 눌러 저장 · 공유하기 ── */
+  let savedInfo = null;
+  function openSavedModal(enc, filename, w, h) {
+    savedInfo = { dataUrl: enc.dataUrl, blob: enc.blob, filename, mime: enc.type };
+    if (savedImg) savedImg.src = enc.dataUrl;
+    if (savedMeta) savedMeta.textContent = `${enc.ext.toUpperCase()} · ${w}×${h} · ${(enc.blob.size / 1024).toFixed(0)}KB · ${filename}`;
+    if (savedBackdrop) savedBackdrop.hidden = false;
+  }
+  function closeSaved() { if (savedBackdrop) savedBackdrop.hidden = true; }
+  if (savedClose) savedClose.addEventListener('click', closeSaved);
+  if (savedBackdrop) savedBackdrop.addEventListener('click', (e) => { if (e.target === savedBackdrop) closeSaved(); });
+  if (savedDownload) savedDownload.addEventListener('click', () => {
+    if (!savedInfo) return;
+    const ua = navigator.userAgent || '';
+    if (/Android/i.test(ua) && savedInfo.dataUrl) triggerDataUrlDownload(savedInfo.dataUrl, savedInfo.filename);
+    else triggerDownload(savedInfo.blob, savedInfo.filename);
+    toast('기기에 다시 저장했어요 · 안 열리면 사진을 길게 눌러 저장해 주세요.', 3200);
+  });
+  if (savedShare) savedShare.addEventListener('click', async () => {
+    if (!savedInfo) return;
+    try {
+      const file = new File([savedInfo.blob], savedInfo.filename, { type: savedInfo.mime });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: '레트로ON 사진' });
+        toast('공유 창을 열었어요. 갤러리·메신저로 저장할 수 있어요.', 3200);
+      } else {
+        toast('이 브라우저는 공유하기를 지원하지 않아요. 사진을 길게 눌러 “이미지 저장”을 눌러 주세요.', 3800);
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      toast('공유 창을 열지 못했어요. 사진을 길게 눌러 저장해 주세요.', 3600);
+    }
+  });
 
   async function handleShutter() {
     if (state.live) { captureFrame(); return; }
@@ -3352,11 +3782,12 @@
 
     const isPng = state.format === 'png';
     const mime = isPng ? 'image/png' : 'image/jpeg';
-    const blob = await canvasToBlob(out, mime, isPng ? undefined : 0.93);
-    if (!blob) { toast('저장 파일을 만들지 못했어요. 다시 시도해 주세요.'); return; }
+    const enc = await encodeCanvas(out, mime, isPng ? undefined : 0.93);
+    if (!enc) { toast('저장 파일을 만들지 못했어요. 다시 시도해 주세요.'); return; }
+    const blob = enc.blob;
 
     const now = new Date();
-    const filename = `retroon_${stampForFile(now)}_${filter.id}.${isPng ? 'png' : 'jpg'}`;
+    const filename = `retroon_${stampForFile(now)}.${enc.ext}`;   // 특수문자·한글·공백 없는 고정 파일명
     triggerDownload(blob, filename);
 
     // 필름롤 썸네일
@@ -3387,6 +3818,7 @@
     try { await rollAdd(item); } catch (e) { memRoll.unshift(item); if (memRoll.length > MAX_ROLL) memRoll.length = MAX_ROLL; }
     await refreshRoll();
     flash();
+    openSavedModal(enc, filename, out.width, out.height);
     const dims = out.width + '×' + out.height;
     if (isTaste) {
       toast(`PRO 맛보기 저장 완료 · ${isPng ? 'PNG' : 'JPG'} ${dims} · 다음 저장부터는 이용권이 필요해요`, 3600);
@@ -3598,7 +4030,7 @@
     viewerUrl = it.blob ? URL.createObjectURL(it.blob) : it.thumb;
     viewerImg.src = viewerUrl;
     const d = new Date(it.createdAt);
-    const RATIO_LABEL = { polaroid: '폴라로이드', newspaper: '신문 1면', bromide: '브로마이드', magazine: '잡지 표지', cassette: '카세트 자켓', cinema: '극장 포스터', cd: 'CD 라벨' };
+    const RATIO_LABEL = { polaroid: '폴라로이드', newspaper: '신문 1면', bromide: '브로마이드', magazine: '잡지 표지', cassette: '카세트 자켓', cinema: '극장 포스터', cd: 'CD 라벨', timemachine: '타임머신' };
     const ratioTxt = RATIO_LABEL[it.ratio] || it.ratio;
     viewerMeta.textContent = `${it.filterName} · ${ratioTxt} · ${it.w}×${it.h} · ${d.getMonth() + 1}.${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}${it.memo ? ' · “' + it.memo + '”' : ''}`;
     disarmDelete();
@@ -3617,7 +4049,7 @@
     if (!viewerItem) return;
     if (viewerItem.blob) {
       const ext = (viewerItem.blob.type || 'image/jpeg').includes('png') ? 'png' : 'jpg';
-      triggerDownload(viewerItem.blob, `retroon_${stampForFile(new Date(viewerItem.createdAt))}_${viewerItem.filterId}.${ext}`);
+      triggerDownload(viewerItem.blob, `retroon_${stampForFile(new Date(viewerItem.createdAt))}.${ext}`);
       toast('사진을 기기에 저장했어요.');
     } else {
       toast('이 사진은 다시 저장할 수 없어요.');
@@ -3643,6 +4075,7 @@
   /* ════════════════════════════ 키보드 ════════════════════════════ */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (savedBackdrop && !savedBackdrop.hidden) { closeSaved(); return; }
       if (!viewerBackdrop.hidden) { closeViewer(); return; }
       if (!proBackdrop.hidden) { closePro(); return; }
       if (rollOpen) { closeRoll(); return; }
@@ -3667,6 +4100,7 @@
     loadPrefs();
     buildFilters();
     buildCollageGrid();
+    buildTmGrid();
     applyFilterDefaults(currentFilter());
     syncUI();
     updateSourceUI();

@@ -10,7 +10,7 @@
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
 - 대표 스크린샷 저장: retroon-eraser / newspaper / bromide / magazine / cassette / cinema / cd / collage
 """
-import sys, os, json
+import sys, os, json, re, time
 from playwright.sync_api import sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else 'https://kiyoung762-design.github.io/retroon/'
@@ -98,6 +98,59 @@ def close_sheet(page):
     if not page.eval_on_selector('#sheet', 'el => el.hidden'):
         page.click('#sheetClose')
         page.wait_for_timeout(320)
+
+def close_saved(page):
+    """저장 완료 미리보기 모달 닫기."""
+    if not page.eval_on_selector('#savedBackdrop', 'el => el.hidden'):
+        page.click('#savedClose')
+        page.wait_for_timeout(180)
+
+def magic_hex(path, n=8):
+    with open(path, 'rb') as f:
+        return f.read(n).hex()
+
+def pil_verify(path):
+    try:
+        from PIL import Image
+        Image.open(path).verify()
+        im = Image.open(path)
+        return im.size, True
+    except Exception:
+        return (0, 0), False
+
+def pil_mean(path):
+    try:
+        from PIL import Image, ImageStat
+        return ImageStat.Stat(Image.open(path).convert('RGB')).mean
+    except Exception:
+        return [0, 0, 0]
+
+EDGE_JS = """() => {
+  const c = document.getElementById('preview');
+  const t = document.createElement('canvas'); t.width = 135; t.height = 180;
+  const x = t.getContext('2d'); x.imageSmoothingEnabled = true; x.drawImage(c, 0, 0, 135, 180);
+  const d = x.getImageData(0, 0, 135, 180).data;
+  const lum = (i) => 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+  let g = 0, n = 0;
+  for (let y = 1; y < 179; y++) for (let xx = 1; xx < 134; xx++) {
+    const i = (y * 135 + xx) * 4;
+    g += Math.abs(lum(i + 4) - lum(i - 4)) + Math.abs(lum(i + 540) - lum(i - 540)); n++;
+  }
+  return +(g / n).toFixed(2);
+}"""
+
+FACE_DIFF_JS = """(a) => {
+  const cx = a[0], cy = a[1], rw = a[2], rh = a[3];
+  const c = document.getElementById('preview');
+  const W = c.width, H = c.height;
+  const x0 = Math.max(0, Math.round(cx * W - rw * W)), x1 = Math.min(W, Math.round(cx * W + rw * W));
+  const y0 = Math.max(0, Math.round(cy * H - rh * H)), y1 = Math.min(H, Math.round(cy * H + rh * H));
+  const x = c.getContext('2d');
+  const d = x.getImageData(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)).data;
+  let h = 0;
+  for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i+1] * 3 + d[i+2] * 7) >>> 0;
+  return h;
+}"""
 
 def erase_stroke(page, fx=0.58, fy=0.56):
     bb = page.eval_on_selector('#eraseMask', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
@@ -256,7 +309,29 @@ def main():
         roll_n = int(page.inner_text('#rollCount'))
         dpath = os.path.join(SHOTDIR, '_tmp_erased_bw.jpg')
         dl.value.save_as(dpath)
+        dname = dl.value.suggested_filename
+        dsize, dok = pil_verify(dpath)
         check('지운 상태 고화질 저장 + 필름롤 담김', '저장했어요' in page.inner_text('#toast') and roll_n == 1 and os.path.getsize(dpath) > 50000, f"roll {roll_n}")
+        check('저장 파일 검증 — 파일명 retroon_YYYYMMDD_HHMMSS.jpg · 매직 FF D8 FF · PIL verify · 1080×1440',
+              bool(re.match(r'^retroon_\d{8}_\d{6}\.jpg$', dname)) and magic_hex(dpath, 3) == 'ffd8ff' and dok and dsize == (1080, 1440),
+              f"{dname} / {magic_hex(dpath)} / {dsize} / verify {dok}")
+        saved_open = not page.eval_on_selector('#savedBackdrop', 'el => el.hidden')
+        saved_src = page.eval_on_selector('#savedImg', 'el => el.src.slice(0, 32)')
+        saved_nw = page.eval_on_selector('#savedImg', 'el => el.complete && el.naturalWidth')
+        saved_desc = page.inner_text('.saved-desc')
+        saved_share_ok = page.eval_on_selector('#savedShare', 'el => !el.disabled && el.offsetWidth > 0')
+        check('저장 완료 미리보기 모달 — data:image/jpeg 미리보기 · 길게 눌러 저장/공유하기 안내',
+              saved_open and saved_src.startswith('data:image/jpeg;base64,') and saved_nw == 1080 and '길게 눌러' in saved_desc and '공유하기' in saved_desc and saved_share_ok,
+              f"open {saved_open} / src {saved_src} / nw {saved_nw} / share {saved_share_ok}")
+        with page.expect_download() as dl2:
+            page.click('#savedDownload')
+        page.wait_for_timeout(250)
+        rpath = os.path.join(SHOTDIR, '_tmp_redl.jpg')
+        dl2.value.save_as(rpath)
+        check('모달 “기기에 다시 저장” — blob 유지 및 동일 매직 재다운로드',
+              dl2.value.suggested_filename == dname and magic_hex(rpath, 3) == 'ffd8ff' and os.path.getsize(rpath) > 50000,
+              f"{dl2.value.suggested_filename} / {os.path.getsize(rpath)}")
+        close_saved(page)
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(250)
 
         # ───────── 5) 에디션 프레임 6종 ─────────
@@ -312,6 +387,7 @@ def main():
         except Exception:
             nw, nh = 0, 0
         check('신문 1면 고화질 저장 (1080×1440) + 필름롤', (nw, nh) == (1080, 1440) and int(page.inner_text('#rollCount')) == 2, f"{nw}x{nh} / roll {page.inner_text('#rollCount')}")
+        close_saved(page)
         open_frame(page, 'edition')
 
         # 브로마이드 · 잡지 · 카세트 · 극장 · CD 텍스트/스타일 반영
@@ -420,6 +496,7 @@ def main():
         dl.value.save_as(cpath)
         check('콜라주 — 필름 필터 통째로 적용 + 고화질 저장 + 필름롤', s_c_bw['h'] != s_c_98['h'] and int(page.inner_text('#rollCount')) == 3 and os.path.getsize(cpath) > 50000,
               f"roll {page.inner_text('#rollCount')}")
+        close_saved(page)
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(300)
         # 콜라주 해제 → 기본 3:4
         open_frame(page, 'basic')
@@ -430,9 +507,13 @@ def main():
 
         # ───────── 7) PRO · 필름롤 · 서비스 워커 ─────────
         page.click('.fchip[data-id="cream"]'); page.wait_for_timeout(300)
-        page.click('#shutterBtn'); page.wait_for_timeout(900)
+        dl_before = len(logs['downloads'])
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(900)
         toast1 = page.inner_text('#toast')
-        check('PRO 필름 첫 저장 — 맛보기 1회 허용 + 다운로드', '맛보기' in toast1 and len(logs['downloads']) == 4, f"{toast1} / {len(logs['downloads'])}")
+        check('PRO 필름 첫 저장 — 맛보기 1회 허용 + 다운로드', '맛보기' in toast1 and len(logs['downloads']) == dl_before + 1, f"{toast1} / {len(logs['downloads'])}")
+        close_saved(page)
         page.click('#shutterBtn'); page.wait_for_timeout(500)
         pro_open = not page.eval_on_selector('#proBackdrop', 'el => el.hidden')
         pro_text = page.inner_text('.pro-modal') if pro_open else ''
@@ -447,6 +528,195 @@ def main():
         check('필름롤 — 저장본(지운 사진·신문·콜라주·맛보기) 보관 + 뷰어 열림', items == 4 and viewer_ok and ('98 디카' in vmeta or '크림 웨딩' in vmeta), f"items {items} / {vmeta}")
         page.click('#viewerClose'); page.wait_for_timeout(200)
         page.click('#rollClose'); page.wait_for_timeout(200)
+
+        # ───────── 8) PNG 저장 · 저장 파이프라인 (매직 넘버 · 파일명 · 모달) ─────────
+        page.click('#formatBtn'); page.wait_for_timeout(150)   # JPG → PNG
+        fmt_png = page.inner_text('#formatBtn')
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(700)
+        ppath = os.path.join(SHOTDIR, '_tmp_save.png')
+        dl.value.save_as(ppath)
+        pname = dl.value.suggested_filename
+        psize, pok = pil_verify(ppath)
+        check('PNG 저장 — 파일명 retroon_YYYYMMDD_HHMMSS.png · 매직 89 50 4E 47 · PIL verify · >10KB · 1080×1440',
+              fmt_png == 'PNG' and bool(re.match(r'^retroon_\d{8}_\d{6}\.png$', pname)) and magic_hex(ppath, 8) == '89504e470d0a1a0a'
+              and pok and psize == (1080, 1440) and os.path.getsize(ppath) > 10000,
+              f"{pname} / {magic_hex(ppath)} / {psize} / {os.path.getsize(ppath)}B / verify {pok}")
+        check('PNG 저장 완료 모달 — data:image/png 미리보기',
+              page.eval_on_selector('#savedImg', 'el => el.src.slice(0, 30)').startswith('data:image/png;base64,')
+              and page.eval_on_selector('#savedImg', 'el => el.complete && el.naturalWidth') == 1080,
+              page.eval_on_selector('#savedMeta', 'el => el.textContent'))
+        close_saved(page)
+        page.click('#formatBtn'); page.wait_for_timeout(150)    # PNG → JPG
+
+        # ───────── 9) 타임머신 (교복·버스·다방 화보 + 내 얼굴 얹기) ─────────
+        open_frame(page, 'timemachine'); page.wait_for_timeout(450)
+        ftabs = page.evaluate("() => Array.from(document.querySelectorAll('.ftab')).map(b => b.innerText.trim())")
+        check('프레임 시트 탭 — 일반 / 에디션 / 분할 / 타임머신', ftabs == ['일반', '에디션', '분할', '타임머신'], ftabs)
+        tm_labels = page.evaluate("() => Array.from(document.querySelectorAll('#tmGrid .tm-btn')).map(b => b.innerText.trim())")
+        check('타임머신 장면 6종 — 70s·90s 교복(남/여) · 80s 시내버스 · 90s 다방 창가',
+              tm_labels == ['70s 남자 교복', '70s 여자 교복', '90s 남자 교복', '90s 여자 교복', '80s 시내버스', '90s 다방 창가'], tm_labels)
+        tm_assets = page.evaluate("""async () => {
+          const urls = ['uniform_70s_m','uniform_70s_f','uniform_90s_m','uniform_90s_f','bus_80s_window','dabang_90s'].map(n => 'assets/timemachine/' + n + '.jpg');
+          const out = {};
+          for (const u of urls) {
+            out[u] = (await fetch(u)).status;
+            const im = new Image(); im.src = u; try { await im.decode(); } catch (e) {}
+          }
+          return out;
+        }""")
+        page.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
+        tm_imgs_ok = page.evaluate("() => Array.from(document.querySelectorAll('#tmGrid .tm-btn img')).filter(im => im.complete && im.naturalWidth > 0).length")
+        check('타임머신 이미지 6장 HTTP 200 로드 (썸네일 6장 모두 표시)',
+              len(tm_assets) == 6 and all(v == 200 for v in tm_assets.values()) and tm_imgs_ok == 6, f"{tm_assets} / imgs {tm_imgs_ok}")
+        tm_note = page.inner_text('.tm-note').strip()
+        tm_btn_txt = page.inner_text('#tmFaceBtn').strip()
+        check('타임머신 정직 안내 문구 · “내 얼굴 사진 올리기” 버튼',
+              tm_note == '실제 AI 합성 아님 · 로컬 미리보기 (서버 전송 0)' and tm_btn_txt == '내 얼굴 사진 올리기', f"'{tm_note}' / '{tm_btn_txt}'")
+        scene_sigs = {}
+        for sid in ['uniform_70s_m', 'uniform_70s_f', 'uniform_90s_m', 'uniform_90s_f', 'bus_80s_window', 'dabang_90s']:
+            page.click(f'.tm-btn[data-tm="{sid}"]'); page.wait_for_timeout(520)
+            scene_sigs[sid] = sig(page)
+        check('타임머신 6장 모두 서로 다른 픽셀 · 3:4 비율(540×720)',
+              len(set(v['h'] for v in scene_sigs.values())) == 6 and all(v['w'] == 540 and v['hh'] == 720 for v in scene_sigs.values()),
+              {k: v['h'] for k, v in scene_sigs.items()})
+        page.click('.tm-btn[data-tm="uniform_70s_m"]'); page.wait_for_timeout(520)
+        s_u70 = sig(page)
+        page.click('.tm-btn[data-tm="bus_80s_window"]'); page.wait_for_timeout(520)
+        s_bus = sig(page)
+        check('70년대 교복 ↔ 80년대 버스 창가 전환 시 캔버스 픽셀 변경',
+              s_u70['h'] != s_bus['h'] and s_u70['h'] == scene_sigs['uniform_70s_m']['h'] and s_bus['h'] == scene_sigs['bus_80s_window']['h'],
+              f"{s_u70['h']}→{s_bus['h']}")
+
+        # 내 얼굴 사진 업로드 → 페더 타원 오버레이
+        page.click('.tm-btn[data-tm="uniform_70s_m"]'); page.wait_for_timeout(520)
+        status_before = page.inner_text('#tmFaceStatus')
+        no_face_sig = sig(page)
+        FACE_RECT = [0.4988, 0.2957, 0.12, 0.12]
+        reg_before = page.evaluate(FACE_DIFF_JS, FACE_RECT)
+        face_path = os.path.join(SHOTDIR, '_tmp_face.jpg')
+        try:
+            from PIL import Image as _Im
+            _Im.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'timemachine', 'uniform_70s_f.jpg')).crop((132, 0, 732, 800)).save(face_path, quality=92)
+        except Exception:
+            pass
+        with page.expect_file_chooser() as fc:
+            page.click('#tmFaceBtn')
+        fc.value.set_files(face_path)
+        page.wait_for_timeout(900)
+        with_face_sig = sig(page)
+        reg_after = page.evaluate(FACE_DIFF_JS, FACE_RECT)
+        status_after = page.inner_text('#tmFaceStatus')
+        check('내 얼굴 사진 업로드 → 얼굴 타원 영역에 페더 오버레이(픽셀 변경) · 상태 안내 갱신',
+              with_face_sig['h'] != no_face_sig['h'] and reg_after != reg_before and '적용' in status_after and status_after != status_before,
+              f"hash {no_face_sig['h']}→{with_face_sig['h']} / faceRegion {reg_before}→{reg_after} / '{status_after}'")
+        defaults = with_face_sig['h']
+        page.eval_on_selector('#tmSizeRange', "el => { el.value = 140; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
+        s_size = sig(page)
+        page.eval_on_selector('#tmSizeRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(380)
+        page.eval_on_selector('#tmYRange', "el => { el.value = 40; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
+        s_y = sig(page)
+        page.eval_on_selector('#tmYRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(380)
+        page.eval_on_selector('#tmXRange', "el => { el.value = -40; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
+        s_x = sig(page)
+        page.eval_on_selector('#tmXRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(380)
+        page.eval_on_selector('#tmOpRange', "el => { el.value = 55; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
+        s_op = sig(page)
+        check('얼굴 슬라이더(크기·상하·좌우·투명도) 각각 캔버스 픽셀 변경',
+              len({defaults, s_size['h'], s_y['h'], s_x['h'], s_op['h']}) == 5,
+              f"size {s_size['h']} / y {s_y['h']} / x {s_x['h']} / op {s_op['h']}")
+        page.eval_on_selector('#tmOpRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
+        s_op0 = sig(page)
+        check('투명도 0% — 얼굴 오버레이 사라져 장면과 동일', s_op0['h'] == no_face_sig['h'], f"{s_op0['h']} vs {no_face_sig['h']}")
+        page.eval_on_selector('#tmOpRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(400)
+        page.click('#tmReset'); page.wait_for_timeout(500)
+        reset_vals = page.evaluate("() => ['tmSizeRange','tmYRange','tmXRange','tmOpRange'].map(id => document.getElementById(id).value)")
+        s_reset = sig(page)
+        check('초기화 — 크기 100 · 상하 0 · 좌우 0 · 투명도 100 복원', reset_vals == ['100', '0', '0', '100'] and s_reset['h'] == defaults, f"{reset_vals} / {s_reset['h']}")
+
+        # 합성 결과에 기존 필름·효과·스탬프 통째로 적용 (시트를 닫아 필름 스트립을 보이게)
+        close_sheet(page); page.wait_for_timeout(280)
+        page.click('.fchip[data-id="bw400"]'); page.wait_for_timeout(450)
+        s_tm_bw = sig(page)
+        check('타임머신 + 필름 필터(흑백 400) 통째로 적용', s_tm_bw['h'] != s_reset['h'] and s_tm_bw['mono'] < 6, f"mono {s_tm_bw['mono']}")
+        page.click('#compareBtn'); page.wait_for_timeout(420)
+        s_tm_cmp = sig(page)
+        page.click('#compareBtn'); page.wait_for_timeout(380)
+        s_tm_back = sig(page)
+        check('타임머신 원본 비교 토글 — 필터 전 합성(장면+얼굴) 본 뒤 복귀', s_tm_cmp['h'] != s_tm_bw['h'] and s_tm_back['h'] == s_tm_bw['h'],
+              f"{s_tm_bw['h']}→{s_tm_cmp['h']}→{s_tm_back['h']}")
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(350)
+        page.click('#eraserToolBtn'); page.wait_for_timeout(350)
+        er_blocked = page.eval_on_selector('#eraserSheet', 'el => el.hidden') and '타임머신' in page.inner_text('#toast')
+        check('타임머신에서는 지우개 대신 슬라이더 안내(시트 안 열림)', er_blocked, page.inner_text('#toast'))
+        roll_before = int(page.inner_text('#rollCount'))
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(1400)
+        tpath = os.path.join(SHOTDIR, '_tmp_tm.jpg')
+        dl.value.save_as(tpath)
+        tsize, tok = pil_verify(tpath)
+        check('타임머신 화보 고화질 저장 (1080×1440 · 매직 FF D8 FF · PIL) + 필름롤 담김',
+              bool(re.match(r'^retroon_\d{8}_\d{6}\.jpg$', dl.value.suggested_filename)) and magic_hex(tpath, 3) == 'ffd8ff' and tok and tsize == (1080, 1440)
+              and int(page.inner_text('#rollCount')) == roll_before + 1,
+              f"{dl.value.suggested_filename} / {tsize} / roll {page.inner_text('#rollCount')}")
+        close_saved(page)
+        page.click('#rollBtn'); page.wait_for_timeout(500)
+        page.click('.roll-item'); page.wait_for_timeout(400)
+        vmeta_tm = page.inner_text('#viewerMeta')
+        check('필름롤에 타임머신 화보 보관 · 뷰어에 “타임머신” 표기', '타임머신' in vmeta_tm, vmeta_tm)
+        page.click('#viewerClose'); page.wait_for_timeout(200)
+        page.click('#rollClose'); page.wait_for_timeout(200)
+
+        # 일반 3:4로 복귀
+        open_frame(page, 'basic'); page.wait_for_timeout(200)
+        page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(380)
+        close_sheet(page); page.wait_for_timeout(300)
+
+        # ───────── 10) 동안 보정 (0~100% 로컬 픽셀 처리) ─────────
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(350)
+        y_base = sig(page); edge0 = page.evaluate(EDGE_JS)
+        page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(350)
+        ylabel = page.inner_text('.youth-ctl label')
+        y0txt = page.inner_text('#youthVal')
+        check('보정 시트 — 동안 보정 슬라이더(0~100%) 표시',
+              ylabel.strip() == '동안 보정' and y0txt.strip() == '0%' and page.eval_on_selector('#youthRange', 'el => el.min + "-" + el.max') == '0-100',
+              f"{ylabel} / {y0txt}")
+        page.eval_on_selector('#youthRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(400)
+        check('동안 보정 0% — 원본과 완전히 동일', sig(page)['h'] == y_base['h'], f"{sig(page)['h']} vs {y_base['h']}")
+        page.eval_on_selector('#youthRange', "el => { el.value = 70; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(800)
+        y70 = sig(page); edge70 = page.evaluate(EDGE_JS)
+        check('동안 보정 0% → 70% — 캔버스 픽셀 실제 변경 + 화사한 밝아짐',
+              y70['h'] != y_base['h'] and y70['mean'] >= y_base['mean'] + 8, f"hash {y_base['h']}→{y70['h']} / mean {y_base['mean']}→{y70['mean']}")
+        check('에지 보존 — 전체가 흐려지지 않음(윤곽 에지 강도 유지)', edge70 >= edge0 * 0.80, f"edge {edge0}→{edge70}")
+        page.eval_on_selector('#youthRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(900)
+        y100 = sig(page)
+        check('동안 보정 100% — 70%보다 한층 더 화사', y100['h'] != y70['h'] and y100['mean'] > y70['mean'], f"mean 70% {y70['mean']} → 100% {y100['mean']}")
+        # 저장본 반영: 0% 저장 vs 70% 저장 밝기 비교
+        page.eval_on_selector('#youthRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(420)
+        close_sheet(page); page.wait_for_timeout(220)
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(700)
+        fy0 = os.path.join(SHOTDIR, '_tmp_y0.jpg'); dl.value.save_as(fy0); close_saved(page)
+        page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(300)
+        page.eval_on_selector('#youthRange', "el => { el.value = 70; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(800)
+        close_sheet(page); page.wait_for_timeout(220)
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(800)
+        fy70 = os.path.join(SHOTDIR, '_tmp_y70.jpg'); dl.value.save_as(fy70); close_saved(page)
+        m0 = pil_mean(fy0); m70 = pil_mean(fy70)
+        check('동안 보정 70% — 저장본(JPG 1080×1440)에도 화사함·톤업 그대로 반영',
+              os.path.getsize(fy70) > 10000 and magic_hex(fy70, 3) == 'ffd8ff' and (sum(m70) / 3 >= sum(m0) / 3 + 8),
+              f"mean0 {round(sum(m0)/3, 1)} → mean70 {round(sum(m70)/3, 1)}")
+        page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(300)
+        page.click('#resetGrade'); page.wait_for_timeout(450)
+        check('보정 초기화 — 동안 보정도 0%로 함께 초기화',
+              page.eval_on_selector('#youthVal', 'el => el.textContent').strip() == '0%' and page.eval_on_selector('#youthRange', 'el => el.value') == '0',
+              page.eval_on_selector('#youthVal', 'el => el.textContent'))
+        close_sheet(page)
 
         sw_ok = page.evaluate("""async () => {
           try { const r = await navigator.serviceWorker.ready; return !!(r && r.active); } catch (e) { return false; }
@@ -505,13 +775,55 @@ def main():
         print('saved', os.path.join(SHOTDIR, 'retroon-collage.png'))
         c.close()
 
+        # ④ 타임머신: 70s 교복 (타임머신 탭 · 장면 그리드) / 80s 시내버스 창가 (슬라이더)
+        def tm_shot(pg, sid, scroll_mode):
+            pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
+            pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(500)
+            with pg.expect_file_chooser() as fc:
+                pg.click('#tmFaceBtn')
+            fc.value.set_files(face_path)
+            pg.wait_for_timeout(700)
+            pg.click(f'.tm-btn[data-tm="{sid}"]'); pg.wait_for_timeout(600)
+            pg.wait_for_timeout(2900)   # 토스트가 사라진 뒤
+            if scroll_mode == 'bottom':
+                pg.eval_on_selector('.sheet-body', 'el => el.scrollTop = el.scrollHeight')
+            else:
+                pg.eval_on_selector('.sheet-body', 'el => el.scrollTop = 0')
+            pg.wait_for_timeout(350)
+
+        c, pg = shot_ctx()
+        tm_shot(pg, 'uniform_70s_m', 'top')
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-uniform.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-uniform.png'))
+        c.close()
+
+        c, pg = shot_ctx()
+        tm_shot(pg, 'bus_80s_window', 'bottom')
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-bus.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-bus.png'))
+        c.close()
+
+        # ⑤ 동안 보정 70% — 보정 시트 + 화사해진 미리보기
+        c, pg = shot_ctx()
+        with pg.expect_file_chooser() as fc:
+            pg.click('#albumBtn')
+        fc.value.set_files(face_path)
+        pg.wait_for_timeout(2900)
+        pg.click('.tool[data-sheet="grade"]'); pg.wait_for_timeout(350)
+        pg.eval_on_selector('#youthRange', "el => { el.value = 70; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+        pg.wait_for_timeout(900)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-youth-retouch.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-youth-retouch.png'))
+        c.close()
+
         check('스크린샷 컨텍스트 콘솔·pageerror·404 0',
               all(not (l['console'] or l['pageerror'] or l['bad'] or l['failed']) for l in shot_logs),
               [l['console'][:1] + l['pageerror'][:1] + l['bad'][:1] for l in shot_logs if (l['console'] or l['pageerror'] or l['bad'] or l['failed'])][:2])
         browser.close()
 
     # 임시 파일 정리
-    for tmp in ['_tmp_eraser_paint.png', '_tmp_erased_bw.jpg', '_tmp_newspaper.jpg', '_tmp_collage.jpg']:
+    for tmp in ['_tmp_eraser_paint.png', '_tmp_erased_bw.jpg', '_tmp_newspaper.jpg', '_tmp_collage.jpg', '_tmp_redl.jpg', '_tmp_save.png',
+                '_tmp_face.jpg', '_tmp_tm.jpg', '_tmp_y0.jpg', '_tmp_y70.jpg']:
         try: os.remove(os.path.join(SHOTDIR, tmp))
         except OSError: pass
 

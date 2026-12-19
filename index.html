@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=2" />
+  <link rel="stylesheet" href="css/app.css?v=3" />
 </head>
 <body>
   <div id="app" class="app">
@@ -142,6 +142,11 @@
 
       <!-- 보정 -->
       <div class="panel" data-panel="grade">
+        <div class="ctl youth-ctl">
+          <div class="ctl-head"><label for="youthRange">동안 보정</label><output id="youthVal" for="youthRange">0%</output></div>
+          <input type="range" id="youthRange" class="youth-range" min="0" max="100" step="1" value="0" />
+          <p class="hint small">피부결 정돈 · 화사한 톤업 · 생기 글로우 · 미세 윤곽 선명도 (브라우저 로컬 처리)</p>
+        </div>
         <div class="ctl">
           <div class="ctl-head"><label for="exposureRange">노출</label><output id="exposureVal" for="exposureRange">0.0 EV</output></div>
           <input type="range" id="exposureRange" min="-100" max="100" step="5" value="0" />
@@ -178,6 +183,7 @@
           <button type="button" role="tab" class="ftab is-active" data-ftab="basic" aria-selected="true">일반</button>
           <button type="button" role="tab" class="ftab" data-ftab="edition" aria-selected="false">에디션</button>
           <button type="button" role="tab" class="ftab" data-ftab="collage" aria-selected="false">분할</button>
+          <button type="button" role="tab" class="ftab" data-ftab="timemachine" aria-selected="false">타임머신</button>
         </div>
 
         <!-- 일반 -->
@@ -361,6 +367,32 @@
             <input type="range" id="radiusRange" min="0" max="20" step="1" value="8" />
           </div>
         </div>
+
+        <!-- 타임머신 -->
+        <div class="fgroup" data-fgroup="timemachine" hidden>
+          <div class="tm-grid" id="tmGrid" role="radiogroup" aria-label="타임머신 장면"></div>
+          <p class="hint small tm-lead">그 시절 교복 · 옛날 시내버스 창가 — <b>내 얼굴 사진</b>을 얹어 추억 화보를 만들어 보세요.</p>
+          <button type="button" class="tm-upload" id="tmFaceBtn">내 얼굴 사진 올리기</button>
+          <p class="tm-status" id="tmFaceStatus">아직 얼굴 사진이 없어요. 앨범 사진을 올려 보세요.</p>
+          <div class="ctl">
+            <div class="ctl-head"><label for="tmSizeRange">크기</label><output id="tmSizeVal" for="tmSizeRange">100%</output></div>
+            <input type="range" id="tmSizeRange" min="50" max="200" step="1" value="100" />
+          </div>
+          <div class="ctl">
+            <div class="ctl-head"><label for="tmYRange">상하</label><output id="tmYVal" for="tmYRange">0</output></div>
+            <input type="range" id="tmYRange" min="-100" max="100" step="1" value="0" />
+          </div>
+          <div class="ctl">
+            <div class="ctl-head"><label for="tmXRange">좌우</label><output id="tmXVal" for="tmXRange">0</output></div>
+            <input type="range" id="tmXRange" min="-100" max="100" step="1" value="0" />
+          </div>
+          <div class="ctl">
+            <div class="ctl-head"><label for="tmOpRange">투명도</label><output id="tmOpVal" for="tmOpRange">100%</output></div>
+            <input type="range" id="tmOpRange" min="0" max="100" step="1" value="100" />
+          </div>
+          <button type="button" class="text-btn" id="tmReset">초기화</button>
+          <p class="tm-note">실제 AI 합성 아님 · 로컬 미리보기 (서버 전송 0)</p>
+        </div>
       </div>
     </div>
   </section>
@@ -439,9 +471,26 @@
     <p class="eraser-note">단순 배경·잡티·작은 물체용 로컬 지우개 · 서버 전송 0</p>
   </section>
 
+  <!-- 저장 완료 미리보기 (모바일 저장 폴백: 길게 눌러 저장 · 공유하기) -->
+  <div class="modal-backdrop" id="savedBackdrop" hidden>
+    <div class="modal saved-modal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
+      <button type="button" class="modal-close" id="savedClose" aria-label="닫기">✕</button>
+      <span class="saved-badge">저장 완료</span>
+      <h2 id="savedTitle">사진을 저장했어요</h2>
+      <p class="saved-desc">파일이 안 열리면 아래 사진을 <b>길게 눌러 “이미지 저장”</b>을 누르거나 <b>공유하기</b>를 눌러 주세요.</p>
+      <img id="savedImg" class="saved-img" alt="저장한 사진 미리보기" />
+      <p id="savedMeta" class="saved-meta"></p>
+      <div class="saved-actions">
+        <button type="button" class="sbtn primary" id="savedDownload">기기에 다시 저장</button>
+        <button type="button" class="sbtn" id="savedShare">공유하기</button>
+      </div>
+      <p class="saved-note">사진은 이 브라우저에서 만들어져요 · 서버 전송 0</p>
+    </div>
+  </div>
+
   <div id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">레트로ON은 자바스크립트가 필요해요.</p></noscript>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
