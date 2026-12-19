@@ -5,81 +5,81 @@
 
   /* ════════════════════════════ 상수 ════════════════════════════ */
   const SAMPLES = [
-    { id: 'latte',  name: '카페 라떼', src: 'assets/samples/cafe-latte.jpg',  alt: '햇살 드는 창가 카페의 라떼와 필름카메라' },
-    { id: 'seoul',  name: '서울 야경', src: 'assets/samples/seoul-night.jpg', alt: '비 내리는 서울 골목의 밤 풍경' },
-    { id: 'sunset', name: '바다 노을', src: 'assets/samples/sunset-beach.jpg', alt: '노을 지는 바닷가' },
-    { id: 'daily',  name: '햇살 산책', src: 'assets/samples/daily-walk.jpg',    alt: '햇살 좋은 골목을 걷는 사람' },
+    { id: 'latte',  name: '카페 라떼', nameEn: 'Cafe Latte', nameJa: 'カフェラテ', src: 'assets/samples/cafe-latte.jpg',  alt: '햇살 드는 창가 카페의 라떼와 필름카메라' },
+    { id: 'seoul',  name: '서울 야경', nameEn: 'Seoul Night', nameJa: 'ソウルの夜景', src: 'assets/samples/seoul-night.jpg', alt: '비 내리는 서울 골목의 밤 풍경' },
+    { id: 'sunset', name: '바다 노을', nameEn: 'Sunset Beach', nameJa: '夕焼けの海', src: 'assets/samples/sunset-beach.jpg', alt: '노을 지는 바닷가' },
+    { id: 'daily',  name: '햇살 산책', nameEn: 'Sunny Walk', nameJa: '日差しの散歩', src: 'assets/samples/daily-walk.jpg',    alt: '햇살 좋은 골목을 걷는 사람' },
   ];
 
   /* 타임머신 — 그 시절 교복·옛날 버스 창가·다방 화보 6장 (모두 오리지널 생성 이미지)
      PRO AI 타임머신(준비 중) 티저 갤러리의 원본 화보로만 쓴다. 얼굴 합성·오버레이는 없다. */
   const TM_SCENES = [
-    { id: 'uniform_70s_m', name: '70s 남자 교복', src: 'assets/timemachine/uniform_70s_m.jpg', alt: '1970년대 남자 검은 교복 차림의 청년' },
-    { id: 'uniform_70s_f', name: '70s 여자 교복', src: 'assets/timemachine/uniform_70s_f.jpg', alt: '1970년대 여자 교복 차림의 청춘' },
-    { id: 'uniform_90s_m', name: '90s 남자 교복', src: 'assets/timemachine/uniform_90s_m.jpg', alt: '1990년대 남자 교복 차림의 학생' },
-    { id: 'uniform_90s_f', name: '90s 여자 교복', src: 'assets/timemachine/uniform_90s_f.jpg', alt: '1990년대 여자 교복 차림의 학생' },
-    { id: 'bus_80s_window', name: '80s 시내버스', src: 'assets/timemachine/bus_80s_window.jpg', alt: '1980년대 시내버스 창가에 앉은 청년' },
-    { id: 'dabang_90s', name: '90s 다방 창가', src: 'assets/timemachine/dabang_90s.jpg', alt: '1990년대 다방 창가에 앉은 여성' },
+    { id: 'uniform_70s_m', name: '70s 남자 교복', nameEn: '70s Boy Uniform', nameJa: '70s 男子制服', src: 'assets/timemachine/uniform_70s_m.jpg', alt: '1970년대 남자 검은 교복 차림의 청년' },
+    { id: 'uniform_70s_f', name: '70s 여자 교복', nameEn: '70s Girl Uniform', nameJa: '70s 女子制服', src: 'assets/timemachine/uniform_70s_f.jpg', alt: '1970년대 여자 교복 차림의 청춘' },
+    { id: 'uniform_90s_m', name: '90s 남자 교복', nameEn: '90s Boy Uniform', nameJa: '90s 男子制服', src: 'assets/timemachine/uniform_90s_m.jpg', alt: '1990년대 남자 교복 차림의 학생' },
+    { id: 'uniform_90s_f', name: '90s 여자 교복', nameEn: '90s Girl Uniform', nameJa: '90s 女子制服', src: 'assets/timemachine/uniform_90s_f.jpg', alt: '1990년대 여자 교복 차림의 학생' },
+    { id: 'bus_80s_window', name: '80s 시내버스', nameEn: '80s City Bus', nameJa: '80s 市内バス', src: 'assets/timemachine/bus_80s_window.jpg', alt: '1980년대 시내버스 창가에 앉은 청년' },
+    { id: 'dabang_90s', name: '90s 다방 창가', nameEn: '90s Dabang', nameJa: '90s 喫茶店', src: 'assets/timemachine/dabang_90s.jpg', alt: '1990년대 다방 창가에 앉은 여성' },
   ];
 
   /* 필름 10종 — 모두 오리지널 네이밍. g: 컬러 그레이드, fx: 기본 효과값 */
   const FILTERS = [
     {
-      id: 'd98', name: '98 디카', pro: false,
+      id: 'd98', name: '98 디카', nameEn: '98 Digicam', nameJa: '98 デジカメ', pro: false,
       sw: ['#dbe6c8', '#c9b278', '#3d4a39'],
       g: { sat: 0.94, exp: 0.1, con: -14, temp: 9, tint: 8, fade: 20, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
       fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26 },
     },
     {
-      id: 'seoul', name: '서울 필름', pro: false,
+      id: 'seoul', name: '서울 필름', nameEn: 'Seoul Film', nameJa: 'ソウルフィルム', pro: false,
       sw: ['#f2b45f', '#3f7f86', '#12242a'],
       g: { sat: 1.04, exp: 0.0, con: 16, temp: 4, tint: -4, fade: 10, gam: [1.03, 1.02, 1.03], gain: [1.0, 0.99, 1.0], sh: [-0.55, 0.55, 1.0], hi: [1.0, 0.42, -0.35], mat: null },
       fx: { grain: 34, leak: 'none', vignette: 24, bloom: 18 },
     },
     {
-      id: 'dispo800', name: '일회용 800', pro: false,
+      id: 'dispo800', name: '일회용 800', nameEn: 'Disposable 800', nameJa: '使い捨て 800', pro: false,
       sw: ['#fff0d2', '#dc8a5c', '#1f1b24'],
       g: { sat: 1.18, exp: 0.14, con: 24, temp: -2, tint: -2, fade: 5, gam: [1.02, 1.0, 1.02], gain: [1.02, 1.0, 1.02], sh: [-0.1, 0.05, 0.45], hi: [0.55, 0.4, 0.35], mat: null },
       fx: { grain: 58, leak: 'none', vignette: 44, bloom: 14 },
     },
     {
-      id: 'cafe400', name: '카페 400', pro: false,
+      id: 'cafe400', name: '카페 400', nameEn: 'Cafe 400', nameJa: 'カフェ 400', pro: false,
       sw: ['#f8dcab', '#c88f5d', '#402b1f'],
       g: { sat: 0.86, exp: 0.16, con: -8, temp: 22, tint: 4, fade: 17, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
       fx: { grain: 30, leak: 'none', vignette: 16, bloom: 32 },
     },
     {
-      id: 'bw400', name: '흑백 400', pro: false,
+      id: 'bw400', name: '흑백 400', nameEn: 'B&W 400', nameJa: 'モノクロ 400', pro: false,
       sw: ['#ececec', '#8a8a8a', '#121212'],
       g: { sat: 0, exp: -0.02, con: 34, temp: 0, tint: 0, fade: 5, gam: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], sh: [-0.1, 0.0, 0.2], hi: [0.2, 0.2, 0.25], mat: null },
       fx: { grain: 56, leak: 'none', vignette: 32, bloom: 8 },
     },
     {
-      id: 'cream', name: '크림 웨딩', pro: true,
+      id: 'cream', name: '크림 웨딩', nameEn: 'Cream Wedding', nameJa: 'クリームウェディング', pro: true,
       sw: ['#fff7ec', '#f4cbc4', '#a89390'],
       g: { sat: 0.82, exp: 0.42, con: -12, temp: 10, tint: -4, fade: 26, gam: [1.13, 1.09, 1.07], gain: [1.03, 1.0, 0.98], sh: [0.5, 0.3, 0.6], hi: [0.55, 0.45, 0.45], mat: null },
       fx: { grain: 20, leak: 'none', vignette: 8, bloom: 52 },
     },
     {
-      id: 'hongdae', name: '홍대 밤', pro: true,
+      id: 'hongdae', name: '홍대 밤', nameEn: 'Hongdae Night', nameJa: '弘大の夜', pro: true,
       sw: ['#ff5fb6', '#5b4bff', '#0d0b28'],
       g: { sat: 1.26, exp: -0.18, con: 30, temp: -24, tint: -6, fade: 0, gam: [0.96, 0.98, 1.12], gain: [0.98, 0.96, 1.06], sh: [-0.7, 0.05, 1.0], hi: [1.0, 0.15, 0.95], mat: null },
       fx: { grain: 42, leak: 'none', vignette: 44, bloom: 36 },
     },
     {
-      id: 'summer', name: '여름 바닷가', pro: true,
+      id: 'summer', name: '여름 바닷가', nameEn: 'Summer Beach', nameJa: '夏の海辺', pro: true,
       sw: ['#c4f4ec', '#22bcc8', '#075c7c'],
       g: { sat: 1.3, exp: 0.3, con: 12, temp: 4, tint: 10, fade: 4, gam: [1.02, 1.09, 1.09], gain: [0.98, 1.01, 1.04], sh: [-0.55, 0.9, 0.95], hi: [0.75, 0.7, 0.15], mat: null },
       fx: { grain: 28, leak: 'none', vignette: 14, bloom: 26 },
     },
     {
-      id: 'europe', name: '유럽 200', pro: true,
+      id: 'europe', name: '유럽 200', nameEn: 'Europe 200', nameJa: 'ヨーロッパ 200', pro: true,
       sw: ['#ebdcae', '#8e9c62', '#35321f'],
       g: { sat: 0.92, exp: 0.06, con: 4, temp: 14, tint: 8, fade: 18, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
       fx: { grain: 36, leak: 'none', vignette: 24, bloom: 14 },
     },
     {
-      id: 'sunset160', name: '노을 160', pro: true,
+      id: 'sunset160', name: '노을 160', nameEn: 'Sunset 160', nameJa: '夕焼け 160', pro: true,
       sw: ['#ffd57e', '#ff7a2f', '#5c1e30'],
       g: { sat: 1.22, exp: 0.1, con: 14, temp: 36, tint: -2, fade: 10, gam: [1.09, 0.98, 0.9], gain: [1.05, 0.98, 0.9], sh: [0.65, -0.05, 0.45], hi: [1.0, 0.55, 0.0], mat: null },
       fx: { grain: 38, leak: 'none', vignette: 30, bloom: 56 },
@@ -97,6 +97,511 @@
   const LS_TASTE = 'retroon_pro_taste_v1';
   const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', random: '랜덤' };
   const STAMP_LABEL = { '98': "'98 12 19", '26': "'26 12 19", today: '오늘 날짜', off: '끄기' };
+
+  /* ════════════════════════════ 다국어 (KO / EN / JA) ════════════════════════════ */
+  const LANGS = ['ko', 'en', 'ja'];
+  const LS_LANG = 'retroon_lang';
+  let lang = 'ko';
+
+  const I18N = {
+    ko: {
+      'meta.title': '레트로ON — 감성 필름 카메라',
+      'meta.desc': '90년대 올드폰·필름 감성 사진 필터 10종. 그레인·빛샘·날짜 스탬프·폴라로이드 프레임까지 — 사진은 브라우저에서만 보정되고 서버로 전송되지 않아요.',
+      'meta.ogDesc': '90년대 올드폰·필름 감성 필터 10종과 날짜 스탬프·폴라로이드 프레임',
+      'lang.aria': '언어 바꾸기 (한국어 → English → 日本語)',
+      'lang.title': '언어',
+      'format.aria': '저장 형식 바꾸기 (JPG / PNG)',
+      'format.title': '저장 형식',
+      'rollBtn.aria': '내 필름롤 열기',
+      'sound.ariaOff': '셔터음 끄기', 'sound.ariaOn': '셔터음 켜기', 'sound.titleOn': '셔터음 켜짐', 'sound.titleOff': '셔터음 꺼짐',
+      'stage.aria': '미리보기',
+      'preview.aria': '필터가 적용된 사진 미리보기',
+      'compare.aria': '원본 비교 (누르거나 꾹 누르기)',
+      'compare.label': '원본',
+      'liveClose.aria': '카메라 끄기',
+      'stripWrap.aria': '필름 필터 고르기',
+      'strip.aria': '필름 필터',
+      'tools.aria': '세부 조정',
+      'tool.fx': '효과', 'tool.grade': '보정', 'tool.stamp': '날짜', 'tool.frame': '프레임', 'tool.eraser': '지우개',
+      'dock.aria': '촬영과 저장',
+      'album.aria': '앨범에서 사진 불러오기', 'album': '앨범',
+      'shutter.aria': '사진 저장', 'shutter.captureAria': '사진 찍기', 'shutter.label': '저장',
+      'camera.aria': '카메라로 찍기', 'camera.label': '카메라', 'camera.flip': '전환', 'camera.flipAria': '전면·후면 카메라 바꾸기',
+      'localNote': '사진은 이 브라우저에서만 처리돼요 · 서버 전송 0',
+      'sheet.close': '닫기',
+      'sheet.tabs.aria': '조정 종류',
+      'tab.fx': '효과', 'tab.grade': '보정', 'tab.stamp': '날짜', 'tab.frame': '프레임',
+      'sheet.fx': '효과', 'sheet.grade': '보정', 'sheet.stamp': '날짜 스탬프', 'sheet.frame': '프레임', 'sheet.default': '조정',
+      'fx.grain': '그레인', 'fx.leak': '빛샘', 'fx.leak.none': '없음', 'fx.leak.left': '왼쪽', 'fx.leak.right': '오른쪽', 'fx.leak.random': '랜덤', 'fx.vignette': '비네트', 'fx.bloom': '번짐',
+      'grade.youth': '동안 보정',
+      'grade.youthHint': '피부결 정돈 · 화사한 톤업 · 생기 글로우 · 미세 윤곽 선명도 (로컬 처리)',
+      'grade.exposure': '노출', 'grade.contrast': '대비', 'grade.saturation': '채도', 'grade.temperature': '색온도', 'grade.reset': '보정 초기화',
+      'stamp.hint': '사진 오른쪽 아래에 오렌지 LCD 도트로 날짜가 새겨져요.',
+      'stamp.aria': '날짜 스탬프',
+      'stamp.sub.98': '1998 디카 감성', 'stamp.sub.26': '2026 요즘 감성', 'stamp.sub.today': '오늘 날짜 자동', 'stamp.sub.off': '스탬프 끄기',
+      'ftabs.aria': '프레임 종류',
+      'ftab.basic': '일반', 'ftab.edition': '에디션', 'ftab.collage': '분할', 'ftab.timemachine': '타임머신', 'ftab.timemachine.aria': '타임머신 (PRO · 곧 오픈)',
+      'ratio.aria': '사진 비율', 'ratio.polaroid': '폴라로이드',
+      'memo.label': '폴라로이드 한 줄 메모', 'memo.ph': '예: 2026 겨울, 우리 동네', 'memo.hint': '흰 여백 아래쪽에 손글씨로 새겨져요.',
+      'edition.aria': '에디션 프레임',
+      'ed.newspaper': '신문', 'ed.bromide': '브로마이드', 'ed.magazine': '잡지', 'ed.cassette': '카세트', 'ed.cinema': '극장 포스터', 'ed.cd': 'CD 라벨',
+      'news.decade': '시대 프리셋', 'decade.1970': '1970년대', 'decade.1980': '1980년대', 'decade.1990': '1990년대',
+      'news.print': '인쇄 방식', 'news.print.mono': '흑백 망점', 'news.print.color': '컬러 인쇄',
+      'news.masthead': '신문 제호', 'news.masthead.ph': '예: 추억일보',
+      'news.headline': '1면 대제목', 'news.headline.ph': '예: 드디어 해냈다!',
+      'news.chips.aria': '대제목 추천', 'news.chip.1': '대박 예고', 'news.chip.2': '생일 특집', 'news.chip.3': '오늘의 1면',
+      'news.caption': '사진 캡션 한 줄', 'news.caption.ph': '예: 오늘의 주인공, 카메라 앞에 서다',
+      'news.hint': '제목·제호·캡션을 바꾸면 신문 1면에 바로 반영돼요.',
+      'bromide.style': '브로마이드 스타일', 'bromide.teen': '90s 하이틴', 'bromide.cinema': '명화 극장', 'bromide.idol': '청춘 아이돌',
+      'bromide.title': '포스터 대제목', 'bromide.title.ph': '예: 오늘의 주인공',
+      'bromide.sub': '영문 서브타이틀', 'bromide.sub.ph': '예: SPECIAL ISSUE',
+      'bromide.hint': '벽에 붙인 옛 포스터처럼 접힌 자국·모퉁이 테이프가 들어가요.',
+      'mag.style': '잡지 스타일', 'mag.fashion': '패션 모던', 'mag.interview': '인물 인터뷰', 'mag.cinema': '시네마 북',
+      'mag.masthead': '잡지 제호', 'mag.masthead.ph': '예: RETRO',
+      'mag.title': '커버 특집 제목', 'mag.title.ph': '예: 올해의 인물',
+      'mag.chips.aria': '특집 제목 추천', 'mag.chip.1': '올해의 인물', 'mag.chip.2': '겨울 특집', 'mag.chip.3': '단독 인터뷰',
+      'mag.hint': 'VOL.12 · 바코드 · 커버 카피가 자동으로 들어가요.',
+      'cassette.style': '카세트 스타일', 'cassette.gayo': '90s 가요', 'cassette.drive': '밤 드라이브', 'cassette.indie': '인디 테이프',
+      'cassette.title': '앨범 제목', 'cassette.title.ph': '예: 우리의 겨울',
+      'cassette.artist': '아티스트 / 한 줄 부제', 'cassette.artist.ph': '예: 오늘의 주인공',
+      'cassette.hint': 'J-카드 줄노트에 트랙리스트와 SPEC 배지가 함께 인쇄돼요.',
+      'cinema.title': '영화 제목', 'cinema.title.ph': '예: 겨울의 기적',
+      'cinema.cast': '주연 / 감독', 'cinema.cast.ph': '예: 주연 오늘의 주인공',
+      'cinema.copy': '상영 한 줄 카피', 'cinema.copy.ph': '예: 웃음과 감동의 초대작!',
+      'cinema.hint': '바랜 전단지 질감 위에 빨간 도장·별 배지가 찍혀요.',
+      'cd.title': '앨범 제목', 'cd.title.ph': '예: 겨울 믹스테이프',
+      'cd.line': '한 줄 문구 / 날짜', 'cd.line.ph': '예: 2026.12 · 나만의 선곡',
+      'cd.hint': '둥근 CD 라벨 위에 제목이 호를 그리며 인쇄돼요.',
+      'collage.layout': '분할 레이아웃', 'collage.aria': '분할 레이아웃',
+      'collage.hint': '사진 칸을 탭하면 그 칸의 사진을 앨범에서 바꿀 수 있어요. 필름·그레인·날짜 스탬프도 통째로 적용돼요.',
+      'collage.gap': '테두리 두께', 'collage.border': '테두리 색상', 'collage.radius': '모서리 둥글기',
+      'border.white': '화이트', 'border.black': '블랙', 'border.cream': '크림', 'border.gold': '골드', 'border.gold.val': '레트로 골드',
+      'tm.head': '그 시절 추억 화보 미리보기', 'tm.badge': 'PRO · 곧 오픈',
+      'tm.grid.aria': '타임머신 추억 화보 6종 미리보기', 'tm.card.aria': 'AI 타임머신 업데이트 예정 안내',
+      'tm.card.title': 'AI 타임머신 · 업데이트 예정',
+      'tm.card.desc': '내 사진 한 장으로 머리·피부톤·조명까지 그 시절 한 사람처럼 자연스럽게 변신시켜 드릴 예정이에요. (서버 AI 연결 준비 중)',
+      'tm.soonAria': (n) => n + ' — AI 타임머신 준비 중',
+      'pro.close': '닫기',
+      'pro.title': 'PRO 필름 5종을<br>제한 없이 저장하세요',
+      'pro.desc': '미리보기는 무료예요. 저장할 때만 이용권이 필요해요.',
+      'pro.plan.monthly': '월 구독', 'pro.plan.monthlySub': 'PRO 필름 5종 무제한 저장', 'pro.price.monthly': '2,500<span>원 / 월</span>',
+      'pro.plan.lifetime': '평생 소장', 'pro.plan.lifetimeSub': '한 번 결제로 평생 사용', 'pro.plan.lifetimePrice': '1회 결제',
+      'pro.foot': '다온소프트 · 결제와 이용권은 앱스토어 정식 출시와 함께 열려요.',
+      'pro.later': '무료 필름으로 계속하기',
+      'pro.try': 'PRO 필름 맛보기 저장 1회를 이미 썼어요.',
+      'roll.title': '내 필름롤',
+      'roll.total': (n) => n + '장',
+      'roll.empty': '아직 필름롤이 비어 있어요.<br>마음에 드는 샷을 <b>저장</b>하면 여기에 담겨요.',
+      'roll.note': '사진은 이 기기의 브라우저에만 보관돼요.',
+      'roll.itemAria': (n) => n + ' 사진 보기',
+      'viewer.aria': '필름롤 사진', 'viewerImg.alt': '필름롤에 저장한 사진',
+      'viewer.download': '기기에 저장', 'viewer.delete': '삭제', 'viewer.deleteArmed': '한 번 더 누르면 삭제', 'viewer.close': '닫기',
+      'viewerRatio.polaroid': '폴라로이드', 'viewerRatio.newspaper': '신문 1면', 'viewerRatio.bromide': '브로마이드', 'viewerRatio.magazine': '잡지 표지', 'viewerRatio.cassette': '카세트 자켓', 'viewerRatio.cinema': '극장 포스터', 'viewerRatio.cd': 'CD 라벨', 'viewerRatio.timemachine': '타임머신',
+      'eraser.title': '간편 지우개',
+      'eraser.lead': '지울 곳을 사진 위에 손가락으로 문질러 칠하고 <b>적용</b>을 누르세요.',
+      'eraser.brush': '브러쉬 크기', 'eraser.small': '작게', 'eraser.medium': '중간', 'eraser.large': '크게',
+      'eraser.undo': '되돌리기', 'eraser.reset': '초기화', 'eraser.apply': '적용', 'eraser.close': '닫기',
+      'eraser.note': '단순 배경·잡티·작은 물체용 로컬 지우개 · 서버 전송 0',
+      'brush.fmt': (l, v) => l + ' · ' + v,
+      'saved.badge': '저장 완료', 'saved.title': '사진을 저장했어요',
+      'saved.desc': '파일이 안 열리면 아래 사진을 <b>길게 눌러 “이미지 저장”</b>을 누르거나 <b>공유하기</b>를 눌러 주세요.',
+      'saved.imgAlt': '저장한 사진 미리보기', 'saved.download': '기기에 다시 저장', 'saved.share': '공유하기',
+      'saved.note': '사진은 이 브라우저에서 만들어져요 · 서버 전송 0',
+      'source.sample': (i, n, name) => `샘플 ${i}/${n} · ${name}`,
+      'source.nextAria': '다음 샘플 사진 보기', 'source.backAria': '샘플 사진으로 돌아가기',
+      'source.album': '앨범에서 고른 사진', 'source.captured': '방금 찍은 사진',
+      'filter.aria': (name, pro) => name + (pro ? ' (PRO 필름)' : ''),
+      'layout.full': '1칸', 'layout.col2': '세로 2분할', 'layout.row2': '가로 2분할', 'layout.diag2': '사선 2분할',
+      'layout.top2bot1': '상 2 + 하 1', 'layout.top1bot2': '상 1 + 하 2', 'layout.left1right2': '좌 1 + 우 2', 'layout.left2right1': '좌 2 + 우 1',
+      'layout.rows3': '가로 3단', 'layout.cols3': '세로 3단', 'layout.lambda3': '사선 3분할 (Λ)',
+      'layout.rows4': '가로 4단', 'layout.cols4': '세로 4단', 'layout.left3right1': '좌 3 + 우 1', 'layout.top3bot1': '상 3 + 하 1',
+      'toast.erasePaintFirst': '지울 곳을 먼저 사진 위에 칠해 주세요.',
+      'toast.eraseLive': '카메라 화면에서는 지우개를 쓸 수 없어요.',
+      'toast.photoNotLoaded': '사진을 아직 불러오지 못했어요.',
+      'toast.erasing': '지우는 중…',
+      'toast.eraseTooSmall': '지울 영역이 너무 작아요. 조금 더 크게 칠해 주세요.',
+      'toast.erased': (n) => `지웠어요 · ${n}픽셀 메움 · 되돌리기로 되살릴 수 있어요`,
+      'toast.eraseFailed': '지우기에 실패했어요. 다시 한 번 시도해 주세요.',
+      'toast.eraseNoUndo': '되돌릴 지우개 기록이 없어요.',
+      'toast.undone': '되돌렸어요.',
+      'toast.eraseLiveFirst': '카메라 화면에서는 지우개를 쓸 수 없어요. 먼저 사진을 찍어 주세요.',
+      'toast.eraseFrameBlocked': '이 프레임에서는 지우개를 쓸 수 없어요. 일반(3:4 등) 프레임에서 지운 뒤 다시 골라 주세요.',
+      'toast.eraseReset': '지우개를 초기화했어요.',
+      'toast.tmSoon': 'AI 타임머신은 곧 업데이트됩니다!',
+      'toast.onlyImages': '사진 파일만 불러올 수 있어요.',
+      'toast.collageReplaced': (i) => `${i}번 칸 사진을 바꿨어요.`,
+      'toast.openFailed': '이 사진은 열지 못했어요. 다른 사진을 골라 보세요.',
+      'toast.sampleChanged': '샘플 사진을 바꿨어요.',
+      'toast.albumLoaded': '앨범 사진을 불러왔어요. 필름을 골라 보세요.',
+      'toast.cameraUnsupported': '이 브라우저에서는 카메라를 열 수 없어요. 앨범이나 샘플로 즐겨 보세요.',
+      'toast.cameraDenied': '카메라 권한이 없어요. 앨범이나 샘플로 계속 체험해 보세요.',
+      'toast.cameraFailed': '카메라를 열 수 없어요. 앨범이나 샘플로 계속 체험해 보세요.',
+      'toast.cameraNotReady': '카메라 화면이 아직 준비되지 않았어요.',
+      'toast.captured': '찍었어요! 마음에 들면 저장을 눌러 남겨요.',
+      'toast.cameraOff': '카메라를 껐어요.',
+      'toast.savedAgain': '기기에 다시 저장했어요 · 안 열리면 사진을 길게 눌러 저장해 주세요.',
+      'toast.shareTitle': '레트로ON 사진',
+      'toast.shareOpened': '공유 창을 열었어요. 갤러리·메신저로 저장할 수 있어요.',
+      'toast.shareUnsupported': '이 브라우저는 공유하기를 지원하지 않아요. 사진을 길게 눌러 “이미지 저장”을 눌러 주세요.',
+      'toast.shareFailed': '공유 창을 열지 못했어요. 사진을 길게 눌러 저장해 주세요.',
+      'toast.saveFailed': '저장 파일을 만들지 못했어요. 다시 시도해 주세요.',
+      'toast.proTaste': (fmt, dims) => `PRO 맛보기 저장 완료 · ${fmt} ${dims} · 다음 저장부터는 이용권이 필요해요`,
+      'toast.saved': (fmt, dims) => `저장했어요 · ${fmt} ${dims} · 필름롤에 담김`,
+      'toast.soundOn': '셔터음을 켰어요.', 'toast.soundOff': '셔터음을 껐어요.',
+      'toast.formatChanged': (f) => `저장 형식을 ${f}로 바꿨어요.`,
+      'toast.photoSavedDevice': '사진을 기기에 저장했어요.',
+      'toast.cannotResave': '이 사진은 다시 저장할 수 없어요.',
+      'toast.rollRemoved': '필름롤에서 지웠어요.',
+    },
+    en: {
+      'meta.title': 'RetroON — Retro Film Camera',
+      'meta.desc': '10 retro film filters with a 90s digicam vibe. Grain, light leaks, date stamp, and Polaroid frames — photos are edited only in your browser and never sent to a server.',
+      'meta.ogDesc': '10 retro film filters with date stamps and Polaroid frames',
+      'lang.aria': 'Change language: English → Japanese → Korean',
+      'lang.title': 'Language',
+      'format.aria': 'Change save format (JPG / PNG)',
+      'format.title': 'Save format',
+      'rollBtn.aria': 'Open my film roll',
+      'sound.ariaOff': 'Mute shutter sound', 'sound.ariaOn': 'Unmute shutter sound', 'sound.titleOn': 'Shutter sound on', 'sound.titleOff': 'Shutter sound off',
+      'stage.aria': 'Preview',
+      'preview.aria': 'Photo preview with filter applied',
+      'compare.aria': 'Compare with original (tap or press and hold)',
+      'compare.label': 'Original',
+      'liveClose.aria': 'Turn off camera',
+      'stripWrap.aria': 'Choose a film filter',
+      'strip.aria': 'Film filters',
+      'tools.aria': 'Fine adjustments',
+      'tool.fx': 'Effects', 'tool.grade': 'Adjust', 'tool.stamp': 'Date', 'tool.frame': 'Frame', 'tool.eraser': 'Eraser',
+      'dock.aria': 'Capture and save',
+      'album.aria': 'Load a photo from your album', 'album': 'Album',
+      'shutter.aria': 'Save photo', 'shutter.captureAria': 'Capture photo', 'shutter.label': 'Save',
+      'camera.aria': 'Take a photo with the camera', 'camera.label': 'Camera', 'camera.flip': 'Flip', 'camera.flipAria': 'Switch between front and back camera',
+      'localNote': 'Processed locally on your device · Zero uploads',
+      'sheet.close': 'Close',
+      'sheet.tabs.aria': 'Adjustment type',
+      'tab.fx': 'Effects', 'tab.grade': 'Adjust', 'tab.stamp': 'Date', 'tab.frame': 'Frame',
+      'sheet.fx': 'Effects', 'sheet.grade': 'Adjust', 'sheet.stamp': 'Date Stamp', 'sheet.frame': 'Frame', 'sheet.default': 'Adjust',
+      'fx.grain': 'Grain', 'fx.leak': 'Light Leak', 'fx.leak.none': 'None', 'fx.leak.left': 'Left', 'fx.leak.right': 'Right', 'fx.leak.random': 'Random', 'fx.vignette': 'Vignette', 'fx.bloom': 'Bloom',
+      'grade.youth': 'Youth Glow',
+      'grade.youthHint': 'Smoothed skin · bright tone-up · healthy glow · subtle definition (on-device)',
+      'grade.exposure': 'Exposure', 'grade.contrast': 'Contrast', 'grade.saturation': 'Saturation', 'grade.temperature': 'Warmth', 'grade.reset': 'Reset Adjustments',
+      'stamp.hint': 'The date is stamped at the bottom right in orange LCD dots.',
+      'stamp.aria': 'Date stamp',
+      'stamp.sub.98': '1998 Digicam Vibe', 'stamp.sub.26': '2026 Modern Vibe', 'stamp.sub.today': 'Today’s Date (Auto)', 'stamp.sub.off': 'Turn Stamp Off',
+      'ftabs.aria': 'Frame type',
+      'ftab.basic': 'Classic', 'ftab.edition': 'Edition', 'ftab.collage': 'Collage', 'ftab.timemachine': 'Time Machine', 'ftab.timemachine.aria': 'Time Machine (PRO · Coming Soon)',
+      'ratio.aria': 'Photo ratio', 'ratio.polaroid': 'Polaroid',
+      'memo.label': 'Polaroid Caption', 'memo.ph': 'e.g. Winter 2026, Memories', 'memo.hint': 'Written in handwriting on the white bottom margin.',
+      'edition.aria': 'Edition frames',
+      'ed.newspaper': 'Newspaper', 'ed.bromide': 'Bromide', 'ed.magazine': 'Magazine', 'ed.cassette': 'Cassette', 'ed.cinema': 'Cinema Poster', 'ed.cd': 'CD Label',
+      'news.decade': 'Era Preset', 'decade.1970': '1970s', 'decade.1980': '1980s', 'decade.1990': '1990s',
+      'news.print': 'Print Style', 'news.print.mono': 'B&W Halftone', 'news.print.color': 'Color Print',
+      'news.masthead': 'Masthead', 'news.masthead.ph': 'e.g. DAILY RETRO',
+      'news.headline': 'Front Page Headline', 'news.headline.ph': 'e.g. WHAT A DAY!',
+      'news.chips.aria': 'Headline suggestions', 'news.chip.1': 'Big News', 'news.chip.2': 'Birthday', 'news.chip.3': 'Front Page',
+      'news.caption': 'Photo Caption', 'news.caption.ph': 'e.g. Today’s star in the spotlight',
+      'news.hint': 'Headline, masthead, and caption update the front page instantly.',
+      'bromide.style': 'Bromide Style', 'bromide.teen': '90s Teen', 'bromide.cinema': 'Movie Classic', 'bromide.idol': 'Youth Idol',
+      'bromide.title': 'Poster Title', 'bromide.title.ph': 'e.g. STAR OF TODAY',
+      'bromide.sub': 'Subtitle', 'bromide.sub.ph': 'e.g. SPECIAL ISSUE',
+      'bromide.hint': 'Folded creases and corner tape, just like an old poster on the wall.',
+      'mag.style': 'Magazine Style', 'mag.fashion': 'Fashion Modern', 'mag.interview': 'Interview', 'mag.cinema': 'Cinema Book',
+      'mag.masthead': 'Magazine Masthead', 'mag.masthead.ph': 'e.g. RETRO',
+      'mag.title': 'Cover Story Title', 'mag.title.ph': 'e.g. PERSON OF THE YEAR',
+      'mag.chips.aria': 'Cover story suggestions', 'mag.chip.1': 'PERSON OF THE YEAR', 'mag.chip.2': 'Winter Special', 'mag.chip.3': 'Exclusive Interview',
+      'mag.hint': 'VOL.12, barcode, and cover copy are added automatically.',
+      'cassette.style': 'Cassette Style', 'cassette.gayo': '90s Pop', 'cassette.drive': 'Night Drive', 'cassette.indie': 'Indie Tape',
+      'cassette.title': 'Album Title', 'cassette.title.ph': 'e.g. OUR WINTER',
+      'cassette.artist': 'Artist / Tagline', 'cassette.artist.ph': 'e.g. Star of Today',
+      'cassette.hint': 'The track list and SPEC badges are printed on the lined J-card.',
+      'cinema.title': 'Movie Title', 'cinema.title.ph': 'e.g. WINTER MIRACLE',
+      'cinema.cast': 'Starring / Director', 'cinema.cast.ph': 'e.g. Starring Today’s Star',
+      'cinema.copy': 'Tagline', 'cinema.copy.ph': 'e.g. A heartwarming holiday hit!',
+      'cinema.hint': 'Red stamps and star badges on a faded flyer texture.',
+      'cd.title': 'Album Title', 'cd.title.ph': 'e.g. WINTER MIXTAPE',
+      'cd.line': 'Tagline / Date', 'cd.line.ph': 'e.g. 2026.12 · My Winter Picks',
+      'cd.hint': 'The title prints along an arc on the round CD label.',
+      'collage.layout': 'Collage Layout', 'collage.aria': 'Collage layout',
+      'collage.hint': 'Tap a cell to swap its photo from your album. Film, grain, and date stamp apply to the whole collage.',
+      'collage.gap': 'Border Width', 'collage.border': 'Border Color', 'collage.radius': 'Corner Roundness',
+      'border.white': 'White', 'border.black': 'Black', 'border.cream': 'Cream', 'border.gold': 'Gold', 'border.gold.val': 'Retro Gold',
+      'tm.head': 'A glimpse of the throwback photo shoots', 'tm.badge': 'PRO · Coming Soon',
+      'tm.grid.aria': 'Time Machine preview: 6 throwback photo shoots', 'tm.card.aria': 'AI Time Machine upcoming update notice',
+      'tm.card.title': 'AI Time Machine · Coming Soon',
+      'tm.card.desc': 'One photo of you will become a natural portrait from that era — hair, skin tone, and lighting included. (Server AI integration in progress)',
+      'tm.soonAria': (n) => n + ' — AI Time Machine coming soon',
+      'pro.close': 'Close',
+      'pro.title': 'Save all 5 PRO films<br>without limits',
+      'pro.desc': 'Previewing is free. A pass is only needed when you save.',
+      'pro.plan.monthly': 'Monthly Plan', 'pro.plan.monthlySub': 'Unlimited saves with 5 PRO films', 'pro.price.monthly': '₩2,500<span> / month</span>',
+      'pro.plan.lifetime': 'Lifetime Ownership', 'pro.plan.lifetimeSub': 'One-time payment, yours forever', 'pro.plan.lifetimePrice': 'One-time',
+      'pro.foot': 'DaonSoft · Payments and passes open with the official app store release.',
+      'pro.later': 'Continue with Free Films',
+      'pro.try': 'You’ve already used your one-time PRO film trial save.',
+      'roll.title': 'My Film Roll',
+      'roll.total': (n) => n + (n === 1 ? ' photo' : ' photos'),
+      'roll.empty': 'Your film roll is still empty.<br>Tap <b>Save</b> on a shot you like and it will land here.',
+      'roll.note': 'Photos are kept only in this browser on this device.',
+      'roll.itemAria': (n) => 'View ' + n + ' photo',
+      'viewer.aria': 'Film roll photo', 'viewerImg.alt': 'Photo saved in the film roll',
+      'viewer.download': 'Save to Device', 'viewer.delete': 'Delete', 'viewer.deleteArmed': 'Tap Again to Delete', 'viewer.close': 'Close',
+      'viewerRatio.polaroid': 'Polaroid', 'viewerRatio.newspaper': 'Newspaper Front Page', 'viewerRatio.bromide': 'Bromide', 'viewerRatio.magazine': 'Magazine Cover', 'viewerRatio.cassette': 'Cassette Jacket', 'viewerRatio.cinema': 'Cinema Poster', 'viewerRatio.cd': 'CD Label', 'viewerRatio.timemachine': 'Time Machine',
+      'eraser.title': 'Simple Eraser',
+      'eraser.lead': 'Rub your finger over what you want to erase, then tap <b>Apply</b>.',
+      'eraser.brush': 'Brush Size', 'eraser.small': 'Small', 'eraser.medium': 'Medium', 'eraser.large': 'Large',
+      'eraser.undo': 'Undo', 'eraser.reset': 'Reset', 'eraser.apply': 'Apply', 'eraser.close': 'Close',
+      'eraser.note': 'Local eraser for simple backgrounds, blemishes, and small objects · Zero uploads',
+      'brush.fmt': (l, v) => l + ' · ' + v,
+      'saved.badge': 'Saved', 'saved.title': 'Photo Saved',
+      'saved.desc': 'If the file won’t open, <b>press and hold</b> the photo below and choose <b>“Save Image”</b>, or tap <b>Share</b>.',
+      'saved.imgAlt': 'Saved photo preview', 'saved.download': 'Save to Device Again', 'saved.share': 'Share',
+      'saved.note': 'Made right in this browser · Zero uploads',
+      'source.sample': (i, n, name) => `Sample ${i}/${n} · ${name}`,
+      'source.nextAria': 'Show next sample photo', 'source.backAria': 'Back to sample photos',
+      'source.album': 'Photo from Album', 'source.captured': 'Just Captured',
+      'filter.aria': (name, pro) => name + (pro ? ' (PRO film)' : ''),
+      'layout.full': 'Single', 'layout.col2': '2 Columns', 'layout.row2': '2 Rows', 'layout.diag2': 'Diagonal 2',
+      'layout.top2bot1': 'Top 2 + Bottom 1', 'layout.top1bot2': 'Top 1 + Bottom 2', 'layout.left1right2': 'Left 1 + Right 2', 'layout.left2right1': 'Left 2 + Right 1',
+      'layout.rows3': '3 Rows', 'layout.cols3': '3 Columns', 'layout.lambda3': 'Diagonal 3 (Λ)',
+      'layout.rows4': '4 Rows', 'layout.cols4': '4 Columns', 'layout.left3right1': 'Left 3 + Right 1', 'layout.top3bot1': 'Top 3 + Bottom 1',
+      'toast.erasePaintFirst': 'Paint over the area you want to erase first.',
+      'toast.eraseLive': 'The eraser can’t be used on the live camera view.',
+      'toast.photoNotLoaded': 'The photo hasn’t loaded yet.',
+      'toast.erasing': 'Erasing…',
+      'toast.eraseTooSmall': 'The area to erase is too small. Paint a little wider.',
+      'toast.erased': (n) => `Erased · ${n} pixels filled · tap Undo to bring it back`,
+      'toast.eraseFailed': 'Erase failed. Please try again.',
+      'toast.eraseNoUndo': 'Nothing to undo.',
+      'toast.undone': 'Undone.',
+      'toast.eraseLiveFirst': 'The eraser can’t be used on the live camera view. Take a photo first.',
+      'toast.eraseFrameBlocked': 'The eraser isn’t available in this frame. Erase in a Classic frame (3:4, etc.), then pick this frame again.',
+      'toast.eraseReset': 'Eraser reset.',
+      'toast.tmSoon': 'AI Time Machine is coming soon!',
+      'toast.onlyImages': 'Only image files can be loaded.',
+      'toast.collageReplaced': (i) => `Replaced the photo in cell ${i}.`,
+      'toast.openFailed': 'Couldn’t open this photo. Try another one.',
+      'toast.sampleChanged': 'Sample photo changed.',
+      'toast.albumLoaded': 'Album photo loaded. Now pick a film.',
+      'toast.cameraUnsupported': 'This browser can’t open the camera. Try the album or samples instead.',
+      'toast.cameraDenied': 'Camera permission was denied. Keep exploring with the album or samples.',
+      'toast.cameraFailed': 'Couldn’t open the camera. Keep exploring with the album or samples.',
+      'toast.cameraNotReady': 'The camera view isn’t ready yet.',
+      'toast.captured': 'Captured! Tap Save to keep it if you like it.',
+      'toast.cameraOff': 'Camera turned off.',
+      'toast.savedAgain': 'Saved to your device again · if it won’t open, press and hold the photo to save.',
+      'toast.shareTitle': 'RetroON photo',
+      'toast.shareOpened': 'Share sheet opened — you can save to Gallery or Messenger.',
+      'toast.shareUnsupported': 'This browser doesn’t support sharing. Press and hold the photo and choose “Save Image”.',
+      'toast.shareFailed': 'Couldn’t open the share sheet. Press and hold the photo to save.',
+      'toast.saveFailed': 'Couldn’t create the file. Please try again.',
+      'toast.proTaste': (fmt, dims) => `PRO trial save complete · ${fmt} ${dims} · a pass is needed for your next save`,
+      'toast.saved': (fmt, dims) => `Saved · ${fmt} ${dims} · added to Film Roll`,
+      'toast.soundOn': 'Shutter sound on.', 'toast.soundOff': 'Shutter sound off.',
+      'toast.formatChanged': (f) => `Save format set to ${f}.`,
+      'toast.photoSavedDevice': 'Photo saved to your device.',
+      'toast.cannotResave': 'This photo can’t be saved again.',
+      'toast.rollRemoved': 'Removed from Film Roll.',
+    },
+    ja: {
+      'meta.title': 'レトロON — エモいフィルムカメラ',
+      'meta.desc': '90年代のガラケー・フィルム感を楽しめる写真フィルター10種。グレイン・光漏れ・日付スタンプ・ポラロイドフレームまで — 写真はこのブラウザ内だけで処理され、サーバーには送信されません。',
+      'meta.ogDesc': '90年代のガラケー・フィルム感フィルター10種と日付スタンプ・ポラロイドフレーム',
+      'lang.aria': '言語を切り替える：日本語 → 英語 → 韓国語',
+      'lang.title': '言語',
+      'format.aria': '保存形式を切り替える (JPG / PNG)',
+      'format.title': '保存形式',
+      'rollBtn.aria': 'マイフィルムロールを開く',
+      'sound.ariaOff': 'シャッター音をオフ', 'sound.ariaOn': 'シャッター音をオン', 'sound.titleOn': 'シャッター音 オン', 'sound.titleOff': 'シャッター音 オフ',
+      'stage.aria': 'プレビュー',
+      'preview.aria': 'フィルターを適用した写真のプレビュー',
+      'compare.aria': '元の写真と比較（タップまたは長押し）',
+      'compare.label': 'オリジナル',
+      'liveClose.aria': 'カメラをオフ',
+      'stripWrap.aria': 'フィルムフィルターを選ぶ',
+      'strip.aria': 'フィルムフィルター',
+      'tools.aria': '詳細調整',
+      'tool.fx': 'エフェクト', 'tool.grade': '補正', 'tool.stamp': '日付', 'tool.frame': 'フレーム', 'tool.eraser': '消しゴム',
+      'dock.aria': '撮影と保存',
+      'album.aria': 'アルバムから写真を読み込む', 'album': 'アルバム',
+      'shutter.aria': '写真を保存', 'shutter.captureAria': '写真を撮る', 'shutter.label': '保存',
+      'camera.aria': 'カメラで撮影', 'camera.label': 'カメラ', 'camera.flip': '切替', 'camera.flipAria': '前面・背面カメラを切り替える',
+      'localNote': '写真はこのブラウザ内だけで処理されます · サーバー送信 0',
+      'sheet.close': '閉じる',
+      'sheet.tabs.aria': '調整の種類',
+      'tab.fx': 'エフェクト', 'tab.grade': '補正', 'tab.stamp': '日付', 'tab.frame': 'フレーム',
+      'sheet.fx': 'エフェクト', 'sheet.grade': '補正', 'sheet.stamp': '日付スタンプ', 'sheet.frame': 'フレーム', 'sheet.default': '調整',
+      'fx.grain': 'グレイン', 'fx.leak': '光漏れ', 'fx.leak.none': 'なし', 'fx.leak.left': '左', 'fx.leak.right': '右', 'fx.leak.random': 'ランダム', 'fx.vignette': 'ビネット', 'fx.bloom': 'にじみ',
+      'grade.youth': '青春グロウ',
+      'grade.youthHint': '肌のキメを整え · 明るくトーンアップ · 血色グロウ · 輪郭をほんのりシャープに（ローカル処理）',
+      'grade.exposure': '露出', 'grade.contrast': 'コントラスト', 'grade.saturation': '彩度', 'grade.temperature': '色温度', 'grade.reset': '補正をリセット',
+      'stamp.hint': '写真の右下にオレンジのLCDドットで日付が焼き込まれます。',
+      'stamp.aria': '日付スタンプ',
+      'stamp.sub.98': '1998 デジカメ感', 'stamp.sub.26': '2026 いま風', 'stamp.sub.today': '今日の日付を自動で', 'stamp.sub.off': 'スタンプをオフ',
+      'ftabs.aria': 'フレームの種類',
+      'ftab.basic': 'クラシック', 'ftab.edition': 'エディション', 'ftab.collage': 'コラージュ', 'ftab.timemachine': 'タイムマシン', 'ftab.timemachine.aria': 'タイムマシン（PRO · まもなく公開）',
+      'ratio.aria': '写真の比率', 'ratio.polaroid': 'ポラロイド',
+      'memo.label': 'ポラロイドのひとことメモ', 'memo.ph': '例：2026年 冬、私たちの街', 'memo.hint': '白い余白の下に手書き風に入ります。',
+      'edition.aria': 'エディションフレーム',
+      'ed.newspaper': '新聞', 'ed.bromide': 'ブロマイド', 'ed.magazine': '雑誌', 'ed.cassette': 'カセット', 'ed.cinema': '映画ポスター', 'ed.cd': 'CDラベル',
+      'news.decade': '年代プリセット', 'decade.1970': '1970年代', 'decade.1980': '1980年代', 'decade.1990': '1990年代',
+      'news.print': '印刷方式', 'news.print.mono': 'モノクロ網点', 'news.print.color': 'カラー印刷',
+      'news.masthead': '新聞の題字', 'news.masthead.ph': '例：思い出日報',
+      'news.headline': '1面トップ見出し', 'news.headline.ph': '例：ついにやった！',
+      'news.chips.aria': '見出しの候補', 'news.chip.1': '大ニュース', 'news.chip.2': '誕生日', 'news.chip.3': '今日の1面',
+      'news.caption': '写真キャプション', 'news.caption.ph': '例：今日の主役、カメラの前に立つ',
+      'news.hint': '見出し・題字・キャプションを変えると、新聞1面にすぐ反映されます。',
+      'bromide.style': 'ブロマイドのスタイル', 'bromide.teen': '90s ティーン', 'bromide.cinema': '名画座', 'bromide.idol': '青春アイドル',
+      'bromide.title': 'ポスターの大見出し', 'bromide.title.ph': '例：今日の主役',
+      'bromide.sub': 'サブタイトル', 'bromide.sub.ph': '例：SPECIAL ISSUE',
+      'bromide.hint': '壁に貼った昔のポスターのように、折り目と角のテープが入ります。',
+      'mag.style': '雑誌のスタイル', 'mag.fashion': 'ファッション・モダン', 'mag.interview': '人物インタビュー', 'mag.cinema': 'シネマ・ブック',
+      'mag.masthead': '雑誌の題字', 'mag.masthead.ph': '例：RETRO',
+      'mag.title': 'カバー特集タイトル', 'mag.title.ph': '例：今年の人',
+      'mag.chips.aria': '特集タイトルの候補', 'mag.chip.1': '今年の人', 'mag.chip.2': '冬の特集', 'mag.chip.3': '独占インタビュー',
+      'mag.hint': 'VOL.12・バーコード・カバーコピーが自動で入ります。',
+      'cassette.style': 'カセットのスタイル', 'cassette.gayo': '90s 歌謡', 'cassette.drive': '夜のドライブ', 'cassette.indie': 'インディーズテープ',
+      'cassette.title': 'アルバムタイトル', 'cassette.title.ph': '例：私たちの冬',
+      'cassette.artist': 'アーティスト / ひとことサブタイトル', 'cassette.artist.ph': '例：今日の主役',
+      'cassette.hint': 'Jカードの罫線ノートにトラックリストとSPECバッジがいっしょに印刷されます。',
+      'cinema.title': '映画タイトル', 'cinema.title.ph': '例：冬の奇跡',
+      'cinema.cast': '主演 / 監督', 'cinema.cast.ph': '例：主演 今日の主役',
+      'cinema.copy': '上映ひとことコピー', 'cinema.copy.ph': '例：笑いと感動の話題作！',
+      'cinema.hint': '色あせたチラシの質感に、赤いスタンプと星のバッジが押されます。',
+      'cd.title': 'アルバムタイトル', 'cd.title.ph': '例：冬ミックステープ',
+      'cd.line': 'ひとことメモ / 日付', 'cd.line.ph': '例：2026.12 · わたしの選曲',
+      'cd.hint': '丸いCDラベルの上に、タイトルが弧を描いて印刷されます。',
+      'collage.layout': 'コラージュのレイアウト', 'collage.aria': 'コラージュのレイアウト',
+      'collage.hint': '写真のマスをタップすると、そのマスの写真をアルバムから差し替えられます。フィルム・グレイン・日付スタンプもまとめて適用されます。',
+      'collage.gap': '枠線の太さ', 'collage.border': '枠線の色', 'collage.radius': '角の丸み',
+      'border.white': 'ホワイト', 'border.black': 'ブラック', 'border.cream': 'クリーム', 'border.gold': 'ゴールド', 'border.gold.val': 'レトロゴールド',
+      'tm.head': 'あの頃の思い出グラビア プレビュー', 'tm.badge': 'PRO · まもなく公開',
+      'tm.grid.aria': 'タイムマシン思い出グラビア6種のプレビュー', 'tm.card.aria': 'AIタイムマシンのアップデート予定のお知らせ',
+      'tm.card.title': 'AIタイムマシン · アップデート予定',
+      'tm.card.desc': 'あなたの写真1枚で、髪型・肌の色・光の当たり方まで、あの頃のひとりのように自然に変身させてくれる予定です。（サーバーAIとの接続を準備中）',
+      'tm.soonAria': (n) => n + ' — AIタイムマシン準備中',
+      'pro.close': '閉じる',
+      'pro.title': 'PROフィルム5種を<br>制限なく保存できます',
+      'pro.desc': 'プレビューは無料です。保存するときだけ利用券が必要です。',
+      'pro.plan.monthly': '月額プラン', 'pro.plan.monthlySub': 'PROフィルム5種を無制限に保存', 'pro.price.monthly': '₩2,500<span> / 月</span>',
+      'pro.plan.lifetime': '買い切り', 'pro.plan.lifetimeSub': '一度の支払いでずっと使える', 'pro.plan.lifetimePrice': '1回払い',
+      'pro.foot': 'ダオンソフト · 決済と利用券はアプリストアの正式リリースとともに開きます。',
+      'pro.later': '無料フィルムで続ける',
+      'pro.try': 'PROフィルムのお試し保存1回はすでに使いました。',
+      'roll.title': 'マイフィルムロール',
+      'roll.total': (n) => n + '枚',
+      'roll.empty': 'まだフィルムロールは空です。<br>気に入ったショットを<b>保存</b>するとここにたまります。',
+      'roll.note': '写真はこの端末のブラウザ内だけに保管されます。',
+      'roll.itemAria': (n) => n + ' の写真を見る',
+      'viewer.aria': 'フィルムロールの写真', 'viewerImg.alt': 'フィルムロールに保存した写真',
+      'viewer.download': '端末に保存', 'viewer.delete': '削除', 'viewer.deleteArmed': 'もう一度押すと削除', 'viewer.close': '閉じる',
+      'viewerRatio.polaroid': 'ポラロイド', 'viewerRatio.newspaper': '新聞1面', 'viewerRatio.bromide': 'ブロマイド', 'viewerRatio.magazine': '雑誌カバー', 'viewerRatio.cassette': 'カセットジャケット', 'viewerRatio.cinema': '映画ポスター', 'viewerRatio.cd': 'CDラベル', 'viewerRatio.timemachine': 'タイムマシン',
+      'eraser.title': 'かんたん消しゴム',
+      'eraser.lead': '消したいところを写真の上で指でなぞって塗り、<b>適用</b>を押してください。',
+      'eraser.brush': 'ブラシの大きさ', 'eraser.small': '小さく', 'eraser.medium': 'ふつう', 'eraser.large': '大きく',
+      'eraser.undo': '元に戻す', 'eraser.reset': 'リセット', 'eraser.apply': '適用', 'eraser.close': '閉じる',
+      'eraser.note': 'カンタンな背景・シミ・小さなモノ向けのローカル消しゴム · サーバー送信 0',
+      'brush.fmt': (l, v) => l + ' · ' + v,
+      'saved.badge': '保存完了', 'saved.title': '写真を保存しました',
+      'saved.desc': 'ファイルが開かないときは、下の写真を<b>長押しして「画像を保存」</b>を選ぶか、<b>共有</b>を押してください。',
+      'saved.imgAlt': '保存した写真のプレビュー', 'saved.download': '端末にもう一度保存', 'saved.share': '共有',
+      'saved.note': '写真はこのブラウザ内で作られます · サーバー送信 0',
+      'source.sample': (i, n, name) => `サンプル ${i}/${n} · ${name}`,
+      'source.nextAria': '次のサンプル写真を見る', 'source.backAria': 'サンプル写真に戻る',
+      'source.album': 'アルバムで選んだ写真', 'source.captured': 'いま撮った写真',
+      'filter.aria': (name, pro) => name + (pro ? '（PROフィルム）' : ''),
+      'layout.full': '1マス', 'layout.col2': '縦2分割', 'layout.row2': '横2分割', 'layout.diag2': '斜め2分割',
+      'layout.top2bot1': '上2 + 下1', 'layout.top1bot2': '上1 + 下2', 'layout.left1right2': '左1 + 右2', 'layout.left2right1': '左2 + 右1',
+      'layout.rows3': '横3段', 'layout.cols3': '縦3段', 'layout.lambda3': '斜め3分割（Λ）',
+      'layout.rows4': '横4段', 'layout.cols4': '縦4段', 'layout.left3right1': '左3 + 右1', 'layout.top3bot1': '上3 + 下1',
+      'toast.erasePaintFirst': '消したいところを、まず写真の上で塗ってください。',
+      'toast.eraseLive': 'カメラ表示中は消しゴムを使えません。',
+      'toast.photoNotLoaded': '写真をまだ読み込めていません。',
+      'toast.erasing': '消しています…',
+      'toast.eraseTooSmall': '消す範囲が小さすぎます。もう少し大きく塗ってください。',
+      'toast.erased': (n) => `消しました · ${n}ピクセル補完 · 元に戻すで復活できます`,
+      'toast.eraseFailed': '消しゴムに失敗しました。もう一度お試しください。',
+      'toast.eraseNoUndo': '戻せる消しゴムの記録がありません。',
+      'toast.undone': '元に戻しました。',
+      'toast.eraseLiveFirst': 'カメラ表示中は消しゴムを使えません。先に写真を撮ってください。',
+      'toast.eraseFrameBlocked': 'このフレームでは消しゴムを使えません。クラシック（3:4など）のフレームで消してから選び直してください。',
+      'toast.eraseReset': '消しゴムをリセットしました。',
+      'toast.tmSoon': 'AIタイムマシンはまもなくアップデート予定です！',
+      'toast.onlyImages': '写真ファイルだけ読み込めます。',
+      'toast.collageReplaced': (i) => `${i}番のマスの写真を替えました。`,
+      'toast.openFailed': 'この写真は開けませんでした。別の写真を選んでみてください。',
+      'toast.sampleChanged': 'サンプル写真を替えました。',
+      'toast.albumLoaded': 'アルバムの写真を読み込みました。フィルムを選んでみてください。',
+      'toast.cameraUnsupported': 'このブラウザではカメラを開けません。アルバムかサンプルで楽しんでください。',
+      'toast.cameraDenied': 'カメラの権限がありません。アルバムかサンプルで続けて体験してみてください。',
+      'toast.cameraFailed': 'カメラを開けませんでした。アルバムかサンプルで続けて体験してみてください。',
+      'toast.cameraNotReady': 'カメラの画面がまだ準備できていません。',
+      'toast.captured': '撮れました！気に入ったら保存を押して残しましょう。',
+      'toast.cameraOff': 'カメラをオフにしました。',
+      'toast.savedAgain': '端末にもう一度保存しました · 開かないときは写真を長押しして保存してください。',
+      'toast.shareTitle': 'レトロONの写真',
+      'toast.shareOpened': '共有シートを開きました。ギャラリーやメッセンジャーに保存できます。',
+      'toast.shareUnsupported': 'このブラウザは共有に対応していません。写真を長押しして「画像を保存」を押してください。',
+      'toast.shareFailed': '共有シートを開けませんでした。写真を長押しして保存してください。',
+      'toast.saveFailed': '保存ファイルを作れませんでした。もう一度お試しください。',
+      'toast.proTaste': (fmt, dims) => `PROお試し保存 完了 · ${fmt} ${dims} · 次の保存からは利用券が必要です`,
+      'toast.saved': (fmt, dims) => `保存しました · ${fmt} ${dims} · フィルムロールに入りました`,
+      'toast.soundOn': 'シャッター音をオンにしました。', 'toast.soundOff': 'シャッター音をオフにしました。',
+      'toast.formatChanged': (f) => `保存形式を ${f} に変えました。`,
+      'toast.photoSavedDevice': '写真を端末に保存しました。',
+      'toast.cannotResave': 'この写真はもう一度保存できません。',
+      'toast.rollRemoved': 'フィルムロールから消しました。',
+    },
+  };
+
+  /* 에디션 · 폴라로이드 기본 프리셋 (사용자가 직접 수정하지 않은 기본값일 때만 언어에 맞춰 바뀐다) */
+  const PRESET_DEFAULTS = {
+    ko: {
+      news: { masthead: '추억일보', headline: '드디어 해냈다!', sub: '화제의 주인공 등장', caption: '오늘의 주인공, 카메라 앞에 서다' },
+      bromide: { title: '오늘의 주인공', sub: 'SPECIAL ISSUE' },
+      magazine: { masthead: 'RETRO', title: '올해의 인물' },
+      cassette: { title: '우리의 겨울', artist: '오늘의 주인공' },
+      cinema: { title: '겨울의 기적', cast: '주연 오늘의 주인공', copy: '웃음과 감동의 초대작!' },
+      cd: { title: '겨울 믹스테이프', line: '2026.12 · 나만의 선곡' },
+    },
+    en: {
+      news: { masthead: 'DAILY RETRO', headline: 'WHAT A DAY!', sub: 'Today’s Star Has Arrived', caption: 'Today’s star in the spotlight' },
+      bromide: { title: 'STAR OF TODAY', sub: 'SPECIAL ISSUE' },
+      magazine: { masthead: 'RETRO', title: 'PERSON OF THE YEAR' },
+      cassette: { title: 'OUR WINTER', artist: 'Star of Today' },
+      cinema: { title: 'WINTER MIRACLE', cast: 'Starring Today’s Star', copy: 'A heartwarming holiday hit!' },
+      cd: { title: 'WINTER MIXTAPE', line: '2026.12 · My Winter Picks' },
+    },
+    ja: {
+      news: { masthead: '思い出日報', headline: 'ついにやった！', sub: '話題の主役が登場', caption: '今日の主役、カメラの前に立つ' },
+      bromide: { title: '今日の主役', sub: 'SPECIAL ISSUE' },
+      magazine: { masthead: 'RETRO', title: '今年の人' },
+      cassette: { title: '私たちの冬', artist: '今日の主役' },
+      cinema: { title: '冬の奇跡', cast: '主演 今日の主役', copy: '笑いと感動の話題作！' },
+      cd: { title: '冬ミックステープ', line: '2026.12 · わたしの選曲' },
+    },
+  };
+
+  /* 추천 칩 문구 (data-hl / data-mt 는 한국어 키로 남겨 두고 언어별 값을 적용한다) */
+  const NEWS_CHIPS = [
+    { hl: { ko: '대박 예고!', en: 'BIG NEWS!', ja: '大ニュース！' }, sub: { ko: '이번 주 최고의 화제', en: 'This week’s hottest topic', ja: '今週いちばんの話題' } },
+    { hl: { ko: '생일 축하 특집', en: 'HAPPY BIRTHDAY!', ja: '誕生日おめでとう！' }, sub: { ko: '오늘의 주인공을 소개합니다', en: 'Meet today’s star', ja: '今日の主役をご紹介します' } },
+    { hl: { ko: '오늘의 1면', en: 'FRONT PAGE TODAY', ja: '今日の1面' }, sub: { ko: '지금 이 순간을 담다', en: 'Capturing this very moment', ja: 'この瞬間を残す' } },
+  ];
+  const MAG_CHIPS = [
+    { ko: '올해의 인물', en: 'PERSON OF THE YEAR', ja: '今年の人' },
+    { ko: '겨울 특집', en: 'Winter Special', ja: '冬の特集' },
+    { ko: '단독 인터뷰', en: 'Exclusive Interview', ja: '独占インタビュー' },
+  ];
+
+  function t(key) {
+    const d = I18N[lang] || I18N.ko;
+    let v = d[key];
+    if (v === undefined) v = I18N.ko[key];
+    if (typeof v === 'function') return v.apply(null, Array.prototype.slice.call(arguments, 1));
+    return v === undefined ? key : v;
+  }
+  function L3(ko, en, ja) { return lang === 'ja' ? ja : lang === 'en' ? en : ko; }
+  function pick(ko, en, ja) { return L3(ko, en, ja); }
 
   /* ════════════════════════════ 상태 ════════════════════════════ */
   const state = {
@@ -129,6 +634,9 @@
   /* ════════════════════════════ DOM ════════════════════════════ */
   const $ = (id) => document.getElementById(id);
   const app = $('app');
+  const langBtn = $('langBtn');
+  const brandEl = $('brand');
+  const brandNameEl = $('brandName');
   const preview = $('preview');
   const stage = $('stage');
   const vf = $('vf');
@@ -257,6 +765,15 @@
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const pad2 = (n) => String(n).padStart(2, '0');
   function currentFilter() { return FILTERS.find((f) => f.id === state.filterId) || FILTERS[0]; }
+  function filterName(f) { return L3(f.name, f.nameEn || f.name, f.nameJa || f.name); }
+  function sampleName(s) { return L3(s.name, s.nameEn || s.name, s.nameJa || s.name); }
+  function tmSceneName(s) { return L3(s.name, s.nameEn || s.name, s.nameJa || s.name); }
+  function filterNameOfItem(it) {
+    const f = it ? FILTERS.find((x) => x.id === it.filterId) : null;
+    return f ? filterName(f) : ((it && it.filterName) || '');
+  }
+  function collageLayoutName(lay) { return t('layout.' + lay.id); }
+  const BORDER_VAL_KEY = { '#FFFFFF': 'white', '#141416': 'black', '#F4EFE6': 'cream', '#E8D59B': 'gold.val' };
 
   function hexToRgb(hex) {
     const h = hex.replace('#', '');
@@ -982,7 +1499,7 @@
       ctx.save();
       ctx.fillStyle = '#22232a'; ctx.fillRect(x, y, w, h);
       ctx.fillStyle = '#8e887d'; ctx.font = sansFont(600, Math.min(w, h) * 0.09); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('사진을 불러오는 중…', x + w / 2, y + h / 2);
+      ctx.fillText(pick('사진을 불러오는 중…', 'Loading photo…', '写真を読み込み中…'), x + w / 2, y + h / 2);
       ctx.restore();
       return;
     }
@@ -1132,27 +1649,57 @@
     '관계자들은 앞으로도 이러한 따뜻한 이야기가 곳곳에서 계속 이어지길 바란다고 밝혔다. 오늘의 주인공에게 큰 박수를 보낸다.',
     '지면을 준비한 편집진은 독자 여러분의 하루에 작은 미소가 번지기를 바란다는 인사를 전해 왔다.',
   ];
+  const NEWS_FILLER_EN = [
+    'The year is quietly drawing to a close. Laughter spills from every corner of the neighborhood, and another ordinary day settles into a very special memory.',
+    'When our reporter arrived on the scene, the star of the day waved brightly with a warm smile. Neighbors chimed in one by one, sharing the joy.',
+    'Experts say this news will be talked about for a long time, and that it is all the more precious for the sincerity behind it.',
+    'Meanwhile, local sources say tomorrow will bring more clear skies — a fine day to brew a warm cup of tea and wander back through old memories.',
+    'Our reporter pressed the shutter, wishing to keep this moment for a long time. The expression in the photo will not change as the years go by.',
+    'Those involved said they hope warm stories like this one will keep spreading through town. A big round of applause for today’s star.',
+    'The editors who prepared this page send their regards, hoping a small smile finds its way into your day.',
+  ];
+  const NEWS_FILLER_JA = [
+    '気がつけば、年の瀬もすぐそこ。町の路地ごとに笑い声があふれ、今日も何気ない一日が特別な記憶として残っていく。',
+    '取材に訪れたとき、主役は明るく笑って手を振ってくれた。まわりの人たちもひとことずつ添えて、喜びを分かち合った。',
+    '専門家は「この知らせは長く語り継がれるだろう。なにより真心がこもっていて、いっそう価値がある」と語った。',
+    'なお町のうわさによれば、明日も晴れが続く見込みで、温かいお茶を一杯いれながら昔の思い出にひたるのにぴったりの一日になりそうだ。',
+    '記者はこの瞬間を長く残しておきたいという気持ちでシャッターを切った。写真の中の表情は、時が経っても変わらないだろう。',
+    '関係者は「これからもこうした温かい話が町のあちこちに続いてほしい」と話した。今日の主役に大きな拍手を送りたい。',
+    '紙面を準備した編集部からは、読者のみなさんの一日に小さな笑顔が広がりますように、とのあいさつが届いた。',
+  ];
   const NEWS_DECADES = {
     '1970': {
-      label: '1970년대', date: '1972년 7월 4일 (화)', price: '값 50원', badge: '특종',
+      label: '1970년대', labelEn: '1970s', labelJa: '1970年代',
+      date: '1972년 7월 4일 (화)', dateEn: 'July 4, 1972 (Tue)', dateJa: '昭和47年7月4日 (火)',
+      price: '값 50원', priceEn: 'Price 50 won', priceJa: '1部 50円',
+      badge: '특종', badgeEn: 'SCOOP', badgeJa: '特ダネ',
       paper: '#d3ba82', paper2: '#c8b078', paperLight: '#e0d0a4', ink: '#2a2116', accent: '#93301d',
       mastSize: 138, headMax: 72, subSize: 31, photoH: 496, cols: 3, halftoneCell: 6.4,
       photoPaper: [226, 207, 164], photoInk: [38, 31, 22], photoContrast: 1.22, photoBright: -0.02,
-      grain: 0.26, stains: 0.12, fold: 0.95, aging: 1.05, boxed: false, accentBar: false, lead: '【추억 특종】',
+      grain: 0.26, stains: 0.12, fold: 0.95, aging: 1.05, boxed: false, accentBar: false,
+      lead: '【추억 특종】', leadEn: '[RETRO SCOOP]', leadJa: '【思い出特ダネ】',
     },
     '1980': {
-      label: '1980년대', date: '1986년 12월 19일 (금)', price: '값 100원', badge: '단독',
+      label: '1980년대', labelEn: '1980s', labelJa: '1980年代',
+      date: '1986년 12월 19일 (금)', dateEn: 'December 19, 1986 (Fri)', dateJa: '昭和61年12月19日 (金)',
+      price: '값 100원', priceEn: 'Price 100 won', priceJa: '1部 100円',
+      badge: '단독', badgeEn: 'EXCLUSIVE', badgeJa: '独占',
       paper: '#e2d6b6', paper2: '#d8caa4', paperLight: '#ece2c8', ink: '#2c261c', accent: '#9a3b22',
       mastSize: 126, headMax: 66, subSize: 29, photoH: 474, cols: 3, halftoneCell: 5.2,
       photoPaper: [236, 227, 204], photoInk: [40, 34, 27], photoContrast: 1.16, photoBright: -0.01,
-      grain: 0.19, stains: 0.085, fold: 0.7, aging: 0.85, boxed: true, accentBar: false, lead: '【본보 단독】',
+      grain: 0.19, stains: 0.085, fold: 0.7, aging: 0.85, boxed: true, accentBar: false,
+      lead: '【본보 단독】', leadEn: '[EXCLUSIVE]', leadJa: '【本紙独占】',
     },
     '1990': {
-      label: '1990년대', date: '1993년 10월 12일 (화)', price: '값 200원', badge: '화제',
+      label: '1990년대', labelEn: '1990s', labelJa: '1990年代',
+      date: '1993년 10월 12일 (화)', dateEn: 'October 12, 1993 (Tue)', dateJa: '平成5年10月12日 (火)',
+      price: '값 200원', priceEn: 'Price 200 won', priceJa: '1部 200円',
+      badge: '화제', badgeEn: 'HOT TOPIC', badgeJa: '話題',
       paper: '#ebe9e2', paper2: '#e2dfd6', paperLight: '#f2f0ea', ink: '#23252b', accent: '#e0591c',
       mastSize: 116, headMax: 62, subSize: 27, photoH: 460, cols: 3, halftoneCell: 4.4,
       photoPaper: [244, 242, 236], photoInk: [36, 37, 44], photoContrast: 1.12, photoBright: 0.0,
-      grain: 0.12, stains: 0.045, fold: 0.45, aging: 0.55, boxed: false, accentBar: true, lead: '【오늘의 화제】',
+      grain: 0.12, stains: 0.045, fold: 0.45, aging: 0.55, boxed: false, accentBar: true,
+      lead: '【오늘의 화제】', leadEn: '[TODAY’S TOP STORY]', leadJa: '【今日の話題】',
     },
   };
 
@@ -1162,7 +1709,7 @@
       ctx.fillStyle = rgba(cfg.paperLight, 0.9); ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = rgba(cfg.ink, 0.5); ctx.lineWidth = Math.max(1, 1.5 * s); ctx.strokeRect(x, y, w, h);
       ctx.fillStyle = rgba(cfg.ink, 0.5); ctx.font = serifFont(700, 22 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('사진을 불러오는 중…', x + w / 2, y + h / 2);
+      ctx.fillText(pick('사진을 불러오는 중…', 'Loading photo…', '写真を読み込み中…'), x + w / 2, y + h / 2);
       ctx.restore(); return;
     }
     const tw = Math.max(2, Math.round(w)), th = Math.max(2, Math.round(h));
@@ -1231,13 +1778,13 @@
 
     ctx.fillStyle = cfg.ink; ctx.textBaseline = 'alphabetic';
     ctx.font = serifFont(700, 21 * s);
-    ctx.textAlign = 'left'; ctx.fillText(cfg.date, M, 116 * s);
-    ctx.textAlign = 'center'; ctx.fillText('제 1 면', W / 2, 116 * s);
-    ctx.textAlign = 'right'; ctx.fillText(cfg.price, W - M, 116 * s);
+    ctx.textAlign = 'left'; ctx.fillText(pick(cfg.date, cfg.dateEn || cfg.date, cfg.dateJa || cfg.date), M, 116 * s);
+    ctx.textAlign = 'center'; ctx.fillText(pick('제 1 면', 'PAGE 1', '第1面'), W / 2, 116 * s);
+    ctx.textAlign = 'right'; ctx.fillText(pick(cfg.price, cfg.priceEn || cfg.price, cfg.priceJa || cfg.price), W - M, 116 * s);
     ctx.fillRect(M, 130 * s, cw, 2.4 * s);
     ctx.fillRect(M, 136 * s, cw, 1 * s);
 
-    const mast = (N.masthead || '').trim() || '추억일보';
+    const mast = (N.masthead || '').trim() || pick('추억일보', 'DAILY RETRO', '思い出日報');
     let ms = cfg.mastSize;
     const mastFit = fitOneLine(ctx, mast, cw - 16 * s, ms * s, 52 * s, (sz) => serifFont(800, sz));
     ctx.textAlign = 'center'; ctx.fillStyle = cfg.ink;
@@ -1253,21 +1800,28 @@
 
     // kicker 배지
     const kickY = y;
+    const badgeTxt = pick(cfg.badge, cfg.badgeEn || cfg.badge, cfg.badgeJa || cfg.badge);
+    let kickW = 78 * s;
     if (cfg.accentBar) {
-      ctx.fillStyle = cfg.accent; roundRect(ctx, M, kickY, 84 * s, 30 * s, 4 * s); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.font = sansFont(800, 17 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(cfg.badge, M + 42 * s, kickY + 16 * s);
+      ctx.fillStyle = cfg.accent; ctx.font = sansFont(800, 17 * s);
+      kickW = Math.max(84 * s, ctx.measureText(badgeTxt).width + 24 * s);
+      roundRect(ctx, M, kickY, kickW, 30 * s, 4 * s); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(badgeTxt, M + kickW / 2, kickY + 16 * s);
     } else {
-      ctx.fillStyle = cfg.ink; ctx.fillRect(M, kickY, 78 * s, 30 * s);
-      ctx.fillStyle = cfg.paperLight; ctx.font = serifFont(800, 18 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(cfg.badge, M + 39 * s, kickY + 16 * s);
+      ctx.fillStyle = cfg.ink; ctx.font = serifFont(800, 18 * s);
+      kickW = Math.max(78 * s, ctx.measureText(badgeTxt).width + 22 * s);
+      ctx.fillRect(M, kickY, kickW, 30 * s);
+      ctx.fillStyle = cfg.paperLight; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(badgeTxt, M + kickW / 2, kickY + 16 * s);
     }
+    const kickLineX = Math.max(90 * s, kickW + 6 * s);
     ctx.fillStyle = cfg.ink; ctx.globalAlpha = 0.5;
-    ctx.fillRect(M + 90 * s, kickY + 14.5 * s, cw - 90 * s, 1.2 * s);
+    ctx.fillRect(M + kickLineX, kickY + 14.5 * s, cw - kickLineX, 1.2 * s);
     ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
 
     // 대제목
-    const head = (N.headline || '').trim() || '오늘의 1면';
+    const head = (N.headline || '').trim() || pick('오늘의 1면', 'FRONT PAGE', '今日の1面');
     const fit = fitWrapped(ctx, head, cw - 24 * s, 2, cfg.headMax * s, 36 * s, (sz) => serifFont(800, sz));
     let hy = kickY + 30 * s + 14 * s + fit.size * 0.82;
     ctx.textAlign = 'center'; ctx.fillStyle = cfg.ink;
@@ -1324,8 +1878,12 @@
     ctx.font = serifFont(400, fs);
     const maxLinesPerCol = Math.max(1, Math.floor((colBottom - colTop) / lh));
     const need = maxLinesPerCol * cfg.cols;
-    const leadText = cfg.lead + ' ' + (N.sub || '') + '. ' + (N.headline || '') + ' 소식이 전해지자 동네 곳곳에서는 벌써 웃음꽃이 피어났다. ';
-    const pool = [leadText].concat(NEWS_FILLER);
+    let leadText;
+    if (lang === 'en') leadText = (cfg.leadEn || cfg.lead) + ' ' + (N.sub || '') + '. ' + (N.headline || '') + ' — the whole neighborhood is already buzzing with the news. ';
+    else if (lang === 'ja') leadText = (cfg.leadJa || cfg.lead) + ' ' + (N.sub || '') + '。' + (N.headline || '') + ' の知らせが届くと、町のあちこちですでに笑顔の花が咲いた。 ';
+    else leadText = cfg.lead + ' ' + (N.sub || '') + '. ' + (N.headline || '') + ' 소식이 전해지자 동네 곳곳에서는 벌써 웃음꽃이 피어났다. ';
+    const filler = lang === 'en' ? NEWS_FILLER_EN : lang === 'ja' ? NEWS_FILLER_JA : NEWS_FILLER;
+    const pool = [leadText].concat(filler);
     const allLines = [];
     for (let pass = 0; pass < 4 && allLines.length < need; pass++) {
       for (const sent of pool) {
@@ -1517,7 +2075,7 @@
     }
 
     // 하단 대제목
-    const title = (B.title || '').trim() || '오늘의 주인공';
+    const title = (B.title || '').trim() || pick('오늘의 주인공', 'STAR OF TODAY', '今日の主役');
     const tf = (sz) => style === 'cinema' ? serifFont(800, sz) : sansFont(900, sz);
     const ts = fitOneLine(ctx, title, W - 150 * s, 156 * s, 56 * s, tf);
     ctx.font = tf(ts);
@@ -1557,15 +2115,15 @@
   const MAG_STYLES = {
     fashion: {
       label: '패션 모던', bg: '#f7f5f0', ink: '#111114', sub: '#5c5c63', accent: '#e03a2f', rule: 'rgba(17,17,20,0.85)',
-      mastFont: 'sans', titleCol: '#ffffff', scrim: 'rgba(0,0,0,', teasers: ['새로운 계절을 입다', '스타일의 모든 것'], tagline: 'STYLE & CULTURE', photoRadius: 4, frame: 'line',
+      mastFont: 'sans', titleCol: '#ffffff', scrim: 'rgba(0,0,0,', teasers: ['새로운 계절을 입다', '스타일의 모든 것'], teasersEn: ['Wear the New Season', 'All About Style'], teasersJa: ['新しい季節を着る', 'スタイルのすべて'], tagline: 'STYLE & CULTURE', photoRadius: 4, frame: 'line',
     },
     interview: {
       label: '인물 인터뷰', bg: '#f3e4c8', ink: '#3b2414', sub: '#7b5a3c', accent: '#c4621d', rule: 'rgba(59,36,20,0.8)',
-      mastFont: 'serif', titleCol: '#fff7e8', scrim: 'rgba(40,20,5,', teasers: ['가장 따뜻한 겨울 이야기', '그 사람의 하루를 들여다보다'], tagline: 'PEOPLE & STORY', photoRadius: 26, frame: 'cream',
+      mastFont: 'serif', titleCol: '#fff7e8', scrim: 'rgba(40,20,5,', teasers: ['가장 따뜻한 겨울 이야기', '그 사람의 하루를 들여다보다'], teasersEn: ['The Warmest Winter Story', 'A Day in Their Life'], teasersJa: ['いちばん温かい冬の話', 'あの人の一日をのぞく'], tagline: 'PEOPLE & STORY', photoRadius: 26, frame: 'cream',
     },
     cinema: {
       label: '시네마 북', bg: '#17171c', ink: '#e8c67a', sub: '#a9905a', accent: '#d9a441', rule: 'rgba(232,198,122,0.75)',
-      mastFont: 'sans', titleCol: '#f6e7bc', scrim: 'rgba(8,8,12,', teasers: ['스크린 밖의 명장면', '이 달의 컬렉션'], tagline: 'CINEMA & BOOK', photoRadius: 6, frame: 'gold',
+      mastFont: 'sans', titleCol: '#f6e7bc', scrim: 'rgba(8,8,12,', teasers: ['스크린 밖의 명장면', '이 달의 컬렉션'], teasersEn: ['Great Scenes Off Screen', 'This Month’s Collection'], teasersJa: ['スクリーンの外の名場面', '今月のコレクション'], tagline: 'CINEMA & BOOK', photoRadius: 6, frame: 'gold',
     },
   };
 
@@ -1599,7 +2157,7 @@
     ctx.fillStyle = cfg.sub; ctx.font = sansFont(700, 22 * s); ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left'; ctx.fillText('VOL.12 · 2026.12', M, 98 * s);
     ctx.textAlign = 'center'; ctx.fillText('SPECIAL EDITION', W / 2, 98 * s);
-    ctx.textAlign = 'right'; ctx.fillText('5,000원', W - M, 98 * s);
+    ctx.textAlign = 'right'; ctx.fillText(pick('5,000원', '5,000 WON', '500円'), W - M, 98 * s);
     ctx.fillStyle = cfg.rule; ctx.fillRect(M, 116 * s, W - 2 * M, Math.max(1, 1.6 * s));
 
     // 마스트헤드
@@ -1644,11 +2202,12 @@
     let cy = photoBottom - 42 * s;
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.font = sansFont(600, 25 * s); ctx.fillStyle = 'rgba(255,255,255,0.94)';
-    for (let i = cfg.teasers.length - 1; i >= 0; i--) {
-      ctx.fillText('· ' + cfg.teasers[i], cx0, cy);
+    const teasers = lang === 'en' ? (cfg.teasersEn || cfg.teasers) : lang === 'ja' ? (cfg.teasersJa || cfg.teasers) : cfg.teasers;
+    for (let i = teasers.length - 1; i >= 0; i--) {
+      ctx.fillText('· ' + teasers[i], cx0, cy);
       cy -= 34 * s;
     }
-    const title = (G.title || '').trim() || '올해의 인물';
+    const title = (G.title || '').trim() || pick('올해의 인물', 'PERSON OF THE YEAR', '今年の人');
     const tf = (sz) => cfg.mastFont === 'serif' ? serifFont(800, sz) : sansFont(900, sz);
     const fit = fitWrapped(ctx, title, cwW, 2, 84 * s, 36 * s, tf);
     const lh = fit.size * 1.08;
@@ -1672,7 +2231,7 @@
     // 하단 정보
     const by = 1240 * s;
     ctx.fillStyle = cfg.ink; ctx.font = cfg.mastFont === 'serif' ? serifFont(800, 28 * s) : sansFont(800, 27 * s); ctx.textAlign = 'left';
-    ctx.fillText('2026년 12월호', M + 4 * s, by);
+    ctx.fillText(pick('2026년 12월호', 'December 2026', '2026年12月号'), M + 4 * s, by);
     ctx.fillStyle = cfg.sub; ctx.font = sansFont(700, 20 * s);
     drawTracked(ctx, cfg.tagline, M + 4 * s, by + 36 * s, 3 * s, 'left');
     ctx.fillStyle = cfg.accent; ctx.fillRect(M + 4 * s, by + 56 * s, 120 * s, 5 * s);
@@ -1771,8 +2330,8 @@
     });
 
     // 6) 앨범 제목 · 아티스트
-    const album = (C.title || '').trim() || '우리의 겨울';
-    const artist = (C.artist || '').trim() || '오늘의 주인공';
+    const album = (C.title || '').trim() || pick('우리의 겨울', 'OUR WINTER', '私たちの冬');
+    const artist = (C.artist || '').trim() || pick('오늘의 주인공', 'Star of Today', '今日の主役');
     const ts = fitOneLine(ctx, album, pw - 76 * s, 64 * s, 30 * s, (sz) => sansFont(900, sz));
     ctx.font = sansFont(900, ts); ctx.fillStyle = cfg.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(album, px0 + 34 * s, pb + 120 * s);
@@ -1785,9 +2344,9 @@
     const rows = [
       { t: 'SIDE A — TRACK LIST', head: true },
       { t: '01. ' + album },
-      { t: '02. 그날의 기억' },
-      { t: '03. 겨울 산책' },
-      { t: '04. 안녕, 옛 친구' },
+      { t: pick('02. 그날의 기억', '02. That Day’s Memory', '02. あの日の記憶') },
+      { t: pick('03. 겨울 산책', '03. Winter Walk', '03. 冬の散歩') },
+      { t: pick('04. 안녕, 옛 친구', '04. Hello, Old Friend', '04. こんにちは、昔の友達') },
     ];
     ctx.lineWidth = Math.max(1, 1.2 * s);
     rows.forEach((row, i) => {
@@ -1864,7 +2423,7 @@
     ctx.fillStyle = '#ffd23f'; ctx.fillRect(62 * s, 86 * s, W - 124 * s, 10 * s); ctx.fillRect(62 * s, 266 * s, W - 124 * s, 10 * s);
     drawStar(ctx, 112 * s, 184 * s, 30 * s, '#ffd23f');
     drawStar(ctx, W - 112 * s, 184 * s, 30 * s, '#ffd23f');
-    const title = (C.title || '').trim() || '겨울의 기적';
+    const title = (C.title || '').trim() || pick('겨울의 기적', 'WINTER MIRACLE', '冬の奇跡');
     const ts = fitOneLine(ctx, title, W - 280 * s, 96 * s, 40 * s, (sz) => serifFont(800, sz));
     ctx.font = serifFont(800, ts); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, 8 * s); ctx.strokeStyle = '#1c130c';
@@ -1888,8 +2447,10 @@
     ctx.fillStyle = 'rgba(196,32,26,0.9)'; ctx.beginPath(); ctx.arc(0, 0, 74 * s, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#ffe9c8'; ctx.lineWidth = Math.max(1.5, 4 * s); ctx.beginPath(); ctx.arc(0, 0, 64 * s, 0, Math.PI * 2); ctx.stroke();
     drawStar(ctx, 0, -34 * s, 14 * s, '#ffe9c8');
-    ctx.fillStyle = '#ffe9c8'; ctx.font = serifFont(800, 30 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('대개봉!', 0, 16 * s);
+    const stampTxt = pick('대개봉!', 'NOW ON!', '大公開！');
+    const stSize = fitOneLine(ctx, stampTxt, 104 * s, 30 * s, 16 * s, (sz) => serifFont(800, sz));
+    ctx.fillStyle = '#ffe9c8'; ctx.font = serifFont(800, stSize); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(stampTxt, 0, 16 * s);
     ctx.restore();
 
     // 작은 배지 2종
@@ -1903,18 +2464,18 @@
       ctx.fillText(txt, 0, 1 * s);
       ctx.restore();
     };
-    badge('절찬 상영중!', px + 128 * s, py + 42 * s, -0.05, '#ffd23f', '#1c130c', '#1c130c');
-    badge('총천연색!', px + pw - 130 * s, py + ph - 42 * s, 0.05, '#c3201a', '#ffe9c8', '#ffe9c8');
+    badge(pick('절찬 상영중!', 'NOW SHOWING!', '絶賛公開中！'), px + 128 * s, py + 42 * s, -0.05, '#ffd23f', '#1c130c', '#1c130c');
+    badge(pick('총천연색!', 'IN FULL COLOR!', '総天然色！'), px + pw - 130 * s, py + ph - 42 * s, 0.05, '#c3201a', '#ffe9c8', '#ffe9c8');
 
     // 주연 / 감독
-    const cast = (C.cast || '').trim() || '주연 오늘의 주인공';
+    const cast = (C.cast || '').trim() || pick('주연 오늘의 주인공', 'Starring Today’s Star', '主演 今日の主役');
     const cs = fitOneLine(ctx, cast, W - 240 * s, 44 * s, 20 * s, (sz) => serifFont(800, sz));
     ctx.font = serifFont(800, cs); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#1c130c';
     ctx.fillText(cast, W / 2, 928 * s);
     ctx.fillStyle = 'rgba(255,210,63,0.85)'; ctx.fillRect(W / 2 - 260 * s, 938 * s, 520 * s, 6 * s);
 
     // 한 줄 카피
-    const copy = (C.copy || '').trim() || '웃음과 감동의 초대작!';
+    const copy = (C.copy || '').trim() || pick('웃음과 감동의 초대작!', 'A heartwarming holiday hit!', '笑いと感動の話題作！');
     const cps = fitOneLine(ctx, copy, W - 200 * s, 56 * s, 26 * s, (sz) => serifFont(800, sz));
     ctx.font = serifFont(800, cps); ctx.textAlign = 'center';
     ctx.lineWidth = Math.max(2, 5 * s); ctx.strokeStyle = '#fff3d0'; ctx.lineJoin = 'round';
@@ -1928,14 +2489,24 @@
 
     // 하단 극장 안내 띠
     ctx.fillStyle = '#1c130c'; ctx.fillRect(64 * s, 1074 * s, W - 128 * s, 66 * s);
-    const info = '조조·학생할인 · 단체관람 환영 · 매일 3회 상영';
+    const info = pick('조조·학생할인 · 단체관람 환영 · 매일 3회 상영', 'Matinee & student discount · Groups welcome · 3 shows daily', 'モーニング・学生割引 · 団体歓迎 · 毎日3回上映');
     const isz = fitOneLine(ctx, info, W - 200 * s, 27 * s, 14 * s, (sz) => serifFont(700, sz));
     ctx.font = serifFont(700, isz); ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(info, W / 2, 1108 * s);
 
     // 고전 크레딧 블록
     ctx.textBaseline = 'alphabetic';
-    const credits = [
+    const credits = lang === 'en' ? [
+      'Produced by Retro Films Co.    Presented by Old Town Cinema',
+      'Screenplay · Kim Chuu-ok    Directed by Park Myeong-jang',
+      'Theme Song · Neighborhood Choir    Art · Hand-painted Signs',
+      'Inquiries · Theater Box Office',
+    ] : lang === 'ja' ? [
+      '製作 · 思い出フィルム(株)    配給 · 昔の映画館',
+      '脚本 · キム・チュオク    監督 · パク・ミョンジャン',
+      '主題歌 · 町内合唱団    美術 · 手描き看板',
+      'お問い合わせ · 映画館チケット売場',
+    ] : [
       '제작 · 추억필름 ㈜    제공 · 옛날극장',
       '각본 · 김추억    감독 · 박명장',
       '주제가 · 동네 합창단    미술 · 손그림 간판',
@@ -1948,7 +2519,7 @@
       ctx.fillText(ln, W / 2, 1190 * s + i * 38 * s);
     });
     ctx.fillStyle = rgba('#1c130c', 0.5); ctx.font = sansFont(600, 15 * s); ctx.textAlign = 'center';
-    ctx.fillText('※ 실제 인물·사건·극장과 관계없는 추억 전단지입니다', W / 2, 1366 * s);
+    ctx.fillText(pick('※ 실제 인물·사건·극장과 관계없는 추억 전단지입니다', '※ A nostalgic flyer, unrelated to any real person, event, or theater.', '※ 実在の人物・事件・映画館とは関係のない思い出チラシです'), W / 2, 1366 * s);
 
     // 마감: 접힘 · 얼룩 · 잉크 번짐
     drawStains(ctx, L, 91, 3, 0.06);
@@ -2083,8 +2654,8 @@
     ctx.beginPath(); ctx.arc(cx, cy, hubR, 0, Math.PI * 2); ctx.stroke();
 
     // 4) 디스크 위 인쇄 타이틀 (위쪽 호) + 한 줄 문구 (아래쪽 호)
-    const title = (D.title || '').trim() || '겨울 믹스테이프';
-    const line = (D.line || '').trim() || '2026.12 · 나만의 선곡';
+    const title = (D.title || '').trim() || pick('겨울 믹스테이프', 'WINTER MIXTAPE', '冬ミックステープ');
+    const line = (D.line || '').trim() || pick('2026.12 · 나만의 선곡', '2026.12 · My Winter Picks', '2026.12 · わたしの選曲');
     const arcR = R * 0.80;
     const titleFont = (sz) => sansFont(800, sz);
     const tTrack = 9 * s;
@@ -2564,18 +3135,18 @@
 
   async function applyErase() {
     if (eraser.drawing) return;
-    if (!eraser.strokes.length) { toast('지울 곳을 먼저 사진 위에 칠해 주세요.'); return; }
-    if (state.live) { toast('카메라 화면에서는 지우개를 쓸 수 없어요.'); return; }
+    if (!eraser.strokes.length) { toast(t('toast.erasePaintFirst')); return; }
+    if (state.live) { toast(t('toast.eraseLive')); return; }
     const raw = getRawSource();
-    if (!raw) { toast('사진을 아직 불러오지 못했어요.'); return; }
+    if (!raw) { toast(t('toast.photoNotLoaded')); return; }
     const btn = $('eraseApply');
-    btn.disabled = true; btn.textContent = '지우는 중…';
+    btn.disabled = true; btn.textContent = t('toast.erasing');
     await new Promise((res) => setTimeout(res, 24));
     try {
       const dims = baseEditDims(raw);
       ensureEditedFromRaw(raw, dims);
       const ras = rasterizeEraseMask(eraser.ew, eraser.eh);
-      if (!ras) { toast('지울 영역이 너무 작아요. 조금 더 크게 칠해 주세요.'); return; }
+      if (!ras) { toast(t('toast.eraseTooSmall')); return; }
       const ectx = eraser.editedCv.getContext('2d', { willReadFrequently: true });
       const img = ectx.getImageData(0, 0, eraser.ew, eraser.eh);
       const padS = 18;
@@ -2593,11 +3164,11 @@
       updateEraserUI();
       schedulePreview();
       updateEraserDot();
-      toast(`지웠어요 · ${n.toLocaleString()}픽셀 메움 · 되돌리기로 되살릴 수 있어요`);
+      toast(t('toast.erased', n.toLocaleString()));
     } catch (err) {
-      toast('지우기에 실패했어요. 다시 한 번 시도해 주세요.');
+      toast(t('toast.eraseFailed'));
     } finally {
-      btn.disabled = false; btn.textContent = '적용';
+      btn.disabled = false; btn.textContent = t('eraser.apply');
       updateEraserUI();
     }
   }
@@ -2609,7 +3180,7 @@
       drawMaskOverlay(); updateEraserUI();
       return;
     }
-    if (!eraser.undo.length) { toast('되돌릴 지우개 기록이 없어요.'); return; }
+    if (!eraser.undo.length) { toast(t('toast.eraseNoUndo')); return; }
     const snap = eraser.undo.pop();
     if (eraser.editedCv) {
       const ectx = eraser.editedCv.getContext('2d');
@@ -2621,7 +3192,7 @@
     schedulePreview();
     updateEraserUI();
     updateEraserDot();
-    toast('되돌렸어요.');
+    toast(t('toast.undone'));
   }
   function resetEraseEdits(close) {
     eraser.undo = []; eraser.edits = 0; eraser.edited = false;
@@ -2635,11 +3206,11 @@
     const dot = eraserToolBtn ? eraserToolBtn.querySelector('.tool-dot') : null;
     if (dot) dot.hidden = !eraser.edited;
   }
-  function brushLabel(v) { return v < 24 ? '작게' : v > 46 ? '크게' : '중간'; }
+  function brushLabel(v) { return v < 24 ? t('eraser.small') : v > 46 ? t('eraser.large') : t('eraser.medium'); }
   function updateEraserUI() {
     if (!brushRange || !brushVal) return;
     brushRange.value = eraser.brush;
-    brushVal.textContent = brushLabel(eraser.brush) + ' · ' + eraser.brush;
+    brushVal.textContent = t('brush.fmt', brushLabel(eraser.brush), eraser.brush);
     setRangeFill(brushRange);
     eraseUndo.disabled = !(eraser.strokes.length || eraser.undo.length);
     eraseReset.disabled = !(eraser.edits > 0 || eraser.strokes.length);
@@ -2647,9 +3218,9 @@
   }
 
   function openEraser() {
-    if (state.live) { toast('카메라 화면에서는 지우개를 쓸 수 없어요. 먼저 사진을 찍어 주세요.'); return; }
-    if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast('이 프레임에서는 지우개를 쓸 수 없어요. 일반(3:4 등) 프레임에서 지운 뒤 다시 골라 주세요.', 3200); return; }
-    if (!getRawSource()) { toast('사진을 아직 불러오지 못했어요.'); return; }
+    if (state.live) { toast(t('toast.eraseLiveFirst')); return; }
+    if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast(t('toast.eraseFrameBlocked'), 3200); return; }
+    if (!getRawSource()) { toast(t('toast.photoNotLoaded')); return; }
     closeSheet(); closeRoll();
     eraser.open = true;
     eraser.strokes = []; eraser.drawing = null; eraser.pointerId = null;
@@ -2681,7 +3252,7 @@
     if (!(eraser.edits > 0 || eraser.strokes.length)) return;
     resetEraseEdits(false);
     schedulePreview();
-    toast('지우개를 초기화했어요.');
+    toast(t('toast.eraseReset'));
   });
   eraseApply.addEventListener('click', applyErase);
 
@@ -2725,7 +3296,7 @@
       wctx.font = `600 ${Math.round(L.pw * 0.045)}px Pretendard, sans-serif`;
       wctx.textAlign = 'center';
       wctx.textBaseline = 'middle';
-      wctx.fillText('사진을 불러오는 중…', L.pw / 2, L.ph / 2);
+      wctx.fillText(pick('사진을 불러오는 중…', 'Loading photo…', '写真を読み込み中…'), L.pw / 2, L.ph / 2);
     }
 
     ctx2d.drawImage(work, L.px, L.py);
@@ -2785,16 +3356,16 @@
     liveBadge.hidden = !state.live;
     sourceBtn.hidden = state.live;
     sampleDots.hidden = state.live || state.source.kind !== 'sample';
-    cameraBtnLabel.textContent = state.live ? '전환' : '카메라';
-    cameraBtn.setAttribute('aria-label', state.live ? '전면·후면 카메라 바꾸기' : '카메라로 찍기');
+    cameraBtnLabel.textContent = state.live ? t('camera.flip') : t('camera.label');
+    cameraBtn.setAttribute('aria-label', state.live ? t('camera.flipAria') : t('camera.aria'));
     shutterBtn.classList.toggle('is-live', state.live);
-    shutterBtn.setAttribute('aria-label', state.live ? '사진 찍기' : '사진 저장');
+    shutterBtn.setAttribute('aria-label', state.live ? t('shutter.captureAria') : t('shutter.aria'));
     if (state.live) {
       shutterInner.innerHTML = '';
       shutterLabel.textContent = '';
     } else {
       shutterInner.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>';
-      shutterLabel.textContent = '저장';
+      shutterLabel.textContent = t('shutter.label');
     }
   }
 
@@ -2802,14 +3373,14 @@
     const s = state.source;
     if (s.kind === 'sample') {
       const smp = SAMPLES[s.index];
-      sourceLabel.textContent = `샘플 ${s.index + 1}/${SAMPLES.length} · ${smp.name}`;
-      sourceBtn.setAttribute('aria-label', '다음 샘플 사진 보기');
+      sourceLabel.textContent = t('source.sample', s.index + 1, SAMPLES.length, sampleName(smp));
+      sourceBtn.setAttribute('aria-label', t('source.nextAria'));
     } else if (s.kind === 'album') {
-      sourceLabel.textContent = '앨범에서 고른 사진';
-      sourceBtn.setAttribute('aria-label', '샘플 사진으로 돌아가기');
+      sourceLabel.textContent = t('source.album');
+      sourceBtn.setAttribute('aria-label', t('source.backAria'));
     } else {
-      sourceLabel.textContent = '방금 찍은 사진';
-      sourceBtn.setAttribute('aria-label', '샘플 사진으로 돌아가기');
+      sourceLabel.textContent = t('source.captured');
+      sourceBtn.setAttribute('aria-label', t('source.backAria'));
     }
     sampleDots.innerHTML = '';
     if (s.kind === 'sample') {
@@ -2849,7 +3420,7 @@
     grainRange.value = state.fx.grain; grainVal.textContent = state.fx.grain + '%'; setRangeFill(grainRange);
     vignetteRange.value = state.fx.vignette; vignetteVal.textContent = state.fx.vignette + '%'; setRangeFill(vignetteRange);
     bloomRange.value = state.fx.bloom; bloomVal.textContent = state.fx.bloom + '%'; setRangeFill(bloomRange);
-    leakVal.textContent = LEAK_LABEL[state.fx.leak] || '없음';
+    leakVal.textContent = t('fx.leak.' + state.fx.leak);
     Array.from(leakSeg.querySelectorAll('button')).forEach((b) => {
       const on = b.dataset.leak === state.fx.leak;
       b.classList.toggle('is-active', on);
@@ -2896,12 +3467,13 @@
       g.hidden = !on;
     });
     // 신문
-    newsDecadeVal.textContent = (NEWS_DECADES[state.news.decade] || NEWS_DECADES['1980']).label;
+    const dc = NEWS_DECADES[state.news.decade] || NEWS_DECADES['1980'];
+    newsDecadeVal.textContent = pick(dc.label, dc.labelEn || dc.label, dc.labelJa || dc.label);
     Array.from(newsDecadeSeg.querySelectorAll('button')).forEach((b) => {
       const on = b.dataset.decade === state.news.decade;
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    newsPrintVal.textContent = state.news.print === 'color' ? '컬러 인쇄' : '흑백 망점';
+    newsPrintVal.textContent = t(state.news.print === 'color' ? 'news.print.color' : 'news.print.mono');
     Array.from(newsPrintSeg.querySelectorAll('button')).forEach((b) => {
       const on = b.dataset.print === state.news.print;
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -2909,11 +3481,11 @@
     if (newsMasthead.value !== state.news.masthead) newsMasthead.value = state.news.masthead;
     if (newsHeadline.value !== state.news.headline) newsHeadline.value = state.news.headline;
     if (newsCaption.value !== state.news.caption) newsCaption.value = state.news.caption;
-    newsMastheadCount.textContent = state.news.masthead.length + '/10';
+    newsMastheadCount.textContent = state.news.masthead.length + '/' + (newsMasthead.maxLength || 10);
     newsHeadlineCount.textContent = state.news.headline.length + '/26';
     newsCaptionCount.textContent = state.news.caption.length + '/30';
     // 브로마이드
-    bromideStyleVal.textContent = (BROMIDE_STYLES[state.bromide.style] || BROMIDE_STYLES.teen).label;
+    bromideStyleVal.textContent = t('bromide.' + state.bromide.style);
     Array.from(bromideStyleSeg.querySelectorAll('button')).forEach((b) => {
       const on = b.dataset.bstyle === state.bromide.style;
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -2923,7 +3495,7 @@
     bromideTitleCount.textContent = state.bromide.title.length + '/14';
     bromideSubCount.textContent = state.bromide.sub.length + '/20';
     // 잡지
-    magStyleVal.textContent = (MAG_STYLES[state.magazine.style] || MAG_STYLES.fashion).label;
+    magStyleVal.textContent = t('mag.' + state.magazine.style);
     Array.from(magStyleSeg.querySelectorAll('button')).forEach((b) => {
       const on = b.dataset.mstyle === state.magazine.style;
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -2933,7 +3505,7 @@
     magMastheadCount.textContent = state.magazine.masthead.length + '/10';
     magTitleCount.textContent = state.magazine.title.length + '/18';
     // 카세트
-    cassetteStyleVal.textContent = (CASSETTE_STYLES[state.cassette.style] || CASSETTE_STYLES.gayo).label;
+    cassetteStyleVal.textContent = t('cassette.' + state.cassette.style);
     Array.from(cassetteStyleSeg.querySelectorAll('button')).forEach((b) => {
       const on = b.dataset.cstyle === state.cassette.style;
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -2960,14 +3532,14 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    collageName.textContent = currentCollageLayout().name;
+    collageName.textContent = collageLayoutName(currentCollageLayout());
     gapRange.value = state.collage.gap; gapVal.textContent = state.collage.gap + 'px'; setRangeFill(gapRange);
     radiusRange.value = state.collage.radius; radiusVal.textContent = state.collage.radius + 'px'; setRangeFill(radiusRange);
     Array.from(borderSwatches.querySelectorAll('button')).forEach((b) => {
       const on = b.dataset.color === state.collage.color;
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    borderColorVal.textContent = state.collage.borderName || '화이트';
+    borderColorVal.textContent = t('border.' + (BORDER_VAL_KEY[state.collage.color] || 'white'));
     // 타임머신 탭(티저) — 시트를 조금 더 열어 화보 6장과 안내 카드가 한눈에 보이게
     const tmTab = sheetOpen && state.frameTab === 'timemachine';
     sheet.classList.toggle('tm-tab', tmTab);
@@ -2997,11 +3569,12 @@
       b.dataset.id = f.id;
       b.setAttribute('role', 'radio');
       b.setAttribute('aria-checked', f.id === state.filterId ? 'true' : 'false');
-      b.setAttribute('aria-label', f.name + (f.pro ? ' (PRO 필름)' : ''));
+      const nm = filterName(f);
+      b.setAttribute('aria-label', t('filter.aria', nm, f.pro));
       b.style.setProperty('--s1', f.sw[0]);
       b.style.setProperty('--s2', f.sw[1]);
       b.style.setProperty('--s3', f.sw[2]);
-      b.innerHTML = `<span class="fsw" aria-hidden="true"></span><span class="fn">${f.name}</span>${f.pro ? '<span class="pro" aria-hidden="true">PRO</span>' : ''}`;
+      b.innerHTML = `<span class="fsw" aria-hidden="true"></span><span class="fn">${nm}</span>${f.pro ? '<span class="pro" aria-hidden="true">PRO</span>' : ''}`;
       b.addEventListener('click', () => selectFilter(f.id, true));
       filterStrip.appendChild(b);
     });
@@ -3030,11 +3603,13 @@
   }
 
   /* ════════════════════════════ 바텀시트 ════════════════════════════ */
-  const SHEET_TITLES = { fx: '효과', grade: '보정', stamp: '날짜 스탬프', frame: '프레임' };
   let sheetOpen = false;
+  let activeTab = 'fx';
 
   function switchTab(tab) {
-    sheetTitle.textContent = SHEET_TITLES[tab] || '조정';
+    const tb = tab || 'fx';
+    activeTab = tb;
+    sheetTitle.textContent = t('sheet.' + tb) === ('sheet.' + tb) ? t('sheet.default') : t('sheet.' + tb);
     stabButtons.forEach((b) => {
       const on = b.dataset.tab === tab;
       b.classList.toggle('is-active', on);
@@ -3149,9 +3724,10 @@
 
   function onTextInput(el, getter, setter, counter, max) {
     el.addEventListener('input', () => {
-      const v = el.value.slice(0, max);
+      const lim = el.hasAttribute('data-max-ko') ? (el.maxLength || max) : max;
+      const v = el.value.slice(0, lim);
       setter(v);
-      if (counter) counter.textContent = v.length + '/' + max;
+      if (counter) counter.textContent = v.length + '/' + lim;
       savePrefs();
       updateToolDots();
       schedulePreview();
@@ -3162,9 +3738,10 @@
   onTextInput(newsMasthead, null, (v) => { state.news.masthead = v; }, newsMastheadCount, 10);
   onTextInput(newsHeadline, null, (v) => { state.news.headline = v; }, newsHeadlineCount, 26);
   onTextInput(newsCaption, null, (v) => { state.news.caption = v; }, newsCaptionCount, 30);
-  Array.from(newsHeadlineChips.querySelectorAll('button')).forEach((b) => b.addEventListener('click', () => {
-    state.news.headline = b.dataset.hl;
-    state.news.sub = b.dataset.sub || state.news.sub;
+  Array.from(newsHeadlineChips.querySelectorAll('button')).forEach((b, i) => b.addEventListener('click', () => {
+    const chip = NEWS_CHIPS[i];
+    state.news.headline = chip ? chip.hl[lang] : b.dataset.hl;
+    state.news.sub = chip ? chip.sub[lang] : (b.dataset.sub || state.news.sub);
     savePrefs(); syncUI(); schedulePreview();
   }));
 
@@ -3175,8 +3752,9 @@
   Array.from(magStyleSeg.querySelectorAll('button')).forEach((b) => b.addEventListener('click', () => { state.magazine.style = b.dataset.mstyle; savePrefs(); syncUI(); schedulePreview(); }));
   onTextInput(magMasthead, null, (v) => { state.magazine.masthead = v; }, magMastheadCount, 10);
   onTextInput(magTitle, null, (v) => { state.magazine.title = v; }, magTitleCount, 18);
-  Array.from(magTitleChips.querySelectorAll('button')).forEach((b) => b.addEventListener('click', () => {
-    state.magazine.title = b.dataset.mt;
+  Array.from(magTitleChips.querySelectorAll('button')).forEach((b, i) => b.addEventListener('click', () => {
+    const chip = MAG_CHIPS[i];
+    state.magazine.title = chip ? chip[lang] : b.dataset.mt;
     savePrefs(); syncUI(); schedulePreview();
   }));
 
@@ -3197,7 +3775,8 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'cbtn'; b.dataset.layout = lay.id;
       b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', lay.id === state.collage.layout ? 'true' : 'false');
-      b.setAttribute('aria-label', lay.name); b.title = lay.name;
+      const lnm = collageLayoutName(lay);
+      b.setAttribute('aria-label', lnm); b.title = lnm;
       const S = 40, pad = 2.4;
       const polys = lay.cells.map((poly) => {
         const pts = poly.map(([u, v]) => `${(pad + u * (S - pad * 2)).toFixed(1)},${(pad + v * (S - pad * 2)).toFixed(1)}`).join(' ');
@@ -3226,22 +3805,22 @@
   radiusRange.addEventListener('input', () => { state.collage.radius = Number(radiusRange.value); radiusVal.textContent = state.collage.radius + 'px'; setRangeFill(radiusRange); schedulePreview(); });
   Array.from(borderSwatches.querySelectorAll('button')).forEach((b) => b.addEventListener('click', () => {
     state.collage.color = b.dataset.color;
-    state.collage.borderName = b.getAttribute('aria-label') || '화이트';
     syncUI(); schedulePreview();
   }));
 
   /* ── 타임머신 (PRO AI · 준비 중 티저 — 누르면 안내 토스트만) ── */
-  function tmSoon() { toast('AI 타임머신은 곧 업데이트됩니다!'); }
+  function tmSoon() { toast(t('toast.tmSoon')); }
 
   function buildTmGrid() {
     tmGrid.innerHTML = '';
     TM_SCENES.forEach((s) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'tm-btn'; b.dataset.tm = s.id;
-      b.setAttribute('aria-label', s.name + ' — AI 타임머신 준비 중'); b.title = s.name;
+      const nm = tmSceneName(s);
+      b.setAttribute('aria-label', t('tm.soonAria', nm)); b.title = nm;
       const im = document.createElement('img');
       im.src = s.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-      const sp = document.createElement('span'); sp.textContent = s.name;
+      const sp = document.createElement('span'); sp.textContent = nm;
       b.appendChild(im); b.appendChild(sp);
       b.addEventListener('click', tmSoon);
       tmGrid.appendChild(b);
@@ -3273,7 +3852,7 @@
     const cellIdx = pendingCollageCell;
     pendingCollageCell = -1;
     if (!file || cellIdx < 0) return;
-    if (file.type && !file.type.startsWith('image/')) { toast('사진 파일만 불러올 수 있어요.'); return; }
+    if (file.type && !file.type.startsWith('image/')) { toast(t('toast.onlyImages')); return; }
     try {
       const url = URL.createObjectURL(file);
       const img = new Image();
@@ -3281,9 +3860,9 @@
       await new Promise((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error('load')); img.src = url; });
       state.collage.custom[cellIdx] = { el: img, w: img.naturalWidth, h: img.naturalHeight };
       schedulePreview();
-      toast(`${cellIdx + 1}번 칸 사진을 바꿨어요.`);
+      toast(t('toast.collageReplaced', cellIdx + 1));
     } catch (err) {
-      toast('이 사진은 열지 못했어요. 다른 사진을 골라 보세요.');
+      toast(t('toast.openFailed'));
     }
   });
 
@@ -3333,7 +3912,7 @@
     updateSourceUI();
     updateLiveUI();
     allSamplesReady().then(() => drawPreview());
-    toast('샘플 사진을 바꿨어요.');
+    toast(t('toast.sampleChanged'));
   }
   sourceBtn.addEventListener('click', cycleSource);
 
@@ -3346,7 +3925,7 @@
     fileInput.value = '';
     if (!file) return;
     if (file.type && !file.type.startsWith('image/')) {
-      toast('사진 파일만 불러올 수 있어요.');
+      toast(t('toast.onlyImages'));
       return;
     }
     try {
@@ -3358,13 +3937,13 @@
         img.onerror = () => rej(new Error('load'));
         img.src = url;
       });
-      state.source = { kind: 'album', img, name: file.name || '사진' };
+      state.source = { kind: 'album', img, name: file.name || t('source.album') };
       resetEraseEdits(false);
       updateSourceUI();
       drawPreview();
-      toast('앨범 사진을 불러왔어요. 필름을 골라 보세요.');
+      toast(t('toast.albumLoaded'));
     } catch (e) {
-      toast('이 사진은 열지 못했어요. 다른 사진을 골라 보세요.');
+      toast(t('toast.openFailed'));
     }
   });
 
@@ -3374,7 +3953,7 @@
 
   async function startCamera() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      toast('이 브라우저에서는 카메라를 열 수 없어요. 앨범이나 샘플로 즐겨 보세요.');
+      toast(t('toast.cameraUnsupported'));
       return;
     }
     try {
@@ -3398,7 +3977,7 @@
       state.live = false;
       updateLiveUI();
       const denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
-      toast(denied ? '카메라 권한이 없어요. 앨범이나 샘플로 계속 체험해 보세요.' : '카메라를 열 수 없어요. 앨범이나 샘플로 계속 체험해 보세요.', 3400);
+      toast(denied ? t('toast.cameraDenied') : t('toast.cameraFailed'), 3400);
     }
   }
 
@@ -3427,7 +4006,7 @@
   }
 
   function captureFrame() {
-    if (!state.live || !video.videoWidth) { toast('카메라 화면이 아직 준비되지 않았어요.'); return; }
+    if (!state.live || !video.videoWidth) { toast(t('toast.cameraNotReady')); return; }
     const L = layoutFor(state.ratio, 1);
     const c = makeCanvas();
     c.width = L.pw;
@@ -3441,7 +4020,7 @@
     updateSourceUI();
     flash();
     drawPreview();
-    toast('찍었어요! 마음에 들면 저장을 눌러 남겨요.');
+    toast(t('toast.captured'));
   }
 
   cameraBtn.addEventListener('click', () => {
@@ -3454,7 +4033,7 @@
   });
   liveClose.addEventListener('click', () => {
     stopCamera(true);
-    toast('카메라를 껐어요.');
+    toast(t('toast.cameraOff'));
   });
 
   /* ════════════════════════════ 저장 & PRO ════════════════════════════ */
@@ -3556,21 +4135,21 @@
     const ua = navigator.userAgent || '';
     if (/Android/i.test(ua) && savedInfo.dataUrl) triggerDataUrlDownload(savedInfo.dataUrl, savedInfo.filename);
     else triggerDownload(savedInfo.blob, savedInfo.filename);
-    toast('기기에 다시 저장했어요 · 안 열리면 사진을 길게 눌러 저장해 주세요.', 3200);
+    toast(t('toast.savedAgain'), 3200);
   });
   if (savedShare) savedShare.addEventListener('click', async () => {
     if (!savedInfo) return;
     try {
       const file = new File([savedInfo.blob], savedInfo.filename, { type: savedInfo.mime });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: '레트로ON 사진' });
-        toast('공유 창을 열었어요. 갤러리·메신저로 저장할 수 있어요.', 3200);
+        await navigator.share({ files: [file], title: t('toast.shareTitle') });
+        toast(t('toast.shareOpened'), 3200);
       } else {
-        toast('이 브라우저는 공유하기를 지원하지 않아요. 사진을 길게 눌러 “이미지 저장”을 눌러 주세요.', 3800);
+        toast(t('toast.shareUnsupported'), 3800);
       }
     } catch (e) {
       if (e && e.name === 'AbortError') return;
-      toast('공유 창을 열지 못했어요. 사진을 길게 눌러 저장해 주세요.', 3600);
+      toast(t('toast.shareFailed'), 3600);
     }
   });
 
@@ -3605,7 +4184,7 @@
     const isPng = state.format === 'png';
     const mime = isPng ? 'image/png' : 'image/jpeg';
     const enc = await encodeCanvas(out, mime, isPng ? undefined : 0.93);
-    if (!enc) { toast('저장 파일을 만들지 못했어요. 다시 시도해 주세요.'); return; }
+    if (!enc) { toast(t('toast.saveFailed')); return; }
     const blob = enc.blob;
 
     const now = new Date();
@@ -3631,7 +4210,7 @@
       w: out.width,
       h: out.height,
       filterId: filter.id,
-      filterName: filter.name,
+      filterName: filterName(filter),
       ratio: state.ratio,
       memo: state.ratio === 'polaroid' ? state.memo.trim() : '',
       stamp: state.stamp,
@@ -3642,16 +4221,20 @@
     flash();
     openSavedModal(enc, filename, out.width, out.height);
     const dims = out.width + '×' + out.height;
+    const fmtTag = isPng ? 'PNG' : 'JPG';
     if (isTaste) {
-      toast(`PRO 맛보기 저장 완료 · ${isPng ? 'PNG' : 'JPG'} ${dims} · 다음 저장부터는 이용권이 필요해요`, 3600);
+      toast(t('toast.proTaste', fmtTag, dims), 3600);
     } else {
-      toast(`저장했어요 · ${isPng ? 'PNG' : 'JPG'} ${dims} · 필름롤에 담김`);
+      toast(t('toast.saved', fmtTag, dims));
     }
   }
 
-  function openProModal(f) {
+  function renderProList() {
     const proFilters = FILTERS.filter((x) => x.pro);
-    proList.innerHTML = proFilters.map((x) => `<span class="pro-chip"><i style="--s1:${x.sw[0]};--s2:${x.sw[1]};--s3:${x.sw[2]}"></i>${x.name}</span>`).join('');
+    proList.innerHTML = proFilters.map((x) => `<span class="pro-chip"><i style="--s1:${x.sw[0]};--s2:${x.sw[1]};--s3:${x.sw[2]}"></i>${filterName(x)}</span>`).join('');
+  }
+  function openProModal(f) {
+    renderProList();
     proBackdrop.hidden = false;
     setTimeout(() => { try { proLater.focus(); } catch (e) { /* 무시 */ } }, 30);
   }
@@ -3697,15 +4280,15 @@
   }
   function updateSoundUI() {
     soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
-    soundBtn.setAttribute('aria-label', state.sound ? '셔터음 끄기' : '셔터음 켜기');
-    soundBtn.title = state.sound ? '셔터음 켜짐' : '셔터음 꺼짐';
+    soundBtn.setAttribute('aria-label', state.sound ? t('sound.ariaOff') : t('sound.ariaOn'));
+    soundBtn.title = state.sound ? t('sound.titleOn') : t('sound.titleOff');
   }
   soundBtn.addEventListener('click', () => {
     state.sound = !state.sound;
     savePrefs();
     updateSoundUI();
     if (state.sound) playShutterSound();
-    toast(state.sound ? '셔터음을 켰어요.' : '셔터음을 껐어요.');
+    toast(state.sound ? t('toast.soundOn') : t('toast.soundOff'));
   });
 
   /* ════════════════════════════ 저장 형식 ════════════════════════════ */
@@ -3713,7 +4296,7 @@
     state.format = state.format === 'jpg' ? 'png' : 'jpg';
     savePrefs();
     formatBtn.textContent = state.format.toUpperCase();
-    toast(`저장 형식을 ${state.format.toUpperCase()}로 바꿨어요.`);
+    toast(t('toast.formatChanged', state.format.toUpperCase()));
   });
 
   /* ════════════════════════════ 필름롤 (IndexedDB) ════════════════════════════ */
@@ -3793,14 +4376,14 @@
       rollCount.textContent = items.length;
       rollCount.hidden = items.length === 0;
     }
-    rollTotal.textContent = items.length + '장';
+    rollTotal.textContent = t('roll.total', items.length);
     rollGrid.innerHTML = '';
     items.forEach((it) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'roll-item';
       b.dataset.id = it.id;
-      b.setAttribute('aria-label', `${it.filterName} 사진 보기`);
+      b.setAttribute('aria-label', t('roll.itemAria', filterNameOfItem(it)));
       if (it.thumb) {
         const im = document.createElement('img');
         im.src = it.thumb;
@@ -3810,7 +4393,7 @@
       }
       const sp = document.createElement('span');
       sp.className = 'rfname';
-      sp.textContent = it.filterName;
+      sp.textContent = filterNameOfItem(it);
       b.appendChild(sp);
       b.addEventListener('click', () => openViewer(it));
       rollGrid.appendChild(b);
@@ -3844,17 +4427,22 @@
     deleteArmed = false;
     clearTimeout(deleteTimer);
     viewerDelete.classList.remove('armed');
-    viewerDelete.textContent = '삭제';
+    viewerDelete.textContent = t('viewer.delete');
+  }
+  function viewerMetaText(it) {
+    const d = new Date(it.createdAt);
+    const ratioTxt = [t('viewerRatio.' + it.ratio), it.ratio].find((x) => x && x.indexOf('viewerRatio.') !== 0) || it.ratio;
+    return `${filterNameOfItem(it)} · ${ratioTxt} · ${it.w}×${it.h} · ${d.getMonth() + 1}.${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}${it.memo ? ' · “' + it.memo + '”' : ''}`;
+  }
+  function renderViewerMeta() {
+    if (viewerItem) viewerMeta.textContent = viewerMetaText(viewerItem);
   }
   function openViewer(it) {
     viewerItem = it;
     if (viewerUrl) URL.revokeObjectURL(viewerUrl);
     viewerUrl = it.blob ? URL.createObjectURL(it.blob) : it.thumb;
     viewerImg.src = viewerUrl;
-    const d = new Date(it.createdAt);
-    const RATIO_LABEL = { polaroid: '폴라로이드', newspaper: '신문 1면', bromide: '브로마이드', magazine: '잡지 표지', cassette: '카세트 자켓', cinema: '극장 포스터', cd: 'CD 라벨', timemachine: '타임머신' };  // timemachine은 예전 버전 필름롤 호환용
-    const ratioTxt = RATIO_LABEL[it.ratio] || it.ratio;
-    viewerMeta.textContent = `${it.filterName} · ${ratioTxt} · ${it.w}×${it.h} · ${d.getMonth() + 1}.${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}${it.memo ? ' · “' + it.memo + '”' : ''}`;
+    renderViewerMeta();
     disarmDelete();
     viewerBackdrop.hidden = false;
   }
@@ -3872,9 +4460,9 @@
     if (viewerItem.blob) {
       const ext = (viewerItem.blob.type || 'image/jpeg').includes('png') ? 'png' : 'jpg';
       triggerDownload(viewerItem.blob, `retroon_${stampForFile(new Date(viewerItem.createdAt))}.${ext}`);
-      toast('사진을 기기에 저장했어요.');
+      toast(t('toast.photoSavedDevice'));
     } else {
-      toast('이 사진은 다시 저장할 수 없어요.');
+      toast(t('toast.cannotResave'));
     }
   });
   viewerDelete.addEventListener('click', async () => {
@@ -3882,7 +4470,7 @@
     if (!deleteArmed) {
       deleteArmed = true;
       viewerDelete.classList.add('armed');
-      viewerDelete.textContent = '한 번 더 누르면 삭제';
+      viewerDelete.textContent = t('viewer.deleteArmed');
       clearTimeout(deleteTimer);
       deleteTimer = setTimeout(disarmDelete, 2800);
       return;
@@ -3891,7 +4479,7 @@
     try { await rollDelete(id); } catch (e) { memRoll = memRoll.filter((x) => x.id !== id); }
     closeViewer();
     await refreshRoll();
-    toast('필름롤에서 지웠어요.');
+    toast(t('toast.rollRemoved'));
   });
 
   /* ════════════════════════════ 키보드 ════════════════════════════ */
@@ -3904,6 +4492,102 @@
       if (eraser.open) { closeEraser(); return; }
       if (sheetOpen) closeSheet();
     }
+  });
+
+  /* ════════════════════════════ 언어 전환 (KO → EN → JA) ════════════════════════════ */
+  function resolveLang() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'ko' || q === 'ja') return { lang: q, fromQuery: true };
+    } catch (e) { /* 무시 */ }
+    try {
+      const s = localStorage.getItem(LS_LANG);
+      if (s === 'en' || s === 'ko' || s === 'ja') return { lang: s, fromQuery: false };
+    } catch (e) { /* 무시 */ }
+    const nav = String(navigator.language || 'en').toLowerCase();
+    if (nav.indexOf('ko') === 0) return { lang: 'ko', fromQuery: false };
+    if (nav.indexOf('ja') === 0) return { lang: 'ja', fromQuery: false };
+    return { lang: 'en', fromQuery: false };
+  }
+
+  /* 사용자가 직접 수정하지 않은 기본 프리셋(어느 언어의 기본값이든)만 현재 언어 기본값으로 바뀐다 */
+  function applyPresetLanguage(l) {
+    Object.keys(PRESET_DEFAULTS.ko).forEach((sec) => {
+      Object.keys(PRESET_DEFAULTS.ko[sec]).forEach((key) => {
+        const cur = String(state[sec][key] || '').trim();
+        const allDefs = LANGS.map((x) => PRESET_DEFAULTS[x][sec][key]);
+        if (!cur || allDefs.indexOf(cur) !== -1) state[sec][key] = PRESET_DEFAULTS[l][sec][key];
+      });
+    });
+  }
+
+  function setMetaAttr(attr, key, val) {
+    const el = document.querySelector('meta[' + attr + '="' + key + '"]');
+    if (el) el.setAttribute('content', val);
+  }
+
+  function applyStaticLanguage() {
+    document.documentElement.lang = lang;
+    document.title = t('meta.title');
+    setMetaAttr('name', 'description', t('meta.desc'));
+    setMetaAttr('property', 'og:title', t('meta.title'));
+    setMetaAttr('property', 'og:description', t('meta.ogDesc'));
+    setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
+    if (brandNameEl) brandNameEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
+    if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.getAttribute('data-i18n-title')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+    document.querySelectorAll('[data-max-ko]').forEach((el) => {
+      const v = Number(el.getAttribute(lang === 'ja' ? 'data-max-ja' : lang === 'en' ? 'data-max-en' : 'data-max-ko'));
+      if (v > 0) el.maxLength = v;
+    });
+    if (langBtn) {
+      langBtn.textContent = lang.toUpperCase();
+      langBtn.setAttribute('aria-label', t('lang.aria'));
+      langBtn.title = t('lang.title');
+      langBtn.setAttribute('data-lang', lang);
+    }
+  }
+
+  function applyDynamicLanguage() {
+    buildFilters();
+    buildCollageGrid();
+    buildTmGrid();
+    switchTab(activeTab);
+    syncUI();
+    updateSourceUI();
+    updateLiveUI();
+    updateCompareUI();
+    updateSoundUI();
+    updateEraserUI();
+    refreshRoll();
+    if (proBackdrop && !proBackdrop.hidden) renderProList();
+    renderViewerMeta();
+  }
+
+  function setLang(next) {
+    if (next !== 'ko' && next !== 'en' && next !== 'ja') return;
+    lang = next;
+    try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* 무시 */ }
+    try {
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch (e) { /* 무시 */ }
+    applyPresetLanguage(lang);
+    applyStaticLanguage();
+    applyDynamicLanguage();
+    if (state.live) updateLiveUI(); else drawPreview();
+  }
+
+  if (langBtn) langBtn.addEventListener('click', () => {
+    setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
   });
 
   /* ════════════════════════════ 샘플 로딩 & 시작 ════════════════════════════ */
@@ -3919,29 +4603,26 @@
   }
 
   function init() {
+    const resolved = resolveLang();
+    lang = resolved.lang;
+    if (resolved.fromQuery) { try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* 무시 */ } }
     loadPrefs();
-    buildFilters();
-    buildCollageGrid();
-    buildTmGrid();
+    applyPresetLanguage(lang);
     applyFilterDefaults(currentFilter());
-    syncUI();
-    updateSourceUI();
-    updateLiveUI();
-    updateCompareUI();
-    updateSoundUI();
+    applyStaticLanguage();
+    applyDynamicLanguage();
     fitViewfinder();
     drawPreview();
-    refreshRoll();
 
     allSamplesReady().then(() => { if (!state.live) drawPreview(); });
 
     if (document.fonts && document.fonts.load) {
       try {
-        document.fonts.load('700 48px Gaegu', '가나다라마바사 2026 겨울');
+        document.fonts.load('700 48px Gaegu', '가나다라마바사 2026 겨울 Winter Memories 冬の思い出');
         Promise.all([
-          document.fonts.load('800 48px "Nanum Myeongjo"', '추억일보 드디어 해냈다 겨울의 기적'),
-          document.fonts.load('700 48px "Nanum Myeongjo"', '1986년 12월 19일 특종 단독'),
-          document.fonts.load('400 24px "Nanum Myeongjo"', '어느덧 한 해가 저물어 간다'),
+          document.fonts.load('800 48px "Nanum Myeongjo"', '추억일보 드디어 해냈다 겨울의 기적 DAILY RETRO WHAT A DAY 思い出日報 冬の奇跡'),
+          document.fonts.load('700 48px "Nanum Myeongjo"', '1986년 12월 19일 특종 단독 昭和61年 独占'),
+          document.fonts.load('400 24px "Nanum Myeongjo"', '어느덧 한 해가 저물어 간다 The year is quietly 気がつけば'),
         ]).then(() => { if (!state.live) schedulePreview(); }).catch(() => {});
       } catch (e) { /* 무시 */ }
     }

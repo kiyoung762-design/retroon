@@ -694,3 +694,21 @@ input[type=range]::-moz-range-thumb{
 /* 저장 완료 모달이 열려 있으면 토스트를 위로 올려 버튼을 가리지 않게 */
 #savedBackdrop:not([hidden]) ~ #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-10px)}
 #savedBackdrop:not([hidden]) ~ #toast.show{transform:translate(-50%,0)}
+
+/* ── 언어 전환 버튼 (KO / EN / JA) ── */
+.lang-btn{
+  height:29px;min-width:34px;padding:0 8px;border-radius:999px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.035);color:var(--cream-dim);
+  font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1;flex:none;
+}
+.lang-btn:active{transform:scale(.95)}
+.lang-btn[data-lang="en"],.lang-btn[data-lang="ja"]{color:var(--amber-hi);border-color:rgba(255,122,47,.55);background:rgba(255,122,47,.1)}
+.topbar-actions{flex:none}
+.topbar .brand{min-width:0}
+.brand-name{white-space:nowrap}
+html[lang="en"] .ftab,html[lang="ja"] .ftab{font-size:11px;letter-spacing:-.03em}
+html[lang="en"] .tool{font-size:10px;letter-spacing:-.02em;gap:3px}
+html[lang="en"] .tool svg{width:15px;height:15px}
+html[lang="ja"] .tool{font-size:10px;letter-spacing:-.02em;gap:3px}
+html[lang="ja"] .tool svg{width:14px;height:14px}
+html[lang="ja"] .local-note{font-size:10px;letter-spacing:-.03em}

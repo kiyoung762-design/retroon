@@ -3,6 +3,7 @@
 다온소프트의 필름·올드폰 감성 카메라 PWA.
 실제 Canvas 픽셀 처리로 필름 10종과 그레인·빛샘·비네트·번짐·날짜 스탬프·폴라로이드 프레임을 적용하고,
 사진은 브라우저 안에서만 처리·저장됩니다(서버 전송 0).
+한국어 · English · 日本語 3개국어 지원.
 
 - 라이브: https://kiyoung762-design.github.io/retroon/
 - 저장소: https://github.com/kiyoung762-design/retroon
@@ -22,6 +23,7 @@
 - **원본 ↔ 보정 비교** (탭 토글 / 꾹 누르기)
 - **고화질 저장** JPG / PNG (1080×1440 · 1080×1080 · 1080×1920 · 폴라로이드 1200×1400) — 매직 넘버(FF D8 FF · 89 50 4E 47) 검증 후 `retroon_YYYYMMDD_HHMMSS.jpg|png`로 저장, blob URL 60초 유지 + 저장 완료 미리보기 모달(길게 눌러 저장 · `공유하기` · 다시 저장)으로 안드로이드 인앱 웹뷰까지 대응
 - **내 필름롤**: IndexedDB에 보관, 다시 보기·기기에 저장·삭제
+- **다국어 (레트로ON / RetroON / レトロON)**: `?lang=ko|en|ja` → `localStorage` → 브라우저 언어 순으로 결정, 상단 `KO → EN → JA → KO` 순환 버튼. UI·시트·모달·토스트·캔버스 문구까지 즉시 전환되고, 에디션 6종 기본 프리셋(신문 `추억일보`/`DAILY RETRO`/`思い出日報` 등)은 직접 수정하지 않은 기본값일 때만 언어에 맞춰 바뀐다.
 - PWA: `manifest.json`, `sw.js`, 아이콘 세트(192/512/maskable)
 
 ## 구조
@@ -34,11 +36,13 @@ assets/samples/*.jpg   샘플 실사 사진 4장 (720×960)
 assets/timemachine/*.jpg  타임머신 티저 화보 6장 (864×1152)
 icons/*                앱 아이콘
 tools/make_icons.py    아이콘 생성 스크립트
-tools/verify.py        Playwright 라이브 검증 스크립트
+tools/verify.py        Playwright 라이브 검증 스크립트 (한국어)
+tools/verify_i18n.py   Playwright 라이브 검증 스크립트 (EN · JA · 언어 전환)
 ```
 
 ## 검증
 
 ```
 python3 tools/verify.py https://kiyoung762-design.github.io/retroon/
+python3 tools/verify_i18n.py https://kiyoung762-design.github.io/retroon/
 ```
