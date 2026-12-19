@@ -11,7 +11,8 @@
     { id: 'daily',  name: '햇살 산책', src: 'assets/samples/daily-walk.jpg',    alt: '햇살 좋은 골목을 걷는 사람' },
   ];
 
-  /* 타임머신 — 그 시절 교복·옛날 버스 창가·다방 화보 6장 (모두 오리지널 생성 이미지) */
+  /* 타임머신 — 그 시절 교복·옛날 버스 창가·다방 화보 6장 (모두 오리지널 생성 이미지)
+     PRO AI 타임머신(준비 중) 티저 갤러리의 원본 화보로만 쓴다. 얼굴 합성·오버레이는 없다. */
   const TM_SCENES = [
     { id: 'uniform_70s_m', name: '70s 남자 교복', src: 'assets/timemachine/uniform_70s_m.jpg', alt: '1970년대 남자 검은 교복 차림의 청년' },
     { id: 'uniform_70s_f', name: '70s 여자 교복', src: 'assets/timemachine/uniform_70s_f.jpg', alt: '1970년대 여자 교복 차림의 청춘' },
@@ -20,15 +21,6 @@
     { id: 'bus_80s_window', name: '80s 시내버스', src: 'assets/timemachine/bus_80s_window.jpg', alt: '1980년대 시내버스 창가에 앉은 청년' },
     { id: 'dabang_90s', name: '90s 다방 창가', src: 'assets/timemachine/dabang_90s.jpg', alt: '1990년대 다방 창가에 앉은 여성' },
   ];
-  /* 각 장면 얼굴 타원 — 864×1152 원본에서 검출한 얼굴 중심(cx·cy)과 반지름(rx·ry), 이미지 너비/높이 기준 정규화 */
-  const FACE_ANCHORS = {
-    uniform_70s_m:  { cx: 0.4988, cy: 0.2957, rx: 0.1427, ry: 0.1423 },
-    uniform_70s_f:  { cx: 0.4999, cy: 0.3058, rx: 0.1445, ry: 0.1453 },
-    uniform_90s_m:  { cx: 0.4993, cy: 0.3407, rx: 0.1112, ry: 0.1206 },
-    uniform_90s_f:  { cx: 0.5059, cy: 0.3612, rx: 0.1162, ry: 0.1201 },
-    bus_80s_window: { cx: 0.5100, cy: 0.4455, rx: 0.1039, ry: 0.1136 },
-    dabang_90s:     { cx: 0.5146, cy: 0.3790, rx: 0.1130, ry: 0.1180 },
-  };
 
   /* 필름 10종 — 모두 오리지널 네이밍. g: 컬러 그레이드, fx: 기본 효과값 */
   const FILTERS = [
@@ -95,7 +87,7 @@
   ];
 
   const SPECIAL_FRAMES = { newspaper: true, bromide: true, magazine: true, cassette: true, cinema: true, cd: true };
-  const BASE_DIMS = { '3:4': [1080, 1440], '1:1': [1080, 1080], '9:16': [1080, 1920], 'polaroid': [1200, 1400], 'newspaper': [1080, 1440], 'bromide': [1080, 1440], 'magazine': [1080, 1440], 'cassette': [1080, 1440], 'cinema': [1080, 1440], 'cd': [1080, 1080], 'timemachine': [1080, 1440] };
+  const BASE_DIMS = { '3:4': [1080, 1440], '1:1': [1080, 1080], '9:16': [1080, 1920], 'polaroid': [1200, 1400], 'newspaper': [1080, 1440], 'bromide': [1080, 1440], 'magazine': [1080, 1440], 'cassette': [1080, 1440], 'cinema': [1080, 1440], 'cd': [1080, 1080] };
   const POL_MARGIN = 60;   // 폴라로이드 여백(1080 기준)
   const POL_PHOTO = 1080;
   const PREVIEW_SCALE = 0.5;
@@ -112,7 +104,6 @@
     fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26 },
     leakSide: 'none',
     grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 },
-    tm: { scene: 'uniform_70s_m', size: 100, x: 0, y: 0, opacity: 100 },
     stamp: '98',
     ratio: '3:4',
     memo: '',
@@ -222,12 +213,7 @@
   const cdTitle = $('cdTitle'), cdTitleCount = $('cdTitleCount');
   const cdLine = $('cdLine'), cdLineCount = $('cdLineCount');
   const tmGrid = $('tmGrid');
-  const tmFaceBtn = $('tmFaceBtn'), tmFaceStatus = $('tmFaceStatus');
-  const tmSizeRange = $('tmSizeRange'), tmSizeVal = $('tmSizeVal');
-  const tmXRange = $('tmXRange'), tmXVal = $('tmXVal');
-  const tmYRange = $('tmYRange'), tmYVal = $('tmYVal');
-  const tmOpRange = $('tmOpRange'), tmOpVal = $('tmOpVal');
-  const tmReset = $('tmReset');
+  const tmCard = $('tmCard');
   const collageGrid = $('collageGrid'), collageName = $('collageName');
   const gapRange = $('gapRange'), gapVal = $('gapVal');
   const radiusRange = $('radiusRange'), radiusVal = $('radiusVal');
@@ -2662,7 +2648,6 @@
 
   function openEraser() {
     if (state.live) { toast('카메라 화면에서는 지우개를 쓸 수 없어요. 먼저 사진을 찍어 주세요.'); return; }
-    if (state.ratio === 'timemachine') { toast('타임머신 화보에서는 지우개 대신 얼굴 사진과 슬라이더를 써 보세요.', 3200); return; }
     if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast('이 프레임에서는 지우개를 쓸 수 없어요. 일반(3:4 등) 프레임에서 지운 뒤 다시 골라 주세요.', 3200); return; }
     if (!getRawSource()) { toast('사진을 아직 불러오지 못했어요.'); return; }
     closeSheet(); closeRoll();
@@ -2700,106 +2685,6 @@
   });
   eraseApply.addEventListener('click', applyErase);
 
-  /* ════════════════════════════ 타임머신 (교복·버스·다방 화보 + 내 얼굴 얹기 · 로컬) ════════════════════════════ */
-  const tmImgs = {};
-  /* 장면 이미지는 필요할 때만 불러온다 (모바일 데이터 절약 — 6장 약 4MB) */
-  function getTmImg(id) {
-    let im = tmImgs[id];
-    if (!im) {
-      const sc = TM_SCENES.find((x) => x.id === id) || TM_SCENES[0];
-      im = new Image();
-      im.decoding = 'async';
-      im.addEventListener('load', () => { if (state.ratio === 'timemachine' && !state.live) schedulePreview(); });
-      im.src = sc.src;
-      tmImgs[id] = im;
-    }
-    return im;
-  }
-  const faceCv = makeCanvas();
-  const faceCtx = faceCv.getContext('2d');
-
-  function currentTmScene() { return TM_SCENES.find((s) => s.id === state.tm.scene) || TM_SCENES[0]; }
-
-  /* 내 얼굴 사진 = 사용자가 지금 올린 앨범/촬영 사진 (샘플은 얼굴로 쓰지 않는다) */
-  function tmFaceSource() {
-    const s = state.source;
-    if (s.kind === 'album' && s.img && s.img.naturalWidth) return { el: s.img, w: s.img.naturalWidth, h: s.img.naturalHeight };
-    if (s.kind === 'captured' && s.canvas) return { el: s.canvas, w: s.canvas.width, h: s.canvas.height };
-    return null;
-  }
-
-  /* 정규화된 FACE_ANCHORS를 현재 작업 캔버스(L.pw×L.ph) 픽셀로 변환 */
-  function tmAnchorPx(sceneId, img, L) {
-    const a = FACE_ANCHORS[sceneId] || FACE_ANCHORS.uniform_70s_m;
-    const sc = Math.max(L.pw / img.naturalWidth, L.ph / img.naturalHeight);
-    const ox = (L.pw - img.naturalWidth * sc) / 2;
-    const oy = (L.ph - img.naturalHeight * sc) / 2;
-    return {
-      cx: ox + a.cx * img.naturalWidth * sc,
-      cy: oy + a.cy * img.naturalHeight * sc,
-      rx: a.rx * img.naturalWidth * sc,
-      ry: a.ry * img.naturalHeight * sc,
-    };
-  }
-
-  /* 부드러운 타원 + 페더 마스크로 내 얼굴 사진을 모델 얼굴 위에 자연스럽게 얹는다 */
-  function drawTmFace(ctx2d, L, img) {
-    const face = tmFaceSource();
-    if (!face) return;
-    const op = clamp(state.tm.opacity / 100, 0, 1);
-    if (op <= 0.001) return;
-    const A = tmAnchorPx(state.tm.scene, img, L);
-    const sizeK = clamp(state.tm.size / 100, 0.2, 3);
-    const dx = (state.tm.x / 100) * A.rx * 2.6;
-    const dy = (state.tm.y / 100) * A.ry * 2.6;
-    const fc = ensureCanvas(faceCv, L.pw, L.ph);
-    const fx = faceCtx;
-    fx.setTransform(1, 0, 0, 1, 0, 0);
-    fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
-    fx.clearRect(0, 0, L.pw, L.ph);
-    // 업로드 사진이 얼굴 타원의 약 2.1배 상자를 덮도록 cover 배치
-    const boxW = A.rx * 2 * 2.1 * sizeK, boxH = A.ry * 2 * 2.1 * sizeK;
-    const sc = Math.max(boxW / face.w, boxH / face.h);
-    const dw = face.w * sc, dh = face.h * sc;
-    fx.imageSmoothingEnabled = true; fx.imageSmoothingQuality = 'high';
-    fx.drawImage(face.el, A.cx + dx - dw / 2, A.cy + dy - dh / 2, dw, dh);
-    // 페더 타원 마스크 (가운데는 불투명, 가장자리로 부드럽게 사라짐)
-    fx.globalCompositeOperation = 'destination-in';
-    fx.save();
-    fx.translate(A.cx, A.cy);
-    fx.scale(A.rx, A.ry);
-    const g = fx.createRadialGradient(0, 0, 0, 0, 0, 1);
-    g.addColorStop(0, 'rgba(0,0,0,1)');
-    g.addColorStop(0.64, 'rgba(0,0,0,1)');
-    g.addColorStop(0.82, 'rgba(0,0,0,0.8)');
-    g.addColorStop(0.94, 'rgba(0,0,0,0.3)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    fx.fillStyle = g;
-    fx.fillRect(-1.7, -1.7, 3.4, 3.4);
-    fx.restore();
-    fx.globalCompositeOperation = 'source-over';
-    ctx2d.save();
-    ctx2d.globalAlpha = op;
-    ctx2d.drawImage(fc, 0, 0);
-    ctx2d.restore();
-  }
-
-  function drawTmWork(wctx, L) {
-    const scene = currentTmScene();
-    const img = getTmImg(scene.id);
-    if (!img || !img.complete || !img.naturalWidth) {
-      wctx.fillStyle = '#18181c';
-      wctx.fillRect(0, 0, L.pw, L.ph);
-      wctx.fillStyle = '#8e887d';
-      wctx.font = `600 ${Math.round(L.pw * 0.045)}px Pretendard, sans-serif`;
-      wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
-      wctx.fillText('타임머신 장면을 불러오는 중…', L.pw / 2, L.ph / 2);
-      return;
-    }
-    drawCover(wctx, { el: img, w: img.naturalWidth, h: img.naturalHeight }, 0, 0, L.pw, L.ph, false);
-    drawTmFace(wctx, L, img);
-  }
-
   /* ════════════════════════════ 메인 렌더 ════════════════════════════ */
   function renderScene(out, scale, opts) {
     const options = opts || {};
@@ -2820,7 +2705,6 @@
 
     if (L.polaroid) drawPolaroidPaper(ctx2d, L);
 
-    const tmMode = state.ratio === 'timemachine' && !state.live;
     const src = compare ? getRawSource() : getSource();
     const work = ensureCanvas(workCv, L.pw, L.ph);
     const wctx = workCtx;
@@ -2829,11 +2713,7 @@
     wctx.globalCompositeOperation = 'source-over';
     wctx.clearRect(0, 0, L.pw, L.ph);
 
-    if (tmMode) {
-      // 타임머신: 장면 화보 + (있다면) 페더 타원으로 얹은 내 얼굴 → 필름·동안 보정이 통째로 적용된다
-      drawTmWork(wctx, L);
-      if (!compare) { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); }
-    } else if (src) {
+    if (src) {
       if (collageOn() && !compare) drawCollageWork(wctx, L.pw, L.ph);
       else drawCover(wctx, src, 0, 0, L.pw, L.ph, src.mirror);
       if (!compare) { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); }
@@ -2850,7 +2730,7 @@
 
     ctx2d.drawImage(work, L.px, L.py);
 
-    if ((tmMode && !compare) || (src && !compare)) {
+    if (src && !compare) {
       drawBloom(ctx2d, work, L);
       drawLeak(ctx2d, L);
       drawVignette(ctx2d, L);
@@ -2920,15 +2800,6 @@
 
   function updateSourceUI() {
     const s = state.source;
-    if (state.ratio === 'timemachine') {
-      const face = tmFaceSource();
-      sourceLabel.textContent = face ? (s.kind === 'captured' ? '내 얼굴 사진 · 촬영본' : '내 얼굴 사진 · 앨범에서 고름') : '내 얼굴 사진 없음';
-      sourceBtn.setAttribute('aria-label', '내 얼굴 사진 올리기');
-      sampleDots.innerHTML = '';
-      sampleDots.hidden = true;
-      updateTmUI();
-      return;
-    }
     if (s.kind === 'sample') {
       const smp = SAMPLES[s.index];
       sourceLabel.textContent = `샘플 ${s.index + 1}/${SAMPLES.length} · ${smp.name}`;
@@ -2951,7 +2822,6 @@
     } else {
       sampleDots.hidden = true;
     }
-    updateTmUI();
   }
 
   function updateToolDots() {
@@ -3098,8 +2968,10 @@
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
     borderColorVal.textContent = state.collage.borderName || '화이트';
-    // 타임머신
-    updateTmUI();
+    // 타임머신 탭(티저) — 시트를 조금 더 열어 화보 6장과 안내 카드가 한눈에 보이게
+    const tmTab = sheetOpen && state.frameTab === 'timemachine';
+    sheet.classList.toggle('tm-tab', tmTab);
+    app.classList.toggle('tm-tab', tmTab);
     // 형식
     formatBtn.textContent = state.format.toUpperCase();
     updateToolDots();
@@ -3188,12 +3060,14 @@
     sheetBackdrop.hidden = true;
     sheetOpen = false;
     app.classList.remove('sheet-open');
+    sheet.classList.remove('tm-tab');
+    app.classList.remove('tm-tab');
     requestAnimationFrame(() => fitViewfinder());
   }
 
   toolButtons.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.sheet === 'frame') {
-      state.frameTab = SPECIAL_FRAMES[state.ratio] ? 'edition' : (state.ratio === 'timemachine' ? 'timemachine' : (collageOn() ? 'collage' : 'basic'));
+      state.frameTab = SPECIAL_FRAMES[state.ratio] ? 'edition' : (collageOn() ? 'collage' : 'basic');
       syncUI();
     }
     openSheet(b.dataset.sheet);
@@ -3268,15 +3142,9 @@
   }
   ratioButtons.forEach((b) => b.addEventListener('click', () => selectRatio(b.dataset.ratio)));
   ftabButtons.forEach((b) => b.addEventListener('click', () => {
-    const tab = b.dataset.ftab;
-    if (tab === 'timemachine') {
-      if (state.ratio !== 'timemachine') selectTmScene(state.tm.scene, true);
-      else { state.frameTab = 'timemachine'; syncUI(); }
-      return;
-    }
-    if (state.ratio === 'timemachine') selectRatio('3:4');   // 타임머신 탭을 나가면 기본 3:4로 복귀
-    state.frameTab = tab;
+    state.frameTab = b.dataset.ftab;   // 타임머신 탭은 티저 화면만 바꾸고 메인 사진·프레임은 그대로 둔다
     syncUI();
+    requestAnimationFrame(() => fitViewfinder());
   }));
 
   function onTextInput(el, getter, setter, counter, max) {
@@ -3362,67 +3230,25 @@
     syncUI(); schedulePreview();
   }));
 
-  /* ── 타임머신 컨트롤 ── */
+  /* ── 타임머신 (PRO AI · 준비 중 티저 — 누르면 안내 토스트만) ── */
+  function tmSoon() { toast('AI 타임머신은 곧 업데이트됩니다!'); }
+
   function buildTmGrid() {
     tmGrid.innerHTML = '';
     TM_SCENES.forEach((s) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'tm-btn'; b.dataset.tm = s.id;
-      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
-      b.setAttribute('aria-label', s.alt); b.title = s.name;
+      b.setAttribute('aria-label', s.name + ' — AI 타임머신 준비 중'); b.title = s.name;
       const im = document.createElement('img');
       im.src = s.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
       const sp = document.createElement('span'); sp.textContent = s.name;
       b.appendChild(im); b.appendChild(sp);
-      b.addEventListener('click', () => selectTmScene(s.id));
+      b.addEventListener('click', tmSoon);
       tmGrid.appendChild(b);
     });
   }
 
-  function selectTmScene(id, quiet) {
-    const s = TM_SCENES.find((x) => x.id === id);
-    if (!s) return;
-    state.tm.scene = id;
-    state.ratio = 'timemachine';
-    state.frameTab = 'timemachine';
-    state.collage.layout = 'full';
-    updateSourceUI();
-    syncUI();
-    fitViewfinder();
-    schedulePreview();
-    if (!quiet) toast(`타임머신 · ${s.name}${tmFaceSource() ? '' : ' — 내 얼굴 사진을 올려 보세요.'}`);
-  }
-
-  function updateTmUI() {
-    if (!tmSizeRange) return;
-    tmSizeRange.value = state.tm.size; tmSizeVal.textContent = state.tm.size + '%'; setRangeFill(tmSizeRange);
-    tmXRange.value = state.tm.x; tmXVal.textContent = (state.tm.x > 0 ? '+' : '') + state.tm.x; setRangeFill(tmXRange);
-    tmYRange.value = state.tm.y; tmYVal.textContent = (state.tm.y > 0 ? '+' : '') + state.tm.y; setRangeFill(tmYRange);
-    tmOpRange.value = state.tm.opacity; tmOpVal.textContent = state.tm.opacity + '%'; setRangeFill(tmOpRange);
-    Array.from(tmGrid.querySelectorAll('.tm-btn')).forEach((b) => {
-      const on = b.dataset.tm === state.tm.scene;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
-    });
-    const hasFace = !!tmFaceSource();
-    tmFaceBtn.classList.toggle('has-face', hasFace);
-    tmFaceStatus.classList.toggle('ok', hasFace);
-    tmFaceStatus.textContent = hasFace
-      ? '내 얼굴 사진이 적용됐어요 — 크기·상하·좌우로 딱 맞춰 보세요.'
-      : '아직 얼굴 사진이 없어요. 버튼을 눌러 얼굴이 잘 나온 사진을 올려 보세요.';
-  }
-
-  tmFaceBtn.addEventListener('click', () => { fileInput.click(); });
-  tmSizeRange.addEventListener('input', () => { state.tm.size = Number(tmSizeRange.value); tmSizeVal.textContent = state.tm.size + '%'; setRangeFill(tmSizeRange); schedulePreview(); });
-  tmXRange.addEventListener('input', () => { state.tm.x = Number(tmXRange.value); tmXVal.textContent = (state.tm.x > 0 ? '+' : '') + state.tm.x; setRangeFill(tmXRange); schedulePreview(); });
-  tmYRange.addEventListener('input', () => { state.tm.y = Number(tmYRange.value); tmYVal.textContent = (state.tm.y > 0 ? '+' : '') + state.tm.y; setRangeFill(tmYRange); schedulePreview(); });
-  tmOpRange.addEventListener('input', () => { state.tm.opacity = Number(tmOpRange.value); tmOpVal.textContent = state.tm.opacity + '%'; setRangeFill(tmOpRange); schedulePreview(); });
-  tmReset.addEventListener('click', () => {
-    state.tm.size = 100; state.tm.x = 0; state.tm.y = 0; state.tm.opacity = 100;
-    updateTmUI();
-    schedulePreview();
-    toast('얼굴 위치를 초기화했어요.');
-  });
+  if (tmCard) tmCard.addEventListener('click', tmSoon);
 
   // 콜라주 칸 탭 → 그 칸 사진 교체
   preview.addEventListener('click', (e) => {
@@ -3509,10 +3335,7 @@
     allSamplesReady().then(() => drawPreview());
     toast('샘플 사진을 바꿨어요.');
   }
-  sourceBtn.addEventListener('click', () => {
-    if (state.ratio === 'timemachine') { fileInput.click(); return; }
-    cycleSource();
-  });
+  sourceBtn.addEventListener('click', cycleSource);
 
   albumBtn.addEventListener('click', () => {
     if (state.live) stopCamera(false);
@@ -3539,8 +3362,7 @@
       resetEraseEdits(false);
       updateSourceUI();
       drawPreview();
-      if (state.ratio === 'timemachine') toast('얼굴 사진을 불러왔어요. 크기·상하·좌우로 얼굴을 딱 맞춰 보세요.');
-      else toast('앨범 사진을 불러왔어요. 필름을 골라 보세요.');
+      toast('앨범 사진을 불러왔어요. 필름을 골라 보세요.');
     } catch (e) {
       toast('이 사진은 열지 못했어요. 다른 사진을 골라 보세요.');
     }
@@ -4030,7 +3852,7 @@
     viewerUrl = it.blob ? URL.createObjectURL(it.blob) : it.thumb;
     viewerImg.src = viewerUrl;
     const d = new Date(it.createdAt);
-    const RATIO_LABEL = { polaroid: '폴라로이드', newspaper: '신문 1면', bromide: '브로마이드', magazine: '잡지 표지', cassette: '카세트 자켓', cinema: '극장 포스터', cd: 'CD 라벨', timemachine: '타임머신' };
+    const RATIO_LABEL = { polaroid: '폴라로이드', newspaper: '신문 1면', bromide: '브로마이드', magazine: '잡지 표지', cassette: '카세트 자켓', cinema: '극장 포스터', cd: 'CD 라벨', timemachine: '타임머신' };  // timemachine은 예전 버전 필름롤 호환용
     const ratioTxt = RATIO_LABEL[it.ratio] || it.ratio;
     viewerMeta.textContent = `${it.filterName} · ${ratioTxt} · ${it.w}×${it.h} · ${d.getMonth() + 1}.${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}${it.memo ? ' · “' + it.memo + '”' : ''}`;
     disarmDelete();

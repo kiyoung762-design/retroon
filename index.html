@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=3" />
+  <link rel="stylesheet" href="css/app.css?v=4" />
 </head>
 <body>
   <div id="app" class="app">
@@ -183,7 +183,7 @@
           <button type="button" role="tab" class="ftab is-active" data-ftab="basic" aria-selected="true">일반</button>
           <button type="button" role="tab" class="ftab" data-ftab="edition" aria-selected="false">에디션</button>
           <button type="button" role="tab" class="ftab" data-ftab="collage" aria-selected="false">분할</button>
-          <button type="button" role="tab" class="ftab" data-ftab="timemachine" aria-selected="false">타임머신</button>
+          <button type="button" role="tab" class="ftab ftab-tm" data-ftab="timemachine" aria-selected="false" aria-label="타임머신 (PRO · 곧 오픈)">타임머신<i class="ftab-dot" aria-hidden="true"></i></button>
         </div>
 
         <!-- 일반 -->
@@ -368,30 +368,20 @@
           </div>
         </div>
 
-        <!-- 타임머신 -->
+        <!-- 타임머신 (PRO AI · 준비 중 티저) -->
         <div class="fgroup" data-fgroup="timemachine" hidden>
-          <div class="tm-grid" id="tmGrid" role="radiogroup" aria-label="타임머신 장면"></div>
-          <p class="hint small tm-lead">그 시절 교복 · 옛날 시내버스 창가 — <b>내 얼굴 사진</b>을 얹어 추억 화보를 만들어 보세요.</p>
-          <button type="button" class="tm-upload" id="tmFaceBtn">내 얼굴 사진 올리기</button>
-          <p class="tm-status" id="tmFaceStatus">아직 얼굴 사진이 없어요. 앨범 사진을 올려 보세요.</p>
-          <div class="ctl">
-            <div class="ctl-head"><label for="tmSizeRange">크기</label><output id="tmSizeVal" for="tmSizeRange">100%</output></div>
-            <input type="range" id="tmSizeRange" min="50" max="200" step="1" value="100" />
+          <div class="tm-head">
+            <span class="tm-head-title">그 시절 추억 화보 미리보기</span>
+            <span class="tm-badge" id="tmBadge">PRO · 곧 오픈</span>
           </div>
-          <div class="ctl">
-            <div class="ctl-head"><label for="tmYRange">상하</label><output id="tmYVal" for="tmYRange">0</output></div>
-            <input type="range" id="tmYRange" min="-100" max="100" step="1" value="0" />
-          </div>
-          <div class="ctl">
-            <div class="ctl-head"><label for="tmXRange">좌우</label><output id="tmXVal" for="tmXRange">0</output></div>
-            <input type="range" id="tmXRange" min="-100" max="100" step="1" value="0" />
-          </div>
-          <div class="ctl">
-            <div class="ctl-head"><label for="tmOpRange">투명도</label><output id="tmOpVal" for="tmOpRange">100%</output></div>
-            <input type="range" id="tmOpRange" min="0" max="100" step="1" value="100" />
-          </div>
-          <button type="button" class="text-btn" id="tmReset">초기화</button>
-          <p class="tm-note">실제 AI 합성 아님 · 로컬 미리보기 (서버 전송 0)</p>
+          <div class="tm-grid" id="tmGrid" aria-label="타임머신 추억 화보 6종 미리보기"></div>
+          <button type="button" class="tm-card" id="tmCard" aria-label="AI 타임머신 업데이트 예정 안내">
+            <span class="tm-card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5"/></svg></span>
+            <span class="tm-card-txt">
+              <strong>AI 타임머신 · 업데이트 예정</strong>
+              <span>내 사진 한 장으로 머리·피부톤·조명까지 그 시절 한 사람처럼 자연스럽게 변신시켜 드릴 예정이에요. (서버 AI 연결 준비 중)</span>
+            </span>
+          </button>
         </div>
       </div>
     </div>
@@ -491,6 +481,6 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">레트로ON은 자바스크립트가 필요해요.</p></noscript>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

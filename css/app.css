@@ -622,34 +622,49 @@ input[type=range]::-moz-range-thumb{
 .youth-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffe3bd 0%,#ffb36b var(--fill),#2d2d34 var(--fill),#2d2d34 100%)}
 .youth-range::-moz-range-track{background:linear-gradient(90deg,#ffe3bd 0%,#ffb36b var(--fill),#2d2d34 var(--fill),#2d2d34 100%)}
 
-/* ── 프레임: 타임머신 ── */
-.tm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+/* ── 프레임: 타임머신 (PRO AI · 준비 중 티저) ── */
+.ftab-dot{
+  position:absolute;top:5px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 0 2px rgba(255,122,47,.22);
+}
+.ftab{position:relative}
+/* 타임머신 탭을 보는 동안은 시트를 조금 더 열어 화보 6장과 안내 카드가 한눈에 들어오게 */
+.sheet.tm-tab{max-height:60dvh}
+.app.tm-tab.sheet-open .stage{height:min(32vh,270px)}
+.tm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.tm-head-title{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.tm-badge{
+  display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+  background:linear-gradient(180deg,#ffa15a,var(--amber));color:#1d0e04;
+  font-size:10.5px;font-weight:800;letter-spacing:.03em;white-space:nowrap;
+  box-shadow:0 6px 14px -6px rgba(255,122,47,.65);
+}
+.tm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:330px;margin:7px auto 0}
 .tm-btn{
   position:relative;display:block;width:100%;padding:0;border-radius:12px;overflow:hidden;
-  border:1.5px solid var(--line);background:#0c0c0f;aspect-ratio:3/4;text-align:left;
+  border:1px solid var(--line);background:#0c0c0f;aspect-ratio:1/1;text-align:left;
 }
-.tm-btn img{display:block;width:100%;height:100%;object-fit:cover}
+.tm-btn img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .tm-btn span{
-  position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;
-  font-size:10.5px;font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  background:linear-gradient(transparent,rgba(8,8,10,.86));
+  position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;
+  font-size:10px;font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(transparent,rgba(8,8,10,.88));
 }
-.tm-btn.is-active{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 8px 18px -8px rgba(255,122,47,.6)}
-.tm-btn.is-active span{color:var(--amber-hi)}
 .tm-btn:active{transform:scale(.97)}
-.tm-lead b{color:var(--amber-hi);font-weight:800}
-.tm-upload{
-  width:100%;height:42px;margin-top:9px;border-radius:12px;border:1px dashed rgba(255,122,47,.65);
-  background:rgba(255,122,47,.12);color:var(--amber-hi);font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+.tm-card{
+  display:flex;align-items:center;gap:9px;width:100%;margin-top:7px;padding:8px 11px;text-align:left;
+  border-radius:14px;border:1px solid rgba(255,122,47,.38);
+  background:linear-gradient(180deg,rgba(255,122,47,.12),rgba(255,122,47,.05));
 }
-.tm-upload:active{transform:scale(.98);background:rgba(255,122,47,.22)}
-.tm-upload.has-face{border-style:solid;background:var(--panel);color:var(--cream-dim);border-color:var(--line2)}
-.tm-status{margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.45;letter-spacing:-.01em}
-.tm-status.ok{color:var(--amber-hi)}
-.tm-note{margin-top:10px;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:-.015em}
-.tm-preview-hint{
-  margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.45;
+.tm-card:active{transform:scale(.985);background:rgba(255,122,47,.18)}
+.tm-card-ic{
+  flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;
+  background:rgba(255,122,47,.16);color:var(--amber-hi);
 }
+.tm-card-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tm-card-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tm-card-txt strong{font-size:12.5px;font-weight:800;color:var(--cream);letter-spacing:-.01em}
+.tm-card-txt span{font-size:10.5px;line-height:1.45;color:var(--cream-dim);letter-spacing:-.01em}
 
 /* ── 저장 완료 미리보기 모달 ── */
 .saved-modal{text-align:center;padding-top:22px}

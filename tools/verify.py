@@ -7,8 +7,9 @@
 - 간편 지우개: 마스크 칠하기 → 적용(픽셀 변경) → 되돌리기(복원) → 필터·저장 연동
 - 에디션 프레임: 신문(시대 전환·대제목 입력) · 브로마이드 · 잡지 · 카세트 · 극장 포스터 · CD 라벨
 - 콜라주(분할): 15종 레이아웃 · 테두리 색/두께 · 모서리 · 칸 사진 교체 · 필터·저장 연동
+- 타임머신(PRO AI · 준비 중 티저): PRO · 곧 오픈 배지 · 화보 6장 갤러리 · 안내 카드 · 얼굴 슬라이더 0개 · 카드/썸네일 클릭은 안내 토스트만 · 메인 캔버스 불변
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
-- 대표 스크린샷 저장: retroon-eraser / newspaper / bromide / magazine / cassette / cinema / cd / collage
+- 대표 스크린샷 저장: retroon-eraser / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon
 """
 import sys, os, json, re, time
 from playwright.sync_api import sync_playwright
@@ -137,19 +138,6 @@ EDGE_JS = """() => {
     g += Math.abs(lum(i + 4) - lum(i - 4)) + Math.abs(lum(i + 540) - lum(i - 540)); n++;
   }
   return +(g / n).toFixed(2);
-}"""
-
-FACE_DIFF_JS = """(a) => {
-  const cx = a[0], cy = a[1], rw = a[2], rh = a[3];
-  const c = document.getElementById('preview');
-  const W = c.width, H = c.height;
-  const x0 = Math.max(0, Math.round(cx * W - rw * W)), x1 = Math.min(W, Math.round(cx * W + rw * W));
-  const y0 = Math.max(0, Math.round(cy * H - rh * H)), y1 = Math.min(H, Math.round(cy * H + rh * H));
-  const x = c.getContext('2d');
-  const d = x.getImageData(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)).data;
-  let h = 0;
-  for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i+1] * 3 + d[i+2] * 7) >>> 0;
-  return h;
 }"""
 
 def erase_stroke(page, fx=0.58, fy=0.56):
@@ -550,129 +538,89 @@ def main():
         close_saved(page)
         page.click('#formatBtn'); page.wait_for_timeout(150)    # PNG → JPG
 
-        # ───────── 9) 타임머신 (교복·버스·다방 화보 + 내 얼굴 얹기) ─────────
-        open_frame(page, 'timemachine'); page.wait_for_timeout(450)
+        # ───────── 9) 타임머신 — PRO AI · 준비 중 티저 (얼굴 합성 없음) ─────────
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(400)   # 직전 저장(doSave)이 그레인 타일을 바꿔 둔 미리보기를 한 번 동기화
+        s_before_tm = sig(page)
+        src_before_tm = page.inner_text('#sourceLabel')
+        open_frame(page, 'timemachine'); page.wait_for_timeout(500)
         ftabs = page.evaluate("() => Array.from(document.querySelectorAll('.ftab')).map(b => b.innerText.trim())")
         check('프레임 시트 탭 — 일반 / 에디션 / 분할 / 타임머신', ftabs == ['일반', '에디션', '분할', '타임머신'], ftabs)
         tm_labels = page.evaluate("() => Array.from(document.querySelectorAll('#tmGrid .tm-btn')).map(b => b.innerText.trim())")
-        check('타임머신 장면 6종 — 70s·90s 교복(남/여) · 80s 시내버스 · 90s 다방 창가',
+        check('타임머신 화보 6종 — 70s·90s 교복(남/여) · 80s 시내버스 · 90s 다방 창가',
               tm_labels == ['70s 남자 교복', '70s 여자 교복', '90s 남자 교복', '90s 여자 교복', '80s 시내버스', '90s 다방 창가'], tm_labels)
         tm_assets = page.evaluate("""async () => {
           const urls = ['uniform_70s_m','uniform_70s_f','uniform_90s_m','uniform_90s_f','bus_80s_window','dabang_90s'].map(n => 'assets/timemachine/' + n + '.jpg');
           const out = {};
-          for (const u of urls) {
-            out[u] = (await fetch(u)).status;
-            const im = new Image(); im.src = u; try { await im.decode(); } catch (e) {}
-          }
+          for (const u of urls) out[u] = (await fetch(u)).status;
           return out;
         }""")
         page.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
         tm_imgs_ok = page.evaluate("() => Array.from(document.querySelectorAll('#tmGrid .tm-btn img')).filter(im => im.complete && im.naturalWidth > 0).length")
-        check('타임머신 이미지 6장 HTTP 200 로드 (썸네일 6장 모두 표시)',
+        check('타임머신 화보 6장 HTTP 200 로드 (깨끗한 원본 썸네일 6장 모두 표시)',
               len(tm_assets) == 6 and all(v == 200 for v in tm_assets.values()) and tm_imgs_ok == 6, f"{tm_assets} / imgs {tm_imgs_ok}")
-        tm_note = page.inner_text('.tm-note').strip()
-        tm_btn_txt = page.inner_text('#tmFaceBtn').strip()
-        check('타임머신 정직 안내 문구 · “내 얼굴 사진 올리기” 버튼',
-              tm_note == '실제 AI 합성 아님 · 로컬 미리보기 (서버 전송 0)' and tm_btn_txt == '내 얼굴 사진 올리기', f"'{tm_note}' / '{tm_btn_txt}'")
-        scene_sigs = {}
-        for sid in ['uniform_70s_m', 'uniform_70s_f', 'uniform_90s_m', 'uniform_90s_f', 'bus_80s_window', 'dabang_90s']:
-            page.click(f'.tm-btn[data-tm="{sid}"]'); page.wait_for_timeout(520)
-            scene_sigs[sid] = sig(page)
-        check('타임머신 6장 모두 서로 다른 픽셀 · 3:4 비율(540×720)',
-              len(set(v['h'] for v in scene_sigs.values())) == 6 and all(v['w'] == 540 and v['hh'] == 720 for v in scene_sigs.values()),
-              {k: v['h'] for k, v in scene_sigs.items()})
-        page.click('.tm-btn[data-tm="uniform_70s_m"]'); page.wait_for_timeout(520)
-        s_u70 = sig(page)
-        page.click('.tm-btn[data-tm="bus_80s_window"]'); page.wait_for_timeout(520)
-        s_bus = sig(page)
-        check('70년대 교복 ↔ 80년대 버스 창가 전환 시 캔버스 픽셀 변경',
-              s_u70['h'] != s_bus['h'] and s_u70['h'] == scene_sigs['uniform_70s_m']['h'] and s_bus['h'] == scene_sigs['bus_80s_window']['h'],
-              f"{s_u70['h']}→{s_bus['h']}")
-
-        # 내 얼굴 사진 업로드 → 페더 타원 오버레이
-        page.click('.tm-btn[data-tm="uniform_70s_m"]'); page.wait_for_timeout(520)
-        status_before = page.inner_text('#tmFaceStatus')
-        no_face_sig = sig(page)
-        FACE_RECT = [0.4988, 0.2957, 0.12, 0.12]
-        reg_before = page.evaluate(FACE_DIFF_JS, FACE_RECT)
-        face_path = os.path.join(SHOTDIR, '_tmp_face.jpg')
-        try:
-            from PIL import Image as _Im
-            _Im.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'timemachine', 'uniform_70s_f.jpg')).crop((132, 0, 732, 800)).save(face_path, quality=92)
-        except Exception:
-            pass
-        with page.expect_file_chooser() as fc:
-            page.click('#tmFaceBtn')
-        fc.value.set_files(face_path)
-        page.wait_for_timeout(900)
-        with_face_sig = sig(page)
-        reg_after = page.evaluate(FACE_DIFF_JS, FACE_RECT)
-        status_after = page.inner_text('#tmFaceStatus')
-        check('내 얼굴 사진 업로드 → 얼굴 타원 영역에 페더 오버레이(픽셀 변경) · 상태 안내 갱신',
-              with_face_sig['h'] != no_face_sig['h'] and reg_after != reg_before and '적용' in status_after and status_after != status_before,
-              f"hash {no_face_sig['h']}→{with_face_sig['h']} / faceRegion {reg_before}→{reg_after} / '{status_after}'")
-        defaults = with_face_sig['h']
-        page.eval_on_selector('#tmSizeRange', "el => { el.value = 140; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
-        s_size = sig(page)
-        page.eval_on_selector('#tmSizeRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(380)
-        page.eval_on_selector('#tmYRange', "el => { el.value = 40; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
-        s_y = sig(page)
-        page.eval_on_selector('#tmYRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(380)
-        page.eval_on_selector('#tmXRange', "el => { el.value = -40; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
-        s_x = sig(page)
-        page.eval_on_selector('#tmXRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(380)
-        page.eval_on_selector('#tmOpRange', "el => { el.value = 55; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
-        s_op = sig(page)
-        check('얼굴 슬라이더(크기·상하·좌우·투명도) 각각 캔버스 픽셀 변경',
-              len({defaults, s_size['h'], s_y['h'], s_x['h'], s_op['h']}) == 5,
-              f"size {s_size['h']} / y {s_y['h']} / x {s_x['h']} / op {s_op['h']}")
-        page.eval_on_selector('#tmOpRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
-        s_op0 = sig(page)
-        check('투명도 0% — 얼굴 오버레이 사라져 장면과 동일', s_op0['h'] == no_face_sig['h'], f"{s_op0['h']} vs {no_face_sig['h']}")
-        page.eval_on_selector('#tmOpRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(400)
-        page.click('#tmReset'); page.wait_for_timeout(500)
-        reset_vals = page.evaluate("() => ['tmSizeRange','tmYRange','tmXRange','tmOpRange'].map(id => document.getElementById(id).value)")
-        s_reset = sig(page)
-        check('초기화 — 크기 100 · 상하 0 · 좌우 0 · 투명도 100 복원', reset_vals == ['100', '0', '0', '100'] and s_reset['h'] == defaults, f"{reset_vals} / {s_reset['h']}")
-
-        # 합성 결과에 기존 필름·효과·스탬프 통째로 적용 (시트를 닫아 필름 스트립을 보이게)
-        close_sheet(page); page.wait_for_timeout(280)
-        page.click('.fchip[data-id="bw400"]'); page.wait_for_timeout(450)
-        s_tm_bw = sig(page)
-        check('타임머신 + 필름 필터(흑백 400) 통째로 적용', s_tm_bw['h'] != s_reset['h'] and s_tm_bw['mono'] < 6, f"mono {s_tm_bw['mono']}")
-        page.click('#compareBtn'); page.wait_for_timeout(420)
-        s_tm_cmp = sig(page)
-        page.click('#compareBtn'); page.wait_for_timeout(380)
-        s_tm_back = sig(page)
-        check('타임머신 원본 비교 토글 — 필터 전 합성(장면+얼굴) 본 뒤 복귀', s_tm_cmp['h'] != s_tm_bw['h'] and s_tm_back['h'] == s_tm_bw['h'],
-              f"{s_tm_bw['h']}→{s_tm_cmp['h']}→{s_tm_back['h']}")
-        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(350)
-        page.click('#eraserToolBtn'); page.wait_for_timeout(350)
-        er_blocked = page.eval_on_selector('#eraserSheet', 'el => el.hidden') and '타임머신' in page.inner_text('#toast')
-        check('타임머신에서는 지우개 대신 슬라이더 안내(시트 안 열림)', er_blocked, page.inner_text('#toast'))
-        roll_before = int(page.inner_text('#rollCount'))
-        with page.expect_download() as dl:
-            page.click('#shutterBtn')
-        page.wait_for_timeout(1400)
-        tpath = os.path.join(SHOTDIR, '_tmp_tm.jpg')
-        dl.value.save_as(tpath)
-        tsize, tok = pil_verify(tpath)
-        check('타임머신 화보 고화질 저장 (1080×1440 · 매직 FF D8 FF · PIL) + 필름롤 담김',
-              bool(re.match(r'^retroon_\d{8}_\d{6}\.jpg$', dl.value.suggested_filename)) and magic_hex(tpath, 3) == 'ffd8ff' and tok and tsize == (1080, 1440)
-              and int(page.inner_text('#rollCount')) == roll_before + 1,
-              f"{dl.value.suggested_filename} / {tsize} / roll {page.inner_text('#rollCount')}")
-        close_saved(page)
-        page.click('#rollBtn'); page.wait_for_timeout(500)
-        page.click('.roll-item'); page.wait_for_timeout(400)
-        vmeta_tm = page.inner_text('#viewerMeta')
-        check('필름롤에 타임머신 화보 보관 · 뷰어에 “타임머신” 표기', '타임머신' in vmeta_tm, vmeta_tm)
-        page.click('#viewerClose'); page.wait_for_timeout(200)
-        page.click('#rollClose'); page.wait_for_timeout(200)
-
-        # 일반 3:4로 복귀
+        tm_badge = page.inner_text('#tmBadge').strip()
+        tm_badge_box = page.eval_on_selector('#tmBadge', "el => { const r = el.getBoundingClientRect(); return {x: Math.round(r.x), right: Math.round(r.right), y: Math.round(r.y)}; }")
+        check('“PRO · 곧 오픈” 배지 — 탭 오른쪽 상단 · 문구 정확',
+              tm_badge == 'PRO · 곧 오픈' and tm_badge_box['right'] > 300 and tm_badge_box['x'] > 200, f"'{tm_badge}' / {tm_badge_box}")
+        tm_title = page.inner_text('.tm-card-txt strong').strip()
+        tm_desc = page.inner_text('.tm-card-txt span').strip()
+        check('안내 카드 — “AI 타임머신 · 업데이트 예정” + 서버 AI 준비 중 문구',
+              tm_title == 'AI 타임머신 · 업데이트 예정'
+              and tm_desc == '내 사진 한 장으로 머리·피부톤·조명까지 그 시절 한 사람처럼 자연스럽게 변신시켜 드릴 예정이에요. (서버 AI 연결 준비 중)',
+              f"'{tm_title}' / '{tm_desc}'")
+        face_ui = page.evaluate("""() => ({
+          ranges: document.querySelectorAll('[data-fgroup="timemachine"] input[type=range]').length,
+          ids: ['tmFaceBtn','tmSizeRange','tmYRange','tmXRange','tmOpRange','tmReset','tmFaceStatus'].filter(id => document.getElementById(id)).length,
+          upload: Array.from(document.querySelectorAll('[data-fgroup="timemachine"] button')).filter(b => /얼굴/.test(b.innerText)).length,
+        })""")
+        check('타임머신 탭 — 얼굴 슬라이더·올리기 버튼 0개 (오버레이 UI 완전 제거)',
+              face_ui['ranges'] == 0 and face_ui['ids'] == 0 and face_ui['upload'] == 0, face_ui)
+        code_clean = page.evaluate("""async () => {
+          const t = await (await fetch('js/app.js?v=4')).text();
+          return !/FACE_ANCHORS|drawTmFace|drawTmWork|tmFaceBtn|tmSizeRange|tmOpRange|destination-in/.test(t);
+        }""")
+        check('js/app.js — FACE_ANCHORS·얼굴 페더 오버레이 코드 제거 확인', code_clean, code_clean)
+        sheet_vis = page.evaluate("""() => {
+          const body = document.querySelector('.sheet-body').getBoundingClientRect();
+          const card = document.getElementById('tmCard').getBoundingClientRect();
+          const grid = document.getElementById('tmGrid').getBoundingClientRect();
+          const badge = document.getElementById('tmBadge').getBoundingClientRect();
+          return {fits: card.bottom <= body.bottom + 1 && grid.top >= body.top - 1 && badge.top >= body.top - 1,
+                  cardBottom: Math.round(card.bottom), bodyBottom: Math.round(body.bottom)};
+        }""")
+        check('타임머신 탭 — 배지 · 화보 6장 · 안내 카드가 스크롤 없이 한눈에', sheet_vis['fits'], sheet_vis)
+        tm_canvas_same = sig(page)
+        check('타임머신 탭을 열어도 메인 사진·프레임 그대로 (흐름 유지)',
+              tm_canvas_same['h'] == s_before_tm['h'] and page.inner_text('#sourceLabel') == src_before_tm,
+              f"{s_before_tm['h']}→{tm_canvas_same['h']} / {page.inner_text('#sourceLabel')}")
+        page.click('#tmCard'); page.wait_for_timeout(250)
+        t_card = page.inner_text('#toast').strip()
+        card_show = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
+        s_after_card = sig(page)
+        check('안내 카드 클릭 — “AI 타임머신은 곧 업데이트됩니다!” 토스트만 · 캔버스 변화 없음',
+              card_show and t_card == 'AI 타임머신은 곧 업데이트됩니다!' and s_after_card['h'] == s_before_tm['h'], f"'{t_card}' / show {card_show}")
+        page.wait_for_timeout(2800)
+        page.click('.tm-btn[data-tm="uniform_70s_m"]'); page.wait_for_timeout(250)
+        t_thumb = page.inner_text('#toast').strip()
+        s_after_thumb = sig(page)
+        check('화보 썸네일 클릭 — 같은 안내 토스트 · 어설픈 얼굴 합성 없음 (캔버스 불변)',
+              t_thumb == 'AI 타임머신은 곧 업데이트됩니다!' and s_after_thumb['h'] == s_before_tm['h'] and s_after_thumb['w'] == s_before_tm['w'],
+              f"'{t_thumb}' / {s_before_tm['h']}→{s_after_thumb['h']}")
+        page.wait_for_timeout(2800)
+        ov_tm = page.evaluate("""() => {
+          const sheet = document.getElementById('sheet');
+          const bad = [];
+          sheet.querySelectorAll('button').forEach(b => { const r = b.getBoundingClientRect(); if (r.right > 391 || r.left < -1) bad.push(b.innerText.trim() + ':' + Math.round(r.right)); });
+          sheet.querySelectorAll('.ftab,.tm-btn,.tm-card').forEach(b => { if (b.scrollWidth > b.clientWidth + 1) bad.push('clip ' + (b.innerText.trim() || b.id)); });
+          return {bad, pageW: document.documentElement.scrollWidth};
+        }""")
+        check('타임머신 탭 버튼·갤러리·카드 넘침/잘림 0', len(ov_tm['bad']) == 0 and ov_tm['pageW'] <= 390, ov_tm)
+        # 일반 탭 복귀 → 3:4 그대로
         open_frame(page, 'basic'); page.wait_for_timeout(200)
-        page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(380)
-        close_sheet(page); page.wait_for_timeout(300)
+        page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(350)
+        close_sheet(page); page.wait_for_timeout(280)
+        s_back_tm = sig(page)
+        check('타임머신 탭 → 일반 3:4 복귀 — 메인 사진 그대로', s_back_tm['h'] == s_before_tm['h'] and s_back_tm['w'] == 540, f"{s_back_tm['h']} / {s_back_tm['w']}x{s_back_tm['hh']}")
 
         # ───────── 10) 동안 보정 (0~100% 로컬 픽셀 처리) ─────────
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(350)
@@ -722,6 +670,8 @@ def main():
           try { const r = await navigator.serviceWorker.ready; return !!(r && r.active); } catch (e) { return false; }
         }""")
         check('서비스 워커 등록·활성', sw_ok, '')
+        sw_cache = page.evaluate("async () => await caches.keys()")
+        check('서비스 워커 캐시 retroon-shell-v4 적용', 'retroon-shell-v4' in sw_cache, sw_cache)
         check('콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
         check('pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])
         check('HTTP 4xx/5xx · 이미지 404 0', len(logs['bad']) == 0, logs['bad'][:5])
@@ -775,35 +725,33 @@ def main():
         print('saved', os.path.join(SHOTDIR, 'retroon-collage.png'))
         c.close()
 
-        # ④ 타임머신: 70s 교복 (타임머신 탭 · 장면 그리드) / 80s 시내버스 창가 (슬라이더)
-        def tm_shot(pg, sid, scroll_mode):
-            pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
-            pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(500)
-            with pg.expect_file_chooser() as fc:
-                pg.click('#tmFaceBtn')
-            fc.value.set_files(face_path)
-            pg.wait_for_timeout(700)
-            pg.click(f'.tm-btn[data-tm="{sid}"]'); pg.wait_for_timeout(600)
-            pg.wait_for_timeout(2900)   # 토스트가 사라진 뒤
-            if scroll_mode == 'bottom':
-                pg.eval_on_selector('.sheet-body', 'el => el.scrollTop = el.scrollHeight')
-            else:
-                pg.eval_on_selector('.sheet-body', 'el => el.scrollTop = 0')
-            pg.wait_for_timeout(350)
-
+        # ④ 타임머신 — PRO AI · 준비 중 티저 (배지 · 화보 6장 · 안내 카드)
         c, pg = shot_ctx()
-        tm_shot(pg, 'uniform_70s_m', 'top')
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-uniform.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-uniform.png'))
+        pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
+        pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(500)
+        pg.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
+        pg.wait_for_timeout(700)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-timemachine-soon.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-timemachine-soon.png'))
         c.close()
 
+        # ④-b 안내 토스트가 보이는 순간 (참고용)
         c, pg = shot_ctx()
-        tm_shot(pg, 'bus_80s_window', 'bottom')
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-bus.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-bus.png'))
+        pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
+        pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(500)
+        pg.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
+        pg.click('#tmCard'); pg.wait_for_timeout(260)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-timemachine-toast.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-timemachine-toast.png'))
         c.close()
 
-        # ⑤ 동안 보정 70% — 보정 시트 + 화사해진 미리보기
+        # ⑤ 동안 보정 70% — 보정 시트 + 화사해진 미리보기 (인물 사진 = 화보 크롭)
+        face_path = os.path.join(SHOTDIR, '_tmp_face.jpg')
+        try:
+            from PIL import Image as _Im
+            _Im.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'timemachine', 'uniform_70s_f.jpg')).crop((132, 0, 732, 800)).save(face_path, quality=92)
+        except Exception:
+            pass
         c, pg = shot_ctx()
         with pg.expect_file_chooser() as fc:
             pg.click('#albumBtn')
