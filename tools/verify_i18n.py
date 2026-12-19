@@ -135,7 +135,23 @@ HEADER_JS = """() => {
   });
   const brandName = document.querySelector('.brand-name');
   const bn = brandName.getBoundingClientRect();
-  return {rows: spread <= 6 ? 1 : 2, spread: Math.round(spread), bad, brandH: Math.round(bn.height), topH: Math.round(tb.getBoundingClientRect().height),
+  const btnBad = [];
+  document.querySelectorAll('.topbar-actions > button').forEach(b => {
+    const r = b.getBoundingClientRect();
+    const label = b.innerText.trim() || b.id;
+    if (r.height > 37) btnBad.push(label + ':tall ' + Math.round(r.height));
+    if (b.scrollWidth > b.clientWidth + 1) btnBad.push(label + ':clip ' + b.scrollWidth + '>' + b.clientWidth);
+    if ((b.innerText || '').trim().indexOf('\n') !== -1) btnBad.push(label + ':multiline');
+    const cs = getComputedStyle(b);
+    if (cs.whiteSpace !== 'nowrap' && b.classList.contains('fmt-btn')) btnBad.push(label + ':wrap');
+    const range = document.createRange(); range.selectNodeContents(b);
+    const lineTops = new Set(Array.from(range.getClientRects()).map(rc => Math.round(rc.top)));
+    if (lineTops.size > 1) btnBad.push(label + ':lines ' + lineTops.size);
+  });
+  const fmt = document.getElementById('formatBtn');
+  const fmtBox = fmt.getBoundingClientRect();
+  return {rows: spread <= 6 ? 1 : 2, spread: Math.round(spread), bad, btnBad, fmtH: Math.round(fmtBox.height), fmtText: fmt.innerText.trim(),
+          fmtW: Math.round(fmtBox.width), brandH: Math.round(bn.height), topH: Math.round(tb.getBoundingClientRect().height),
           pageW: document.documentElement.scrollWidth, brandName: brandName.innerText.trim()};
 }"""
 
@@ -230,9 +246,10 @@ def lang_flow(browser, L, spec):
     # ── 2) 헤더 한 줄 · 넘침 0
     hd = page.evaluate(HEADER_JS)
     page_ow = page.evaluate("() => document.documentElement.scrollWidth")
-    check(f'[{L}] 헤더 한 줄 · 넘침/줄바꿈 0 · 390px 페이지 가로 넘침 0',
-          hd['rows'] == 1 and len(hd['bad']) == 0 and hd['topH'] <= 46 and page_ow <= 390 and hd['brandName'] == spec['brand'],
-          f"rows {hd['rows']} / bad {hd['bad']} / topH {hd['topH']} / pageW {page_ow}")
+    check(f'[{L}] 헤더 한 줄 · 넘침/줄바꿈 0 · JPG 버튼 한 줄(높이 29) · 390px 페이지 가로 넘침 0',
+          hd['rows'] == 1 and len(hd['bad']) == 0 and len(hd['btnBad']) == 0 and hd['topH'] <= 46 and page_ow <= 390
+          and hd['brandName'] == spec['brand'] and hd['fmtH'] == 29 and hd['fmtText'] == 'JPG' and hd['fmtW'] >= 44,
+          f"rows {hd['rows']} / bad {hd['bad']} / btnBad {hd['btnBad']} / topH {hd['topH']} / JPG h{hd['fmtH']} w{hd['fmtW']} / pageW {page_ow}")
 
     tools_ov = page.evaluate("""() => Array.from(document.querySelectorAll('.tools .tool')).map(b => {
       const r = b.getBoundingClientRect();

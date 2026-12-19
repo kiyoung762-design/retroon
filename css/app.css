@@ -712,3 +712,11 @@ html[lang="en"] .tool svg{width:15px;height:15px}
 html[lang="ja"] .tool{font-size:10px;letter-spacing:-.02em;gap:3px}
 html[lang="ja"] .tool svg{width:14px;height:14px}
 html[lang="ja"] .local-note{font-size:10px;letter-spacing:-.03em}
+
+/* ── 헤더 버튼 줄바꿈·눌림 방지 (JPG/PNG · 언어 · 아이콘) ── */
+.topbar{gap:8px}
+.topbar-actions{gap:7px;flex:none}
+.topbar .brand{flex:0 1 auto;min-width:0;overflow:hidden}
+.brand-name{overflow:hidden;text-overflow:ellipsis}
+.fmt-btn,.lang-btn,.icon-btn{flex-shrink:0;white-space:nowrap}
+.fmt-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0 9px}
