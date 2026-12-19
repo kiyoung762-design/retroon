@@ -46,6 +46,17 @@ SPEC = {
         'tmLabels': ['70s Boy Uniform', '70s Girl Uniform', '90s Boy Uniform', '90s Girl Uniform', '80s City Bus', '90s Dabang'],
         'tmTitle': 'AI Time Machine · Coming Soon',
         'tmToast': 'AI Time Machine is coming soon!',
+        'comicBadge': 'PRO · Coming Soon', 'comicTitle': '3D Storybook · Cinema Anime', 'comicToast': 'AI Comic & Anime is coming soon!',
+        'halation': 'Halation', 'leakLabels': ['None', 'Left', 'Right', 'Top', 'Diag', 'Random'],
+        'tapTitle': 'Tap Glow', 'tapBtn': 'Tap Glow',
+        'styleLabels': {
+            'nstyle': ['Classic Broadsheet', 'Sports Scoop', 'Extra Edition', '90s Weekend Color', 'Retro Tabloid'],
+            'bstyle': ['90s Teen', '80s Idol', 'Youth Romance', 'Concert Special', 'B&W Portrait'],
+            'mstyle': ['Fashion Modern', 'Interview', 'Cinema Look', 'Street Mag', 'Travel Essay'],
+            'cstyle': ['90s Pop', 'Night Drive', 'Indie Tape', 'Neon City Pop', 'Cream Ballad'],
+            'fstyle': ['Big Release Classic', 'Youth Melodrama', 'Noir Thriller', 'Action Blockbuster', 'Indie Film Fest'],
+            'dstyle': ['Winter Mixtape', 'Y2K Hologram', 'Clear Crystal', 'B&W Demo CD', 'Gold Best'],
+        },
         'proTexts': ['Monthly Plan', 'Lifetime Ownership', '₩2,500', 'Continue with Free Films'],
         'rollTotal': '3 photos',
         'eraserNote': 'Local eraser for simple backgrounds, blemishes, and small objects · Zero uploads',
@@ -69,6 +80,17 @@ SPEC = {
         'tmLabels': ['70s 男子制服', '70s 女子制服', '90s 男子制服', '90s 女子制服', '80s 市内バス', '90s 喫茶店'],
         'tmTitle': 'AIタイムマシン · アップデート予定',
         'tmToast': 'AIタイムマシンはまもなくアップデート予定です！',
+        'comicBadge': 'PRO · まもなく公開', 'comicTitle': 'シネマアニメ風 · 光と夕焼け', 'comicToast': 'AIアニメ変換はまもなくアップデート予定です！',
+        'halation': 'ハレーション', 'leakLabels': ['なし', '左', '右', '上', '斜め', 'ランダム'],
+        'tapTitle': 'ポンポン補正', 'tapBtn': 'ポンポン補正',
+        'styleLabels': {
+            'nstyle': ['王道朝刊', 'スポーツ特ダネ', '緊急号外 特報', '90s 週末カラー版', 'レトロタブロイド'],
+            'bstyle': ['90s ティーン', '80s アイドル', '青春ムービー', 'コンサート記念', 'モノクログラビア'],
+            'mstyle': ['ファッション・モダン', '人物インタビュー', 'シネマ・ルック', 'ストリート誌', '旅のエッセイ'],
+            'cstyle': ['90s 歌謡', '夜のドライブ', 'インディーズテープ', 'ネオン・シティポップ', 'クリーム・バラード'],
+            'fstyle': ['大公開クラシック', '青春メロドラマ', 'ノワール・スリラー', 'アクション大作', 'インディー映画祭'],
+            'dstyle': ['冬ミックステープ', 'Y2Kホログラム', 'クリアクリスタル', 'モノクロデモCD', 'ゴールドベスト'],
+        },
         'proTexts': ['月額プラン', '買い切り', '₩2,500', '無料フィルムで続ける'],
         'rollTotal': '3枚',
         'eraserNote': 'カンタンな背景・シミ・小さなモノ向けのローカル消しゴム · サーバー送信 0',
@@ -279,6 +301,11 @@ def lang_flow(browser, L, spec):
             sheet_detail[tool] = {'hangul': h2, 'ov': ov}
     check(f'[{L}] 효과·보정·날짜·프레임 시트 — 한글 0자 · 버튼 넘침/잘림 0', sheet_ok, sheet_detail)
 
+    page.click('.stab[data-tab="fx"]'); page.wait_for_timeout(250)
+    fx_i18n = page.evaluate("() => ({leak: Array.from(document.querySelectorAll('#leakSeg button')).map(b => b.innerText.trim()), halLbl: document.querySelector('label[for=halationRange]').innerText.trim()})")
+    check(f'[{L}] 할레이션·빛샘 6버튼 라벨 번역', fx_i18n['leak'] == spec['leakLabels'] and fx_i18n['halLbl'] == spec['halation'], fx_i18n)
+    page.click('.stab[data-tab="frame"]'); page.wait_for_timeout(260)
+
     # ── 5) 프레임 탭 · 에디션 6종 · 프리셋
     ftabs = page.evaluate("() => Array.from(document.querySelectorAll('.ftab')).map(b => b.innerText.trim())")
     check(f'[{L}] 프레임 탭 4종 라벨', ftabs == spec['ftabs'], ftabs)
@@ -314,6 +341,32 @@ def lang_flow(browser, L, spec):
     bad_p = {k: (presets[k], v) for k, v in spec['presets'].items() if presets[k] != v}
     check(f'[{L}] 에디션 6종 기본 프리셋 문구 (브로마이드·잡지·카세트·극장·CD)', not bad_p, bad_p or presets)
 
+    # ── 5-b) v6: 에디션 6×5=30종 스타일 라벨·렌더·한글 0자
+    style_specs = [
+        ('newspaper', 'nstyle', ['classic', 'sports', 'extra', 'weekend', 'tabloid'], 'classic'),
+        ('bromide', 'bstyle', ['teen', 'idol', 'cinema', 'concert', 'mono'], 'teen'),
+        ('magazine', 'mstyle', ['fashion', 'interview', 'cinema', 'street', 'travel'], 'fashion'),
+        ('cassette', 'cstyle', ['gayo', 'drive', 'indie', 'citypop', 'ballad'], 'gayo'),
+        ('cinema', 'fstyle', ['classic', 'romance', 'noir', 'action', 'indie'], 'classic'),
+        ('cd', 'dstyle', ['winter', 'holo', 'crystal', 'mono', 'gold'], 'winter'),
+    ]
+    st_hashes = {}; st_hangul = {}; st_labels_bad = {}
+    for rid, dk, keys, dflt in style_specs:
+        page.click(f'#editionGrid button[data-ratio="{rid}"]'); page.wait_for_timeout(420)
+        got = page.evaluate(f"() => Array.from(document.querySelectorAll('[data-{dk}]')).map(b => b.innerText.trim())")
+        if got != spec['styleLabels'][dk]: st_labels_bad[rid] = got
+        for st in keys:
+            page.click(f'[data-{dk}="{st}"]'); page.wait_for_timeout(350)
+            st_hashes[(rid, st)] = sig(page)['h']
+            nx, hx = hangul_scan(page)
+            if nx: st_hangul[f'{rid}.{st}'] = hx
+        page.click(f'[data-{dk}="{dflt}"]'); page.wait_for_timeout(220)
+    check(f'[{L}] 에디션 6종 스타일 칩 5종 라벨 번역 (30칩) · 한글 0자', not st_labels_bad and not st_hangul, st_labels_bad or st_hangul)
+    check(f'[{L}] 에디션 6×5=30종 스타일 렌더링 · 서로 다른 픽셀 30/30', len(set(st_hashes.values())) == 30, f"unique {len(set(st_hashes.values()))}/30")
+    restored = page.evaluate("() => ({news: newsHeadline.value, bromide: bromideTitle.value, mag: magTitle.value, cassette: cassetteTitle.value, cinema: cinemaTitle.value, cd: cdTitle.value})")
+    restored_bad = {k: (restored[k], v) for k, v in [('news', spec['news']['headline']), ('bromide', spec['presets']['bromideTitle']), ('mag', spec['presets']['magTitle']), ('cassette', spec['presets']['cassetteTitle']), ('cinema', spec['presets']['cinemaTitle']), ('cd', spec['presets']['cdTitle'])] if restored[k] != v}
+    check(f'[{L}] 스타일 순회 후 기본 스타일·기본 프리셋 문구 복귀', not restored_bad, restored_bad or restored)
+
     # ── 6) 콜라주 탭 · 타임머신 탭
     page.click('.ftab[data-ftab="collage"]'); page.wait_for_timeout(280)
     n4, h4 = hangul_scan(page)
@@ -341,6 +394,14 @@ def lang_flow(browser, L, spec):
     check(f'[{L}] 타임머신 안내 카드 클릭 — 안내 토스트 · 넘침 0',
           tm_toast == spec['tmToast'] and not tm_ov['bad'] and tm_ov['pageW'] <= 390, f"'{tm_toast}' / {tm_ov}")
     page.wait_for_timeout(2700)
+    comic = page.evaluate("() => ({badge: comicBadge.innerText.trim(), title: comicTitle.innerText.trim(), fits: comicCard.getBoundingClientRect().bottom <= document.querySelector('.sheet-body').getBoundingClientRect().bottom + 1})")
+    nC, hC = hangul_scan(page)
+    page.click('#comicCard'); page.wait_for_timeout(220)
+    c_toast = page.inner_text('#toast').strip()
+    check(f'[{L}] AI 만화·웹툰 부록 티저 — 배지·제목·안내 토스트 번역 · 한글 0자',
+          comic['badge'] == spec['comicBadge'] and comic['title'] == spec['comicTitle'] and comic['fits'] and nC == 0 and c_toast == spec['comicToast'],
+          f"{comic} / '{c_toast}' / hangul {hC if nC else 0}")
+    page.wait_for_timeout(2600)
 
     # ── 7) 기본 탭 복귀 → 일반 3:4 → 지우개 시트
     open_frame(page, 'basic'); page.wait_for_timeout(200)
@@ -353,6 +414,20 @@ def lang_flow(browser, L, spec):
     check(f'[{L}] 간편 지우개 시트 — 안내 문구 정확 · 한글 0자 · 넘침 0',
           er['note'] == spec['eraserNote'] and n6 == 0 and not er_ov['bad'], f"'{er['note']}' / {er['title']} / {er['brush']} / {er_ov['bad']}")
     page.click('#eraseCloseBtn'); page.wait_for_timeout(320)
+
+    # ── 7-b) v6: 톡톡 보정 (Tap Glow / ポンポン補正) 시트 번역·한글 0자
+    page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(320)
+    tap_entry = page.inner_text('#tapGlowEntry').replace('\n', ' | ')
+    nT0, hT0 = hangul_scan(page)
+    check(f'[{L}] 보정 시트 — “{spec["tapBtn"]}” 진입 버튼 번역 · 한글 0자', tap_entry.startswith(spec['tapBtn']) and nT0 == 0, f"'{tap_entry[:40]}' / hangul {hT0 if nT0 else 0}")
+    page.click('#tapGlowEntry'); page.wait_for_timeout(420)
+    tap = page.evaluate("() => ({title: tapGlowTitle.innerText.trim(), open: !tapGlowSheet.hidden, buttons: Array.from(document.querySelectorAll('.tap-actions button')).map(b => b.innerText.trim()), zoom: !vfZoom.hidden, zoomLabels: Array.from(document.querySelectorAll('#vfZoom button')).map(b => b.getAttribute('aria-label'))})")
+    nT, hT = hangul_scan(page)
+    tap_ov = page.evaluate(OVERFLOW_JS, '#tapGlowSheet')
+    check(f'[{L}] 톡톡 보정 시트 — 제목·버튼·확대 버튼 번역 · 한글 0자 · 넘침 0',
+          tap['open'] and tap['title'] == spec['tapTitle'] and tap['zoom'] and nT == 0 and not tap_ov['bad'] and all(re.search(r'[\uac00-\ud7a3]', z) is None for z in tap['zoomLabels']),
+          f"{tap} / hangul {hT if nT else 0} / ov {tap_ov['bad']}")
+    page.click('#tapCloseBtn'); page.wait_for_timeout(320)
 
     # ── 8) JPG 저장 → 저장 완료 모달 · 매직 바이트 · PIL
     with page.expect_download() as dl:

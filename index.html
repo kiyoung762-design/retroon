@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=5" />
+  <link rel="stylesheet" href="css/app.css?v=6" />
 </head>
 <body>
   <div id="app" class="app">
@@ -63,6 +63,12 @@
             <div class="vf-dots" id="sampleDots" aria-hidden="true"></div>
           </div>
           <div id="flash" class="flash" aria-hidden="true"></div>
+          <div id="puffLayer" class="puff-layer" aria-hidden="true"></div>
+          <div class="vf-zoom" id="vfZoom" role="group" data-i18n-aria="zoom.aria" aria-label="편집 화면 확대 (핀치 줌 1×~3×)" hidden>
+            <button type="button" data-zoom="1" aria-pressed="true" aria-label="1×로 되돌리기">1×</button>
+            <button type="button" data-zoom="2" aria-pressed="false" aria-label="2배로 확대">2×</button>
+            <button type="button" data-zoom="3" aria-pressed="false" aria-label="3배로 확대">3×</button>
+          </div>
         </div>
       </section>
 
@@ -124,12 +130,18 @@
         </div>
         <div class="ctl">
           <div class="ctl-head"><span class="lbl" id="leakLbl" data-i18n="fx.leak">빛샘</span><output id="leakVal">없음</output></div>
-          <div class="seg" id="leakSeg" role="radiogroup" aria-labelledby="leakLbl">
+          <div class="seg leak-seg" id="leakSeg" role="radiogroup" aria-labelledby="leakLbl">
             <button type="button" data-leak="none" aria-checked="true" role="radio" class="is-active" data-i18n="fx.leak.none">없음</button>
             <button type="button" data-leak="left" aria-checked="false" role="radio" data-i18n="fx.leak.left">왼쪽</button>
             <button type="button" data-leak="right" aria-checked="false" role="radio" data-i18n="fx.leak.right">오른쪽</button>
+            <button type="button" data-leak="top" aria-checked="false" role="radio" data-i18n="fx.leak.top">상단</button>
+            <button type="button" data-leak="diag" aria-checked="false" role="radio" data-i18n="fx.leak.diag">대각선</button>
             <button type="button" data-leak="random" aria-checked="false" role="radio" data-i18n="fx.leak.random">랜덤</button>
           </div>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="halationRange" data-i18n="fx.halation">할레이션</label><output id="halationVal" for="halationRange">0%</output></div>
+          <input type="range" id="halationRange" min="0" max="100" step="1" value="0" />
         </div>
         <div class="ctl">
           <div class="ctl-head"><label for="vignetteRange" data-i18n="fx.vignette">비네트</label><output id="vignetteVal" for="vignetteRange">0%</output></div>
@@ -148,6 +160,11 @@
           <input type="range" id="youthRange" class="youth-range" min="0" max="100" step="1" value="0" />
           <p class="hint small" data-i18n="grade.youthHint">피부결 정돈 · 화사한 톤업 · 생기 글로우 · 미세 윤곽 선명도 (로컬 처리)</p>
         </div>
+        <button type="button" class="tap-entry" id="tapGlowEntry" data-i18n-aria="tap.aria" aria-label="톡톡 보정 시작 (퍼프 브러쉬)">
+          <span class="tap-entry-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M18.6 4.2l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z"/><path d="M4.2 16.4l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6.6-1.3Z"/></svg></span>
+          <span class="tap-entry-txt"><strong data-i18n="tap.btn">톡톡 보정</strong><span data-i18n="tap.desc">얼굴에 퍼프를 톡톡 두드리듯 밝고 매끈하게</span></span>
+          <span class="tap-entry-go" aria-hidden="true">›</span>
+        </button>
         <div class="ctl">
           <div class="ctl-head"><label for="exposureRange" data-i18n="grade.exposure">노출</label><output id="exposureVal" for="exposureRange">0.0 EV</output></div>
           <input type="range" id="exposureRange" min="-100" max="100" step="5" value="0" />
@@ -214,7 +231,17 @@
           </div>
 
           <div class="news-wrap" id="newsWrap" hidden>
-            <div class="ctl">
+            <div class="ctl style-ctl">
+              <div class="ctl-head"><span class="lbl" id="newsStyleLbl" data-i18n="news.styleLbl">신문 스타일</span><output id="newsStyleVal">정통 조간</output></div>
+              <div class="style-strip" id="newsStyleStrip" role="radiogroup" data-i18n-aria="news.styleAria" aria-label="신문 스타일 5종">
+                <button type="button" data-nstyle="classic" role="radio" aria-checked="true" class="is-active" data-i18n="news.style.classic">정통 조간</button>
+                <button type="button" data-nstyle="sports" role="radio" aria-checked="false" data-i18n="news.style.sports">스포츠·연예 특종</button>
+                <button type="button" data-nstyle="extra" role="radio" aria-checked="false" data-i18n="news.style.extra">긴급 호외 특보</button>
+                <button type="button" data-nstyle="weekend" role="radio" aria-checked="false" data-i18n="news.style.weekend">90s 컬러 주말판</button>
+                <button type="button" data-nstyle="tabloid" role="radio" aria-checked="false" data-i18n="news.style.tabloid">복고 타블로이드</button>
+              </div>
+            </div>
+            <div class="ctl" id="newsDecadeCtl">
               <div class="ctl-head"><span class="lbl" id="newsDecadeLbl" data-i18n="news.decade">시대 프리셋</span><output id="newsDecadeVal">1980년대</output></div>
               <div class="seg" id="newsDecadeSeg" role="radiogroup" aria-labelledby="newsDecadeLbl">
                 <button type="button" data-decade="1970" role="radio" aria-checked="false" data-i18n="decade.1970">1970년대</button>
@@ -222,7 +249,7 @@
                 <button type="button" data-decade="1990" role="radio" aria-checked="false" data-i18n="decade.1990">1990년대</button>
               </div>
             </div>
-            <div class="ctl">
+            <div class="ctl" id="newsPrintCtl">
               <div class="ctl-head"><span class="lbl" id="newsPrintLbl" data-i18n="news.print">인쇄 방식</span><output id="newsPrintVal">흑백 망점</output></div>
               <div class="seg" id="newsPrintSeg" role="radiogroup" aria-labelledby="newsPrintLbl">
                 <button type="button" data-print="mono" role="radio" aria-checked="true" class="is-active" data-i18n="news.print.mono">흑백 망점</button>
@@ -250,12 +277,14 @@
           </div>
 
           <div class="news-wrap" id="bromideWrap" hidden>
-            <div class="ctl">
+            <div class="ctl style-ctl">
               <div class="ctl-head"><span class="lbl" id="bromideStyleLbl" data-i18n="bromide.style">브로마이드 스타일</span><output id="bromideStyleVal">90s 하이틴</output></div>
-              <div class="seg" id="bromideStyleSeg" role="radiogroup" aria-labelledby="bromideStyleLbl">
+              <div class="style-strip" id="bromideStyleSeg" role="radiogroup" data-i18n-aria="bromide.styleAria" aria-label="브로마이드 스타일 5종">
                 <button type="button" data-bstyle="teen" role="radio" aria-checked="true" class="is-active" data-i18n="bromide.teen">90s 하이틴</button>
-                <button type="button" data-bstyle="cinema" role="radio" aria-checked="false" data-i18n="bromide.cinema">명화 극장</button>
-                <button type="button" data-bstyle="idol" role="radio" aria-checked="false" data-i18n="bromide.idol">청춘 아이돌</button>
+                <button type="button" data-bstyle="idol" role="radio" aria-checked="false" data-i18n="bromide.idol">80s 아이돌</button>
+                <button type="button" data-bstyle="cinema" role="radio" aria-checked="false" data-i18n="bromide.cinema">청춘 영화</button>
+                <button type="button" data-bstyle="concert" role="radio" aria-checked="false" data-i18n="bromide.concert">콘서트 기념</button>
+                <button type="button" data-bstyle="mono" role="radio" aria-checked="false" data-i18n="bromide.mono">흑백 화보</button>
               </div>
             </div>
             <div class="ctl">
@@ -270,12 +299,14 @@
           </div>
 
           <div class="news-wrap" id="magWrap" hidden>
-            <div class="ctl">
+            <div class="ctl style-ctl">
               <div class="ctl-head"><span class="lbl" id="magStyleLbl" data-i18n="mag.style">잡지 스타일</span><output id="magStyleVal">패션 모던</output></div>
-              <div class="seg" id="magStyleSeg" role="radiogroup" aria-labelledby="magStyleLbl">
+              <div class="style-strip" id="magStyleSeg" role="radiogroup" data-i18n-aria="mag.styleAria" aria-label="잡지 스타일 5종">
                 <button type="button" data-mstyle="fashion" role="radio" aria-checked="true" class="is-active" data-i18n="mag.fashion">패션 모던</button>
                 <button type="button" data-mstyle="interview" role="radio" aria-checked="false" data-i18n="mag.interview">인물 인터뷰</button>
-                <button type="button" data-mstyle="cinema" role="radio" aria-checked="false" data-i18n="mag.cinema">시네마 북</button>
+                <button type="button" data-mstyle="cinema" role="radio" aria-checked="false" data-i18n="mag.cinema">시네마 룩</button>
+                <button type="button" data-mstyle="street" role="radio" aria-checked="false" data-i18n="mag.street">스트릿 매거진</button>
+                <button type="button" data-mstyle="travel" role="radio" aria-checked="false" data-i18n="mag.travel">여행 에세이</button>
               </div>
             </div>
             <div class="ctl">
@@ -295,12 +326,14 @@
           </div>
 
           <div class="news-wrap" id="cassetteWrap" hidden>
-            <div class="ctl">
+            <div class="ctl style-ctl">
               <div class="ctl-head"><span class="lbl" id="cassetteStyleLbl" data-i18n="cassette.style">카세트 스타일</span><output id="cassetteStyleVal">90s 가요</output></div>
-              <div class="seg" id="cassetteStyleSeg" role="radiogroup" aria-labelledby="cassetteStyleLbl">
+              <div class="style-strip" id="cassetteStyleSeg" role="radiogroup" data-i18n-aria="cassette.styleAria" aria-label="카세트 스타일 5종">
                 <button type="button" data-cstyle="gayo" role="radio" aria-checked="true" class="is-active" data-i18n="cassette.gayo">90s 가요</button>
                 <button type="button" data-cstyle="drive" role="radio" aria-checked="false" data-i18n="cassette.drive">밤 드라이브</button>
                 <button type="button" data-cstyle="indie" role="radio" aria-checked="false" data-i18n="cassette.indie">인디 테이프</button>
+                <button type="button" data-cstyle="citypop" role="radio" aria-checked="false" data-i18n="cassette.citypop">네온 시티팝</button>
+                <button type="button" data-cstyle="ballad" role="radio" aria-checked="false" data-i18n="cassette.ballad">크림 발라드</button>
               </div>
             </div>
             <div class="ctl">
@@ -315,6 +348,16 @@
           </div>
 
           <div class="news-wrap" id="cinemaWrap" hidden>
+            <div class="ctl style-ctl">
+              <div class="ctl-head"><span class="lbl" id="cinemaStyleLbl" data-i18n="cinema.styleLbl">극장 포스터 스타일</span><output id="cinemaStyleVal">대개봉 클래식</output></div>
+              <div class="style-strip" id="cinemaStyleStrip" role="radiogroup" data-i18n-aria="cinema.styleAria" aria-label="극장 포스터 스타일 5종">
+                <button type="button" data-fstyle="classic" role="radio" aria-checked="true" class="is-active" data-i18n="cinema.style.classic">대개봉 클래식</button>
+                <button type="button" data-fstyle="romance" role="radio" aria-checked="false" data-i18n="cinema.style.romance">청춘 멜로</button>
+                <button type="button" data-fstyle="noir" role="radio" aria-checked="false" data-i18n="cinema.style.noir">누아르 스릴러</button>
+                <button type="button" data-fstyle="action" role="radio" aria-checked="false" data-i18n="cinema.style.action">액션 블록버스터</button>
+                <button type="button" data-fstyle="indie" role="radio" aria-checked="false" data-i18n="cinema.style.indie">독립영화제</button>
+              </div>
+            </div>
             <div class="ctl">
               <div class="ctl-head"><label for="cinemaTitle" data-i18n="cinema.title">영화 제목</label><output id="cinemaTitleCount">6/16</output></div>
               <input type="text" id="cinemaTitle" maxlength="16" data-i18n-ph="cinema.title.ph" placeholder="예: 겨울의 기적" autocomplete="off" />
@@ -331,6 +374,16 @@
           </div>
 
           <div class="news-wrap" id="cdWrap" hidden>
+            <div class="ctl style-ctl">
+              <div class="ctl-head"><span class="lbl" id="cdStyleLbl" data-i18n="cd.styleLbl">CD 라벨 스타일</span><output id="cdStyleVal">겨울 믹스테이프</output></div>
+              <div class="style-strip" id="cdStyleStrip" role="radiogroup" data-i18n-aria="cd.styleAria" aria-label="CD 라벨 스타일 5종">
+                <button type="button" data-dstyle="winter" role="radio" aria-checked="true" class="is-active" data-i18n="cd.style.winter">겨울 믹스테이프</button>
+                <button type="button" data-dstyle="holo" role="radio" aria-checked="false" data-i18n="cd.style.holo">Y2K 홀로그램</button>
+                <button type="button" data-dstyle="crystal" role="radio" aria-checked="false" data-i18n="cd.style.crystal">투명 크리스탈</button>
+                <button type="button" data-dstyle="mono" role="radio" aria-checked="false" data-i18n="cd.style.mono">흑백 데모CD</button>
+                <button type="button" data-dstyle="gold" role="radio" aria-checked="false" data-i18n="cd.style.gold">골드 베스트</button>
+              </div>
+            </div>
             <div class="ctl">
               <div class="ctl-head"><label for="cdTitle" data-i18n="cd.title">앨범 제목</label><output id="cdTitleCount">8/18</output></div>
               <input type="text" id="cdTitle" maxlength="18" data-i18n-ph="cd.title.ph" placeholder="예: 겨울 믹스테이프" autocomplete="off" />
@@ -381,6 +434,17 @@
             <span class="tm-card-txt">
               <strong data-i18n="tm.card.title">AI 타임머신 · 업데이트 예정</strong>
               <span data-i18n="tm.card.desc">내 사진 한 장으로 머리·피부톤·조명까지 그 시절 한 사람처럼 자연스럽게 변신시켜 드릴 예정이에요. (서버 AI 연결 준비 중)</span>
+            </span>
+          </button>
+          <div class="comic-head">
+            <span class="tm-head-title" data-i18n="comic.head">AI 만화·웹툰 변환 미리보기</span>
+            <span class="tm-badge comic-badge" id="comicBadge" data-i18n="comic.badge">PRO · 곧 오픈</span>
+          </div>
+          <button type="button" class="tm-card comic-card" id="comicCard" data-i18n-aria="comic.aria" aria-label="AI 만화·웹툰 변환 곧 오픈 안내">
+            <span class="tm-card-ic comic-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M8 9.5h8M8 13h5M17.5 15.2l1 .6-.3-1.2"/><path d="M6.5 19.5 5 21.5l3.4-1.2"/></svg></span>
+            <span class="tm-card-txt">
+              <strong id="comicTitle" data-i18n="comic.title">청춘 웹툰 · 감성 일러스트풍</strong>
+              <span data-i18n="comic.desc">내 사진 한 장이 따뜻한 만화·웹툰 한 컷으로 바뀌는 감성 변환. (서버 AI 연결 준비 중)</span>
             </span>
           </button>
         </div>
@@ -462,6 +526,33 @@
     <p class="eraser-note" data-i18n="eraser.note">단순 배경·잡티·작은 물체용 로컬 지우개 · 서버 전송 0</p>
   </section>
 
+  <!-- 톡톡 보정 (파운데이션 퍼프 브러쉬) 시트 -->
+  <section class="sheet tap-sheet" id="tapGlowSheet" role="dialog" aria-labelledby="tapGlowTitle" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="tapGlowTitle" data-i18n="tap.title">톡톡 보정</h2>
+      <button type="button" class="sheet-close" id="tapGlowClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
+    </header>
+    <p class="eraser-lead" data-i18n-html="tap.lead">보정할 곳을 <b>톡톡</b> 두드리거나 문지르세요. 핀치로 확대하면 더 정밀하게!</p>
+    <div class="tap-ctls">
+      <div class="ctl tap-ctl">
+        <div class="ctl-head"><label for="tapBrushRange" data-i18n="tap.brush">퍼프 크기</label><output id="tapBrushVal" for="tapBrushRange">34</output></div>
+        <input type="range" id="tapBrushRange" min="12" max="80" step="1" value="34" />
+      </div>
+      <div class="ctl tap-ctl">
+        <div class="ctl-head"><label for="tapStrengthRange" data-i18n="tap.strength">강도</label><output id="tapStrengthVal" for="tapStrengthRange">60%</output></div>
+        <input type="range" id="tapStrengthRange" min="10" max="100" step="1" value="60" />
+      </div>
+    </div>
+    <div class="eraser-actions tap-actions">
+      <button type="button" class="ebtn" id="tapUndo" data-i18n="tap.undo">되돌리기</button>
+      <button type="button" class="ebtn" id="tapReset" data-i18n="tap.reset">초기화</button>
+      <button type="button" class="ebtn primary" id="tapDone" data-i18n="tap.done">적용</button>
+      <button type="button" class="ebtn ghost" id="tapCloseBtn" data-i18n="tap.close">닫기</button>
+    </div>
+    <p class="eraser-note" data-i18n="tap.note">얼굴·피부 톡톡 보정 · 저장본에 그대로 반영 · 서버 전송 0</p>
+  </section>
+
   <!-- 저장 완료 미리보기 (모바일 저장 폴백: 길게 눌러 저장 · 공유하기) -->
   <div class="modal-backdrop" id="savedBackdrop" hidden>
     <div class="modal saved-modal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
@@ -482,6 +573,6 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">레트로ON은 자바스크립트가 필요해요.</p></noscript>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

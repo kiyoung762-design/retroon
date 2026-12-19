@@ -27,62 +27,62 @@
     {
       id: 'd98', name: '98 디카', nameEn: '98 Digicam', nameJa: '98 デジカメ', pro: false,
       sw: ['#dbe6c8', '#c9b278', '#3d4a39'],
-      g: { sat: 0.94, exp: 0.1, con: -14, temp: 9, tint: 8, fade: 20, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
-      fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26 },
+      g: { sat: 0.94, exp: 0.1, con: -14, temp: 6, tint: 8, fade: 20, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
+      fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 28 },
     },
     {
       id: 'seoul', name: '서울 필름', nameEn: 'Seoul Film', nameJa: 'ソウルフィルム', pro: false,
       sw: ['#f2b45f', '#3f7f86', '#12242a'],
       g: { sat: 1.04, exp: 0.0, con: 16, temp: 4, tint: -4, fade: 10, gam: [1.03, 1.02, 1.03], gain: [1.0, 0.99, 1.0], sh: [-0.55, 0.55, 1.0], hi: [1.0, 0.42, -0.35], mat: null },
-      fx: { grain: 34, leak: 'none', vignette: 24, bloom: 18 },
+      fx: { grain: 34, leak: 'none', vignette: 24, bloom: 18, halation: 40 },
     },
     {
       id: 'dispo800', name: '일회용 800', nameEn: 'Disposable 800', nameJa: '使い捨て 800', pro: false,
       sw: ['#fff0d2', '#dc8a5c', '#1f1b24'],
       g: { sat: 1.18, exp: 0.14, con: 24, temp: -2, tint: -2, fade: 5, gam: [1.02, 1.0, 1.02], gain: [1.02, 1.0, 1.02], sh: [-0.1, 0.05, 0.45], hi: [0.55, 0.4, 0.35], mat: null },
-      fx: { grain: 58, leak: 'none', vignette: 44, bloom: 14 },
+      fx: { grain: 58, leak: 'none', vignette: 44, bloom: 14, halation: 54 },
     },
     {
       id: 'cafe400', name: '카페 400', nameEn: 'Cafe 400', nameJa: 'カフェ 400', pro: false,
       sw: ['#f8dcab', '#c88f5d', '#402b1f'],
-      g: { sat: 0.86, exp: 0.16, con: -8, temp: 22, tint: 4, fade: 17, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
-      fx: { grain: 30, leak: 'none', vignette: 16, bloom: 32 },
+      g: { sat: 0.86, exp: 0.16, con: -8, temp: 15, tint: 4, fade: 17, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
+      fx: { grain: 30, leak: 'none', vignette: 16, bloom: 32, halation: 36 },
     },
     {
       id: 'bw400', name: '흑백 400', nameEn: 'B&W 400', nameJa: 'モノクロ 400', pro: false,
       sw: ['#ececec', '#8a8a8a', '#121212'],
       g: { sat: 0, exp: -0.02, con: 34, temp: 0, tint: 0, fade: 5, gam: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], sh: [-0.1, 0.0, 0.2], hi: [0.2, 0.2, 0.25], mat: null },
-      fx: { grain: 56, leak: 'none', vignette: 32, bloom: 8 },
+      fx: { grain: 56, leak: 'none', vignette: 32, bloom: 8, halation: 20 },
     },
     {
       id: 'cream', name: '크림 웨딩', nameEn: 'Cream Wedding', nameJa: 'クリームウェディング', pro: true,
       sw: ['#fff7ec', '#f4cbc4', '#a89390'],
       g: { sat: 0.82, exp: 0.42, con: -12, temp: 10, tint: -4, fade: 26, gam: [1.13, 1.09, 1.07], gain: [1.03, 1.0, 0.98], sh: [0.5, 0.3, 0.6], hi: [0.55, 0.45, 0.45], mat: null },
-      fx: { grain: 20, leak: 'none', vignette: 8, bloom: 52 },
+      fx: { grain: 20, leak: 'none', vignette: 8, bloom: 52, halation: 46 },
     },
     {
       id: 'hongdae', name: '홍대 밤', nameEn: 'Hongdae Night', nameJa: '弘大の夜', pro: true,
       sw: ['#ff5fb6', '#5b4bff', '#0d0b28'],
       g: { sat: 1.26, exp: -0.18, con: 30, temp: -24, tint: -6, fade: 0, gam: [0.96, 0.98, 1.12], gain: [0.98, 0.96, 1.06], sh: [-0.7, 0.05, 1.0], hi: [1.0, 0.15, 0.95], mat: null },
-      fx: { grain: 42, leak: 'none', vignette: 44, bloom: 36 },
+      fx: { grain: 42, leak: 'none', vignette: 44, bloom: 36, halation: 56 },
     },
     {
       id: 'summer', name: '여름 바닷가', nameEn: 'Summer Beach', nameJa: '夏の海辺', pro: true,
       sw: ['#c4f4ec', '#22bcc8', '#075c7c'],
       g: { sat: 1.3, exp: 0.3, con: 12, temp: 4, tint: 10, fade: 4, gam: [1.02, 1.09, 1.09], gain: [0.98, 1.01, 1.04], sh: [-0.55, 0.9, 0.95], hi: [0.75, 0.7, 0.15], mat: null },
-      fx: { grain: 28, leak: 'none', vignette: 14, bloom: 26 },
+      fx: { grain: 28, leak: 'none', vignette: 14, bloom: 26, halation: 30 },
     },
     {
       id: 'europe', name: '유럽 200', nameEn: 'Europe 200', nameJa: 'ヨーロッパ 200', pro: true,
       sw: ['#ebdcae', '#8e9c62', '#35321f'],
-      g: { sat: 0.92, exp: 0.06, con: 4, temp: 14, tint: 8, fade: 18, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
-      fx: { grain: 36, leak: 'none', vignette: 24, bloom: 14 },
+      g: { sat: 0.92, exp: 0.06, con: 4, temp: 10, tint: 8, fade: 18, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
+      fx: { grain: 36, leak: 'none', vignette: 24, bloom: 14, halation: 28 },
     },
     {
       id: 'sunset160', name: '노을 160', nameEn: 'Sunset 160', nameJa: '夕焼け 160', pro: true,
       sw: ['#ffd57e', '#ff7a2f', '#5c1e30'],
       g: { sat: 1.22, exp: 0.1, con: 14, temp: 36, tint: -2, fade: 10, gam: [1.09, 0.98, 0.9], gain: [1.05, 0.98, 0.9], sh: [0.65, -0.05, 0.45], hi: [1.0, 0.55, 0.0], mat: null },
-      fx: { grain: 38, leak: 'none', vignette: 30, bloom: 56 },
+      fx: { grain: 38, leak: 'none', vignette: 30, bloom: 56, halation: 62 },
     },
   ];
 
@@ -95,7 +95,12 @@
   const MAX_ROLL = 24;
   const LS_PREFS = 'retroon_prefs_v1';
   const LS_TASTE = 'retroon_pro_taste_v1';
-  const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', random: '랜덤' };
+  const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', top: '상단', diag: '대각선', random: '랜덤' };
+  const LEAK_SIDES = ['left', 'right', 'top', 'diag'];
+  function randomLeakSide(exclude) {
+    const pool = LEAK_SIDES.filter((s) => s !== exclude);
+    return pool[Math.floor(Math.random() * pool.length)] || 'left';
+  }
   const STAMP_LABEL = { '98': "'98 12 19", '26': "'26 12 19", today: '오늘 날짜', off: '끄기' };
 
   /* ════════════════════════════ 다국어 (KO / EN / JA) ════════════════════════════ */
@@ -132,10 +137,17 @@
       'sheet.tabs.aria': '조정 종류',
       'tab.fx': '효과', 'tab.grade': '보정', 'tab.stamp': '날짜', 'tab.frame': '프레임',
       'sheet.fx': '효과', 'sheet.grade': '보정', 'sheet.stamp': '날짜 스탬프', 'sheet.frame': '프레임', 'sheet.default': '조정',
-      'fx.grain': '그레인', 'fx.leak': '빛샘', 'fx.leak.none': '없음', 'fx.leak.left': '왼쪽', 'fx.leak.right': '오른쪽', 'fx.leak.random': '랜덤', 'fx.vignette': '비네트', 'fx.bloom': '번짐',
+      'fx.grain': '그레인', 'fx.leak': '빛샘', 'fx.leak.none': '없음', 'fx.leak.left': '왼쪽', 'fx.leak.right': '오른쪽', 'fx.leak.top': '상단', 'fx.leak.diag': '대각선', 'fx.leak.random': '랜덤', 'fx.halation': '할레이션', 'fx.vignette': '비네트', 'fx.bloom': '번짐',
       'grade.youth': '동안 보정',
       'grade.youthHint': '피부결 정돈 · 화사한 톤업 · 생기 글로우 · 미세 윤곽 선명도 (로컬 처리)',
       'grade.exposure': '노출', 'grade.contrast': '대비', 'grade.saturation': '채도', 'grade.temperature': '색온도', 'grade.reset': '보정 초기화',
+      'tap.btn': '톡톡 보정', 'tap.desc': '얼굴에 퍼프를 톡톡 두드리듯 밝고 매끈하게', 'tap.aria': '톡톡 보정 시작 (퍼프 브러쉬)',
+      'tap.title': '톡톡 보정', 'tap.lead': '보정할 곳을 <b>톡톡</b> 두드리거나 문지르세요. 핀치로 확대하면 더 정밀하게!',
+      'tap.brush': '퍼프 크기', 'tap.strength': '강도', 'tap.undo': '되돌리기', 'tap.reset': '초기화', 'tap.done': '적용', 'tap.close': '닫기',
+      'tap.note': '얼굴·피부 톡톡 보정 · 저장본에 그대로 반영 · 서버 전송 0',
+      'zoom.aria': '편집 화면 확대 (핀치 줌 1×~3×)', 'zoom.to': (n) => n + '배로 확대', 'zoom.reset': '1×로 되돌리기',
+      'toast.tapApplied': '톡톡 보정을 적용했어요.', 'toast.tapUndo': '톡톡 보정을 되돌렸어요.', 'toast.tapReset': '톡톡 보정을 초기화했어요.', 'toast.tapNoUndo': '되돌릴 톡톡 기록이 없어요.',
+      'toast.tapLive': '카메라 화면에서는 톡톡 보정을 쓸 수 없어요.', 'toast.tapBlocked': '이 프레임에서는 톡톡 보정을 쓸 수 없어요. 일반 프레임에서 먼저 톡톡 해 주세요.', 'toast.tapNoPhoto': '사진을 아직 불러오지 못했어요.',
       'stamp.hint': '사진 오른쪽 아래에 오렌지 LCD 도트로 날짜가 새겨져요.',
       'stamp.aria': '날짜 스탬프',
       'stamp.sub.98': '1998 디카 감성', 'stamp.sub.26': '2026 요즘 감성', 'stamp.sub.today': '오늘 날짜 자동', 'stamp.sub.off': '스탬프 끄기',
@@ -145,6 +157,8 @@
       'memo.label': '폴라로이드 한 줄 메모', 'memo.ph': '예: 2026 겨울, 우리 동네', 'memo.hint': '흰 여백 아래쪽에 손글씨로 새겨져요.',
       'edition.aria': '에디션 프레임',
       'ed.newspaper': '신문', 'ed.bromide': '브로마이드', 'ed.magazine': '잡지', 'ed.cassette': '카세트', 'ed.cinema': '극장 포스터', 'ed.cd': 'CD 라벨',
+      'news.styleLbl': '신문 스타일', 'news.styleAria': '신문 스타일 5종',
+      'news.style.classic': '정통 조간', 'news.style.sports': '스포츠·연예 특종', 'news.style.extra': '긴급 호외 특보', 'news.style.weekend': '90s 컬러 주말판', 'news.style.tabloid': '복고 타블로이드',
       'news.decade': '시대 프리셋', 'decade.1970': '1970년대', 'decade.1980': '1980년대', 'decade.1990': '1990년대',
       'news.print': '인쇄 방식', 'news.print.mono': '흑백 망점', 'news.print.color': '컬러 인쇄',
       'news.masthead': '신문 제호', 'news.masthead.ph': '예: 추억일보',
@@ -152,23 +166,27 @@
       'news.chips.aria': '대제목 추천', 'news.chip.1': '대박 예고', 'news.chip.2': '생일 특집', 'news.chip.3': '오늘의 1면',
       'news.caption': '사진 캡션 한 줄', 'news.caption.ph': '예: 오늘의 주인공, 카메라 앞에 서다',
       'news.hint': '제목·제호·캡션을 바꾸면 신문 1면에 바로 반영돼요.',
-      'bromide.style': '브로마이드 스타일', 'bromide.teen': '90s 하이틴', 'bromide.cinema': '명화 극장', 'bromide.idol': '청춘 아이돌',
+      'bromide.style': '브로마이드 스타일', 'bromide.styleAria': '브로마이드 스타일 5종', 'bromide.teen': '90s 하이틴', 'bromide.idol': '80s 아이돌', 'bromide.cinema': '청춘 영화', 'bromide.concert': '콘서트 기념', 'bromide.mono': '흑백 화보',
       'bromide.title': '포스터 대제목', 'bromide.title.ph': '예: 오늘의 주인공',
       'bromide.sub': '영문 서브타이틀', 'bromide.sub.ph': '예: SPECIAL ISSUE',
       'bromide.hint': '벽에 붙인 옛 포스터처럼 접힌 자국·모퉁이 테이프가 들어가요.',
-      'mag.style': '잡지 스타일', 'mag.fashion': '패션 모던', 'mag.interview': '인물 인터뷰', 'mag.cinema': '시네마 북',
+      'mag.style': '잡지 스타일', 'mag.styleAria': '잡지 스타일 5종', 'mag.fashion': '패션 모던', 'mag.interview': '인물 인터뷰', 'mag.cinema': '시네마 룩', 'mag.street': '스트릿 매거진', 'mag.travel': '여행 에세이',
       'mag.masthead': '잡지 제호', 'mag.masthead.ph': '예: RETRO',
       'mag.title': '커버 특집 제목', 'mag.title.ph': '예: 올해의 인물',
       'mag.chips.aria': '특집 제목 추천', 'mag.chip.1': '올해의 인물', 'mag.chip.2': '겨울 특집', 'mag.chip.3': '단독 인터뷰',
       'mag.hint': 'VOL.12 · 바코드 · 커버 카피가 자동으로 들어가요.',
-      'cassette.style': '카세트 스타일', 'cassette.gayo': '90s 가요', 'cassette.drive': '밤 드라이브', 'cassette.indie': '인디 테이프',
+      'cassette.style': '카세트 스타일', 'cassette.styleAria': '카세트 스타일 5종', 'cassette.gayo': '90s 가요', 'cassette.drive': '밤 드라이브', 'cassette.indie': '인디 테이프', 'cassette.citypop': '네온 시티팝', 'cassette.ballad': '크림 발라드',
       'cassette.title': '앨범 제목', 'cassette.title.ph': '예: 우리의 겨울',
       'cassette.artist': '아티스트 / 한 줄 부제', 'cassette.artist.ph': '예: 오늘의 주인공',
       'cassette.hint': 'J-카드 줄노트에 트랙리스트와 SPEC 배지가 함께 인쇄돼요.',
+      'cinema.styleLbl': '극장 포스터 스타일', 'cinema.styleAria': '극장 포스터 스타일 5종',
+      'cinema.style.classic': '대개봉 클래식', 'cinema.style.romance': '청춘 멜로', 'cinema.style.noir': '누아르 스릴러', 'cinema.style.action': '액션 블록버스터', 'cinema.style.indie': '독립영화제',
       'cinema.title': '영화 제목', 'cinema.title.ph': '예: 겨울의 기적',
       'cinema.cast': '주연 / 감독', 'cinema.cast.ph': '예: 주연 오늘의 주인공',
       'cinema.copy': '상영 한 줄 카피', 'cinema.copy.ph': '예: 웃음과 감동의 초대작!',
       'cinema.hint': '바랜 전단지 질감 위에 빨간 도장·별 배지가 찍혀요.',
+      'cd.styleLbl': 'CD 라벨 스타일', 'cd.styleAria': 'CD 라벨 스타일 5종',
+      'cd.style.winter': '겨울 믹스테이프', 'cd.style.holo': 'Y2K 홀로그램', 'cd.style.crystal': '투명 크리스탈', 'cd.style.mono': '흑백 데모CD', 'cd.style.gold': '골드 베스트',
       'cd.title': '앨범 제목', 'cd.title.ph': '예: 겨울 믹스테이프',
       'cd.line': '한 줄 문구 / 날짜', 'cd.line.ph': '예: 2026.12 · 나만의 선곡',
       'cd.hint': '둥근 CD 라벨 위에 제목이 호를 그리며 인쇄돼요.',
@@ -181,6 +199,10 @@
       'tm.card.title': 'AI 타임머신 · 업데이트 예정',
       'tm.card.desc': '내 사진 한 장으로 머리·피부톤·조명까지 그 시절 한 사람처럼 자연스럽게 변신시켜 드릴 예정이에요. (서버 AI 연결 준비 중)',
       'tm.soonAria': (n) => n + ' — AI 타임머신 준비 중',
+      'comic.head': 'AI 만화·웹툰 변환 미리보기', 'comic.badge': 'PRO · 곧 오픈',
+      'comic.title': '청춘 웹툰 · 감성 일러스트풍',
+      'comic.desc': '내 사진 한 장이 따뜻한 만화·웹툰 한 컷으로 바뀌는 감성 변환. (서버 AI 연결 준비 중)',
+      'comic.aria': 'AI 만화·웹툰 변환 곧 오픈 안내',
       'pro.close': '닫기',
       'pro.title': 'PRO 필름 5종을<br>제한 없이 저장하세요',
       'pro.desc': '미리보기는 무료예요. 저장할 때만 이용권이 필요해요.',
@@ -228,6 +250,7 @@
       'toast.eraseFrameBlocked': '이 프레임에서는 지우개를 쓸 수 없어요. 일반(3:4 등) 프레임에서 지운 뒤 다시 골라 주세요.',
       'toast.eraseReset': '지우개를 초기화했어요.',
       'toast.tmSoon': 'AI 타임머신은 곧 업데이트됩니다!',
+      'toast.comicSoon': 'AI 만화 변환은 곧 업데이트됩니다!',
       'toast.onlyImages': '사진 파일만 불러올 수 있어요.',
       'toast.collageReplaced': (i) => `${i}번 칸 사진을 바꿨어요.`,
       'toast.openFailed': '이 사진은 열지 못했어요. 다른 사진을 골라 보세요.',
@@ -281,10 +304,17 @@
       'sheet.tabs.aria': 'Adjustment type',
       'tab.fx': 'Effects', 'tab.grade': 'Adjust', 'tab.stamp': 'Date', 'tab.frame': 'Frame',
       'sheet.fx': 'Effects', 'sheet.grade': 'Adjust', 'sheet.stamp': 'Date Stamp', 'sheet.frame': 'Frame', 'sheet.default': 'Adjust',
-      'fx.grain': 'Grain', 'fx.leak': 'Light Leak', 'fx.leak.none': 'None', 'fx.leak.left': 'Left', 'fx.leak.right': 'Right', 'fx.leak.random': 'Random', 'fx.vignette': 'Vignette', 'fx.bloom': 'Bloom',
+      'fx.grain': 'Grain', 'fx.leak': 'Light Leak', 'fx.leak.none': 'None', 'fx.leak.left': 'Left', 'fx.leak.right': 'Right', 'fx.leak.top': 'Top', 'fx.leak.diag': 'Diag', 'fx.leak.random': 'Random', 'fx.halation': 'Halation', 'fx.vignette': 'Vignette', 'fx.bloom': 'Bloom',
       'grade.youth': 'Youth Glow',
       'grade.youthHint': 'Smoothed skin · bright tone-up · healthy glow · subtle definition (on-device)',
       'grade.exposure': 'Exposure', 'grade.contrast': 'Contrast', 'grade.saturation': 'Saturation', 'grade.temperature': 'Warmth', 'grade.reset': 'Reset Adjustments',
+      'tap.btn': 'Tap Glow', 'tap.desc': 'Dab a puff brush to brighten and smooth your face', 'tap.aria': 'Start Tap Glow (puff brush)',
+      'tap.title': 'Tap Glow', 'tap.lead': 'Tap or rub <b>tap-tap</b> where you want a soft glow. Pinch to zoom for precision!',
+      'tap.brush': 'Puff Size', 'tap.strength': 'Strength', 'tap.undo': 'Undo', 'tap.reset': 'Reset', 'tap.done': 'Apply', 'tap.close': 'Close',
+      'tap.note': 'Tap Glow for face & skin · baked into the saved photo · Zero uploads',
+      'zoom.aria': 'Zoom editing view (pinch 1× to 3×)', 'zoom.to': (n) => 'Zoom ' + n + '×', 'zoom.reset': 'Back to 1×',
+      'toast.tapApplied': 'Tap Glow applied.', 'toast.tapUndo': 'Tap Glow undone.', 'toast.tapReset': 'Tap Glow reset.', 'toast.tapNoUndo': 'Nothing to undo.',
+      'toast.tapLive': 'Tap Glow can’t be used on the live camera view.', 'toast.tapBlocked': 'Tap Glow isn’t available in this frame. Try it in a Classic frame first.', 'toast.tapNoPhoto': 'The photo hasn’t loaded yet.',
       'stamp.hint': 'The date is stamped at the bottom right in orange LCD dots.',
       'stamp.aria': 'Date stamp',
       'stamp.sub.98': '1998 Digicam Vibe', 'stamp.sub.26': '2026 Modern Vibe', 'stamp.sub.today': 'Today’s Date (Auto)', 'stamp.sub.off': 'Turn Stamp Off',
@@ -294,6 +324,8 @@
       'memo.label': 'Polaroid Caption', 'memo.ph': 'e.g. Winter 2026, Memories', 'memo.hint': 'Written in handwriting on the white bottom margin.',
       'edition.aria': 'Edition frames',
       'ed.newspaper': 'Newspaper', 'ed.bromide': 'Bromide', 'ed.magazine': 'Magazine', 'ed.cassette': 'Cassette', 'ed.cinema': 'Cinema Poster', 'ed.cd': 'CD Label',
+      'news.styleLbl': 'Newspaper Style', 'news.styleAria': '5 newspaper styles',
+      'news.style.classic': 'Classic Broadsheet', 'news.style.sports': 'Sports Scoop', 'news.style.extra': 'Extra Edition', 'news.style.weekend': '90s Weekend Color', 'news.style.tabloid': 'Retro Tabloid',
       'news.decade': 'Era Preset', 'decade.1970': '1970s', 'decade.1980': '1980s', 'decade.1990': '1990s',
       'news.print': 'Print Style', 'news.print.mono': 'B&W Halftone', 'news.print.color': 'Color Print',
       'news.masthead': 'Masthead', 'news.masthead.ph': 'e.g. DAILY RETRO',
@@ -301,23 +333,27 @@
       'news.chips.aria': 'Headline suggestions', 'news.chip.1': 'Big News', 'news.chip.2': 'Birthday', 'news.chip.3': 'Front Page',
       'news.caption': 'Photo Caption', 'news.caption.ph': 'e.g. Today’s star in the spotlight',
       'news.hint': 'Headline, masthead, and caption update the front page instantly.',
-      'bromide.style': 'Bromide Style', 'bromide.teen': '90s Teen', 'bromide.cinema': 'Movie Classic', 'bromide.idol': 'Youth Idol',
+      'bromide.style': 'Bromide Style', 'bromide.styleAria': '5 bromide styles', 'bromide.teen': '90s Teen', 'bromide.idol': '80s Idol', 'bromide.cinema': 'Youth Romance', 'bromide.concert': 'Concert Special', 'bromide.mono': 'B&W Portrait',
       'bromide.title': 'Poster Title', 'bromide.title.ph': 'e.g. STAR OF TODAY',
       'bromide.sub': 'Subtitle', 'bromide.sub.ph': 'e.g. SPECIAL ISSUE',
       'bromide.hint': 'Folded creases and corner tape, just like an old poster on the wall.',
-      'mag.style': 'Magazine Style', 'mag.fashion': 'Fashion Modern', 'mag.interview': 'Interview', 'mag.cinema': 'Cinema Book',
+      'mag.style': 'Magazine Style', 'mag.styleAria': '5 magazine styles', 'mag.fashion': 'Fashion Modern', 'mag.interview': 'Interview', 'mag.cinema': 'Cinema Look', 'mag.street': 'Street Mag', 'mag.travel': 'Travel Essay',
       'mag.masthead': 'Magazine Masthead', 'mag.masthead.ph': 'e.g. RETRO',
       'mag.title': 'Cover Story Title', 'mag.title.ph': 'e.g. PERSON OF THE YEAR',
       'mag.chips.aria': 'Cover story suggestions', 'mag.chip.1': 'PERSON OF THE YEAR', 'mag.chip.2': 'Winter Special', 'mag.chip.3': 'Exclusive Interview',
       'mag.hint': 'VOL.12, barcode, and cover copy are added automatically.',
-      'cassette.style': 'Cassette Style', 'cassette.gayo': '90s Pop', 'cassette.drive': 'Night Drive', 'cassette.indie': 'Indie Tape',
+      'cassette.style': 'Cassette Style', 'cassette.styleAria': '5 cassette styles', 'cassette.gayo': '90s Pop', 'cassette.drive': 'Night Drive', 'cassette.indie': 'Indie Tape', 'cassette.citypop': 'Neon City Pop', 'cassette.ballad': 'Cream Ballad',
       'cassette.title': 'Album Title', 'cassette.title.ph': 'e.g. OUR WINTER',
       'cassette.artist': 'Artist / Tagline', 'cassette.artist.ph': 'e.g. Star of Today',
       'cassette.hint': 'The track list and SPEC badges are printed on the lined J-card.',
+      'cinema.styleLbl': 'Cinema Poster Style', 'cinema.styleAria': '5 cinema poster styles',
+      'cinema.style.classic': 'Big Release Classic', 'cinema.style.romance': 'Youth Melodrama', 'cinema.style.noir': 'Noir Thriller', 'cinema.style.action': 'Action Blockbuster', 'cinema.style.indie': 'Indie Film Fest',
       'cinema.title': 'Movie Title', 'cinema.title.ph': 'e.g. WINTER MIRACLE',
       'cinema.cast': 'Starring / Director', 'cinema.cast.ph': 'e.g. Starring Today’s Star',
       'cinema.copy': 'Tagline', 'cinema.copy.ph': 'e.g. A heartwarming holiday hit!',
       'cinema.hint': 'Red stamps and star badges on a faded flyer texture.',
+      'cd.styleLbl': 'CD Label Style', 'cd.styleAria': '5 CD label styles',
+      'cd.style.winter': 'Winter Mixtape', 'cd.style.holo': 'Y2K Hologram', 'cd.style.crystal': 'Clear Crystal', 'cd.style.mono': 'B&W Demo CD', 'cd.style.gold': 'Gold Best',
       'cd.title': 'Album Title', 'cd.title.ph': 'e.g. WINTER MIXTAPE',
       'cd.line': 'Tagline / Date', 'cd.line.ph': 'e.g. 2026.12 · My Winter Picks',
       'cd.hint': 'The title prints along an arc on the round CD label.',
@@ -330,6 +366,10 @@
       'tm.card.title': 'AI Time Machine · Coming Soon',
       'tm.card.desc': 'One photo of you will become a natural portrait from that era — hair, skin tone, and lighting included. (Server AI integration in progress)',
       'tm.soonAria': (n) => n + ' — AI Time Machine coming soon',
+      'comic.head': 'AI Comic & Webtoon Preview', 'comic.badge': 'PRO · Coming Soon',
+      'comic.title': '3D Storybook · Cinema Anime',
+      'comic.desc': 'Turn one photo into a warm comic or webtoon panel. (Server AI integration in progress)',
+      'comic.aria': 'AI Comic & Anime coming soon notice',
       'pro.close': 'Close',
       'pro.title': 'Save all 5 PRO films<br>without limits',
       'pro.desc': 'Previewing is free. A pass is only needed when you save.',
@@ -377,6 +417,7 @@
       'toast.eraseFrameBlocked': 'The eraser isn’t available in this frame. Erase in a Classic frame (3:4, etc.), then pick this frame again.',
       'toast.eraseReset': 'Eraser reset.',
       'toast.tmSoon': 'AI Time Machine is coming soon!',
+      'toast.comicSoon': 'AI Comic & Anime is coming soon!',
       'toast.onlyImages': 'Only image files can be loaded.',
       'toast.collageReplaced': (i) => `Replaced the photo in cell ${i}.`,
       'toast.openFailed': 'Couldn’t open this photo. Try another one.',
@@ -430,10 +471,17 @@
       'sheet.tabs.aria': '調整の種類',
       'tab.fx': 'エフェクト', 'tab.grade': '補正', 'tab.stamp': '日付', 'tab.frame': 'フレーム',
       'sheet.fx': 'エフェクト', 'sheet.grade': '補正', 'sheet.stamp': '日付スタンプ', 'sheet.frame': 'フレーム', 'sheet.default': '調整',
-      'fx.grain': 'グレイン', 'fx.leak': '光漏れ', 'fx.leak.none': 'なし', 'fx.leak.left': '左', 'fx.leak.right': '右', 'fx.leak.random': 'ランダム', 'fx.vignette': 'ビネット', 'fx.bloom': 'にじみ',
+      'fx.grain': 'グレイン', 'fx.leak': '光漏れ', 'fx.leak.none': 'なし', 'fx.leak.left': '左', 'fx.leak.right': '右', 'fx.leak.top': '上', 'fx.leak.diag': '斜め', 'fx.leak.random': 'ランダム', 'fx.halation': 'ハレーション', 'fx.vignette': 'ビネット', 'fx.bloom': 'にじみ',
       'grade.youth': '青春グロウ',
       'grade.youthHint': '肌のキメを整え · 明るくトーンアップ · 血色グロウ · 輪郭をほんのりシャープに（ローカル処理）',
       'grade.exposure': '露出', 'grade.contrast': 'コントラスト', 'grade.saturation': '彩度', 'grade.temperature': '色温度', 'grade.reset': '補正をリセット',
+      'tap.btn': 'ポンポン補正', 'tap.desc': 'パフでポンポンと叩くように明るくなめらかに', 'tap.aria': 'ポンポン補正を開始（パフブラシ）',
+      'tap.title': 'ポンポン補正', 'tap.lead': '明るくしたい所を<b>ポンポン</b>とタップかドラッグ。ピンチで拡大するとより精密に！',
+      'tap.brush': 'パフの大きさ', 'tap.strength': '強さ', 'tap.undo': '元に戻す', 'tap.reset': 'リセット', 'tap.done': '適用', 'tap.close': '閉じる',
+      'tap.note': '顔・肌のポンポン補正 · 保存写真にも反映 · サーバー送信 0',
+      'zoom.aria': '編集画面のズーム（ピンチ 1×〜3×）', 'zoom.to': (n) => n + '倍に拡大', 'zoom.reset': '1×に戻す',
+      'toast.tapApplied': 'ポンポン補正を適用しました。', 'toast.tapUndo': 'ポンポン補正を元に戻しました。', 'toast.tapReset': 'ポンポン補正をリセットしました。', 'toast.tapNoUndo': '戻せるポンポンの記録がありません。',
+      'toast.tapLive': 'カメラ表示中はポンポン補正を使えません。', 'toast.tapBlocked': 'このフレームではポンポン補正を使えません。クラシックフレームで先に試してください。', 'toast.tapNoPhoto': '写真をまだ読み込めていません。',
       'stamp.hint': '写真の右下にオレンジのLCDドットで日付が焼き込まれます。',
       'stamp.aria': '日付スタンプ',
       'stamp.sub.98': '1998 デジカメ感', 'stamp.sub.26': '2026 いま風', 'stamp.sub.today': '今日の日付を自動で', 'stamp.sub.off': 'スタンプをオフ',
@@ -443,6 +491,8 @@
       'memo.label': 'ポラロイドのひとことメモ', 'memo.ph': '例：2026年 冬、私たちの街', 'memo.hint': '白い余白の下に手書き風に入ります。',
       'edition.aria': 'エディションフレーム',
       'ed.newspaper': '新聞', 'ed.bromide': 'ブロマイド', 'ed.magazine': '雑誌', 'ed.cassette': 'カセット', 'ed.cinema': '映画ポスター', 'ed.cd': 'CDラベル',
+      'news.styleLbl': '新聞スタイル', 'news.styleAria': '新聞スタイル5種',
+      'news.style.classic': '王道朝刊', 'news.style.sports': 'スポーツ特ダネ', 'news.style.extra': '緊急号外 特報', 'news.style.weekend': '90s 週末カラー版', 'news.style.tabloid': 'レトロタブロイド',
       'news.decade': '年代プリセット', 'decade.1970': '1970年代', 'decade.1980': '1980年代', 'decade.1990': '1990年代',
       'news.print': '印刷方式', 'news.print.mono': 'モノクロ網点', 'news.print.color': 'カラー印刷',
       'news.masthead': '新聞の題字', 'news.masthead.ph': '例：思い出日報',
@@ -450,23 +500,27 @@
       'news.chips.aria': '見出しの候補', 'news.chip.1': '大ニュース', 'news.chip.2': '誕生日', 'news.chip.3': '今日の1面',
       'news.caption': '写真キャプション', 'news.caption.ph': '例：今日の主役、カメラの前に立つ',
       'news.hint': '見出し・題字・キャプションを変えると、新聞1面にすぐ反映されます。',
-      'bromide.style': 'ブロマイドのスタイル', 'bromide.teen': '90s ティーン', 'bromide.cinema': '名画座', 'bromide.idol': '青春アイドル',
+      'bromide.style': 'ブロマイドのスタイル', 'bromide.styleAria': 'ブロマイドのスタイル5種', 'bromide.teen': '90s ティーン', 'bromide.idol': '80s アイドル', 'bromide.cinema': '青春ムービー', 'bromide.concert': 'コンサート記念', 'bromide.mono': 'モノクログラビア',
       'bromide.title': 'ポスターの大見出し', 'bromide.title.ph': '例：今日の主役',
       'bromide.sub': 'サブタイトル', 'bromide.sub.ph': '例：SPECIAL ISSUE',
       'bromide.hint': '壁に貼った昔のポスターのように、折り目と角のテープが入ります。',
-      'mag.style': '雑誌のスタイル', 'mag.fashion': 'ファッション・モダン', 'mag.interview': '人物インタビュー', 'mag.cinema': 'シネマ・ブック',
+      'mag.style': '雑誌のスタイル', 'mag.styleAria': '雑誌のスタイル5種', 'mag.fashion': 'ファッション・モダン', 'mag.interview': '人物インタビュー', 'mag.cinema': 'シネマ・ルック', 'mag.street': 'ストリート誌', 'mag.travel': '旅のエッセイ',
       'mag.masthead': '雑誌の題字', 'mag.masthead.ph': '例：RETRO',
       'mag.title': 'カバー特集タイトル', 'mag.title.ph': '例：今年の人',
       'mag.chips.aria': '特集タイトルの候補', 'mag.chip.1': '今年の人', 'mag.chip.2': '冬の特集', 'mag.chip.3': '独占インタビュー',
       'mag.hint': 'VOL.12・バーコード・カバーコピーが自動で入ります。',
-      'cassette.style': 'カセットのスタイル', 'cassette.gayo': '90s 歌謡', 'cassette.drive': '夜のドライブ', 'cassette.indie': 'インディーズテープ',
+      'cassette.style': 'カセットのスタイル', 'cassette.styleAria': 'カセットのスタイル5種', 'cassette.gayo': '90s 歌謡', 'cassette.drive': '夜のドライブ', 'cassette.indie': 'インディーズテープ', 'cassette.citypop': 'ネオン・シティポップ', 'cassette.ballad': 'クリーム・バラード',
       'cassette.title': 'アルバムタイトル', 'cassette.title.ph': '例：私たちの冬',
       'cassette.artist': 'アーティスト / ひとことサブタイトル', 'cassette.artist.ph': '例：今日の主役',
       'cassette.hint': 'Jカードの罫線ノートにトラックリストとSPECバッジがいっしょに印刷されます。',
+      'cinema.styleLbl': '映画ポスターのスタイル', 'cinema.styleAria': '映画ポスターのスタイル5種',
+      'cinema.style.classic': '大公開クラシック', 'cinema.style.romance': '青春メロドラマ', 'cinema.style.noir': 'ノワール・スリラー', 'cinema.style.action': 'アクション大作', 'cinema.style.indie': 'インディー映画祭',
       'cinema.title': '映画タイトル', 'cinema.title.ph': '例：冬の奇跡',
       'cinema.cast': '主演 / 監督', 'cinema.cast.ph': '例：主演 今日の主役',
       'cinema.copy': '上映ひとことコピー', 'cinema.copy.ph': '例：笑いと感動の話題作！',
       'cinema.hint': '色あせたチラシの質感に、赤いスタンプと星のバッジが押されます。',
+      'cd.styleLbl': 'CDラベルのスタイル', 'cd.styleAria': 'CDラベルのスタイル5種',
+      'cd.style.winter': '冬ミックステープ', 'cd.style.holo': 'Y2Kホログラム', 'cd.style.crystal': 'クリアクリスタル', 'cd.style.mono': 'モノクロデモCD', 'cd.style.gold': 'ゴールドベスト',
       'cd.title': 'アルバムタイトル', 'cd.title.ph': '例：冬ミックステープ',
       'cd.line': 'ひとことメモ / 日付', 'cd.line.ph': '例：2026.12 · わたしの選曲',
       'cd.hint': '丸いCDラベルの上に、タイトルが弧を描いて印刷されます。',
@@ -479,6 +533,10 @@
       'tm.card.title': 'AIタイムマシン · アップデート予定',
       'tm.card.desc': 'あなたの写真1枚で、髪型・肌の色・光の当たり方まで、あの頃のひとりのように自然に変身させてくれる予定です。（サーバーAIとの接続を準備中）',
       'tm.soonAria': (n) => n + ' — AIタイムマシン準備中',
+      'comic.head': 'AIマンガ・ウェブトゥーン変換プレビュー', 'comic.badge': 'PRO · まもなく公開',
+      'comic.title': 'シネマアニメ風 · 光と夕焼け',
+      'comic.desc': '写真1枚が温かいマンガ・ウェブトゥーンの1コマに変わる感性変換。（サーバーAIとの接続を準備中）',
+      'comic.aria': 'AIマンガ・アニメ変換まもなく公開のお知らせ',
       'pro.close': '閉じる',
       'pro.title': 'PROフィルム5種を<br>制限なく保存できます',
       'pro.desc': 'プレビューは無料です。保存するときだけ利用券が必要です。',
@@ -526,6 +584,7 @@
       'toast.eraseFrameBlocked': 'このフレームでは消しゴムを使えません。クラシック（3:4など）のフレームで消してから選び直してください。',
       'toast.eraseReset': '消しゴムをリセットしました。',
       'toast.tmSoon': 'AIタイムマシンはまもなくアップデート予定です！',
+      'toast.comicSoon': 'AIアニメ変換はまもなくアップデート予定です！',
       'toast.onlyImages': '写真ファイルだけ読み込めます。',
       'toast.collageReplaced': (i) => `${i}番のマスの写真を替えました。`,
       'toast.openFailed': 'この写真は開けませんでした。別の写真を選んでみてください。',
@@ -553,33 +612,166 @@
     },
   };
 
-  /* 에디션 · 폴라로이드 기본 프리셋 (사용자가 직접 수정하지 않은 기본값일 때만 언어에 맞춰 바뀐다) */
-  const PRESET_DEFAULTS = {
+  /* 에디션 6종 × 스타일 5종 기본 프리셋 (사용자가 직접 수정하지 않은 기본값일 때만 스타일·언어에 맞춰 바뀐다) */
+  const EDITION_BASE_STYLE = { news: 'classic', bromide: 'teen', magazine: 'fashion', cassette: 'gayo', cinema: 'classic', cd: 'winter' };
+  const STYLE_PRESETS = {
     ko: {
-      news: { masthead: '추억일보', headline: '드디어 해냈다!', sub: '화제의 주인공 등장', caption: '오늘의 주인공, 카메라 앞에 서다' },
-      bromide: { title: '오늘의 주인공', sub: 'SPECIAL ISSUE' },
-      magazine: { masthead: 'RETRO', title: '올해의 인물' },
-      cassette: { title: '우리의 겨울', artist: '오늘의 주인공' },
-      cinema: { title: '겨울의 기적', cast: '주연 오늘의 주인공', copy: '웃음과 감동의 초대작!' },
-      cd: { title: '겨울 믹스테이프', line: '2026.12 · 나만의 선곡' },
+      news: {
+        classic: { masthead: '추억일보', headline: '드디어 해냈다!', sub: '화제의 주인공 등장', caption: '오늘의 주인공, 카메라 앞에 서다' },
+        sports: { masthead: '스포츠 추억', headline: '역전 우승! 별이 빛났다', sub: '9회말 극장 같은 한 방', caption: '우승의 주인공, 환하게 웃다' },
+        extra: { masthead: '추억 호외', headline: '긴급 속보! 지금 이 순간', sub: '동네를 뒤흔든 대사건', caption: '현장에 울려 퍼진 환호성' },
+        weekend: { masthead: '주말 추억', headline: '주말엔 이 사진 한 장', sub: '컬러로 담은 우리 동네', caption: '주말 오후, 카메라를 들고' },
+        tabloid: { masthead: '특종 일보', headline: '단독! 오늘의 주인공', sub: '세상에 없던 충격 보도', caption: '전면을 장식한 화제의 인물' },
+      },
+      bromide: {
+        teen: { title: '오늘의 주인공', sub: 'SPECIAL ISSUE' },
+        idol: { title: '그 시절 아이돌', sub: 'STAR OF 1988' },
+        cinema: { title: '우리들의 청춘', sub: 'YOUTH ROMANCE' },
+        concert: { title: '콘서트 기념', sub: 'LIVE IN 1996' },
+        mono: { title: '흑백 화보', sub: 'MONO PORTRAIT' },
+      },
+      magazine: {
+        fashion: { masthead: 'RETRO', title: '올해의 인물' },
+        interview: { masthead: 'RETRO', title: '그 사람의 하루' },
+        cinema: { masthead: 'RETRO', title: '시네마 룩' },
+        street: { masthead: 'STREET', title: '스트릿 매거진' },
+        travel: { masthead: 'TRIP', title: '여행 에세이' },
+      },
+      cassette: {
+        gayo: { title: '우리의 겨울', artist: '오늘의 주인공' },
+        drive: { title: '밤 드라이브', artist: '새벽 두 시의 도로' },
+        indie: { title: '인디 테이프', artist: '동네 밴드 데모' },
+        citypop: { title: '네온 시티팝', artist: '1988 서울 나이트' },
+        ballad: { title: '크림 발라드', artist: '따뜻한 겨울 노래' },
+      },
+      cinema: {
+        classic: { title: '겨울의 기적', cast: '주연 오늘의 주인공', copy: '웃음과 감동의 초대작!' },
+        romance: { title: '청춘의 계절', cast: '주연 오늘의 주인공', copy: '그 해 여름의 첫사랑 이야기' },
+        noir: { title: '그림자 도시', cast: '주연 오늘의 주인공', copy: '어둠 속에 숨은 진실' },
+        action: { title: '최후의 작전', cast: '주연 오늘의 주인공', copy: '피할 수 없다면 돌파하라!' },
+        indie: { title: '우리 동네 영화제', cast: '주연 오늘의 주인공', copy: '작지만 진심인 이야기' },
+      },
+      cd: {
+        winter: { title: '겨울 믹스테이프', line: '2026.12 · 나만의 선곡' },
+        holo: { title: 'Y2K 홀로그램 믹스', line: '2000.01 · 반짝이는 선곡' },
+        crystal: { title: '투명 크리스탈', line: '2026 · 맑은 목소리' },
+        mono: { title: '흑백 데모 CD', line: 'demo · 98.12 손글씨' },
+        gold: { title: '골드 베스트', line: 'BEST OF 1996 · 명곡 모음' },
+      },
     },
     en: {
-      news: { masthead: 'DAILY RETRO', headline: 'WHAT A DAY!', sub: 'Today’s Star Has Arrived', caption: 'Today’s star in the spotlight' },
-      bromide: { title: 'STAR OF TODAY', sub: 'SPECIAL ISSUE' },
-      magazine: { masthead: 'RETRO', title: 'PERSON OF THE YEAR' },
-      cassette: { title: 'OUR WINTER', artist: 'Star of Today' },
-      cinema: { title: 'WINTER MIRACLE', cast: 'Starring Today’s Star', copy: 'A heartwarming holiday hit!' },
-      cd: { title: 'WINTER MIXTAPE', line: '2026.12 · My Winter Picks' },
+      news: {
+        classic: { masthead: 'DAILY RETRO', headline: 'WHAT A DAY!', sub: 'Today’s Star Has Arrived', caption: 'Today’s star in the spotlight' },
+        sports: { masthead: 'RETRO SPORTS', headline: 'COMEBACK WIN!', sub: 'A walk-off for the ages', caption: 'Champion smiles for the camera' },
+        extra: { masthead: 'RETRO EXTRA', headline: 'BREAKING NEWS!', sub: 'The moment everyone will remember', caption: 'Cheers echoed through town' },
+        weekend: { masthead: 'WEEKEND', headline: 'Weekend, Captured in Color', sub: 'Our neighborhood in living color', caption: 'A weekend afternoon with a camera' },
+        tabloid: { masthead: 'THE SCOOP', headline: 'EXCLUSIVE! The Star of Today', sub: 'The story nobody expected', caption: 'The face on the front page' },
+      },
+      bromide: {
+        teen: { title: 'STAR OF TODAY', sub: 'SPECIAL ISSUE' },
+        idol: { title: '80s IDOL', sub: 'STAR OF 1988' },
+        cinema: { title: 'YOUTH ROMANCE', sub: 'A FILM BY RETRO' },
+        concert: { title: 'CONCERT NIGHT', sub: 'LIVE IN 1996' },
+        mono: { title: 'B&W PORTRAIT', sub: 'MONO EDITION' },
+      },
+      magazine: {
+        fashion: { masthead: 'RETRO', title: 'PERSON OF THE YEAR' },
+        interview: { masthead: 'RETRO', title: 'DAY IN THEIR LIFE' },
+        cinema: { masthead: 'RETRO', title: 'CINEMA LOOK' },
+        street: { masthead: 'STREET', title: 'STREET MAGAZINE' },
+        travel: { masthead: 'WANDER', title: 'TRAVEL ESSAY' },
+      },
+      cassette: {
+        gayo: { title: 'OUR WINTER', artist: 'Star of Today' },
+        drive: { title: 'NIGHT DRIVE', artist: 'Midnight FM 98.3' },
+        indie: { title: 'INDIE TAPE', artist: 'Bedroom Demo' },
+        citypop: { title: 'NEON CITY POP', artist: 'Seoul Night 1988' },
+        ballad: { title: 'CREAM BALLAD', artist: 'Warm Winter Song' },
+      },
+      cinema: {
+        classic: { title: 'WINTER MIRACLE', cast: 'Starring Today’s Star', copy: 'A heartwarming holiday hit!' },
+        romance: { title: 'YOUTH IN BLOOM', cast: 'Starring Today’s Star', copy: 'A first love to remember' },
+        noir: { title: 'SHADOW CITY', cast: 'Starring Today’s Star', copy: 'Some truths stay in the dark' },
+        action: { title: 'FINAL STRIKE', cast: 'Starring Today’s Star', copy: 'No retreat. Only action.' },
+        indie: { title: 'NEIGHBORHOOD FEST', cast: 'Starring Today’s Star', copy: 'Small story, big heart' },
+      },
+      cd: {
+        winter: { title: 'WINTER MIXTAPE', line: '2026.12 · My Winter Picks' },
+        holo: { title: 'Y2K HOLO MIX', line: '2000.01 · Shiny Picks' },
+        crystal: { title: 'CLEAR CRYSTAL', line: '2026 · Pure Voice' },
+        mono: { title: 'B&W DEMO CD', line: 'demo · handwritten notes' },
+        gold: { title: 'GOLD BEST', line: 'BEST OF 1996 · Greatest Hits' },
+      },
     },
     ja: {
-      news: { masthead: '思い出日報', headline: 'ついにやった！', sub: '話題の主役が登場', caption: '今日の主役、カメラの前に立つ' },
-      bromide: { title: '今日の主役', sub: 'SPECIAL ISSUE' },
-      magazine: { masthead: 'RETRO', title: '今年の人' },
-      cassette: { title: '私たちの冬', artist: '今日の主役' },
-      cinema: { title: '冬の奇跡', cast: '主演 今日の主役', copy: '笑いと感動の話題作！' },
-      cd: { title: '冬ミックステープ', line: '2026.12 · わたしの選曲' },
+      news: {
+        classic: { masthead: '思い出日報', headline: 'ついにやった！', sub: '話題の主役が登場', caption: '今日の主役、カメラの前に立つ' },
+        sports: { masthead: 'スポーツ思い出', headline: '逆転優勝！', sub: '9回裏の劇的な一打', caption: '優勝の主役、満面の笑み' },
+        extra: { masthead: '思い出号外', headline: '緊急速報！', sub: '町を揺るがせた大事件', caption: '現場に響いた歓声' },
+        weekend: { masthead: '週末思い出', headline: '週末はこの一枚', sub: 'カラーで残す私たちの町', caption: '週末の午後、カメラを手に' },
+        tabloid: { masthead: '特ダネ日報', headline: '独占！今日の主役', sub: '誰も知らなかった衝撃取材', caption: '一面を飾る話題の人物' },
+      },
+      bromide: {
+        teen: { title: '今日の主役', sub: 'SPECIAL ISSUE' },
+        idol: { title: 'あの頃のアイドル', sub: 'STAR OF 1988' },
+        cinema: { title: '青春ムービー', sub: 'YOUTH ROMANCE' },
+        concert: { title: 'コンサート記念', sub: 'LIVE IN 1996' },
+        mono: { title: 'モノクログラビア', sub: 'MONO PORTRAIT' },
+      },
+      magazine: {
+        fashion: { masthead: 'RETRO', title: '今年の人' },
+        interview: { masthead: 'RETRO', title: 'あの人の一日' },
+        cinema: { masthead: 'RETRO', title: 'シネマ・ルック' },
+        street: { masthead: 'STREET', title: 'ストリート誌' },
+        travel: { masthead: 'TRIP', title: '旅のエッセイ' },
+      },
+      cassette: {
+        gayo: { title: '私たちの冬', artist: '今日の主役' },
+        drive: { title: '夜のドライブ', artist: 'ミッドナイト FM' },
+        indie: { title: 'インディーズテープ', artist: '宅録デモテープ' },
+        citypop: { title: 'ネオン・シティポップ', artist: '1988 ソウル・ナイト' },
+        ballad: { title: 'クリーム・バラード', artist: '温かい冬の歌' },
+      },
+      cinema: {
+        classic: { title: '冬の奇跡', cast: '主演 今日の主役', copy: '笑いと感動の話題作！' },
+        romance: { title: '青春の季節', cast: '主演 今日の主役', copy: 'あの夏の初恋ものがたり' },
+        noir: { title: '影の街', cast: '主演 今日の主役', copy: '闇に隠された真実' },
+        action: { title: '最後の作戦', cast: '主演 今日の主役', copy: '退けない。突き進め！' },
+        indie: { title: '町の映画祭', cast: '主演 今日の主役', copy: '小さくても真心の物語' },
+      },
+      cd: {
+        winter: { title: '冬ミックステープ', line: '2026.12 · わたしの選曲' },
+        holo: { title: 'Y2K ホログラムミックス', line: '2000.01 · きらめく選曲' },
+        crystal: { title: 'クリアクリスタル', line: '2026 · 澄んだ声' },
+        mono: { title: 'モノクロデモCD', line: 'demo · 手書きメモ' },
+        gold: { title: 'ゴールドベスト', line: 'BEST OF 1996 · 名曲集' },
+      },
     },
   };
+  function stylePresets(edition, style) {
+    const table = STYLE_PRESETS[lang] || STYLE_PRESETS.ko;
+    return (table[edition] && table[edition][style]) || STYLE_PRESETS.ko[edition][style] || STYLE_PRESETS.ko[edition][EDITION_BASE_STYLE[edition]];
+  }
+  function isPresetText(edition, key, cur) {
+    const v = String(cur == null ? '' : cur).trim();
+    if (!v) return true;
+    for (let li = 0; li < LANGS.length; li++) {
+      const tb = STYLE_PRESETS[LANGS[li]][edition];
+      if (!tb) continue;
+      const styles = Object.keys(tb);
+      for (let si = 0; si < styles.length; si++) {
+        if (tb[styles[si]][key] === cur) return true;
+      }
+    }
+    return false;
+  }
+  function applyStylePresets(edition, style) {
+    const def = stylePresets(edition, style);
+    if (!def) return;
+    Object.keys(def).forEach((key) => {
+      if (isPresetText(edition, key, state[edition][key])) state[edition][key] = def[key];
+    });
+  }
 
   /* 추천 칩 문구 (data-hl / data-mt 는 한국어 키로 남겨 두고 언어별 값을 적용한다) */
   const NEWS_CHIPS = [
@@ -606,7 +798,7 @@
   /* ════════════════════════════ 상태 ════════════════════════════ */
   const state = {
     filterId: 'd98',
-    fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26 },
+    fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 28 },
     leakSide: 'none',
     grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 },
     stamp: '98',
@@ -619,12 +811,12 @@
     live: false,
     facing: 'environment',
     frameTab: 'basic',
-    news: { decade: '1980', print: 'mono', masthead: '추억일보', headline: '드디어 해냈다!', sub: '화제의 주인공 등장', caption: '오늘의 주인공, 카메라 앞에 서다' },
+    news: { style: 'classic', decade: '1980', print: 'mono', masthead: '추억일보', headline: '드디어 해냈다!', sub: '화제의 주인공 등장', caption: '오늘의 주인공, 카메라 앞에 서다' },
     bromide: { style: 'teen', title: '오늘의 주인공', sub: 'SPECIAL ISSUE' },
     magazine: { style: 'fashion', masthead: 'RETRO', title: '올해의 인물' },
     cassette: { style: 'gayo', title: '우리의 겨울', artist: '오늘의 주인공' },
-    cinema: { title: '겨울의 기적', cast: '주연 오늘의 주인공', copy: '웃음과 감동의 초대작!' },
-    cd: { title: '겨울 믹스테이프', line: '2026.12 · 나만의 선곡' },
+    cinema: { style: 'classic', title: '겨울의 기적', cast: '주연 오늘의 주인공', copy: '웃음과 감동의 초대작!' },
+    cd: { style: 'winter', title: '겨울 믹스테이프', line: '2026.12 · 나만의 선곡' },
     collage: { layout: 'full', gap: 8, color: '#FFFFFF', borderName: '화이트', radius: 8, custom: {} },
   };
 
@@ -673,9 +865,23 @@
   const toolButtons = Array.from(document.querySelectorAll('.tool[data-sheet]'));
 
   const grainRange = $('grainRange'), grainVal = $('grainVal');
+  const halationRange = $('halationRange'), halationVal = $('halationVal');
   const vignetteRange = $('vignetteRange'), vignetteVal = $('vignetteVal');
   const bloomRange = $('bloomRange'), bloomVal = $('bloomVal');
   const leakSeg = $('leakSeg'), leakVal = $('leakVal');
+  const tapGlowEntry = $('tapGlowEntry');
+  const tapGlowSheet = $('tapGlowSheet'), tapGlowClose = $('tapGlowClose');
+  const tapBrushRange = $('tapBrushRange'), tapBrushVal = $('tapBrushVal');
+  const tapStrengthRange = $('tapStrengthRange'), tapStrengthVal = $('tapStrengthVal');
+  const tapUndoBtn = $('tapUndo'), tapResetBtn = $('tapReset'), tapDoneBtn = $('tapDone'), tapCloseBtn = $('tapCloseBtn');
+  const vfZoomEl = $('vfZoom');
+  const zoomButtons = vfZoomEl ? Array.from(vfZoomEl.querySelectorAll('button')) : [];
+  const puffLayer = $('puffLayer');
+  const newsStyleStrip = $('newsStyleStrip'), newsStyleVal = $('newsStyleVal');
+  const newsDecadeCtl = $('newsDecadeCtl'), newsPrintCtl = $('newsPrintCtl');
+  const cinemaStyleStrip = $('cinemaStyleStrip'), cinemaStyleVal = $('cinemaStyleVal');
+  const cdStyleStrip = $('cdStyleStrip'), cdStyleVal = $('cdStyleVal');
+  const comicCard = $('comicCard');
   const youthRange = $('youthRange'), youthVal = $('youthVal');
   const exposureRange = $('exposureRange'), exposureVal = $('exposureVal');
   const contrastRange = $('contrastRange'), contrastVal = $('contrastVal');
@@ -789,9 +995,18 @@
   }
 
   function flash() {
-    flashEl.classList.remove('go');
+    flashEl.classList.remove('go', 'shutter-black');
     void flashEl.offsetWidth;
     flashEl.classList.add('go');
+  }
+  /* 쫀득한 셔터 손맛 — 짧은 기계식 블랙아웃 + 가벼운 진동 */
+  function shutterKick() {
+    try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { /* 무시 */ }
+    if (!flashEl) return;
+    flashEl.classList.remove('go', 'shutter-black');
+    void flashEl.offsetWidth;
+    flashEl.classList.add('shutter-black');
+    setTimeout(() => { try { flashEl.classList.remove('shutter-black'); } catch (e) { /* 무시 */ } }, 330);
   }
 
   function sanitizeTexts(src, enums) {
@@ -813,12 +1028,12 @@
         if (p.stamp && STAMP_LABEL[p.stamp]) state.stamp = p.stamp;
         if (p.ratio && BASE_DIMS[p.ratio]) state.ratio = p.ratio;
         if (typeof p.memo === 'string') state.memo = p.memo.slice(0, 24);
-        if (p.news && typeof p.news === 'object') Object.assign(state.news, sanitizeTexts(p.news, { decade: ['1970', '1980', '1990'], print: ['mono', 'color'] }));
-        if (p.bromide && typeof p.bromide === 'object') Object.assign(state.bromide, sanitizeTexts(p.bromide, { style: ['teen', 'cinema', 'idol'] }));
-        if (p.magazine && typeof p.magazine === 'object') Object.assign(state.magazine, sanitizeTexts(p.magazine, { style: ['fashion', 'interview', 'cinema'] }));
-        if (p.cassette && typeof p.cassette === 'object') Object.assign(state.cassette, sanitizeTexts(p.cassette, { style: ['gayo', 'drive', 'indie'] }));
-        if (p.cinema && typeof p.cinema === 'object') Object.assign(state.cinema, sanitizeTexts(p.cinema, {}));
-        if (p.cd && typeof p.cd === 'object') Object.assign(state.cd, sanitizeTexts(p.cd, {}));
+        if (p.news && typeof p.news === 'object') Object.assign(state.news, sanitizeTexts(p.news, { style: ['classic', 'sports', 'extra', 'weekend', 'tabloid'], decade: ['1970', '1980', '1990'], print: ['mono', 'color'] }));
+        if (p.bromide && typeof p.bromide === 'object') Object.assign(state.bromide, sanitizeTexts(p.bromide, { style: ['teen', 'idol', 'cinema', 'concert', 'mono'] }));
+        if (p.magazine && typeof p.magazine === 'object') Object.assign(state.magazine, sanitizeTexts(p.magazine, { style: ['fashion', 'interview', 'cinema', 'street', 'travel'] }));
+        if (p.cassette && typeof p.cassette === 'object') Object.assign(state.cassette, sanitizeTexts(p.cassette, { style: ['gayo', 'drive', 'indie', 'citypop', 'ballad'] }));
+        if (p.cinema && typeof p.cinema === 'object') Object.assign(state.cinema, sanitizeTexts(p.cinema, { style: ['classic', 'romance', 'noir', 'action', 'indie'] }));
+        if (p.cd && typeof p.cd === 'object') Object.assign(state.cd, sanitizeTexts(p.cd, { style: ['winter', 'holo', 'crystal', 'mono', 'gold'] }));
       }
       proTasteUsed = localStorage.getItem(LS_TASTE) === '1';
     } catch (e) { /* 저장된 설정이 없거나 막혀 있으면 기본값 */ }
@@ -913,7 +1128,10 @@
       grain: clamp(fx.grain, 0, 100),
       vignette: clamp(fx.vignette, 0, 100),
       bloom: clamp(fx.bloom, 0, 100),
+      halation: clamp(fx.halation == null ? 0 : fx.halation, 0, 100),
       leakSide: state.leakSide,
+      mono: sat < 0.06,
+      skinProtect: sat >= 0.06,
     };
   }
 
@@ -923,6 +1141,7 @@
     const m = pipe.m;
     const m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7], m8 = m[8];
     const lr = pipe.luts[0], lg = pipe.luts[1], lb = pipe.luts[2];
+    const protect = pipe.skinProtect;
     for (let i = 0, n = d.length; i < n; i += 4) {
       const r = d[i], g = d[i + 1], b = d[i + 2];
       let rr = m0 * r + m1 * g + m2 * b;
@@ -931,9 +1150,27 @@
       rr = rr < 0 ? 0 : rr > 255 ? 255 : rr | 0;
       gg = gg < 0 ? 0 : gg > 255 ? 255 : gg | 0;
       bb = bb < 0 ? 0 : bb > 255 ? 255 : bb | 0;
-      d[i] = lr[rr];
-      d[i + 1] = lg[gg];
-      d[i + 2] = lb[bb];
+      let or = lr[rr], og = lg[gg], ob = lb[bb];
+      if (protect) {
+        // 인물 피부톤 보호: 노란끼·칙칙함을 덜어 내고 화사하게 (피부 영역만 미세 보정)
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        if (cr > 132 && cr < 180 && cb > 74 && cb < 130 && r > g && r > b) {
+          const dcb = Math.max(0, Math.abs(cb - 104) - 14);
+          const dcr = Math.max(0, Math.abs(cr - 152) - 12);
+          const k = clamp(1 - (dcb + dcr) / 26, 0, 1);
+          if (k > 0.01) {
+            // 화사한 톤업 + 과도한 노란끼 완화(푸른 채널 미세 보강 · 붉은 채널 미세 완화)
+            const lift = 1 + 0.05 * k;
+            or = or * lift - or * 0.014 * k;
+            og = og * lift + (255 - og) * 0.006 * k;
+            ob = ob * lift + (255 - ob) * 0.03 * k;
+          }
+        }
+      }
+      d[i] = or;
+      d[i + 1] = og;
+      d[i + 2] = ob;
     }
     ctx2d.putImageData(img, 0, 0);
   }
@@ -1095,6 +1332,48 @@
   for (let i = 0; i < 3; i++) noiseTiles.push(makeNoiseTile(911 + i * 7919));
   let noiseIdx = 0;
 
+  /* 35mm 필름 그레인 필드 — 미세 입자 + 유기적 뭉침(coarse clump) + 약한 색 잔차.
+     밝기(루마)에 따라 가중치를 줘서 어두운 영역·중간톤에 더 잘 살아난다. */
+  const GRAIN_N = 256;
+  const GRAIN_MASK = GRAIN_N - 1;
+  const grainFields = [];
+  const GRAIN_WT = new Float32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const lum = i / 255;
+    // 그림자~중간톤에서 가장 살아나고, 하이라이트에서는 잦아든다 (깊은 암부에선 살짝 눌러줌)
+    const mid = 1 - Math.pow(Math.abs(lum - 0.32) / 0.68, 1.35);
+    GRAIN_WT[i] = 0.30 + 0.98 * clamp(mid, 0, 1) * (lum < 0.06 ? 0.72 : 1);
+  }
+  function makeGrainField(seed) {
+    const N = GRAIN_N, n = N * N;
+    let s = seed || 1;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    const white = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      // 대략적인 가우시안 느낌(두 균등분포 합)
+      white[i] = (rnd() + rnd() + rnd() - 1.5) * 1.15;
+    }
+    // 3x3 블러 -> 유기적 뭉침(coarse)
+    const coarse = new Float32Array(n);
+    for (let y = 0; y < N; y++) {
+      const y0 = ((y - 1) & GRAIN_MASK) * N, y1 = y * N, y2 = ((y + 1) & GRAIN_MASK) * N;
+      for (let x = 0; x < N; x++) {
+        const xm = (x - 1) & GRAIN_MASK, xp = (x + 1) & GRAIN_MASK, x1 = x & GRAIN_MASK;
+        const sum = white[y0 + xm] + white[y0 + x] + white[y0 + xp] + white[y1 + xm] + white[y1 + x] + white[y1 + xp] + white[y2 + xm] + white[y2 + x] + white[y2 + xp];
+        coarse[y1 + x1] = (sum / 9) * 1.9;
+      }
+    }
+    // 유기적 입자: 미세 입자 + 뭉침 + 약한 색 채널 잔차(셰도우/미드톤에서 색이 살짝 숨쉬게)
+    const fine = new Float32Array(n);
+    const chroma = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      fine[i] = white[i] * 0.62 + coarse[i] * 0.72;
+      chroma[i] = (rnd() * 2 - 1);
+    }
+    return { fine, chroma };
+  }
+  for (let i = 0; i < 3; i++) grainFields.push(makeGrainField(4217 + i * 6151));
+
   /* ════════════════════════════ 소스 ════════════════════════════ */
   const sampleImgs = SAMPLES.map((s) => {
     const img = new Image();
@@ -1194,42 +1473,138 @@
     const side = pipe.leakSide;
     if (!side || side === 'none') return;
     const x = L.px, y = L.py, W = L.pw, H = L.ph;
-    const left = side === 'left';
     ctx2d.save();
     ctx2d.beginPath();
     ctx2d.rect(x, y, W, H);
     ctx2d.clip();
     ctx2d.globalCompositeOperation = 'screen';
 
-    // 1) 벽에서 번져 드는 따뜻한 빛의 띠
-    const g1 = ctx2d.createLinearGradient(left ? x : x + W, y + H * 0.12, left ? x + W * 0.8 : x + W * 0.2, y + H * 0.46);
-    g1.addColorStop(0, 'rgba(255,214,150,0.92)');
-    g1.addColorStop(0.26, 'rgba(255,132,52,0.62)');
-    g1.addColorStop(0.6, 'rgba(255,64,74,0.22)');
-    g1.addColorStop(1, 'rgba(255,64,74,0)');
-    ctx2d.fillStyle = g1;
-    ctx2d.fillRect(x, y, W, H);
+    if (side === 'top') {
+      // 상단에서 쏟아지는 따뜻한 빛기둥 + 좌우 색 번짐
+      const g1 = ctx2d.createLinearGradient(x + W * 0.28, y, x + W * 0.62, y + H * 0.78);
+      g1.addColorStop(0, 'rgba(255,226,170,0.95)');
+      g1.addColorStop(0.22, 'rgba(255,160,70,0.64)');
+      g1.addColorStop(0.58, 'rgba(255,84,88,0.24)');
+      g1.addColorStop(1, 'rgba(255,84,88,0)');
+      ctx2d.fillStyle = g1;
+      ctx2d.fillRect(x, y, W, H);
+      const g2 = ctx2d.createRadialGradient(x + W * 0.3, y, 0, x + W * 0.3, y, W * 0.72);
+      g2.addColorStop(0, 'rgba(255,246,214,0.95)');
+      g2.addColorStop(0.32, 'rgba(255,176,96,0.6)');
+      g2.addColorStop(0.68, 'rgba(255,100,40,0.2)');
+      g2.addColorStop(1, 'rgba(255,100,40,0)');
+      ctx2d.fillStyle = g2;
+      ctx2d.fillRect(x, y, W, H);
+      const g3 = ctx2d.createRadialGradient(x + W * 0.78, y + H * 0.04, 0, x + W * 0.78, y + H * 0.04, W * 0.52);
+      g3.addColorStop(0, 'rgba(255,210,170,0.72)');
+      g3.addColorStop(0.45, 'rgba(255,120,110,0.3)');
+      g3.addColorStop(1, 'rgba(255,90,90,0)');
+      ctx2d.fillStyle = g3;
+      ctx2d.fillRect(x, y, W, H);
+    } else if (side === 'diag') {
+      // 대각선 빛줄기 — 모서리에서 대각선으로 가로지르는 오렌지·마젠타
+      const g1 = ctx2d.createLinearGradient(x, y, x + W, y + H);
+      g1.addColorStop(0, 'rgba(255,236,190,0.95)');
+      g1.addColorStop(0.2, 'rgba(255,150,64,0.66)');
+      g1.addColorStop(0.48, 'rgba(255,86,96,0.26)');
+      g1.addColorStop(0.7, 'rgba(255,90,150,0.14)');
+      g1.addColorStop(1, 'rgba(255,90,150,0)');
+      ctx2d.fillStyle = g1;
+      ctx2d.beginPath();
+      ctx2d.moveTo(x, y); ctx2d.lineTo(x + W * 0.56, y); ctx2d.lineTo(x + W, y + H * 0.62); ctx2d.lineTo(x + W, y + H); ctx2d.lineTo(x + W * 0.42, y + H); ctx2d.lineTo(x, y + H * 0.4);
+      ctx2d.closePath(); ctx2d.fill();
+      const g2 = ctx2d.createRadialGradient(x, y, 0, x, y, W * 0.7);
+      g2.addColorStop(0, 'rgba(255,248,220,0.95)');
+      g2.addColorStop(0.32, 'rgba(255,176,90,0.6)');
+      g2.addColorStop(0.7, 'rgba(255,100,60,0.18)');
+      g2.addColorStop(1, 'rgba(255,100,60,0)');
+      ctx2d.fillStyle = g2;
+      ctx2d.fillRect(x, y, W, H);
+      const g3 = ctx2d.createRadialGradient(x + W, y + H, 0, x + W, y + H, W * 0.5);
+      g3.addColorStop(0, 'rgba(255,150,200,0.6)');
+      g3.addColorStop(0.5, 'rgba(255,90,140,0.22)');
+      g3.addColorStop(1, 'rgba(255,90,140,0)');
+      ctx2d.fillStyle = g3;
+      ctx2d.fillRect(x, y, W, H);
+    } else {
+      const left = side === 'left';
+      // 1) 벽에서 번져 드는 따뜻한 빛의 띠
+      const g1 = ctx2d.createLinearGradient(left ? x : x + W, y + H * 0.12, left ? x + W * 0.8 : x + W * 0.2, y + H * 0.46);
+      g1.addColorStop(0, 'rgba(255,214,150,0.92)');
+      g1.addColorStop(0.26, 'rgba(255,132,52,0.62)');
+      g1.addColorStop(0.6, 'rgba(255,64,74,0.22)');
+      g1.addColorStop(1, 'rgba(255,64,74,0)');
+      ctx2d.fillStyle = g1;
+      ctx2d.fillRect(x, y, W, H);
 
-    // 2) 뜨거운 빛덩어리 (위쪽)
-    const cx = left ? x + W * 0.02 : x + W * 0.98;
-    const cy = y + H * 0.24;
-    const g2 = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, W * 0.62);
-    g2.addColorStop(0, 'rgba(255,244,214,0.95)');
-    g2.addColorStop(0.3, 'rgba(255,170,90,0.62)');
-    g2.addColorStop(0.66, 'rgba(255,100,40,0.18)');
-    g2.addColorStop(1, 'rgba(255,100,40,0)');
-    ctx2d.fillStyle = g2;
-    ctx2d.fillRect(x, y, W, H);
+      // 2) 뜨거운 빛덩어리 (위쪽)
+      const cx = left ? x + W * 0.02 : x + W * 0.98;
+      const cy = y + H * 0.24;
+      const g2 = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, W * 0.62);
+      g2.addColorStop(0, 'rgba(255,244,214,0.95)');
+      g2.addColorStop(0.3, 'rgba(255,170,90,0.62)');
+      g2.addColorStop(0.66, 'rgba(255,100,40,0.18)');
+      g2.addColorStop(1, 'rgba(255,100,40,0)');
+      ctx2d.fillStyle = g2;
+      ctx2d.fillRect(x, y, W, H);
 
-    // 3) 아래쪽 붉은 새어나옴
-    const cy2 = y + H * 0.8;
-    const g3 = ctx2d.createRadialGradient(cx, cy2, 0, cx, cy2, W * 0.46);
-    g3.addColorStop(0, 'rgba(255,120,140,0.55)');
-    g3.addColorStop(0.5, 'rgba(255,80,90,0.2)');
-    g3.addColorStop(1, 'rgba(255,80,90,0)');
-    ctx2d.fillStyle = g3;
-    ctx2d.fillRect(x, y, W, H);
+      // 3) 아래쪽 붉은 새어나옴
+      const cy2 = y + H * 0.8;
+      const g3 = ctx2d.createRadialGradient(cx, cy2, 0, cx, cy2, W * 0.46);
+      g3.addColorStop(0, 'rgba(255,120,140,0.55)');
+      g3.addColorStop(0.5, 'rgba(255,80,90,0.2)');
+      g3.addColorStop(1, 'rgba(255,80,90,0)');
+      ctx2d.fillStyle = g3;
+      ctx2d.fillRect(x, y, W, H);
+    }
 
+    ctx2d.restore();
+  }
+
+  /* ── 할레이션: 밝은 하이라이트 주변이 붉은빛·주황빛으로 은은하게 번지는 필름 효과 ── */
+  function drawHalation(ctx2d, work, L) {
+    const alpha = pipe.halation / 100;
+    if (alpha <= 0.001) return;
+    const g = ensureCanvas(glowCv, L.pw, L.ph);
+    const gx = g.getContext('2d');
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    gx.globalCompositeOperation = 'source-over';
+    gx.globalAlpha = 1;
+    gx.clearRect(0, 0, L.pw, L.ph);
+    const hasFilter = typeof gx.filter === 'string';
+    const blurPx = Math.max(2.4, L.pw * 0.026);
+    if (hasFilter) {
+      // 하이라이트만 추려내(대비↑·밝기↓) 넓게 블러 → 붉은 주황으로 물들인 뒤 screen 합성
+      gx.filter = `blur(${blurPx}px) brightness(0.86) contrast(2.7) saturate(0)`;
+      gx.drawImage(work, 0, 0);
+      gx.filter = 'none';
+      gx.globalCompositeOperation = 'multiply';
+      gx.fillStyle = 'rgb(255,96,48)';
+      gx.fillRect(0, 0, L.pw, L.ph);
+      gx.globalCompositeOperation = 'source-over';
+    } else {
+      // canvas filter 미지원 브라우저: 축소→확대 블러에 하이라이트 강조
+      const sw = Math.max(8, Math.round(L.pw / 16)), sh = Math.max(8, Math.round(L.ph / 16));
+      const small = ensureCanvas(tmpCv, sw, sh);
+      const sx = small.getContext('2d');
+      sx.clearRect(0, 0, sw, sh);
+      sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'high';
+      sx.drawImage(work, 0, 0, sw, sh);
+      gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high';
+      gx.filter = 'none';
+      gx.drawImage(small, 0, 0, L.pw, L.ph);
+      gx.globalCompositeOperation = 'multiply';
+      gx.fillStyle = 'rgb(255,110,60)';
+      gx.fillRect(0, 0, L.pw, L.ph);
+      gx.globalCompositeOperation = 'source-over';
+    }
+    ctx2d.save();
+    ctx2d.beginPath();
+    ctx2d.rect(L.px, L.py, L.pw, L.ph);
+    ctx2d.clip();
+    ctx2d.globalCompositeOperation = 'screen';
+    ctx2d.globalAlpha = Math.min(0.82, alpha * 0.86);
+    ctx2d.drawImage(g, L.px, L.py);
     ctx2d.restore();
   }
 
@@ -1252,23 +1627,42 @@
     ctx2d.restore();
   }
 
+  /* 리얼 35mm 필름 그레인 — 픽셀 단위(어두운 영역·중간톤 가중)로 유기적 입자를 입힌다.
+     캔버스 픽셀 기준 1:1이라 미리보기와 저장본(1080×1440)의 입자 비율이 같다. */
   function drawGrain(ctx2d, L) {
     const a = pipe.grain / 100;
     if (a <= 0.001) return;
-    const pat = ctx2d.createPattern(noiseTiles[noiseIdx % noiseTiles.length], 'repeat');
-    if (!pat) return;
-    ctx2d.save();
-    ctx2d.beginPath();
-    ctx2d.rect(L.px, L.py, L.pw, L.ph);
-    ctx2d.clip();
-    // 캔버스 픽셀 기준 1:1 그레인 → 미리보기와 저장본의 입자 비율이 같다
-    const ox = (noiseIdx * 37) % 192, oy = (noiseIdx * 59) % 192;
-    ctx2d.translate(L.px - ox, L.py - oy);
-    ctx2d.globalCompositeOperation = 'overlay';
-    ctx2d.globalAlpha = a * 0.7;
-    ctx2d.fillStyle = pat;
-    ctx2d.fillRect(0, 0, L.pw + 192, L.ph + 192);
-    ctx2d.restore();
+    const w = L.pw, h = L.ph;
+    if (w < 2 || h < 2) return;
+    const field = grainFields[noiseIdx % grainFields.length];
+    const fine = field.fine, chroma = field.chroma;
+    let img;
+    try { img = ctx2d.getImageData(L.px, L.py, w, h); } catch (e) { return; }
+    const d = img.data;
+    const amp = a * 62;                    // 100% 기준 최대 진폭
+    const ox = (noiseIdx * 53) & GRAIN_MASK, oy = (noiseIdx * 97) & GRAIN_MASK;
+    const ox2 = (ox + 71) & GRAIN_MASK, oy2 = (oy + 43) & GRAIN_MASK;
+    for (let y = 0, i = 0; y < h; y++) {
+      const gy = ((y + oy) & GRAIN_MASK) * GRAIN_N;
+      const gy2 = ((y + oy2) & GRAIN_MASK) * GRAIN_N;
+      for (let x = 0; x < w; x++, i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const lum = (r * 77 + g * 150 + b * 29) >> 8;
+        const wt = GRAIN_WT[lum];
+        const idx = gy + ((x + ox) & GRAIN_MASK);
+        const n = fine[idx] * amp * wt;
+        // 흑백 필름은 순수 루마 입자만(색 잔차 0)
+        const c = pipe.mono ? 0 : chroma[gy2 + ((x + ox2) & GRAIN_MASK)] * amp * wt * 0.22;
+        // 입자 모양: 루마 중심의 그레인 + 약한 색 잔차(붉은·푸른 편차)
+        let nr = r + n + c;
+        let ng = g + n - c * 0.55;
+        let nb = b + n - c * 0.9;
+        d[i] = nr < 0 ? 0 : nr > 255 ? 255 : nr;
+        d[i + 1] = ng < 0 ? 0 : ng > 255 ? 255 : ng;
+        d[i + 2] = nb < 0 ? 0 : nb > 255 ? 255 : nb;
+      }
+    }
+    ctx2d.putImageData(img, L.px, L.py);
   }
 
   /* ── 날짜 스탬프 (오렌지 7세그먼트 LCD) ── */
@@ -1703,7 +2097,7 @@
     },
   };
 
-  function drawHalftonePhoto(ctx, x, y, w, h, src, cfg, s) {
+  function drawHalftonePhoto(ctx, x, y, w, h, src, cfg, s, colorOverride) {
     if (!src) {
       ctx.save();
       ctx.fillStyle = rgba(cfg.paperLight, 0.9); ctx.fillRect(x, y, w, h);
@@ -1723,7 +2117,7 @@
     applyGrade(cx, tw, th);
     const img = cx.getImageData(0, 0, tw, th);
     const d = img.data;
-    const color = state.news.print === 'color';
+    const color = colorOverride === undefined ? state.news.print === 'color' : !!colorOverride;
     const cell = Math.max(2.6, cfg.halftoneCell * s);
     const ang = 0.46, ca = Math.cos(ang), sa = Math.sin(ang);
     const ax = 2 * Math.PI * ca / cell, ay = 2 * Math.PI * sa / cell;
@@ -1766,6 +2160,11 @@
   }
 
   function drawNewspaperPage(ctx, L, src) {
+    const st = state.news.style || 'classic';
+    if (st === 'sports') return drawNewsSportsPage(ctx, L, src);
+    if (st === 'extra') return drawNewsExtraPage(ctx, L, src);
+    if (st === 'weekend') return drawNewsWeekendPage(ctx, L, src);
+    if (st === 'tabloid') return drawNewsTabloidPage(ctx, L, src);
     const W = L.W, H = L.H, s = L.scale;
     const N = state.news;
     const cfg = NEWS_DECADES[N.decade] || NEWS_DECADES['1980'];
@@ -1910,6 +2309,372 @@
     drawInkSpecks(ctx, L, 9, 46, rgba(cfg.paperLight, 0.62));
   }
 
+  /* ── 신문 공통: 기사 채움 줄 계산 ── */
+  function newsBodyLines(ctx, colW, need) {
+    const N = state.news;
+    const lead = lang === 'en'
+      ? `${N.headline || ''} — ${N.sub || ''}. The whole neighborhood is already buzzing with the news. `
+      : lang === 'ja'
+        ? `${N.headline || ''}。${N.sub || ''} の知らせが届くと、町のあちこちですでに笑顔の花が咲いた。 `
+        : `${N.headline || ''} 소식이 전해지자 동네 곳곳에서는 벌써 웃음꽃이 피어났다. `;
+    const filler = lang === 'en' ? NEWS_FILLER_EN : lang === 'ja' ? NEWS_FILLER_JA : NEWS_FILLER;
+    const pool = [lead].concat(filler);
+    const all = [];
+    for (let pass = 0; pass < 4 && all.length < need; pass++) {
+      for (const sent of pool) {
+        const ls = wrapLines(ctx, sent, colW);
+        for (const ln of ls) { all.push(ln); if (all.length >= need) break; }
+        if (all.length >= need) break;
+      }
+    }
+    return all;
+  }
+
+  /* ── 신문 스타일 ② 스포츠·연예 특종: 컬러 대형 헤드라인 + 별 배지 ── */
+  function drawNewsSportsPage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, N = state.news;
+    const M = 56 * s, cw = W - 2 * M;
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#fbfaf5'); bg.addColorStop(0.6, '#f2efe6'); bg.addColorStop(1, '#e8e3d6');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // 상단 컬러 배너
+    ctx.fillStyle = '#13224f'; ctx.fillRect(0, 0, W, 58 * s);
+    ctx.fillStyle = '#e5222c'; ctx.beginPath(); ctx.moveTo(W - 250 * s, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 58 * s); ctx.lineTo(W - 170 * s, 58 * s); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd23f'; ctx.font = sansFont(900, 23 * s); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    drawTracked(ctx, pick('스포츠·연예 특종', 'SPORTS & SHOWBIZ SCOOP', 'スポーツ・芸能スクープ'), M, 30 * s, 3 * s, 'left');
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'right'; ctx.font = sansFont(700, 19 * s);
+    ctx.fillText(pick('1986년 12월 19일 (금)', 'December 19, 1986 (Fri)', '昭和61年12月19日 (金)'), W - M, 30 * s);
+    // 제호
+    const mast = (N.masthead || '').trim() || pick('스포츠 추억', 'RETRO SPORTS', 'スポーツ思い出');
+    const mFit = fitOneLine(ctx, mast, cw - 100 * s, 122 * s, 46 * s, (sz) => sansFont(900, sz));
+    ctx.font = sansFont(900, mFit); ctx.fillStyle = '#13224f'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(mast, M, 172 * s);
+    ctx.fillStyle = '#e5222c'; ctx.font = sansFont(900, 40 * s); ctx.fillText('★', W - M - 70 * s, 170 * s);
+    drawStar(ctx, W - M - 28 * s, 150 * s, 26 * s, '#ffd23f');
+    ctx.fillStyle = '#13224f'; ctx.fillRect(M, 186 * s, cw, 8 * s);
+    ctx.fillStyle = '#e5222c'; ctx.fillRect(M, 186 * s, 190 * s, 8 * s);
+    // 대제목 (컬러)
+    const head = (N.headline || '').trim() || pick('역전 우승! 별이 빛났다', 'COMEBACK WIN!', '逆転優勝！');
+    const hFit = fitWrapped(ctx, head, cw, 2, 92 * s, 44 * s, (sz) => sansFont(900, sz));
+    const hy = 212 * s + hFit.size * 0.86;
+    ctx.textAlign = 'center';
+    hFit.lines.forEach((ln, i) => {
+      const ly = hy + i * hFit.size * 1.08;
+      ctx.font = sansFont(900, hFit.size);
+      ctx.fillStyle = 'rgba(19,34,79,0.25)'; ctx.fillText(ln, W / 2 + 4 * s, ly + 4 * s);
+      ctx.fillStyle = i === 0 ? '#e5222c' : '#13224f'; ctx.fillText(ln, W / 2, ly);
+    });
+    const subY = hy + (hFit.lines.length - 1) * hFit.size * 1.08 + 42 * s;
+    const sub = (N.sub || '').trim();
+    if (sub) {
+      const ss = fitOneLine(ctx, sub, cw - 20 * s, 30 * s, 16 * s, (sz) => sansFont(700, sz));
+      ctx.font = sansFont(700, ss); ctx.fillStyle = '#3b4664'; ctx.fillText(sub, W / 2, subY);
+    }
+    // 컬러 사진
+    const photoTop = subY + 26 * s, ph = 458 * s;
+    const scfg = { photoPaper: [246, 244, 238], photoInk: [24, 26, 34], photoContrast: 1.12, photoBright: 0.0, halftoneCell: 4.2 };
+    ctx.fillStyle = '#13224f'; ctx.fillRect(M - 8 * s, photoTop - 8 * s, cw + 16 * s, ph + 16 * s);
+    drawHalftonePhoto(ctx, M, photoTop, cw, ph, src, scfg, s, true);
+    ctx.save(); ctx.translate(M + cw - 52 * s, photoTop + 52 * s); ctx.rotate(0.18);
+    ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 40 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#13224f'; ctx.lineWidth = 4 * s; ctx.stroke();
+    drawStar(ctx, 0, 0, 26 * s, '#e5222c');
+    ctx.restore();
+    // 캡션 바
+    const capY = photoTop + ph + 8 * s;
+    ctx.fillStyle = '#13224f'; ctx.fillRect(M, capY, cw, 40 * s);
+    const cap = (N.caption || '').trim();
+    if (cap) {
+      const cs = fitOneLine(ctx, '▲ ' + cap, cw - 24 * s, 22 * s, 13 * s, (sz) => sansFont(700, sz));
+      ctx.font = sansFont(700, cs); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('▲ ' + cap, M + 12 * s, capY + 21 * s);
+    }
+    // 하단 박스 기사 2개
+    const boxTop = capY + 58 * s, boxH = H - boxTop - 46 * s;
+    const gap = 18 * s, bw = (cw - gap) / 2;
+    const titles = [pick('오늘의 스코어', 'TODAY’S SCORE', '今日のスコア'), pick('이번 주의 선수', 'PLAYER OF THE WEEK', '今週の選手')];
+    const accents = ['#e5222c', '#13224f'];
+    ctx.textBaseline = 'alphabetic';
+    for (let c = 0; c < 2; c++) {
+      const bx = M + c * (bw + gap);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(bx, boxTop, bw, boxH);
+      ctx.strokeStyle = 'rgba(19,34,79,0.34)'; ctx.lineWidth = Math.max(1, 1.5 * s); ctx.strokeRect(bx, boxTop, bw, boxH);
+      ctx.fillStyle = accents[c]; ctx.fillRect(bx, boxTop, bw, 36 * s);
+      ctx.fillStyle = '#ffffff'; ctx.font = sansFont(800, 19 * s); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(titles[c], bx + 12 * s, boxTop + 19 * s);
+      const fs = 18.5 * s, lh = 26 * s;
+      ctx.font = sansFont(500, fs); ctx.fillStyle = '#262a36'; ctx.textBaseline = 'alphabetic';
+      const maxLines = Math.max(1, Math.floor((boxH - 56 * s) / lh));
+      const lines = newsBodyLines(ctx, bw - 24 * s, maxLines);
+      for (let r = 0; r < maxLines; r++) {
+        if (!lines[r]) break;
+        ctx.fillText(lines[r], bx + 12 * s, boxTop + 58 * s + r * lh);
+      }
+    }
+    drawPaperTexture(ctx, L, 3, 0.05, 0.02);
+  }
+
+  /* ── 신문 스타일 ③ 긴급 호외 특보: 빨간 호외 스탬프 + 구겨진 갱지 ── */
+  function drawNewsExtraPage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, N = state.news;
+    const M = 58 * s, cw = W - 2 * M;
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#e0d2ac'); bg.addColorStop(0.45, '#d3c292'); bg.addColorStop(1, '#c7b37f');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    drawStains(ctx, L, 52, 7, 0.14);
+    // 구긴 자국
+    const rnd = prng(7331);
+    for (let i = 0; i < 26; i++) {
+      const x0 = rnd() * W, y0 = rnd() * H, ang = rnd() * Math.PI, len = (120 + rnd() * 380) * s;
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,248,224,0.34)' : 'rgba(92,72,36,0.22)';
+      ctx.lineWidth = (1 + rnd() * 2.2) * s;
+      ctx.beginPath(); ctx.moveTo(x0, y0);
+      ctx.lineTo(x0 + Math.cos(ang) * len * 0.5 + (rnd() - 0.5) * 40 * s, y0 + Math.sin(ang) * len * 0.5);
+      ctx.lineTo(x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#2b2419'; ctx.textBaseline = 'alphabetic';
+    ctx.font = serifFont(700, 20 * s);
+    ctx.textAlign = 'left'; ctx.fillText(pick('1993년 12월 20일 (월)', 'December 20, 1993 (Mon)', '平成5年12月20日 (月)'), M, 96 * s);
+    ctx.textAlign = 'right'; ctx.fillText(pick('호외', 'EXTRA', '号外'), W - M, 96 * s);
+    ctx.fillRect(M, 108 * s, cw, 3 * s); ctx.fillRect(M, 114 * s, cw, 1 * s);
+    // 제호
+    const mast = (N.masthead || '').trim() || pick('추억 호외', 'RETRO EXTRA', '思い出号外');
+    const ms = fitOneLine(ctx, mast, cw - 40 * s, 118 * s, 46 * s, (sz) => serifFont(800, sz));
+    ctx.font = serifFont(800, ms); ctx.fillStyle = '#241d13'; ctx.textAlign = 'center';
+    ctx.fillText(mast, W / 2, 232 * s);
+    ctx.fillRect(M, 250 * s, cw, 5 * s);
+    // 빨간 호외 스탬프
+    ctx.save(); ctx.translate(W - 132 * s, 176 * s); ctx.rotate(-0.16);
+    const stTxt = pick('호외', 'EXTRA', '号外');
+    ctx.font = serifFont(900, 62 * s);
+    const stw = Math.max(132 * s, ctx.measureText(stTxt).width + 54 * s), sth = 96 * s;
+    ctx.strokeStyle = 'rgba(196,30,24,0.88)'; ctx.lineWidth = 7 * s; ctx.strokeRect(-stw / 2, -sth / 2, stw, sth);
+    ctx.lineWidth = 2.5 * s; ctx.strokeRect(-stw / 2 + 10 * s, -sth / 2 + 10 * s, stw - 20 * s, sth - 20 * s);
+    ctx.fillStyle = 'rgba(196,30,24,0.88)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(stTxt, 0, 3 * s);
+    ctx.restore();
+    // 대제목
+    const head = (N.headline || '').trim() || pick('긴급 속보! 지금 이 순간', 'BREAKING NEWS!', '緊急速報！');
+    const hf = fitWrapped(ctx, head, cw - 20 * s, 2, 88 * s, 40 * s, (sz) => serifFont(900, sz));
+    const hy = 268 * s + hf.size * 0.9;
+    ctx.fillStyle = '#1d1710'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    hf.lines.forEach((ln, i) => { ctx.font = serifFont(900, hf.size); ctx.fillText(ln, W / 2, hy + i * hf.size * 1.08); });
+    const subY = hy + (hf.lines.length - 1) * hf.size * 1.08 + 42 * s;
+    const sub = (N.sub || '').trim();
+    if (sub) {
+      const ss = fitOneLine(ctx, sub, cw - 40 * s, 30 * s, 15 * s, (sz) => serifFont(700, sz));
+      ctx.font = serifFont(700, ss); ctx.fillStyle = 'rgba(36,29,19,0.9)'; ctx.fillText(sub, W / 2, subY);
+    }
+    // 긴급 속보 띠
+    const bandY = subY + 18 * s;
+    ctx.fillStyle = '#c21e18'; ctx.fillRect(M, bandY, cw, 38 * s);
+    ctx.fillStyle = '#fff3d8'; ctx.font = serifFont(800, 23 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    drawTracked(ctx, pick('긴급 속보 · 호외', 'BREAKING · EXTRA EDITION', '緊急速報・号外'), W / 2, bandY + 20 * s, 4 * s, 'center');
+    // 흑백 사진
+    const photoTop = bandY + 58 * s, ph = 426 * s;
+    const ecfg = { photoPaper: [222, 208, 174], photoInk: [34, 28, 20], photoContrast: 1.24, photoBright: -0.02, halftoneCell: 5.6 };
+    drawHalftonePhoto(ctx, M, photoTop, cw, ph, src, ecfg, s, false);
+    ctx.strokeStyle = 'rgba(36,29,19,0.7)'; ctx.lineWidth = Math.max(1, 2.4 * s); ctx.strokeRect(M, photoTop, cw, ph);
+    ctx.strokeStyle = 'rgba(36,29,19,0.35)'; ctx.lineWidth = Math.max(1, 1 * s); ctx.strokeRect(M - 6 * s, photoTop - 6 * s, cw + 12 * s, ph + 12 * s);
+    // 캡션
+    const cy = photoTop + ph + 32 * s;
+    const cap = (N.caption || '').trim();
+    if (cap) {
+      const cs = fitOneLine(ctx, '▲ ' + cap, cw - 8 * s, 22 * s, 13 * s, (sz) => serifFont(700, sz));
+      ctx.font = serifFont(700, cs); ctx.fillStyle = 'rgba(30,24,16,0.95)'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('▲ ' + cap, M + 2 * s, cy);
+    }
+    // 3단 기사
+    const colTop = cy + 24 * s, colGap = 20 * s, cols = 3;
+    const colW = (cw - colGap * (cols - 1)) / cols, colBottom = H - 46 * s;
+    const fs = 18.5 * s, lh = 25 * s;
+    ctx.font = serifFont(400, fs);
+    const maxLines = Math.max(1, Math.floor((colBottom - colTop) / lh));
+    const allLines = newsBodyLines(ctx, colW, maxLines * cols);
+    ctx.fillStyle = 'rgba(30,24,16,0.92)'; ctx.textAlign = 'left';
+    for (let c = 0; c < cols; c++) {
+      const cx0 = M + c * (colW + colGap);
+      if (c > 0) { ctx.fillStyle = 'rgba(30,24,16,0.3)'; ctx.fillRect(cx0 - colGap / 2, colTop, Math.max(1, 1 * s), colBottom - colTop); ctx.fillStyle = 'rgba(30,24,16,0.92)'; }
+      ctx.font = serifFont(400, fs);
+      for (let r = 0; r < maxLines; r++) {
+        const ln = allLines[c * maxLines + r]; if (!ln) break;
+        ctx.fillText(ln, cx0, colTop + (r + 1) * lh - 6 * s);
+      }
+    }
+    ctx.save(); ctx.globalAlpha = 0.35;
+    for (let i = 0; i < 10; i++) {
+      const x0 = rnd() * W, y0 = rnd() * H, ang = rnd() * Math.PI, len = (160 + rnd() * 360) * s;
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,248,224,0.5)' : 'rgba(80,62,30,0.4)'; ctx.lineWidth = (1 + rnd() * 2) * s;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len); ctx.stroke();
+    }
+    ctx.restore();
+    drawFold(ctx, W, H, s, 0.9);
+    drawPaperTexture(ctx, L, 11, 0.26, 0.08);
+    drawEdgeAging(ctx, L, 1.0, '110,82,40');
+    drawInkSpecks(ctx, L, 15, 36, 'rgba(232,220,186,0.6)');
+  }
+
+  /* ── 신문 스타일 ④ 90s 컬러 주말판: 컬러 사진 + 박스 기사 ── */
+  function drawNewsWeekendPage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, N = state.news;
+    const M = 54 * s, cw = W - 2 * M;
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#fbfaf6'); bg.addColorStop(0.5, '#f5f2ea'); bg.addColorStop(1, '#ebe6d8');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const hg = ctx.createLinearGradient(0, 0, W, 0);
+    hg.addColorStop(0, '#0f8f8a'); hg.addColorStop(0.55, '#16a39a'); hg.addColorStop(1, '#ff8a3d');
+    ctx.fillStyle = hg; ctx.fillRect(0, 0, W, 168 * s);
+    ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.moveTo(W * 0.62, 0); ctx.lineTo(W * 0.78, 0); ctx.lineTo(W * 0.68, 168 * s); ctx.lineTo(W * 0.52, 168 * s); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff7e4'; ctx.font = sansFont(800, 20 * s); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    drawTracked(ctx, pick('주말 추억 · 90s 컬러판', 'WEEKEND RETRO · 90s COLOR EDITION', '週末思い出 · 90s カラー版'), M, 30 * s, 3 * s, 'left');
+    ctx.textAlign = 'right'; ctx.font = sansFont(700, 19 * s);
+    ctx.fillText(pick('1995년 6월 10일 (토)', 'June 10, 1995 (Sat)', '平成7年6月10日 (土)'), W - M, 30 * s);
+    const mast = (N.masthead || '').trim() || pick('주말 추억', 'WEEKEND', '週末思い出');
+    const ms = fitOneLine(ctx, mast, cw - 30 * s, 96 * s, 42 * s, (sz) => sansFont(900, sz));
+    ctx.font = sansFont(900, ms); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 8 * s; ctx.fillText(mast, W / 2, 136 * s);
+    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+    const head = (N.headline || '').trim() || pick('주말엔 이 사진 한 장', 'Weekend, Captured in Color', '週末はこの一枚');
+    const hf = fitWrapped(ctx, head, cw - 20 * s, 2, 74 * s, 38 * s, (sz) => sansFont(900, sz));
+    const hy = 168 * s + 58 * s + hf.size * 0.86;
+    ctx.fillStyle = '#1b1d22'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    hf.lines.forEach((ln, i) => { ctx.font = sansFont(900, hf.size); ctx.fillText(ln, W / 2, hy + i * hf.size * 1.1); });
+    const lastY = hy + (hf.lines.length - 1) * hf.size * 1.1;
+    ctx.fillStyle = '#16a39a'; ctx.fillRect(W / 2 - 110 * s, lastY + 16 * s, 220 * s, 6 * s);
+    const subY = lastY + 52 * s;
+    const sub = (N.sub || '').trim();
+    if (sub) {
+      const ss = fitOneLine(ctx, sub, cw - 30 * s, 29 * s, 15 * s, (sz) => sansFont(700, sz));
+      ctx.font = sansFont(700, ss); ctx.fillStyle = '#0f8f8a'; ctx.fillText(sub, W / 2, subY);
+    }
+    const photoTop = subY + 26 * s, ph = 452 * s, pfw = cw - 14 * s, pfx = M + 7 * s;
+    ctx.save();
+    ctx.shadowColor = 'rgba(40,34,20,0.3)'; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 8 * s;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(pfx, photoTop, pfw, ph);
+    ctx.restore();
+    const wcfg = { photoPaper: [250, 248, 242], photoInk: [28, 30, 38], photoContrast: 1.1, photoBright: 0.0, halftoneCell: 3.6 };
+    drawHalftonePhoto(ctx, pfx + 10 * s, photoTop + 10 * s, pfw - 20 * s, ph - 20 * s, src, wcfg, s, true);
+    ctx.strokeStyle = '#16a39a'; ctx.lineWidth = Math.max(1, 2.4 * s); ctx.strokeRect(pfx, photoTop, pfw, ph);
+    ctx.save(); ctx.translate(pfx + 54 * s, photoTop + 54 * s); ctx.rotate(-0.18);
+    ctx.fillStyle = '#ff8a3d'; ctx.beginPath(); ctx.arc(0, 0, 38 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff7e4'; ctx.lineWidth = 3 * s; ctx.stroke();
+    ctx.fillStyle = '#fff7e4'; ctx.font = sansFont(900, 17 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(pick('주말', 'WEEKEND', '週末'), 0, 1 * s);
+    ctx.restore();
+    const cy = photoTop + ph + 34 * s;
+    const cap = (N.caption || '').trim();
+    if (cap) {
+      const cs = fitOneLine(ctx, '● ' + cap, cw - 12 * s, 23 * s, 13 * s, (sz) => sansFont(700, sz));
+      ctx.font = sansFont(700, cs); ctx.fillStyle = '#20242c'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('● ' + cap, M + 4 * s, cy);
+    }
+    const boxTop = cy + 24 * s, boxH = H - boxTop - 42 * s, gap = 16 * s, bw = (cw - gap) / 2;
+    const tints = ['#e8f6f4', '#fff0e2'];
+    const hdrs = ['#0f8f8a', '#ff8a3d'];
+    const bt = [pick('주말 특집', 'WEEKEND FEATURE', '週末特集'), pick('컬러 화보', 'COLOR STORY', 'カラーグラビア')];
+    for (let c = 0; c < 2; c++) {
+      const bx = M + c * (bw + gap);
+      ctx.fillStyle = tints[c]; ctx.fillRect(bx, boxTop, bw, boxH);
+      ctx.strokeStyle = 'rgba(27,29,34,0.22)'; ctx.lineWidth = Math.max(1, 1.4 * s); ctx.strokeRect(bx, boxTop, bw, boxH);
+      ctx.fillStyle = hdrs[c]; ctx.fillRect(bx, boxTop, 8 * s, boxH);
+      ctx.fillStyle = '#1b1d22'; ctx.font = sansFont(800, 20 * s); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(bt[c], bx + 22 * s, boxTop + 34 * s);
+      ctx.fillStyle = hdrs[c]; ctx.fillRect(bx + 22 * s, boxTop + 44 * s, 58 * s, 3 * s);
+      const fs = 18 * s, lh = 25.5 * s;
+      ctx.font = sansFont(500, fs); ctx.fillStyle = '#2b2f38';
+      const maxLines = Math.max(1, Math.floor((boxH - 64 * s) / lh));
+      const lines = newsBodyLines(ctx, bw - 40 * s, maxLines);
+      for (let r = 0; r < maxLines; r++) {
+        if (!lines[r]) break;
+        ctx.fillText(lines[r], bx + 22 * s, boxTop + 68 * s + r * lh);
+      }
+    }
+    drawPaperTexture(ctx, L, 6, 0.06, 0.02);
+    drawEdgeAging(ctx, L, 0.32, '100,80,50');
+  }
+
+  /* ── 신문 스타일 ⑤ 복고 타블로이드: 전면 사진 + 강한 테두리·바코드 ── */
+  function drawNewsTabloidPage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, N = state.news;
+    const M = 44 * s, cw = W - 2 * M;
+    ctx.fillStyle = '#ffe14a'; ctx.fillRect(0, 0, W, H);
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, 'rgba(255,255,255,0.18)'); bg.addColorStop(0.5, 'rgba(255,225,74,0)'); bg.addColorStop(1, 'rgba(255,180,30,0.25)');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#121212'; ctx.lineWidth = 10 * s; ctx.strokeRect(8 * s, 8 * s, W - 16 * s, H - 16 * s);
+    ctx.fillStyle = '#121212'; ctx.fillRect(M, 40 * s, cw, 132 * s);
+    ctx.fillStyle = '#ffe14a'; ctx.fillRect(M, 40 * s, cw, 10 * s); ctx.fillRect(M, 162 * s, cw, 10 * s);
+    const mast = (N.masthead || '').trim() || pick('특종 일보', 'THE SCOOP', '特ダネ日報');
+    const ms = fitOneLine(ctx, mast, cw - 60 * s, 92 * s, 44 * s, (sz) => sansFont(900, sz));
+    ctx.font = sansFont(900, ms); ctx.fillStyle = '#ffe14a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(mast, W / 2, 110 * s);
+    ctx.fillStyle = '#ff2e2e'; ctx.fillRect(M, 182 * s, cw, 42 * s);
+    ctx.fillStyle = '#ffffff'; ctx.font = sansFont(800, 21 * s); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    drawTracked(ctx, pick('세상에 없던 충격 보도', 'THE STORY NOBODY EXPECTED', '誰も知らなかった衝撃取材'), M + 14 * s, 204 * s, 3 * s, 'left');
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffe14a'; ctx.font = sansFont(800, 20 * s);
+    ctx.fillText(pick('제1면', 'PAGE 1', '第1面'), W - M - 12 * s, 204 * s);
+    const head = (N.headline || '').trim() || pick('단독! 오늘의 주인공', 'EXCLUSIVE! The Star of Today', '独占！今日の主役');
+    const hf = fitWrapped(ctx, head, cw, 2, 104 * s, 46 * s, (sz) => sansFont(900, sz));
+    const hy = 244 * s + hf.size * 0.9;
+    hf.lines.forEach((ln, i) => {
+      ctx.font = sansFont(900, hf.size);
+      ctx.lineWidth = 12 * s; ctx.strokeStyle = '#ffffff'; ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.strokeText(ln, W / 2, hy + i * hf.size * 1.02);
+      ctx.fillStyle = '#121212'; ctx.fillText(ln, W / 2, hy + i * hf.size * 1.02);
+    });
+    const subY = hy + (hf.lines.length - 1) * hf.size * 1.02 + 40 * s;
+    const sub = (N.sub || '').trim();
+    if (sub) {
+      const ss = fitOneLine(ctx, sub, cw - 20 * s, 28 * s, 15 * s, (sz) => sansFont(800, sz));
+      ctx.font = sansFont(800, ss); ctx.fillStyle = '#121212'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(sub, W / 2, subY);
+    }
+    const photoTop = subY + 20 * s, ph = 560 * s;
+    ctx.fillStyle = '#121212'; ctx.fillRect(M - 8 * s, photoTop - 8 * s, cw + 16 * s, ph + 16 * s);
+    const tcfg = { photoPaper: [248, 246, 240], photoInk: [20, 20, 22], photoContrast: 1.2, photoBright: 0.01, halftoneCell: 4.0 };
+    drawHalftonePhoto(ctx, M, photoTop, cw, ph, src, tcfg, s, true);
+    ctx.strokeStyle = '#ff2e2e'; ctx.lineWidth = 5 * s; ctx.strokeRect(M + 12 * s, photoTop + 12 * s, cw - 24 * s, ph - 24 * s);
+    ctx.save(); ctx.translate(M + 108 * s, photoTop + 104 * s); ctx.rotate(-0.2);
+    ctx.fillStyle = '#ff2e2e'; ctx.beginPath();
+    const spikes = 12;
+    for (let i = 0; i < spikes * 2; i++) {
+      const ang = (i / (spikes * 2)) * Math.PI * 2, rr = i % 2 === 0 ? 88 * s : 62 * s;
+      const x = Math.cos(ang) * rr, y = Math.sin(ang) * rr;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#ffe14a'; ctx.lineWidth = 3 * s; ctx.stroke();
+    ctx.fillStyle = '#ffe14a'; ctx.font = sansFont(900, 34 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(pick('특종!', 'SCOOP!', '特ダネ！'), 0, 2 * s);
+    ctx.restore();
+    const capY = photoTop + ph + 12 * s;
+    ctx.fillStyle = '#121212'; ctx.fillRect(M, capY, cw, 46 * s);
+    const cap = (N.caption || '').trim();
+    if (cap) {
+      const cs = fitOneLine(ctx, '▶ ' + cap, cw - 28 * s, 24 * s, 13 * s, (sz) => sansFont(800, sz));
+      ctx.font = sansFont(800, cs); ctx.fillStyle = '#ffe14a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('▶ ' + cap, M + 14 * s, capY + 24 * s);
+    }
+    const colTop = capY + 64 * s, colBottom = H - 40 * s;
+    const colW = cw * 0.64, gap = 22 * s;
+    const fs = 19 * s, lh = 26 * s;
+    ctx.font = sansFont(600, fs);
+    const maxLines = Math.max(1, Math.floor((colBottom - colTop) / lh));
+    const lines = newsBodyLines(ctx, colW, maxLines);
+    ctx.fillStyle = '#121212'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    for (let r = 0; r < maxLines; r++) {
+      const ln = lines[r]; if (!ln) break;
+      ctx.fillText(ln, M, colTop + (r + 1) * lh - 6 * s);
+    }
+    ctx.fillStyle = '#121212'; ctx.fillRect(M + colW + gap / 2, colTop, 3 * s, colBottom - colTop);
+    const bcX = M + colW + gap + 6 * s, bcW = cw - colW - gap - 6 * s;
+    drawBarcode(ctx, bcX, colBottom - 120 * s, bcW, 120 * s, s, '9 781995 121900');
+    ctx.fillStyle = '#121212'; ctx.font = sansFont(900, 17 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(pick('단독 보도', 'EXCLUSIVE', '独占報道'), bcX + bcW / 2, colBottom - 148 * s);
+    drawPaperTexture(ctx, L, 9, 0.08, 0.02);
+  }
+
   /* ════════════════════════════ 브로마이드 ════════════════════════════ */
   const BROMIDE_STYLES = {
     teen: {
@@ -1921,8 +2686,16 @@
       titleMain: '#f0d488', titleStroke: 'rgba(0,0,0,0)', titleShadow: 'rgba(0,0,0,0.55)', subStyle: 'gold', subBg: 'rgba(216,174,85,0.16)', subInk: '#ecd28f', tape: 'rgba(245,235,200,0.4)',
     },
     idol: {
-      label: '청춘 아이돌', bg1: '#fff6e8', bg2: '#ffe4d3', bg3: '#ffd8c0', ink: '#2b2a55', accent: '#ff6b4a', cream: '#ffffff', mint: '#6fd6c4',
+      label: '80s 아이돌', bg1: '#fff6e8', bg2: '#ffe4d3', bg3: '#ffd8c0', ink: '#2b2a55', accent: '#ff6b4a', cream: '#ffffff', mint: '#6fd6c4',
       titleMain: '#2b2a55', titleStroke: '#ffffff', titleShadow: '#ff8a5c', subStyle: 'band', subBg: '#ff6b4a', subInk: '#ffffff', tape: 'rgba(255,236,180,0.62)',
+    },
+    concert: {
+      label: '콘서트 기념', bg1: '#1a0b3b', bg2: '#3a0f5e', bg3: '#0b0620', ink: '#ffe9ff', accent: '#ff4fd8', cream: '#ffffff',
+      titleMain: '#ffffff', titleStroke: 'rgba(0,0,0,0)', titleShadow: '#7a18c9', subStyle: 'band', subBg: '#ff4fd8', subInk: '#16061f', tape: 'rgba(120,240,255,0.45)',
+    },
+    mono: {
+      label: '흑백 화보', bg1: '#f4f2ee', bg2: '#e2dfd9', bg3: '#cfcbc4', ink: '#141414', accent: '#141414', cream: '#ffffff',
+      titleMain: '#141414', titleStroke: 'rgba(0,0,0,0)', titleShadow: 'rgba(0,0,0,0.18)', subStyle: 'gold', subBg: '#141414', subInk: '#f4f2ee', tape: 'rgba(255,255,255,0.55)',
     },
   };
 
@@ -1986,7 +2759,7 @@
       ctx.strokeStyle = rgba(cfg.accent, 0.55); ctx.lineWidth = Math.max(1, 1.2 * s); ctx.strokeRect(42 * s, 42 * s, W - 84 * s, H - 84 * s);
       // 모서리 다이아몬드
       [[28, 28], [W - 28, 28], [28, H - 28], [W - 28, H - 28]].forEach(([x, y]) => drawStar(ctx, x, y, 13 * s, cfg.accent, 4));
-    } else {
+    } else if (style === 'idol') {
       // 민트 폴카 도트
       ctx.save();
       const rnd = prng(771);
@@ -2001,6 +2774,36 @@
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(250 * s, 0); ctx.lineTo(0, 250 * s); ctx.closePath(); ctx.fill();
       ctx.fillStyle = 'rgba(255,138,92,0.75)';
       ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W - 230 * s, H); ctx.lineTo(W, H - 230 * s); ctx.closePath(); ctx.fill();
+    } else if (style === 'concert') {
+      // 무대 스포트라이트 빔(마젠타·시안) + 별빛
+      const sg = ctx.createRadialGradient(W / 2, H * 0.62, 30 * s, W / 2, H * 0.6, W * 0.9);
+      sg.addColorStop(0, 'rgba(255,120,230,0.28)'); sg.addColorStop(0.55, 'rgba(90,50,180,0.14)'); sg.addColorStop(1, 'rgba(0,0,0,0.35)');
+      ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      const beams = [[0.22, -0.24, 'rgba(255,79,216,0.36)'], [0.76, 0.22, 'rgba(90,230,255,0.32)'], [0.48, -0.05, 'rgba(255,240,180,0.22)'], [0.9, 0.42, 'rgba(180,120,255,0.28)']];
+      beams.forEach(([bx, dir, col]) => {
+        const topX = bx * W, tg = ctx.createLinearGradient(topX, 0, W / 2, H);
+        tg.addColorStop(0, col); tg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = tg; ctx.beginPath();
+        ctx.moveTo(topX - 26 * s, 0); ctx.lineTo(topX + 26 * s, 0); ctx.lineTo(W / 2 + dir * W + 250 * s, H); ctx.lineTo(W / 2 + dir * W - 250 * s, H);
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.restore();
+      const rnd = prng(1996);
+      for (let i = 0; i < 70; i++) {
+        const x = rnd() * W, y = rnd() * H, r = (1.5 + rnd() * 3.5) * s;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.85)' : (i % 3 === 1 ? 'rgba(255,120,230,0.7)' : 'rgba(110,235,255,0.7)');
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+      // 하단 무대 그리드
+      ctx.strokeStyle = 'rgba(110,235,255,0.22)'; ctx.lineWidth = Math.max(1, 1.2 * s);
+      for (let i = 0; i < 7; i++) ctx.beginPath(), ctx.moveTo(W / 2 + (i - 3) * 46 * s, H * 0.86), ctx.lineTo(W / 2 + (i - 3) * 190 * s, H), ctx.stroke();
+      for (let i = 0; i < 4; i++) ctx.beginPath(), ctx.moveTo(0, H * 0.86 + i * 22 * s), ctx.lineTo(W, H * 0.86 + i * 22 * s), ctx.stroke();
+    } else {
+      // 흑백 화보: 그레이지 종이 + 얇은 이중 프레임
+      ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(0, 0, W, H * 0.4);
+      ctx.strokeStyle = 'rgba(20,20,20,0.82)'; ctx.lineWidth = Math.max(1.5, 2.6 * s); ctx.strokeRect(30 * s, 30 * s, W - 60 * s, H - 60 * s);
+      ctx.strokeStyle = 'rgba(20,20,20,0.35)'; ctx.lineWidth = Math.max(1, 1 * s); ctx.strokeRect(42 * s, 42 * s, W - 84 * s, H - 84 * s);
     }
     drawPaperTexture(ctx, L, 5, 0.08, 0.03);
 
@@ -2038,7 +2841,7 @@
     }
 
     // 사진 프린트 (약하게 기울인 흰 테두리)
-    const rot = style === 'teen' ? -0.03 : style === 'idol' ? 0.026 : 0;
+    const rot = style === 'teen' ? -0.03 : style === 'idol' ? 0.026 : style === 'concert' ? -0.012 : 0;
     const cxP = W / 2, cyP = 640 * s;
     const ow = 860 * s, oh = 920 * s;
     ctx.save();
@@ -2048,7 +2851,14 @@
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     const ipx = -ow / 2 + 24 * s, ipy = -oh / 2 + 24 * s, ipw = ow - 48 * s, iph = oh - 48 * s;
     ctx.save(); ctx.beginPath(); ctx.rect(ipx, ipy, ipw, iph); ctx.clip();
-    drawGradedPhoto(ctx, ipx, ipy, ipw, iph, src, 0.4);
+    if (style === 'mono' && typeof ctx.filter === 'string') {
+      ctx.filter = 'grayscale(1) contrast(1.14) brightness(1.02)';
+      drawGradedPhoto(ctx, ipx, ipy, ipw, iph, src, 0.4);
+      ctx.filter = 'none';
+    } else {
+      drawGradedPhoto(ctx, ipx, ipy, ipw, iph, src, 0.4);
+    }
+    if (style === 'concert') { ctx.fillStyle = 'rgba(255,90,220,0.10)'; ctx.fillRect(ipx, ipy, ipw, iph); ctx.fillStyle = 'rgba(80,220,255,0.08)'; ctx.fillRect(ipx, ipy, ipw, iph * 0.5); }
     ctx.restore();
     ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = Math.max(1, 1.4 * s); ctx.strokeRect(ipx, ipy, ipw, iph);
     ctx.restore();
@@ -2069,14 +2879,26 @@
       drawStar(ctx, 118 * s, 1140 * s, 24 * s, cfg.mint, 4);
       drawStar(ctx, W - 128 * s, 1128 * s, 28 * s, cfg.accent, 4);
       drawStar(ctx, W - 200 * s, 1168 * s, 14 * s, '#ffd23f', 4);
+    } else if (style === 'concert') {
+      // 콘서트 기념 티켓 스텁 + 네온 별
+      drawStar(ctx, 120 * s, 1136 * s, 26 * s, '#59e6ff', 4);
+      drawStar(ctx, W - 122 * s, 1128 * s, 30 * s, '#ff4fd8', 4);
+      drawStar(ctx, W - 204 * s, 1168 * s, 14 * s, '#fff2a8', 4);
+      ctx.save(); ctx.translate(W - 150 * s, 120 * s); ctx.rotate(0.12);
+      ctx.fillStyle = '#ff4fd8'; roundRect(ctx, -120 * s, -22 * s, 240 * s, 44 * s, 8 * s); ctx.fill();
+      ctx.fillStyle = '#16061f'; ctx.font = sansFont(900, 17 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('ADMIT ONE · LIVE 1996', 0, 1 * s);
+      ctx.restore();
     } else {
       drawStar(ctx, 120 * s, 1130 * s, 16 * s, cfg.accent, 4);
       drawStar(ctx, W - 120 * s, 1130 * s, 16 * s, cfg.accent, 4);
+      ctx.fillStyle = 'rgba(20,20,20,0.65)'; ctx.font = serifFont(700, 20 * s); ctx.textAlign = 'center';
+      ctx.fillText('PORTRAIT · MONO EDITION', W / 2, 1200 * s);
     }
 
     // 하단 대제목
     const title = (B.title || '').trim() || pick('오늘의 주인공', 'STAR OF TODAY', '今日の主役');
-    const tf = (sz) => style === 'cinema' ? serifFont(800, sz) : sansFont(900, sz);
+    const tf = (sz) => (style === 'cinema' || style === 'mono') ? serifFont(800, sz) : sansFont(900, sz);
     const ts = fitOneLine(ctx, title, W - 150 * s, 156 * s, 56 * s, tf);
     ctx.font = tf(ts);
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -2084,11 +2906,13 @@
     // 그림자
     ctx.fillStyle = cfg.titleShadow;
     ctx.fillText(title, W / 2 + 6 * s, titleY + 8 * s);
-    if (style !== 'cinema') {
+    if (style === 'teen' || style === 'idol') {
       ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(3, 10 * s); ctx.strokeStyle = cfg.titleStroke;
       ctx.strokeText(title, W / 2, titleY);
-    } else {
+    } else if (style === 'cinema') {
       ctx.shadowColor = 'rgba(216,174,85,0.55)'; ctx.shadowBlur = 14 * s;
+    } else if (style === 'concert') {
+      ctx.shadowColor = 'rgba(255,79,216,0.75)'; ctx.shadowBlur = 22 * s;
     }
     ctx.fillStyle = cfg.titleMain;
     ctx.fillText(title, W / 2, titleY);
@@ -2100,10 +2924,14 @@
       ctx.fillRect(W / 2 - 260 * s, 1320 * s, 220 * s, 1.6 * s);
       ctx.fillRect(W / 2 + 40 * s, 1320 * s, 220 * s, 1.6 * s);
       drawStar(ctx, W / 2, 1320 * s, 12 * s, cfg.accent, 4);
+    } else if (style === 'concert') {
+      ctx.fillStyle = 'rgba(110,235,255,0.8)'; ctx.fillRect(W / 2 - 240 * s, 1322 * s, 480 * s, 2 * s);
+    } else if (style === 'mono') {
+      ctx.fillStyle = 'rgba(20,20,20,0.5)'; ctx.fillRect(W / 2 - 200 * s, 1322 * s, 400 * s, 1.6 * s);
     }
-    ctx.fillStyle = rgba(style === 'cinema' ? '#f4e3b2' : (style === 'idol' ? '#2b2a55' : '#fff4d6'), 0.85);
+    ctx.fillStyle = rgba(style === 'cinema' ? '#f4e3b2' : style === 'idol' ? '#2b2a55' : style === 'mono' ? '#141414' : '#fff4d6', 0.85);
     ctx.font = sansFont(700, 22 * s);
-    drawTracked(ctx, '· 1996 · RETRO POSTER ·', W / 2, 1368 * s, 4 * s, 'center');
+    drawTracked(ctx, style === 'concert' ? '· LIVE TOUR 1996 · RETRO POSTER ·' : '· 1996 · RETRO POSTER ·', W / 2, 1368 * s, 4 * s, 'center');
 
     // 접힌 십자 자국 · 인쇄 질감
     drawFold(ctx, W, H, s, 0.36);
@@ -2122,8 +2950,16 @@
       mastFont: 'serif', titleCol: '#fff7e8', scrim: 'rgba(40,20,5,', teasers: ['가장 따뜻한 겨울 이야기', '그 사람의 하루를 들여다보다'], teasersEn: ['The Warmest Winter Story', 'A Day in Their Life'], teasersJa: ['いちばん温かい冬の話', 'あの人の一日をのぞく'], tagline: 'PEOPLE & STORY', photoRadius: 26, frame: 'cream',
     },
     cinema: {
-      label: '시네마 북', bg: '#17171c', ink: '#e8c67a', sub: '#a9905a', accent: '#d9a441', rule: 'rgba(232,198,122,0.75)',
+      label: '시네마 룩', bg: '#17171c', ink: '#e8c67a', sub: '#a9905a', accent: '#d9a441', rule: 'rgba(232,198,122,0.75)',
       mastFont: 'sans', titleCol: '#f6e7bc', scrim: 'rgba(8,8,12,', teasers: ['스크린 밖의 명장면', '이 달의 컬렉션'], teasersEn: ['Great Scenes Off Screen', 'This Month’s Collection'], teasersJa: ['スクリーンの外の名場面', '今月のコレクション'], tagline: 'CINEMA & BOOK', photoRadius: 6, frame: 'gold',
+    },
+    street: {
+      label: '스트릿 매거진', bg: '#ffd93b', ink: '#101014', sub: '#3b3210', accent: '#ff3b30', rule: 'rgba(16,16,20,0.9)',
+      mastFont: 'sans', titleCol: '#ffffff', scrim: 'rgba(16,16,20,', teasers: ['이번 달의 스트릿', '힙한 거리의 모든 것'], teasersEn: ['This Month on the Street', 'All About the Cool Blocks'], teasersJa: ['今月のストリート', 'かっこいい街のすべて'], tagline: 'STREET & YOUTH', photoRadius: 0, frame: 'thick',
+    },
+    travel: {
+      label: '여행 에세이', bg: '#eaf4f6', ink: '#1f4d5c', sub: '#5f8791', accent: '#ff9d5c', rule: 'rgba(31,77,92,0.5)',
+      mastFont: 'serif', titleCol: '#ffffff', scrim: 'rgba(20,58,66,', teasers: ['바람 따라 걸은 길', '기억에 남는 풍경'], teasersEn: ['A Path Taken by the Breeze', 'Scenery Worth Remembering'], teasersJa: ['風に誘われた道', '心に残る景色'], tagline: 'TRAVEL ESSAY', photoRadius: 22, frame: 'white',
     },
   };
 
@@ -2150,8 +2986,34 @@
     const W = L.W, H = L.H, s = L.scale;
     const cfg = MAG_STYLES[state.magazine.style] || MAG_STYLES.fashion;
     const G = state.magazine;
+    const style = state.magazine.style || 'fashion';
     const M = 56 * s;
     ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H);
+    if (style === 'street') {
+      // 거리 매거진: 대각선 블랙 스트라이프 + 하프톤 도트 장식
+      ctx.save();
+      for (let i = 0; i < 9; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(16,16,20,0.12)' : 'rgba(255,59,48,0.12)';
+        ctx.beginPath();
+        const x = -H + i * 170 * s;
+        ctx.moveTo(x, 0); ctx.lineTo(x + 76 * s, 0); ctx.lineTo(x + 76 * s + 520 * s, 520 * s); ctx.lineTo(x + 520 * s, 520 * s);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    } else if (style === 'travel') {
+      // 여행 에세이: 부드러운 햇살 원 + 구름 + 점선 비행 경로
+      const sun = ctx.createRadialGradient(W - 130 * s, 130 * s, 10 * s, W - 130 * s, 130 * s, 300 * s);
+      sun.addColorStop(0, 'rgba(255,214,150,0.55)'); sun.addColorStop(1, 'rgba(255,214,150,0)');
+      ctx.fillStyle = sun; ctx.fillRect(0, 0, W, 460 * s);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      [[120, 880, 86, 30], [330, 930, 120, 34], [W - 150, 1010, 74, 26]].forEach(([cx, cy, rx, ry]) => { ctx.beginPath(); ctx.ellipse(cx * s, cy * s, rx * s, ry * s, 0, 0, Math.PI * 2); ctx.fill(); });
+      ctx.save(); ctx.strokeStyle = 'rgba(31,77,92,0.42)'; ctx.lineWidth = Math.max(1.5, 2.4 * s); ctx.setLineDash([9 * s, 11 * s]);
+      ctx.beginPath(); ctx.moveTo(70 * s, 1090 * s); ctx.quadraticCurveTo(W * 0.45, 930 * s, W - 90 * s, 1020 * s); ctx.stroke();
+      ctx.restore();
+      ctx.save(); ctx.translate(W - 120 * s, 1020 * s); ctx.rotate(0.5);
+      ctx.fillStyle = '#ff9d5c'; ctx.beginPath(); ctx.moveTo(0, -16 * s); ctx.lineTo(10 * s, 12 * s); ctx.lineTo(0, 6 * s); ctx.lineTo(-10 * s, 12 * s); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
 
     // 상단 스트립
     ctx.fillStyle = cfg.sub; ctx.font = sansFont(700, 22 * s); ctx.textBaseline = 'alphabetic';
@@ -2168,7 +3030,16 @@
     ctx.fillStyle = cfg.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const mastBase = 128 * s + ms * 0.88;
     ctx.shadowColor = rgba(cfg.ink, 0.16); ctx.shadowBlur = 1.2 * s;
-    if (cfg.mastFont === 'sans') {
+    if (style === 'street') {
+      // 스트릿: 오프셋 레드 섀도우 + 블랙 마스트헤드
+      const wt0 = ctx.measureText(mast).width;
+      const tr0 = Math.min(14 * s, Math.max(2 * s, (W - 2 * M - 16 * s - wt0) / Math.max(1, Array.from(mast).length)));
+      ctx.save(); ctx.fillStyle = cfg.accent; ctx.shadowBlur = 0;
+      drawTracked(ctx, mast, W / 2 + 9 * s, mastBase + 9 * s, tr0, 'center');
+      ctx.restore();
+      ctx.fillStyle = cfg.ink;
+      drawTracked(ctx, mast, W / 2, mastBase, tr0, 'center');
+    } else if (cfg.mastFont === 'sans') {
       const wt = ctx.measureText(mast).width;
       drawTracked(ctx, mast, W / 2, mastBase, Math.min(14 * s, Math.max(2 * s, (W - 2 * M - 16 * s - wt) / Math.max(1, Array.from(mast).length))), 'center');
     } else {
@@ -2196,6 +3067,33 @@
     if (cfg.frame === 'line') { ctx.strokeStyle = cfg.rule; ctx.lineWidth = Math.max(1, 2 * s); ctx.strokeRect(px, photoTop, pw, ph); }
     else if (cfg.frame === 'cream') { ctx.strokeStyle = '#fff8ea'; ctx.lineWidth = Math.max(2, 10 * s); roundRect(ctx, px, photoTop, pw, ph, cfg.photoRadius * s); ctx.stroke(); }
     else if (cfg.frame === 'gold') { ctx.strokeStyle = cfg.accent; ctx.lineWidth = Math.max(1, 2.4 * s); ctx.strokeRect(px + 14 * s, photoTop + 14 * s, pw - 28 * s, ph - 28 * s); }
+    else if (cfg.frame === 'thick') {
+      ctx.strokeStyle = '#101014'; ctx.lineWidth = Math.max(4, 14 * s); ctx.strokeRect(px - 7 * s, photoTop - 7 * s, pw + 14 * s, ph + 14 * s);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.5, 3 * s); ctx.strokeRect(px + 8 * s, photoTop + 8 * s, pw - 16 * s, ph - 16 * s);
+      // 코너 스티커
+      ctx.save(); ctx.translate(px + pw - 62 * s, photoTop + 62 * s); ctx.rotate(0.16);
+      ctx.fillStyle = '#ff3b30'; ctx.beginPath(); ctx.arc(0, 0, 46 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffe13b'; ctx.lineWidth = 4 * s; ctx.stroke();
+      ctx.fillStyle = '#ffe13b'; ctx.font = sansFont(900, 16 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('STREET', 0, 1 * s);
+      ctx.restore();
+    } else if (cfg.frame === 'white') {
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(4, 14 * s); roundRect(ctx, px, photoTop, pw, ph, cfg.photoRadius * s); ctx.stroke();
+      ctx.save(); ctx.shadowColor = 'rgba(20,50,60,0.25)'; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 5 * s;
+      ctx.strokeStyle = 'rgba(31,77,92,0.16)'; ctx.lineWidth = Math.max(1, 1.5 * s); roundRect(ctx, px - 6 * s, photoTop - 6 * s, pw + 12 * s, ph + 12 * s, cfg.photoRadius * s); ctx.stroke();
+      ctx.restore();
+      // 모서리 마스킹 테이프
+      const tape = (cx, cy, rot) => { ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.fillStyle = 'rgba(255,157,92,0.72)'; ctx.fillRect(-56 * s, -15 * s, 112 * s, 30 * s); ctx.fillStyle = 'rgba(255,255,255,0.24)'; ctx.fillRect(-56 * s, -15 * s, 112 * s, 8 * s); ctx.restore(); };
+      tape(px + 26 * s, photoTop + 26 * s, -0.66);
+      tape(px + pw - 26 * s, photoTop + 26 * s, 0.66);
+      // 우표 스탬프
+      ctx.save(); ctx.translate(W - M - 46 * s, 286 * s); ctx.rotate(0.1);
+      ctx.fillStyle = 'rgba(255,255,255,0.86)'; ctx.fillRect(-54 * s, -38 * s, 108 * s, 76 * s);
+      ctx.strokeStyle = '#ff9d5c'; ctx.lineWidth = 3 * s; ctx.strokeRect(-54 * s, -38 * s, 108 * s, 76 * s);
+      ctx.fillStyle = '#1f4d5c'; ctx.font = serifFont(800, 17 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('POST', 0, -8 * s); ctx.font = serifFont(700, 14 * s); ctx.fillText('1996', 0, 14 * s);
+      ctx.restore();
+    }
 
     // 커버 카피 (사진 아래쪽)
     const cx0 = px + 46 * s, cwW = pw - 92 * s;
@@ -2232,9 +3130,13 @@
     const by = 1240 * s;
     ctx.fillStyle = cfg.ink; ctx.font = cfg.mastFont === 'serif' ? serifFont(800, 28 * s) : sansFont(800, 27 * s); ctx.textAlign = 'left';
     ctx.fillText(pick('2026년 12월호', 'December 2026', '2026年12月号'), M + 4 * s, by);
-    ctx.fillStyle = cfg.sub; ctx.font = sansFont(700, 20 * s);
+    ctx.fillStyle = cfg.sub; ctx.font = style === 'travel' ? serifFont(700, 21 * s) : sansFont(700, 20 * s);
     drawTracked(ctx, cfg.tagline, M + 4 * s, by + 36 * s, 3 * s, 'left');
     ctx.fillStyle = cfg.accent; ctx.fillRect(M + 4 * s, by + 56 * s, 120 * s, 5 * s);
+    if (style === 'travel') {
+      ctx.fillStyle = cfg.sub; ctx.font = serifFont(700, 20 * s); ctx.textAlign = 'right';
+      ctx.fillText(pick('바람이 머문 자리', 'Where the Breeze Rested', '風が泊まった場所'), W - M - 4 * s, by + 4 * s);
+    }
 
     // 바코드
     drawBarcode(ctx, W - M - 280 * s, 1226 * s, 280 * s, 132 * s, s, '9 772026 121900');
@@ -2261,11 +3163,22 @@
       paper: '#f4efdd', paper2: '#e9e2c9', ink: '#2f3424', accent: '#6f7d3c', line: 'rgba(111,125,60,0.3)', lineStrong: 'rgba(176,85,47,0.55)',
       badgeBg: '#6f7d3c', badgeInk: '#f4efdd', sheen: 'rgba(255,255,255,0.14)', header: '#b0552f',
     },
+    citypop: {
+      label: '네온 시티팝', desk1: '#1a0f3d', desk2: '#08051a', deskGlow: 'rgba(255,90,210,0.24)', caseTint: 'rgba(120,230,255,0.10)',
+      paper: '#17123a', paper2: '#0e0a26', ink: '#fdf2ff', accent: '#ff5fd2', line: 'rgba(140,230,255,0.3)', lineStrong: 'rgba(255,95,210,0.72)',
+      badgeBg: '#18d7c8', badgeInk: '#0b0620', sheen: 'rgba(140,230,255,0.2)', header: '#18d7c8',
+    },
+    ballad: {
+      label: '크림 발라드', desk1: '#efe2cc', desk2: '#d8c3a3', deskGlow: 'rgba(255,240,210,0.4)', caseTint: 'rgba(255,250,235,0.24)',
+      paper: '#fdf6e8', paper2: '#f4e7d0', ink: '#5a3b25', accent: '#c47a4a', line: 'rgba(120,80,50,0.26)', lineStrong: 'rgba(196,122,74,0.62)',
+      badgeBg: '#c47a4a', badgeInk: '#fdf6e8', sheen: 'rgba(255,255,255,0.3)', header: '#b05f3c',
+    },
   };
 
   function drawCassettePage(ctx, L, src) {
     const W = L.W, H = L.H, s = L.scale;
-    const cfg = CASSETTE_STYLES[state.cassette.style] || CASSETTE_STYLES.gayo;
+    const style = state.cassette.style || 'gayo';
+    const cfg = CASSETTE_STYLES[style] || CASSETTE_STYLES.gayo;
     const C = state.cassette;
 
     // 1) 데스크 매트
@@ -2275,6 +3188,32 @@
     const mg = ctx.createRadialGradient(W * 0.5, H * 0.42, 40 * s, W * 0.5, H * 0.5, W * 0.85);
     mg.addColorStop(0, cfg.deskGlow); mg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
+    if (style === 'citypop') {
+      // 네온 시티팝: 스트라이프 석양 + 원근 그리드
+      const sunG = ctx.createLinearGradient(0, 250 * s, 0, 860 * s);
+      sunG.addColorStop(0, '#ffe66d'); sunG.addColorStop(0.5, '#ff7a59'); sunG.addColorStop(1, '#ff3fa4');
+      ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 600 * s, 360 * s, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = sunG; ctx.fillRect(0, 200 * s, W, 800 * s);
+      ctx.fillStyle = '#140a30';
+      for (let i = 0; i < 7; i++) ctx.fillRect(W / 2 - 360 * s, 600 * s + i * 42 * s, 720 * s, (8 + i * 3) * s);
+      ctx.restore();
+      const gg = ctx.createLinearGradient(0, 980 * s, 0, H);
+      gg.addColorStop(0, 'rgba(255,63,164,0.36)'); gg.addColorStop(1, 'rgba(24,215,200,0.12)');
+      ctx.fillStyle = gg; ctx.fillRect(0, 990 * s, W, H - 990 * s);
+      ctx.strokeStyle = 'rgba(120,240,255,0.45)'; ctx.lineWidth = Math.max(1, 1.6 * s);
+      for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.moveTo(W / 2, 1000 * s); ctx.lineTo(W / 2 + (i - 7) * 130 * s, H); ctx.stroke(); }
+      for (let i = 0; i < 7; i++) { const y = 1000 * s + Math.pow(i / 6, 2) * (H - 1000 * s); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    } else if (style === 'ballad') {
+      // 크림 발라드: 부드러운 보케 + 리본
+      const rnd = prng(303);
+      for (let i = 0; i < 26; i++) {
+        const x = rnd() * W, y = rnd() * H, r = (14 + rnd() * 46) * s;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.32)' : 'rgba(255,214,170,0.28)';
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(196,122,74,0.35)'; ctx.fillRect(0, 44 * s, W, 10 * s);
+      ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(0, 54 * s, W, 5 * s);
+    }
     drawPaperTexture(ctx, L, 4, 0.10, 0.03);
 
     // 2) 케이스
@@ -2332,8 +3271,9 @@
     // 6) 앨범 제목 · 아티스트
     const album = (C.title || '').trim() || pick('우리의 겨울', 'OUR WINTER', '私たちの冬');
     const artist = (C.artist || '').trim() || pick('오늘의 주인공', 'Star of Today', '今日の主役');
-    const ts = fitOneLine(ctx, album, pw - 76 * s, 64 * s, 30 * s, (sz) => sansFont(900, sz));
-    ctx.font = sansFont(900, ts); ctx.fillStyle = cfg.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const albumFont = (sz) => style === 'ballad' ? serifFont(800, sz) : sansFont(900, sz);
+    const ts = fitOneLine(ctx, album, pw - 76 * s, 64 * s, 30 * s, albumFont);
+    ctx.font = albumFont(ts); ctx.fillStyle = cfg.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(album, px0 + 34 * s, pb + 120 * s);
     const as = fitOneLine(ctx, artist, pw - 76 * s, 28 * s, 16 * s, (sz) => sansFont(700, sz));
     ctx.font = sansFont(700, as); ctx.fillStyle = cfg.accent;
@@ -2395,18 +3335,49 @@
     sheen(cx0 - 160 * s, 80 * s, 0.05);
     ctx.restore();
     // 테두리 하이라이트
-    ctx.strokeStyle = 'rgba(255,255,255,0.24)'; ctx.lineWidth = Math.max(1, 2 * s);
+    ctx.strokeStyle = style === 'citypop' ? 'rgba(120,240,255,0.62)' : style === 'ballad' ? 'rgba(196,122,74,0.5)' : 'rgba(255,255,255,0.24)';
+    ctx.lineWidth = Math.max(1, style === 'citypop' ? 3 * s : 2 * s);
+    if (style === 'citypop') { ctx.shadowColor = 'rgba(255,95,210,0.8)'; ctx.shadowBlur = 18 * s; }
     roundRect(ctx, cx0 + 1 * s, cy0 + 1 * s, cw - 2 * s, ch - 2 * s, cr); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
     ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = Math.max(1, 3 * s);
     roundRect(ctx, cx0 + 5 * s, cy0 + 5 * s, cw - 10 * s, ch - 10 * s, cr - 4 * s); ctx.stroke();
     ctx.restore();
 
+    if (style === 'citypop') {
+      // 네온 글로우 프레임 + 반짝이 별
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const ng = ctx.createLinearGradient(0, 0, W, H);
+      ng.addColorStop(0, 'rgba(24,215,200,0.16)'); ng.addColorStop(0.5, 'rgba(255,95,210,0.08)'); ng.addColorStop(1, 'rgba(24,215,200,0.14)');
+      ctx.fillStyle = ng; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+      drawStar(ctx, 70 * s, 70 * s, 22 * s, '#5ff6ff', 4);
+      drawStar(ctx, W - 66 * s, 92 * s, 16 * s, '#ff5fd2', 4);
+      drawStar(ctx, 74 * s, H - 74 * s, 14 * s, '#ffe66d', 4);
+      drawStar(ctx, W - 72 * s, H - 96 * s, 20 * s, '#5ff6ff', 4);
+    } else if (style === 'ballad') {
+      // 크림 발라드: 따뜻한 비네트 + 리본 하트 스탬프
+      const vg = ctx.createRadialGradient(W / 2, H / 2, W * 0.3, W / 2, H / 2, W * 0.8);
+      vg.addColorStop(0, 'rgba(255,250,240,0)'); vg.addColorStop(1, 'rgba(160,110,70,0.26)');
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.translate(W - 84 * s, H - 84 * s);
+      ctx.fillStyle = 'rgba(196,122,74,0.85)'; ctx.beginPath(); ctx.arc(0, 0, 40 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fdf6e8'; ctx.font = serifFont(800, 34 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('♥', 0, 2 * s);
+      ctx.restore();
+    }
     drawPaperTexture(ctx, L, 7, 0.06, 0.02);
-    drawEdgeAging(ctx, L, 0.45, '0,0,0');
+    drawEdgeAging(ctx, L, 0.45, style === 'ballad' ? '120,90,60' : '0,0,0');
   }
 
   /* ════════════════════════════ 극장 포스터 (70·80년대 전단지) ════════════════════════════ */
   function drawCinemaPosterPage(ctx, L, src) {
+    const st = state.cinema.style || 'classic';
+    if (st === 'romance') return drawCinemaRomancePage(ctx, L, src);
+    if (st === 'noir') return drawCinemaNoirPage(ctx, L, src);
+    if (st === 'action') return drawCinemaActionPage(ctx, L, src);
+    if (st === 'indie') return drawCinemaIndiePage(ctx, L, src);
     const W = L.W, H = L.H, s = L.scale;
     const C = state.cinema;
     const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -2528,6 +3499,200 @@
     drawInkSpecks(ctx, L, 12, 34, 'rgba(240,226,188,0.6)');
   }
 
+  /* ── 극장 포스터 스타일 ② 청춘 멜로: 파스텔 핑크 + 아치 사진 + 꽃잎 ── */
+  function drawCinemaRomancePage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, C = state.cinema;
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#fff0f4'); bg.addColorStop(0.45, '#ffdbe6'); bg.addColorStop(1, '#f6b9cf');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W * 0.3, H * 0.18, 20 * s, W * 0.3, H * 0.18, 520 * s);
+    glow.addColorStop(0, 'rgba(255,255,255,0.85)'); glow.addColorStop(0.5, 'rgba(255,226,236,0.35)'); glow.addColorStop(1, 'rgba(255,226,236,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    const rnd = prng(520);
+    for (let i = 0; i < 26; i++) {
+      const x = rnd() * W, y = rnd() * H, r = (6 + rnd() * 15) * s, rot = rnd() * 3;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.65)' : (i % 3 === 1 ? 'rgba(255,150,180,0.35)' : 'rgba(255,200,215,0.5)');
+      ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    const title = (C.title || '').trim() || pick('청춘의 계절', 'YOUTH IN BLOOM', '青春の季節');
+    const ts = fitOneLine(ctx, title, W - 160 * s, 104 * s, 44 * s, (sz) => serifFont(800, sz));
+    ctx.font = serifFont(800, ts); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#a8326b';
+    ctx.fillText(title, W / 2, 150 * s);
+    ctx.fillStyle = 'rgba(168,50,107,0.5)'; ctx.fillRect(W / 2 - 140 * s, 174 * s, 280 * s, 2.4 * s);
+    const px = 110 * s, py = 214 * s, pw = W - 220 * s, ph = 640 * s;
+    ctx.save(); ctx.shadowColor = 'rgba(150,60,90,0.35)'; ctx.shadowBlur = 26 * s; ctx.shadowOffsetY = 12 * s;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(px - 14 * s, py - 14 * s, pw + 28 * s, ph + 28 * s);
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); roundRect(ctx, px, py, pw, ph, 70 * s); ctx.clip();
+    drawGradedPhoto(ctx, px, py, pw, ph, src, 0.38);
+    ctx.fillStyle = 'rgba(255,170,200,0.12)'; ctx.fillRect(px, py, pw, ph);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(168,50,107,0.35)'; ctx.lineWidth = Math.max(1, 1.6 * s); roundRect(ctx, px, py, pw, ph, 70 * s); ctx.stroke();
+    const cast = (C.cast || '').trim() || pick('주연 오늘의 주인공', 'Starring Today’s Star', '主演 今日の主役');
+    const cs = fitOneLine(ctx, cast, W - 240 * s, 36 * s, 18 * s, (sz) => serifFont(700, sz));
+    ctx.font = serifFont(700, cs); ctx.fillStyle = '#7c2a52'; ctx.fillText(cast, W / 2, 934 * s);
+    const copy = (C.copy || '').trim() || pick('그 해 여름의 첫사랑 이야기', 'A first love to remember', 'あの夏の初恋ものがたり');
+    const cps = fitOneLine(ctx, copy, W - 160 * s, 52 * s, 22 * s, (sz) => serifFont(700, sz));
+    ctx.font = serifFont(700, cps); ctx.fillStyle = '#c7437c'; ctx.fillText(copy, W / 2, 1004 * s);
+    for (let i = -2; i <= 2; i++) {
+      ctx.fillStyle = i === 0 ? '#e2568e' : 'rgba(226,86,142,0.6)'; ctx.font = serifFont(800, (i === 0 ? 30 : 20) * s);
+      ctx.fillText('♥', W / 2 + i * 46 * s, 1070 * s);
+    }
+    ctx.fillStyle = 'rgba(124,42,82,0.82)'; ctx.font = serifFont(700, 22 * s);
+    ctx.fillText(pick('오는 겨울, 당신의 첫사랑이 찾아옵니다', 'This winter, your first love returns', 'この冬、あなたの初恋が帰ってくる'), W / 2, 1180 * s);
+    ctx.font = serifFont(600, 19 * s); ctx.fillStyle = 'rgba(124,42,82,0.66)';
+    ctx.fillText(pick('전국 극장 대개봉 · 12월 24일', 'In theaters everywhere · Dec 24', '全国ロードショー · 12月24日'), W / 2, 1222 * s);
+    drawPaperTexture(ctx, L, 5, 0.07, 0.02);
+    drawEdgeAging(ctx, L, 0.3, '150,90,110');
+  }
+
+  /* ── 극장 포스터 스타일 ③ 누아르 스릴러: 흑백 대비 + 블라인드 그림자 + 레드 포인트 ── */
+  function drawCinemaNoirPage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, C = state.cinema;
+    ctx.fillStyle = '#0b0b0e'; ctx.fillRect(0, 0, W, H);
+    const beam = ctx.createLinearGradient(0, 0, W, H * 0.8);
+    beam.addColorStop(0, 'rgba(120,140,180,0.28)'); beam.addColorStop(0.4, 'rgba(120,140,180,0.05)'); beam.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * 0.5, 0); ctx.lineTo(W, H * 0.7); ctx.lineTo(W * 0.36, H); ctx.lineTo(0, H * 0.5); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(240,240,245,0.8)'; ctx.lineWidth = Math.max(1.5, 3 * s); ctx.strokeRect(40 * s, 40 * s, W - 80 * s, H - 80 * s);
+    ctx.strokeStyle = 'rgba(240,240,245,0.22)'; ctx.lineWidth = Math.max(1, 1 * s); ctx.strokeRect(52 * s, 52 * s, W - 104 * s, H - 104 * s);
+    ctx.fillStyle = '#e23b2e'; ctx.fillRect(82 * s, 84 * s, 160 * s, 36 * s);
+    ctx.fillStyle = '#ffffff'; ctx.font = sansFont(900, 19 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    drawTracked(ctx, pick('느와르', 'NOIR', 'ノワール'), 162 * s, 103 * s, 4 * s, 'center');
+    const title = (C.title || '').trim() || pick('그림자 도시', 'SHADOW CITY', '影の街');
+    const ts = fitOneLine(ctx, title, W - 190 * s, 118 * s, 44 * s, (sz) => sansFont(900, sz));
+    ctx.save(); ctx.translate(W / 2, 214 * s); ctx.scale(0.86, 1.06);
+    ctx.font = sansFont(900, ts); ctx.fillStyle = '#f4f4f8'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(title, 0, 0);
+    ctx.restore();
+    ctx.fillStyle = '#e23b2e'; ctx.fillRect(140 * s, 242 * s, W - 280 * s, 5 * s);
+    const px = 86 * s, py = 292 * s, pw = W - 172 * s, ph = 580 * s;
+    ctx.save(); ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+    if (typeof ctx.filter === 'string') { ctx.filter = 'grayscale(1) contrast(1.4) brightness(0.86)'; drawGradedPhoto(ctx, px, py, pw, ph, src, 0.4); ctx.filter = 'none'; }
+    else drawGradedPhoto(ctx, px, py, pw, ph, src, 0.4);
+    for (let i = 0; i < 8; i++) { ctx.fillStyle = 'rgba(0,0,0,0.34)'; ctx.beginPath(); ctx.moveTo(px, py + (i * 96 + 10) * s); ctx.lineTo(px + pw, py + (i * 96 - 30) * s); ctx.lineTo(px + pw, py + (i * 96 - 6) * s); ctx.lineTo(px, py + (i * 96 + 34) * s); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+    ctx.strokeStyle = '#f4f4f8'; ctx.lineWidth = Math.max(1.5, 3 * s); ctx.strokeRect(px, py, pw, ph);
+    const cast = (C.cast || '').trim() || pick('주연 오늘의 주인공', 'Starring Today’s Star', '主演 今日の主役');
+    const cs = fitOneLine(ctx, cast, W - 220 * s, 40 * s, 18 * s, (sz) => sansFont(800, sz));
+    ctx.font = sansFont(800, cs); ctx.fillStyle = '#e8e8ee'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(cast, W / 2, 934 * s);
+    const copy = (C.copy || '').trim() || pick('어둠 속에 숨은 진실', 'Some truths stay in the dark', '闇に隠された真実');
+    const cps = fitOneLine(ctx, copy, W - 180 * s, 50 * s, 22 * s, (sz) => serifFont(700, sz));
+    ctx.font = serifFont(700, cps); ctx.fillStyle = '#e23b2e'; ctx.fillText(copy, W / 2, 1012 * s);
+    ctx.fillStyle = 'rgba(232,232,238,0.7)'; ctx.font = sansFont(700, 20 * s);
+    drawTracked(ctx, pick('어둠이 걷히기 전, 진실을 마주하라', 'Face the truth before the dark lifts', '闇が晴れる前に、真実と向き合え'), W / 2, 1128 * s, 3 * s, 'center');
+    ctx.fillStyle = 'rgba(232,232,238,0.45)'; ctx.font = sansFont(600, 18 * s);
+    ctx.fillText(pick('전국 극장 대개봉 · 12월 19일', 'In theaters everywhere · Dec 19', '全国ロードショー · 12月19日'), W / 2, 1200 * s);
+    ctx.fillStyle = 'rgba(226,59,46,0.8)'; ctx.font = sansFont(700, 20 * s); ctx.textAlign = 'right';
+    ctx.fillText('00:19:96', W - 80 * s, H - 76 * s);
+    drawPaperTexture(ctx, L, 8, 0.12, 0.03);
+    drawEdgeAging(ctx, L, 0.6, '0,0,0');
+  }
+
+  /* ── 극장 포스터 스타일 ④ 액션 블록버스터: 폭발 방사선 + 사선 컷 사진 + 블록 타이틀 ── */
+  function drawCinemaActionPage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, C = state.cinema;
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0a1224'); bg.addColorStop(0.55, '#131c36'); bg.addColorStop(1, '#070a14');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W / 2, 560 * s);
+    for (let i = 0; i < 24; i++) {
+      const a0 = (i / 24) * Math.PI * 2, a1 = a0 + Math.PI / 24;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,122,47,0.2)' : 'rgba(255,210,63,0.1)';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a0) * W * 1.2, Math.sin(a0) * W * 1.2); ctx.lineTo(Math.cos(a1) * W * 1.2, Math.sin(a1) * W * 1.2); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    ctx.fillStyle = '#ff7a2f'; ctx.fillRect(0, 0, W, 14 * s); ctx.fillRect(0, H - 14 * s, W, 14 * s);
+    for (let i = 0; i < 16; i++) { ctx.fillStyle = i % 2 === 0 ? '#ffd23f' : '#111'; ctx.beginPath(); const x = i * 76 * s; ctx.moveTo(x, 0); ctx.lineTo(x + 38 * s, 0); ctx.lineTo(x + 8 * s, 14 * s); ctx.lineTo(x - 30 * s, 14 * s); ctx.closePath(); ctx.fill(); }
+    const title = (C.title || '').trim() || pick('최후의 작전', 'FINAL STRIKE', '最後の作戦');
+    const ts = fitOneLine(ctx, title, W - 130 * s, 128 * s, 46 * s, (sz) => sansFont(900, sz));
+    ctx.save(); ctx.translate(W / 2, 178 * s); ctx.transform(1, 0, -0.16, 1, 0, 0);
+    ctx.font = sansFont(900, ts); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#e5222c'; ctx.fillText(title, 6 * s, 7 * s);
+    ctx.lineWidth = 8 * s; ctx.strokeStyle = '#ffd23f'; ctx.lineJoin = 'round'; ctx.strokeText(title, 0, 0);
+    ctx.fillStyle = '#ffffff'; ctx.fillText(title, 0, 0);
+    ctx.restore();
+    const py = 250 * s, ph = 610 * s;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(84 * s, py); ctx.lineTo(W - 60 * s, py - 26 * s); ctx.lineTo(W - 96 * s, py + ph); ctx.lineTo(48 * s, py + ph + 26 * s); ctx.closePath(); ctx.clip();
+    drawGradedPhoto(ctx, 40 * s, py - 30 * s, W - 80 * s, ph + 60 * s, src, 0.4);
+    ctx.fillStyle = 'rgba(255,122,47,0.14)'; ctx.fillRect(0, py, W, ph + 60 * s);
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.moveTo(84 * s, py); ctx.lineTo(W - 60 * s, py - 26 * s); ctx.lineTo(W - 96 * s, py + ph); ctx.lineTo(48 * s, py + ph + 26 * s); ctx.closePath();
+    ctx.strokeStyle = '#ff7a2f'; ctx.lineWidth = Math.max(2, 7 * s); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(W - 150 * s, py + 70 * s); ctx.rotate(0.14);
+    ctx.fillStyle = '#ffd23f'; ctx.beginPath(); for (let i = 0; i < 24; i++) { const ang = (i / 24) * Math.PI * 2, rr = i % 2 === 0 ? 86 * s : 58 * s; const x = Math.cos(ang) * rr, y = Math.sin(ang) * rr; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.font = sansFont(900, 25 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(pick('대폭발!', 'BOOM!', '大爆破！'), 0, 2 * s);
+    ctx.restore();
+    const badge = (txt, x, y, rot, bgc, inkc) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = sansFont(900, 25 * s); const tw = ctx.measureText(txt).width + 44 * s; ctx.fillStyle = bgc; ctx.fillRect(-tw / 2, -25 * s, tw, 50 * s); ctx.fillStyle = inkc; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 1 * s); ctx.restore(); };
+    badge(pick('액션 블록버스터', 'ACTION BLOCKBUSTER', 'アクション大作'), 264 * s, 908 * s, -0.04, '#e5222c', '#ffffff');
+    badge(pick('전율의 대개봉!', 'NOW EXPLODING!', '絶叫の大公開！'), W - 244 * s, 908 * s, 0.04, '#ffd23f', '#111');
+    const cast = (C.cast || '').trim() || pick('주연 오늘의 주인공', 'Starring Today’s Star', '主演 今日の主役');
+    const cs = fitOneLine(ctx, cast, W - 180 * s, 42 * s, 18 * s, (sz) => sansFont(900, sz));
+    ctx.font = sansFont(900, cs); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(cast, W / 2, 988 * s);
+    const copy = (C.copy || '').trim() || pick('피할 수 없다면 돌파하라!', 'No retreat. Only action.', '退けない。突き進め！');
+    const cps = fitOneLine(ctx, copy, W - 130 * s, 56 * s, 24 * s, (sz) => sansFont(900, sz));
+    ctx.font = sansFont(900, cps); ctx.lineWidth = 7 * s; ctx.strokeStyle = '#111'; ctx.lineJoin = 'round'; ctx.strokeText(copy, W / 2, 1064 * s);
+    ctx.fillStyle = '#ffd23f'; ctx.fillText(copy, W / 2, 1064 * s);
+    ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.font = sansFont(700, 21 * s);
+    ctx.fillText(pick('IMAX 대개봉 · 12월 25일', 'IMAX BIG RELEASE · DEC 25', 'IMAX 大公開 · 12月25日'), W / 2, 1176 * s);
+    ctx.fillStyle = '#ff7a2f'; ctx.fillRect(W / 2 - 220 * s, 1204 * s, 440 * s, 4 * s);
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = sansFont(600, 18 * s);
+    ctx.fillText(pick('총제작비 초대형 프로젝트', 'A mega-scale blockbuster event', '超大型プロジェクト作品'), W / 2, 1250 * s);
+    drawPaperTexture(ctx, L, 6, 0.1, 0.02);
+  }
+
+  /* ── 극장 포스터 스타일 ⑤ 독립영화제: 미니멀 크림 + 월계관 + 작은 사진 ── */
+  function drawCinemaIndiePage(ctx, L, src) {
+    const W = L.W, H = L.H, s = L.scale, C = state.cinema;
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#fbf9f3'); bg.addColorStop(1, '#efe9dc'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#1c1c1c'; ctx.lineWidth = Math.max(1.5, 2.4 * s); ctx.strokeRect(50 * s, 50 * s, W - 100 * s, H - 100 * s);
+    ctx.fillStyle = '#1c1c1c'; ctx.font = sansFont(800, 20 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    drawTracked(ctx, pick('우리 동네 독립영화제 · 1996', 'NEIGHBORHOOD INDIE FILM FEST · 1996', '町のインディー映画祭 · 1996'), W / 2, 110 * s, 4 * s, 'center');
+    const px = 190 * s, py = 186 * s, pw = W - 380 * s, ph = 560 * s;
+    ctx.save(); ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+    if (typeof ctx.filter === 'string') { ctx.filter = 'grayscale(1) contrast(1.08) brightness(1.04)'; drawGradedPhoto(ctx, px, py, pw, ph, src, 0.4); ctx.filter = 'none'; }
+    else drawGradedPhoto(ctx, px, py, pw, ph, src, 0.4);
+    ctx.restore();
+    ctx.strokeStyle = '#1c1c1c'; ctx.lineWidth = Math.max(1, 1.6 * s); ctx.strokeRect(px, py, pw, ph);
+    const title = (C.title || '').trim() || pick('우리 동네 영화제', 'NEIGHBORHOOD FEST', '町の映画祭');
+    const ts = fitOneLine(ctx, title, W - 330 * s, 76 * s, 32 * s, (sz) => serifFont(800, sz));
+    ctx.font = serifFont(800, ts); ctx.fillStyle = '#1c1c1c'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(title, W / 2, 852 * s);
+    const laurel = (dir) => {
+      ctx.save(); ctx.translate(W / 2, 820 * s); ctx.scale(dir, 1);
+      ctx.strokeStyle = '#1c1c1c'; ctx.lineWidth = Math.max(1.2, 2 * s);
+      ctx.beginPath(); ctx.arc(-140 * s, 0, 180 * s, Math.PI * 0.86, Math.PI * 1.34); ctx.stroke();
+      for (let i = 0; i < 9; i++) {
+        const a = Math.PI * (0.9 + i * 0.05);
+        const lx = -140 * s + Math.cos(a) * 180 * s, ly = Math.sin(a) * 180 * s;
+        ctx.save(); ctx.translate(lx, ly); ctx.rotate(a + Math.PI / 2);
+        ctx.fillStyle = '#1c1c1c'; ctx.beginPath(); ctx.ellipse(0, -9 * s, 4.5 * s, 11 * s, 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    };
+    laurel(1); laurel(-1);
+    const cast = (C.cast || '').trim() || pick('주연 오늘의 주인공', 'Starring Today’s Star', '主演 今日の主役');
+    const cs = fitOneLine(ctx, cast, W - 260 * s, 30 * s, 16 * s, (sz) => serifFont(600, sz));
+    ctx.font = serifFont(600, cs); ctx.fillStyle = '#3a3a3a'; ctx.fillText(cast, W / 2, 942 * s);
+    const copy = (C.copy || '').trim() || pick('작지만 진심인 이야기', 'Small story, big heart', '小さくても真心の物語');
+    const cps = fitOneLine(ctx, copy, W - 220 * s, 38 * s, 18 * s, (sz) => serifFont(600, sz));
+    ctx.font = serifFont(600, cps); ctx.fillStyle = '#555'; ctx.fillText(copy, W / 2, 1002 * s);
+    ctx.fillStyle = '#1c1c1c'; ctx.fillRect(W / 2 - 60 * s, 1050 * s, 120 * s, 2 * s);
+    ctx.font = sansFont(700, 20 * s); ctx.fillStyle = '#2a2a2a';
+    drawTracked(ctx, pick('상영작 · 공식 초청', 'OFFICIAL SELECTION', '上映作品 · 公式招待'), W / 2, 1104 * s, 4 * s, 'center');
+    ctx.font = serifFont(600, 20 * s); ctx.fillStyle = '#5a5a5a';
+    ctx.fillText(pick('12월 20일 토요일 오후 7시 · 옛날극장', 'Dec 20, Sat 7 PM · Old Town Cinema', '12月20日(土) 午後7時 · 昔の映画館'), W / 2, 1170 * s);
+    ctx.font = sansFont(600, 16 * s); ctx.fillStyle = '#777';
+    ctx.fillText(pick('※ 실제 인물·단체와 관계없는 추억 전단지입니다', '※ A nostalgic flyer, unrelated to any real person or group.', '※ 実在の人物・団体とは関係のない思い出チラシです'), W / 2, 1280 * s);
+    drawPaperTexture(ctx, L, 12, 0.07, 0.025);
+    drawEdgeAging(ctx, L, 0.35, '110,95,70');
+  }
+
   /* ════════════════════════════ CD 라벨 스티커 ════════════════════════════ */
   function holoConic(ctx, cx, cy, r, alpha) {
     ctx.save();
@@ -2559,23 +3724,83 @@
     ctx.restore();
   }
 
+  const CD_STYLES = {
+    winter: {
+      label: '겨울 믹스테이프', desk1: '#23252d', desk2: '#0c0d12', haloA: 'rgba(140,170,255,0.16)', haloB: 'rgba(255,140,190,0.06)',
+      caseBg: 'rgba(16,18,26,0.72)', disc: ['#f4f6fb', '#c8ccd6', '#9aa0ae'], hub: ['#f7f9fd', '#cdd2dc', '#8f95a3'],
+      holo: 0.30, text: '#ffffff', textShadow: 'rgba(0,0,0,0.7)', photoTint: 'rgba(255,240,220,0.06)', photoAlpha: 1, specInk: 'rgba(226,232,246,0.86)',
+    },
+    holo: {
+      label: 'Y2K 홀로그램', desk1: '#161044', desk2: '#05030f', haloA: 'rgba(90,240,255,0.3)', haloB: 'rgba(255,90,220,0.24)',
+      caseBg: 'rgba(20,14,52,0.7)', disc: ['#f8f6ff', '#d5e4ff', '#a8b6e8'], hub: ['#ffffff', '#c9d6ff', '#8a9be0'],
+      holo: 0.86, text: '#ffffff', textShadow: 'rgba(40,0,90,0.8)', photoTint: 'rgba(140,220,255,0.10)', photoAlpha: 1, specInk: 'rgba(190,245,255,0.92)',
+    },
+    crystal: {
+      label: '투명 크리스탈', desk1: '#dfeef2', desk2: '#9cc3cc', haloA: 'rgba(255,255,255,0.5)', haloB: 'rgba(190,240,255,0.25)',
+      caseBg: 'rgba(180,215,225,0.34)', disc: ['#ffffff', '#e6f4f8', '#b9d8e0'], hub: ['#ffffff', '#d6ebf0', '#9dbfc8'],
+      holo: 0.22, text: '#1b4b58', textShadow: 'rgba(255,255,255,0.7)', photoTint: 'rgba(220,248,255,0.32)', photoAlpha: 0.62, specInk: 'rgba(31,77,92,0.8)',
+    },
+    mono: {
+      label: '흑백 데모CD', desk1: '#2a2a2c', desk2: '#0e0e10', haloA: 'rgba(200,200,200,0.14)', haloB: 'rgba(140,140,140,0.08)',
+      caseBg: 'rgba(18,18,20,0.78)', disc: ['#4a4a4c', '#262628', '#111113'], hub: ['#d8d8da', '#9a9a9e', '#5c5c60'],
+      holo: 0, text: '#f4f4f4', textShadow: 'rgba(0,0,0,0.85)', photoTint: 'rgba(20,20,20,0.0)', photoAlpha: 1, specInk: 'rgba(220,220,220,0.84)',
+    },
+    gold: {
+      label: '골드 베스트', desk1: '#2b2114', desk2: '#0e0a05', haloA: 'rgba(255,214,120,0.26)', haloB: 'rgba(255,160,60,0.12)',
+      caseBg: 'rgba(26,18,8,0.76)', disc: ['#fff4c8', '#e6bc58', '#9a6a1e'], hub: ['#fff2c2', '#d8a94a', '#8a5c18'],
+      holo: 0.24, text: '#fff6d8', textShadow: 'rgba(60,30,0,0.8)', photoTint: 'rgba(255,200,90,0.2)', photoAlpha: 1, specInk: 'rgba(255,238,196,0.9)',
+    },
+  };
+
   function drawCdPage(ctx, L, src) {
     const W = L.W, H = L.H, s = L.scale;
     const D = state.cd;
-    // 1) 어두운 매트 테이블
+    const style = state.cd.style || 'winter';
+    const cfg = CD_STYLES[style] || CD_STYLES.winter;
+    // 1) 매트 테이블
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#23252d'); bg.addColorStop(0.5, '#16181f'); bg.addColorStop(1, '#0c0d12');
+    bg.addColorStop(0, cfg.desk1); bg.addColorStop(0.5, cfg.desk2); bg.addColorStop(1, cfg.desk2);
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     const halo = ctx.createRadialGradient(W / 2, H * 0.46, 30 * s, W / 2, H * 0.5, W * 0.75);
-    halo.addColorStop(0, 'rgba(140,170,255,0.16)'); halo.addColorStop(0.6, 'rgba(255,140,190,0.06)'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+    halo.addColorStop(0, cfg.haloA); halo.addColorStop(0.6, cfg.haloB); halo.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+    if (style === 'holo') {
+      // Y2K: 네온 글로우 링 + 반짝이 별
+      const gl = ctx.createRadialGradient(W / 2, H / 2, W * 0.28, W / 2, H / 2, W * 0.64);
+      gl.addColorStop(0, 'rgba(90,240,255,0)'); gl.addColorStop(0.72, 'rgba(90,240,255,0.3)'); gl.addColorStop(0.86, 'rgba(255,90,220,0.26)'); gl.addColorStop(1, 'rgba(255,90,220,0)');
+      ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+      drawStar(ctx, 108 * s, 118 * s, 26 * s, '#8ff6ff', 4);
+      drawStar(ctx, W - 104 * s, 150 * s, 20 * s, '#ff9be8', 4);
+      drawStar(ctx, 92 * s, H - 120 * s, 18 * s, '#fff28a', 4);
+      drawStar(ctx, W - 110 * s, H - 96 * s, 28 * s, '#8ff6ff', 4);
+    } else if (style === 'crystal') {
+      // 투명 크리스탈: 유리 반사 스트라이프
+      ctx.save(); ctx.globalAlpha = 0.55;
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+        ctx.beginPath(); const x = 120 * s + i * 230 * s; ctx.moveTo(x, 0); ctx.lineTo(x + 70 * s, 0); ctx.lineTo(x - 180 * s, H); ctx.lineTo(x - 250 * s, H); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+      drawStar(ctx, 110 * s, 130 * s, 22 * s, '#ffffff', 4);
+      drawStar(ctx, W - 108 * s, H - 130 * s, 18 * s, '#ffffff', 4);
+    } else if (style === 'mono') {
+      // 흑백 데모: 거친 종이+테이프 느낌
+      ctx.save(); ctx.globalAlpha = 0.5; drawStains(ctx, L, 33, 4, 0.12); ctx.restore();
+    } else if (style === 'gold') {
+      const sh = ctx.createLinearGradient(0, 0, W, H);
+      sh.addColorStop(0, 'rgba(255,230,150,0.28)'); sh.addColorStop(0.45, 'rgba(255,200,90,0.05)'); sh.addColorStop(1, 'rgba(255,170,60,0.22)');
+      ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H);
+      drawStar(ctx, 108 * s, 118 * s, 22 * s, '#ffe9a8', 4);
+      drawStar(ctx, W - 104 * s, 132 * s, 22 * s, '#ffe9a8', 4);
+      drawStar(ctx, W - 120 * s, H - 112 * s, 16 * s, '#ffe9a8', 4);
+    }
     drawPaperTexture(ctx, L, 4, 0.10, 0.03);
 
     // 2) 투명 CD 케이스 (사각 플라스틱)
     const jx = 62 * s, jy = 62 * s, jw = W - 124 * s, jh = H - 124 * s, jr = 30 * s;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 40 * s; ctx.shadowOffsetY = 20 * s;
-    ctx.fillStyle = 'rgba(16,18,26,0.72)'; roundRect(ctx, jx, jy, jw, jh, jr); ctx.fill();
+    ctx.fillStyle = cfg.caseBg; roundRect(ctx, jx, jy, jw, jh, jr); ctx.fill();
     ctx.restore();
     ctx.save();
     roundRect(ctx, jx, jy, jw, jh, jr); ctx.clip();
@@ -2596,11 +3821,11 @@
     const cx = W / 2, cy = 520 * s, R = 372 * s;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30 * s; ctx.shadowOffsetY = 12 * s;
-    ctx.fillStyle = '#c9ced8'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = cfg.disc[1]; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
-    // 은색 베이스 + 미세 반사 링
+    // 디스크 베이스 + 미세 반사 링
     const silver = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
-    silver.addColorStop(0, '#f4f6fb'); silver.addColorStop(0.5, '#c8ccd6'); silver.addColorStop(1, '#9aa0ae');
+    silver.addColorStop(0, cfg.disc[0]); silver.addColorStop(0.5, cfg.disc[1]); silver.addColorStop(1, cfg.disc[2]);
     ctx.fillStyle = silver; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
 
     if (src) {
@@ -2613,15 +3838,55 @@
       drawCoverBias(pcx, src, 0, 0, 640, 640, 0.4);
       if (!pipe) buildPipeline();
       applyGrade(pcx, 640, 640);
+      if (style === 'mono') {
+        // 흑백 데모CD: 사진도 모노크롬
+        const pimg = pcx.getImageData(0, 0, 640, 640); const pd = pimg.data;
+        for (let i = 0; i < pd.length; i += 4) { const g = (pd[i] * 77 + pd[i + 1] * 150 + pd[i + 2] * 29) >> 8; pd[i] = g; pd[i + 1] = g; pd[i + 2] = g; }
+        pcx.putImageData(pimg, 0, 0);
+      }
       ctx.save();
       ctx.beginPath(); ctx.arc(cx, cy, R * 0.94, 0, Math.PI * 2); ctx.arc(cx, cy, R * 0.25, 0, Math.PI * 2, true); ctx.clip('evenodd');
+      ctx.globalAlpha = cfg.photoAlpha;
       ctx.drawImage(photoCv, cx - R, cy - R, R * 2, R * 2);
-      // 은은한 웜 틴트로 CD 인쇄 느낌
-      ctx.fillStyle = 'rgba(255,240,220,0.06)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      // 은은한 틴트로 CD 인쇄 느낌
+      ctx.fillStyle = cfg.photoTint; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
     // 홀로그램/광택
-    holoConic(ctx, cx, cy, R, 0.30);
+    if (cfg.holo > 0.005) holoConic(ctx, cx, cy, R, cfg.holo);
+    if (style === 'holo') {
+      // Y2K: 강한 레인보우 시프트 + 크롬 링
+      holoConic(ctx, cx, cy, R, 0.6);
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.45;
+      const rb = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+      rb.addColorStop(0, '#ff6ad5'); rb.addColorStop(0.35, '#ffe36a'); rb.addColorStop(0.65, '#62f3ff'); rb.addColorStop(1, '#9d7bff');
+      ctx.fillStyle = rb; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = Math.max(2, 5 * s); ctx.beginPath(); ctx.arc(cx, cy, R * 0.98, 0, Math.PI * 2); ctx.stroke();
+      drawStar(ctx, cx - R * 0.52, cy - R * 0.42, 22 * s, '#ffffff', 4);
+      drawStar(ctx, cx + R * 0.58, cy + R * 0.3, 16 * s, '#a6fbff', 4);
+      drawStar(ctx, cx + R * 0.2, cy - R * 0.72, 12 * s, '#ffd6f6', 4);
+    } else if (style === 'crystal') {
+      // 크리스탈: 유리처럼 밝은 반사 호
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.5;
+      const cg = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, 10 * s, cx, cy, R);
+      cg.addColorStop(0, 'rgba(255,255,255,0.95)'); cg.addColorStop(0.4, 'rgba(200,245,255,0.2)'); cg.addColorStop(1, 'rgba(160,220,240,0)');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = Math.max(1.5, 3 * s); ctx.beginPath(); ctx.arc(cx, cy, R * 0.965, 0, Math.PI * 2); ctx.stroke();
+    } else if (style === 'gold') {
+      ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.5;
+      const goldLight = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+      goldLight.addColorStop(0, 'rgba(255,250,210,0.9)'); goldLight.addColorStop(0.45, 'rgba(255,204,90,0.15)'); goldLight.addColorStop(1, 'rgba(255,230,150,0.7)');
+      ctx.fillStyle = goldLight; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,238,180,0.9)'; ctx.lineWidth = Math.max(2, 5 * s); ctx.beginPath(); ctx.arc(cx, cy, R * 0.965, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(120,78,16,0.5)'; ctx.lineWidth = Math.max(1, 2 * s); ctx.beginPath(); ctx.arc(cx, cy, R * 0.9, 0, Math.PI * 2); ctx.stroke();
+    } else if (style === 'mono') {
+      // 흑백 데모: 손그리기 마커 테두리
+      ctx.strokeStyle = 'rgba(245,245,245,0.85)'; ctx.lineWidth = Math.max(1.5, 3 * s); ctx.setLineDash([14 * s, 9 * s]); ctx.beginPath(); ctx.arc(cx, cy, R * 0.9, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    }
     // 바깥 은색 림
     ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = Math.max(1.5, 4 * s);
     ctx.beginPath(); ctx.arc(cx, cy, R - 2 * s, 0, Math.PI * 2); ctx.stroke();
@@ -2635,7 +3900,7 @@
     // 가운데 허브 링 + 스핀들 구멍
     const hubR = R * 0.26, holeR = R * 0.115;
     const hub = ctx.createRadialGradient(cx - hubR * 0.3, cy - hubR * 0.3, hubR * 0.1, cx, cy, hubR);
-    hub.addColorStop(0, '#f7f9fd'); hub.addColorStop(0.55, '#cdd2dc'); hub.addColorStop(1, '#8f95a3');
+    hub.addColorStop(0, cfg.hub[0]); hub.addColorStop(0.55, cfg.hub[1]); hub.addColorStop(1, cfg.hub[2]);
     ctx.fillStyle = hub; ctx.beginPath(); ctx.arc(cx, cy, hubR, 0, Math.PI * 2); ctx.fill();
     // 허브의 작은 클립 홈
     ctx.strokeStyle = 'rgba(90,96,110,0.55)'; ctx.lineWidth = Math.max(1, 2 * s);
@@ -2657,34 +3922,57 @@
     const title = (D.title || '').trim() || pick('겨울 믹스테이프', 'WINTER MIXTAPE', '冬ミックステープ');
     const line = (D.line || '').trim() || pick('2026.12 · 나만의 선곡', '2026.12 · My Winter Picks', '2026.12 · わたしの選曲');
     const arcR = R * 0.80;
-    const titleFont = (sz) => sansFont(800, sz);
+    const titleFont = (sz) => style === 'mono' ? `700 ${Math.max(6, sz)}px Gaegu, "Nanum Myeongjo", serif` : style === 'gold' ? serifFont(800, sz) : sansFont(800, sz);
     const tTrack = 9 * s;
     let tsz = 50 * s;
     ctx.font = titleFont(tsz);
     const maxAng = 2.2;
     while (arcTextAngular(title, ctx, arcR, tTrack) > maxAng && tsz > 22 * s) { tsz -= 2 * s; ctx.font = titleFont(tsz); }
-    ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 10 * s; ctx.shadowOffsetY = 2 * s;
-    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = cfg.textShadow; ctx.shadowBlur = 10 * s; ctx.shadowOffsetY = 2 * s;
+    ctx.fillStyle = cfg.text;
     drawArcText(ctx, title, cx, cy, arcR, -Math.PI / 2, tTrack, 'top');
     ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
 
     const lineR = R * 0.83;
     const lTrack = 4 * s;
     let lsz = 30 * s;
-    ctx.font = sansFont(700, lsz);
-    while (arcTextAngular(line, ctx, lineR, lTrack) > 2.2 && lsz > 14 * s) { lsz -= 1 * s; ctx.font = sansFont(700, lsz); }
-    ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 8 * s;
+    const lineFont = (sz) => style === 'mono' ? `700 ${Math.max(6, sz)}px Gaegu, "Nanum Myeongjo", serif` : sansFont(700, sz);
+    ctx.font = lineFont(lsz);
+    while (arcTextAngular(line, ctx, lineR, lTrack) > 2.2 && lsz > 14 * s) { lsz -= 1 * s; ctx.font = lineFont(lsz); }
+    ctx.fillStyle = cfg.text; ctx.shadowColor = cfg.textShadow; ctx.shadowBlur = 8 * s;
     drawArcText(ctx, line, cx, cy, lineR, Math.PI / 2, lTrack, 'bottom');
     ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
 
-    // 디스크 위 작은 별 장식
-    drawStar(ctx, cx - R * 0.42, cy - R * 0.12, 9 * s, 'rgba(255,255,255,0.75)', 4);
-    drawStar(ctx, cx + R * 0.42, cy - R * 0.12, 9 * s, 'rgba(255,255,255,0.75)', 4);
+    // 디스크 위 장식
+    const starInk = style === 'crystal' ? 'rgba(27,75,88,0.6)' : style === 'mono' ? 'rgba(245,245,245,0.8)' : style === 'gold' ? 'rgba(255,246,214,0.9)' : 'rgba(255,255,255,0.75)';
+    drawStar(ctx, cx - R * 0.42, cy - R * 0.12, 9 * s, starInk, 4);
+    drawStar(ctx, cx + R * 0.42, cy - R * 0.12, 9 * s, starInk, 4);
+    if (style === 'holo') {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(0.28);
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = Math.max(1.5, 3 * s);
+      ctx.beginPath(); ctx.moveTo(-R * 0.92, R * 0.5); ctx.lineTo(-R * 0.5, R * 0.92); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.font = sansFont(900, 22 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      drawTracked(ctx, 'Y2K', cx, cy + R * 0.62, 3 * s, 'center');
+    } else if (style === 'gold') {
+      ctx.save(); ctx.translate(cx, cy - R * 0.56); ctx.rotate(-0.06);
+      ctx.fillStyle = '#121212'; ctx.fillRect(-115 * s, -24 * s, 230 * s, 48 * s);
+      ctx.strokeStyle = '#f5cd6e'; ctx.lineWidth = 2 * s; ctx.strokeRect(-115 * s, -24 * s, 230 * s, 48 * s);
+      ctx.fillStyle = '#f5cd6e'; ctx.font = serifFont(800, 26 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      drawTracked(ctx, pick('베스트', 'BEST', 'ベスト'), 0, 1 * s, 5 * s, 'center');
+      ctx.restore();
+    } else if (style === 'mono') {
+      ctx.save(); ctx.translate(cx + R * 0.44, cy + R * 0.46); ctx.rotate(-0.12);
+      ctx.fillStyle = 'rgba(245,245,245,0.92)'; roundRect(ctx, -58 * s, -22 * s, 116 * s, 44 * s, 4 * s); ctx.fill();
+      ctx.fillStyle = '#1a1a1c'; ctx.font = sansFont(900, 18 * s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('DEMO', 0, 1 * s);
+      ctx.restore();
+    }
 
     // 5) 케이스 하단 스펙 표기
     const spec = 'COMPACT DISC · RECORDABLE · 700MB · 80min';
     const spsz = fitOneLine(ctx, spec, W - 220 * s, 24 * s, 12 * s, (sz) => sansFont(700, sz));
-    ctx.font = sansFont(700, spsz); ctx.fillStyle = 'rgba(226,232,246,0.86)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = sansFont(700, spsz); ctx.fillStyle = cfg.specInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     drawTracked(ctx, spec, W / 2, 942 * s, 2.4 * s, 'center');
     // 케이스 테두리 하이라이트
     ctx.restore();
@@ -2918,36 +4206,80 @@
     return { u, v, ru, inPhoto };
   }
   eraseMaskCv.addEventListener('pointerdown', (e) => {
-    if (!eraser.open) return;
+    if (!eraser.open && !tapGlow.open) return;
     e.preventDefault();
-    const p = eventToSource(e);
-    if (!p || !p.inPhoto) return;
-    try { eraseMaskCv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
-    eraser.pointerId = e.pointerId;
-    eraser.drawing = { pts: [{ u: p.u, v: p.v }], ru: p.ru };
-    eraser.strokes.push(eraser.drawing);
-    drawMaskOverlay();
-    updateEraserUI();
+    if (pz.pointers.has(e.pointerId)) return;
+    pz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pz.pointers.size === 2) {
+      // 두 손가락: 그리기·톡톡 취소 → 핀치 줌
+      if (eraser.drawing) {
+        const idx = eraser.strokes.indexOf(eraser.drawing);
+        if (idx >= 0) eraser.strokes.splice(idx, 1);
+        eraser.drawing = null; eraser.pointerId = null;
+        drawMaskOverlay(); updateEraserUI();
+      }
+      if (tapGlow.drawing) { tapGlow.drawing = null; tapGlow.pointerId = null; }
+      pzStartPinch();
+      return;
+    }
+    if (pz.pointers.size > 2) return;
+    if (eraser.open) {
+      const p = eventToSource(e);
+      if (!p || !p.inPhoto) return;
+      try { eraseMaskCv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+      eraser.pointerId = e.pointerId;
+      eraser.drawing = { pts: [{ u: p.u, v: p.v }], ru: p.ru };
+      eraser.strokes.push(eraser.drawing);
+      drawMaskOverlay();
+      updateEraserUI();
+    } else if (tapGlow.open) {
+      const p = eventToSourceWithBrush(e, tapGlow.brush);
+      if (!p || !p.inPhoto) return;
+      tapStrokeStart(e, p);
+    }
   });
   eraseMaskCv.addEventListener('pointermove', (e) => {
-    if (!eraser.open || !eraser.drawing || e.pointerId !== eraser.pointerId) return;
-    e.preventDefault();
-    const p = eventToSource(e);
-    if (!p) return;
-    const mp = srcToCanvasMapper();
-    if (!mp) return;
-    const pts = eraser.drawing.pts;
-    const last = pts[pts.length - 1];
-    const a = mp.toCanvas(last.u, last.v), b = mp.toCanvas(p.u, p.v);
-    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1.5) return;
-    pts.push({ u: p.u, v: p.v });
-    drawMaskOverlay();
+    if (!eraser.open && !tapGlow.open) return;
+    if (!pz.pointers.has(e.pointerId)) return;
+    pz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pz.pinch && pz.pointers.size >= 2) {
+      e.preventDefault();
+      pzMovePinch();
+      return;
+    }
+    if (eraser.open && eraser.drawing && e.pointerId === eraser.pointerId) {
+      e.preventDefault();
+      const p = eventToSource(e);
+      if (!p) return;
+      const mp = srcToCanvasMapper();
+      if (!mp) return;
+      const pts = eraser.drawing.pts;
+      const last = pts[pts.length - 1];
+      const a = mp.toCanvas(last.u, last.v), b = mp.toCanvas(p.u, p.v);
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1.5) return;
+      pts.push({ u: p.u, v: p.v });
+      drawMaskOverlay();
+    } else if (tapGlow.open && tapGlow.drawing && e.pointerId === tapGlow.pointerId) {
+      e.preventDefault();
+      const dr = tapGlow.drawing;
+      const dist = Math.hypot(e.clientX - dr.lastX, e.clientY - dr.lastY);
+      if (dist >= Math.max(8, tapGlow.brush * 0.42)) tapApplyFromEvent(e, null);
+    }
   });
   const endEraseStroke = (e) => {
-    if (!eraser.drawing) return;
-    if (e && e.pointerId !== undefined && e.pointerId !== eraser.pointerId) return;
-    eraser.drawing = null; eraser.pointerId = null;
-    updateEraserUI();
+    if (e && e.pointerId !== undefined && pz.pointers.has(e.pointerId)) {
+      pz.pointers.delete(e.pointerId);
+      if (pz.pointers.size < 2) pz.pinch = null;
+    }
+    if (eraser.drawing) {
+      if (e && e.pointerId !== undefined && e.pointerId !== eraser.pointerId) return;
+      eraser.drawing = null; eraser.pointerId = null;
+      updateEraserUI();
+    }
+    if (tapGlow.drawing) {
+      if (e && e.pointerId !== undefined && e.pointerId !== tapGlow.drawing.pointerId) return;
+      tapStrokeEnd(e);
+    }
   };
   eraseMaskCv.addEventListener('pointerup', endEraseStroke);
   eraseMaskCv.addEventListener('pointercancel', endEraseStroke);
@@ -3221,6 +4553,7 @@
     if (state.live) { toast(t('toast.eraseLiveFirst')); return; }
     if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast(t('toast.eraseFrameBlocked'), 3200); return; }
     if (!getRawSource()) { toast(t('toast.photoNotLoaded')); return; }
+    if (tapGlow.open) closeTapGlow();
     closeSheet(); closeRoll();
     eraser.open = true;
     eraser.strokes = []; eraser.drawing = null; eraser.pointerId = null;
@@ -3229,12 +4562,14 @@
     eraserSheet.hidden = false;
     eraserToolBtn.classList.add('is-active');
     eraserToolBtn.setAttribute('aria-pressed', 'true');
-    requestAnimationFrame(() => { fitViewfinder(); drawMaskOverlay(); });
+    requestAnimationFrame(() => { fitViewfinder(); drawMaskOverlay(); applyZoomTransform(); });
     updateEraserUI();
+    applyZoomTransform();
   }
   function closeEraser() {
     if (!eraser.open) return;
     eraser.open = false; eraser.drawing = null; eraser.pointerId = null; eraser.strokes = [];
+    pz.pointers.clear(); pz.pinch = null; pz.drag = null;
     vf.classList.remove('is-erasing');
     app.classList.remove('eraser-open');
     eraserSheet.hidden = true;
@@ -3242,6 +4577,7 @@
     eraserToolBtn.setAttribute('aria-pressed', 'false');
     drawMaskOverlay();
     fitViewfinder(); schedulePreview();
+    applyZoomTransform();
   }
   eraserToolBtn.addEventListener('click', () => { if (eraser.open) closeEraser(); else openEraser(); });
   eraserClose.addEventListener('click', closeEraser);
@@ -3255,6 +4591,329 @@
     toast(t('toast.eraseReset'));
   });
   eraseApply.addEventListener('click', applyErase);
+
+  /* ════════════════════════════ 핀치 줌 (편집 화면 1×~3× · 표시용) ════════════════════════════ */
+  const zoom = { z: 1, tx: 0, ty: 0 };
+  const pz = { pointers: new Map(), pinch: null, drag: null };
+
+  function zoomAllowed() {
+    return eraser.open || tapGlow.open || (sheetOpen && activeTab === 'grade') || zoom.z > 1.001;
+  }
+  function applyZoomTransform() {
+    const tf = (zoom.z === 1 && zoom.tx === 0 && zoom.ty === 0)
+      ? '' : `translate(${zoom.tx.toFixed(2)}px, ${zoom.ty.toFixed(2)}px) scale(${zoom.z.toFixed(4)})`;
+    preview.style.transform = tf;
+    eraseMaskCv.style.transform = tf;
+    const allowed = zoomAllowed();
+    if (vfZoomEl) vfZoomEl.hidden = !allowed;
+    vf.classList.toggle('zoom-active', allowed);
+    zoomButtons.forEach((b) => {
+      const n = Number(b.dataset.zoom);
+      const on = Math.abs(zoom.z - n) < 0.02;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', n === 1 ? t('zoom.reset') : t('zoom.to', n));
+    });
+  }
+  function clampZoomPan() {
+    const rect = vf.getBoundingClientRect();
+    const w = rect.width || preview.clientWidth || 300, h = rect.height || preview.clientHeight || 400;
+    const mx = w * (zoom.z - 1) / 2, my = h * (zoom.z - 1) / 2;
+    zoom.tx = clamp(zoom.tx, -mx, mx);
+    zoom.ty = clamp(zoom.ty, -my, my);
+    if (zoom.z <= 1.001) { zoom.z = 1; zoom.tx = 0; zoom.ty = 0; }
+  }
+  function setZoom(n) {
+    zoom.z = clamp(n, 1, 3);
+    zoom.tx = 0; zoom.ty = 0;
+    clampZoomPan();
+    applyZoomTransform();
+  }
+  function resetZoom() { zoom.z = 1; zoom.tx = 0; zoom.ty = 0; applyZoomTransform(); }
+  zoomButtons.forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const n = Number(b.dataset.zoom);
+    if (n === 1) resetZoom(); else setZoom(n);
+  }));
+
+  function pzDist() { const a = Array.from(pz.pointers.values()); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+  function pzMid() { const a = Array.from(pz.pointers.values()); return { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; }
+  function pzStartPinch() {
+    const m = pzMid();
+    pz.pinch = { d0: Math.max(20, pzDist()), z0: zoom.z, tx0: zoom.tx, ty0: zoom.ty, mx: m.x, my: m.y };
+  }
+  function pzMovePinch() {
+    if (!pz.pinch || pz.pointers.size < 2) return;
+    const m = pzMid(), d = Math.max(20, pzDist());
+    const z = clamp(pz.pinch.z0 * (d / pz.pinch.d0), 1, 3);
+    const rect = vf.getBoundingClientRect();
+    const c = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    const st = pz.pinch;
+    const qx = (st.mx - c.x - st.tx0) / st.z0;
+    const qy = (st.my - c.y - st.ty0) / st.z0;
+    zoom.z = z;
+    zoom.tx = m.x - c.x - z * qx;
+    zoom.ty = m.y - c.y - z * qy;
+    clampZoomPan();
+    applyZoomTransform();
+  }
+  // 보정(grade) 시트·줌 상태에서 미리보기 핀치/드래그 이동
+  preview.addEventListener('pointerdown', (e) => {
+    if (eraser.open || tapGlow.open) return;
+    if (!((sheetOpen && activeTab === 'grade') || zoom.z > 1.001)) return;
+    if (pz.pointers.has(e.pointerId)) return;
+    pz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { preview.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    if (pz.pointers.size === 2) { pz.drag = null; pzStartPinch(); }
+    else if (pz.pointers.size === 1 && zoom.z > 1.001) {
+      pz.drag = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, tx0: zoom.tx, ty0: zoom.ty };
+    }
+  });
+  preview.addEventListener('pointermove', (e) => {
+    if (!pz.pointers.has(e.pointerId)) return;
+    pz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pz.pinch && pz.pointers.size >= 2) { e.preventDefault(); pzMovePinch(); return; }
+    if (pz.drag && pz.drag.pointerId === e.pointerId) {
+      zoom.tx = pz.drag.tx0 + (e.clientX - pz.drag.x);
+      zoom.ty = pz.drag.ty0 + (e.clientY - pz.drag.y);
+      clampZoomPan();
+      applyZoomTransform();
+    }
+  });
+  const previewPzEnd = (e) => {
+    if (!pz.pointers.has(e.pointerId)) return;
+    pz.pointers.delete(e.pointerId);
+    if (pz.pointers.size < 2) pz.pinch = null;
+    if (pz.drag && pz.drag.pointerId === e.pointerId) pz.drag = null;
+  };
+  preview.addEventListener('pointerup', previewPzEnd);
+  preview.addEventListener('pointercancel', previewPzEnd);
+
+  /* ════════════════════════════ 톡톡 보정 (파운데이션 퍼프 브러쉬 · 로컬 픽셀) ════════════════════════════ */
+  const tapGlow = {
+    open: false, brush: 34, strength: 60,
+    drawing: null, pointerId: null,
+    undo: [], baseCv: null,
+  };
+
+  function tapUpdateUI() {
+    if (!tapBrushRange || !tapBrushVal || !tapStrengthRange) return;
+    tapBrushRange.value = tapGlow.brush;
+    tapBrushVal.textContent = String(tapGlow.brush);
+    setRangeFill(tapBrushRange);
+    tapStrengthRange.value = tapGlow.strength;
+    tapStrengthVal.textContent = tapGlow.strength + '%';
+    setRangeFill(tapStrengthRange);
+    if (tapUndoBtn) tapUndoBtn.disabled = tapGlow.undo.length === 0;
+    if (tapResetBtn) tapResetBtn.disabled = tapGlow.undo.length === 0 && !tapGlow.drawing;
+  }
+  function openTapGlow() {
+    if (state.live) { toast(t('toast.tapLive')); return; }
+    if (SPECIAL_FRAMES[state.ratio] || collageOn()) { toast(t('toast.tapBlocked'), 3200); return; }
+    if (!getRawSource()) { toast(t('toast.tapNoPhoto')); return; }
+    closeSheet(); closeEraser(); closeRoll();
+    tapGlow.baseCv = null;
+    if (eraser.edited && eraser.editedCv && eraser.ew && eraser.eh) {
+      tapGlow.baseCv = makeCanvas();
+      ensureCanvas(tapGlow.baseCv, eraser.ew, eraser.eh);
+      tapGlow.baseCv.getContext('2d').drawImage(eraser.editedCv, 0, 0);
+    }
+    tapGlow.undo = [];
+    tapGlow.drawing = null; tapGlow.pointerId = null;
+    pz.pointers.clear(); pz.pinch = null; pz.drag = null;
+    tapGlow.open = true;
+    vf.classList.add('is-tapglow');
+    app.classList.add('tap-open');
+    tapGlowSheet.hidden = false;
+    if (tapGlowEntry) tapGlowEntry.classList.add('is-active');
+    requestAnimationFrame(() => { fitViewfinder(); drawMaskOverlay(); applyZoomTransform(); });
+    tapUpdateUI();
+  }
+  function closeTapGlow(msg) {
+    if (!tapGlow.open) return;
+    if (tapGlow.drawing) tapStrokeEnd(null);
+    tapGlow.open = false;
+    tapGlow.drawing = null; tapGlow.pointerId = null;
+    pz.pointers.clear(); pz.pinch = null; pz.drag = null;
+    vf.classList.remove('is-tapglow');
+    app.classList.remove('tap-open');
+    tapGlowSheet.hidden = true;
+    if (tapGlowEntry) tapGlowEntry.classList.remove('is-active');
+    drawMaskOverlay();
+    fitViewfinder(); schedulePreview();
+    applyZoomTransform();
+    if (msg) toast(msg);
+  }
+  function spawnPuff(clientX, clientY, brush) {
+    if (!puffLayer) return;
+    const rect = vf.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'puff';
+    el.style.left = (clientX - rect.left).toFixed(1) + 'px';
+    el.style.top = (clientY - rect.top).toFixed(1) + 'px';
+    el.style.setProperty('--pz', Math.max(30, Math.round(brush * 2.1)) + 'px');
+    el.innerHTML = '<i class="puff-core"></i><i class="puff-ring"></i><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>';
+    puffLayer.appendChild(el);
+    setTimeout(() => { try { el.remove(); } catch (err) { /* 무시 */ } }, 520);
+  }
+  function eventToSourceWithBrush(e, brushCss) {
+    const mp = srcToCanvasMapper();
+    if (!mp) return null;
+    const rect = eraseMaskCv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const cx = (e.clientX - rect.left) * (preview.width / rect.width);
+    const cy = (e.clientY - rect.top) * (preview.height / rect.height);
+    const L = mp.L;
+    const wx = cx - L.px, wy = cy - L.py;
+    const inPhoto = wx >= 0 && wy >= 0 && wx <= L.pw && wy <= L.ph;
+    const u = clamp((mp.sx + wx / mp.sc) / mp.raw.w, 0, 1);
+    const v = clamp((mp.sy + wy / mp.sc) / mp.raw.h, 0, 1);
+    const cssToCanvas = preview.width / rect.width;
+    const rCanvas = brushCss * cssToCanvas;
+    const ru = (rCanvas / mp.sc) / mp.raw.w;
+    return { u, v, ru, inPhoto };
+  }
+
+  /* 터치한 원형 영역만 페더로 부드럽게: 로컬 소프트 블러 + 화사한 톤업(밝기·노란끼 완화) */
+  function applyTapPuffAt(u, v, ru) {
+    const raw = getRawSource();
+    if (!raw) return 0;
+    const dims = baseEditDims(raw);
+    ensureEditedFromRaw(raw, dims);
+    const ew = eraser.ew, eh = eraser.eh;
+    const cx = u * ew, cy = v * eh;
+    const R = Math.max(3, ru * ew);
+    const pad = Math.max(4, Math.round(R * 0.25));
+    const x0 = Math.max(0, Math.floor(cx - R) - pad), y0 = Math.max(0, Math.floor(cy - R) - pad);
+    const x1 = Math.min(ew, Math.ceil(cx + R) + pad), y1 = Math.min(eh, Math.ceil(cy + R) + pad);
+    const rw = x1 - x0, rh = y1 - y0;
+    if (rw < 2 || rh < 2) return 0;
+    const ectx = eraser.editedCv.getContext('2d', { willReadFrequently: true });
+    const img = ectx.getImageData(x0, y0, rw, rh);
+    const d = img.data;
+    const n = rw * rh;
+    const pR = new Float32Array(n), pG = new Float32Array(n), pB = new Float32Array(n);
+    for (let j = 0, i = 0; j < n; j++, i += 4) { pR[j] = d[i]; pG[j] = d[i + 1]; pB[j] = d[i + 2]; }
+    const rb = Math.max(1, Math.round(R * 0.2));
+    const tmp = new Float32Array(n);
+    const blur2 = (p) => {
+      const a = new Float32Array(n), b = new Float32Array(n);
+      boxBlurPlane(p, rw, rh, rb, tmp, a);
+      boxBlurPlane(a, rw, rh, rb, tmp, b);
+      return b;
+    };
+    const bR = blur2(pR), bG = blur2(pG), bB = blur2(pB);
+    const s = clamp(tapGlow.strength / 100, 0.05, 1);
+    let touched = 0;
+    for (let yy = 0; yy < rh; yy++) {
+      const py = y0 + yy;
+      for (let xx = 0; xx < rw; xx++) {
+        const dx = (x0 + xx) - cx, dy = py - cy;
+        const dd = Math.hypot(dx, dy);
+        if (dd >= R) continue;
+        const tt = 1 - dd / R;
+        const k = tt * tt * (3 - 2 * tt);          // 부드러운 페더(smoothstep)
+        const j = yy * rw + xx, i = j * 4;
+        // 1) 소프트 블러 — 피부결 매끈
+        const soft = k * s * 0.9;
+        let r1 = pR[j] + (bR[j] - pR[j]) * soft;
+        let g1 = pG[j] + (bG[j] - pG[j]) * soft;
+        let b1 = pB[j] + (bB[j] - pB[j]) * soft;
+        // 2) 화사한 톤업 — 밝기 리프트 + 노란끼 완화(푸른 채널 미세 보강)
+        const lift = (0.09 + 0.16 * s) * k;
+        r1 += (255 - r1) * lift * 0.96;
+        g1 += (255 - g1) * lift * 0.98;
+        b1 += (255 - b1) * lift * 1.07 + 2.8 * k * s;
+        d[i] = r1 < 0 ? 0 : r1 > 255 ? 255 : r1;
+        d[i + 1] = g1 < 0 ? 0 : g1 > 255 ? 255 : g1;
+        d[i + 2] = b1 < 0 ? 0 : b1 > 255 ? 255 : b1;
+        touched++;
+      }
+    }
+    ectx.putImageData(img, x0, y0);
+    return touched;
+  }
+
+  function tapApplyFromEvent(e, p) {
+    const dr = tapGlow.drawing;
+    if (!dr) return;
+    const src = p || eventToSourceWithBrush(e, tapGlow.brush);
+    if (!src || !src.inPhoto) return;
+    const touched = applyTapPuffAt(src.u, src.v, src.ru);
+    if (!touched) return;
+    eraser.edited = true;
+    dr.changed = true;
+    dr.lastX = e.clientX; dr.lastY = e.clientY;
+    spawnPuff(e.clientX, e.clientY, tapGlow.brush);
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (err) { /* 무시 */ }
+    schedulePreview();
+    updateEraserDot();
+  }
+  function tapStrokeStart(e, p) {
+    const raw = getRawSource();
+    if (!raw) return;
+    try { eraseMaskCv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    const dims = baseEditDims(raw);
+    ensureEditedFromRaw(raw, dims);
+    const ectx = eraser.editedCv.getContext('2d', { willReadFrequently: true });
+    const snap = ectx.getImageData(0, 0, eraser.ew, eraser.eh);
+    tapGlow.pointerId = e.pointerId;
+    tapGlow.drawing = { pointerId: e.pointerId, snap, lastX: e.clientX, lastY: e.clientY, changed: false };
+    tapApplyFromEvent(e, p);
+    tapUpdateUI();
+  }
+  function tapStrokeEnd(e) {
+    const dr = tapGlow.drawing;
+    if (!dr) return;
+    if (e && e.pointerId !== undefined && e.pointerId !== dr.pointerId) return;
+    tapGlow.drawing = null; tapGlow.pointerId = null;
+    if (dr.changed) {
+      tapGlow.undo.push(dr.snap);
+      if (tapGlow.undo.length > 8) tapGlow.undo.shift();
+      eraser.edits++;
+      eraser.edited = true;
+      updateEraserDot();
+      schedulePreview();
+    }
+    tapUpdateUI();
+  }
+  function tapUndoLast() {
+    if (tapGlow.drawing) return;
+    if (!tapGlow.undo.length) { toast(t('toast.tapNoUndo')); return; }
+    const snap = tapGlow.undo.pop();
+    if (eraser.editedCv) eraser.editedCv.getContext('2d').putImageData(snap, 0, 0);
+    eraser.edits = Math.max(0, eraser.edits - 1);
+    if (!tapGlow.undo.length && !tapGlow.baseCv && eraser.edits === 0 && !eraser.undo.length) {
+      eraser.edited = false; eraser.editedCv = null; eraser.ew = 0; eraser.eh = 0;
+    }
+    schedulePreview(); updateEraserDot(); tapUpdateUI();
+    toast(t('toast.tapUndo'));
+  }
+  function tapResetAll() {
+    if (!tapGlow.undo.length && !tapGlow.drawing) return;
+    tapGlow.drawing = null; tapGlow.pointerId = null;
+    if (tapGlow.baseCv) {
+      ensureEditedFromRaw(getRawSource(), { ew: tapGlow.baseCv.width, eh: tapGlow.baseCv.height });
+      const ectx = eraser.editedCv.getContext('2d');
+      ectx.clearRect(0, 0, eraser.ew, eraser.eh);
+      ectx.drawImage(tapGlow.baseCv, 0, 0);
+      eraser.edited = true;
+      eraser.edits = Math.max(1, eraser.edits - tapGlow.undo.length);
+    } else {
+      eraser.edited = false; eraser.editedCv = null; eraser.ew = 0; eraser.eh = 0; eraser.edits = 0; eraser.undo = [];
+    }
+    tapGlow.undo = [];
+    schedulePreview(); updateEraserDot(); tapUpdateUI();
+    toast(t('toast.tapReset'));
+  }
+  if (tapGlowEntry) tapGlowEntry.addEventListener('click', openTapGlow);
+  if (tapGlowClose) tapGlowClose.addEventListener('click', () => closeTapGlow());
+  if (tapCloseBtn) tapCloseBtn.addEventListener('click', () => closeTapGlow());
+  if (tapDoneBtn) tapDoneBtn.addEventListener('click', () => closeTapGlow(t('toast.tapApplied')));
+  if (tapUndoBtn) tapUndoBtn.addEventListener('click', tapUndoLast);
+  if (tapResetBtn) tapResetBtn.addEventListener('click', tapResetAll);
+  if (tapBrushRange) tapBrushRange.addEventListener('input', () => { tapGlow.brush = Number(tapBrushRange.value); tapUpdateUI(); });
+  if (tapStrengthRange) tapStrengthRange.addEventListener('input', () => { tapGlow.strength = Number(tapStrengthRange.value); tapUpdateUI(); });
 
   /* ════════════════════════════ 메인 렌더 ════════════════════════════ */
   function renderScene(out, scale, opts) {
@@ -3303,6 +4962,7 @@
 
     if (src && !compare) {
       drawBloom(ctx2d, work, L);
+      drawHalation(ctx2d, work, L);
       drawLeak(ctx2d, L);
       drawVignette(ctx2d, L);
       drawGrain(ctx2d, L);
@@ -3395,9 +5055,18 @@
     }
   }
 
+  function syncStyleStrip(strip, dataKey, current) {
+    if (!strip) return;
+    Array.from(strip.querySelectorAll('button')).forEach((b) => {
+      const on = b.dataset[dataKey] === current;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
   function updateToolDots() {
     const f = currentFilter();
-    const fxDirty = state.fx.grain !== f.fx.grain || state.fx.vignette !== f.fx.vignette || state.fx.bloom !== f.fx.bloom || state.fx.leak !== f.fx.leak;
+    const fxDirty = state.fx.grain !== f.fx.grain || state.fx.vignette !== f.fx.vignette || state.fx.bloom !== f.fx.bloom || state.fx.leak !== f.fx.leak || (state.fx.halation || 0) !== (f.fx.halation == null ? 30 : f.fx.halation);
     const grDirty = !!(state.grade.exposure || state.grade.contrast || state.grade.saturation || state.grade.temperature || state.grade.youth);
     const stampDot = state.stamp !== '98';
     const frameDot = state.ratio !== '3:4' || !!state.memo.trim() || collageOn();
@@ -3418,6 +5087,10 @@
     });
     // 효과 슬라이더
     grainRange.value = state.fx.grain; grainVal.textContent = state.fx.grain + '%'; setRangeFill(grainRange);
+    if (halationRange) {
+      const hv = state.fx.halation == null ? 0 : state.fx.halation;
+      halationRange.value = hv; halationVal.textContent = hv + '%'; setRangeFill(halationRange);
+    }
     vignetteRange.value = state.fx.vignette; vignetteVal.textContent = state.fx.vignette + '%'; setRangeFill(vignetteRange);
     bloomRange.value = state.fx.bloom; bloomVal.textContent = state.fx.bloom + '%'; setRangeFill(bloomRange);
     leakVal.textContent = t('fx.leak.' + state.fx.leak);
@@ -3466,6 +5139,15 @@
       g.classList.toggle('is-active', on);
       g.hidden = !on;
     });
+    // 에디션 스타일 칩 5종
+    syncStyleStrip(newsStyleStrip, 'nstyle', state.news.style);
+    if (newsStyleVal) newsStyleVal.textContent = t('news.style.' + (state.news.style || 'classic'));
+    if (newsDecadeCtl) newsDecadeCtl.hidden = (state.news.style || 'classic') !== 'classic';
+    if (newsPrintCtl) newsPrintCtl.hidden = (state.news.style || 'classic') !== 'classic';
+    syncStyleStrip(cinemaStyleStrip, 'fstyle', state.cinema.style || 'classic');
+    if (cinemaStyleVal) cinemaStyleVal.textContent = t('cinema.style.' + (state.cinema.style || 'classic'));
+    syncStyleStrip(cdStyleStrip, 'dstyle', state.cd.style || 'winter');
+    if (cdStyleVal) cdStyleVal.textContent = t('cd.style.' + (state.cd.style || 'winter'));
     // 신문
     const dc = NEWS_DECADES[state.news.decade] || NEWS_DECADES['1980'];
     newsDecadeVal.textContent = pick(dc.label, dc.labelEn || dc.label, dc.labelJa || dc.label);
@@ -3581,8 +5263,8 @@
   }
 
   function applyFilterDefaults(f) {
-    state.fx = { grain: f.fx.grain, leak: f.fx.leak, vignette: f.fx.vignette, bloom: f.fx.bloom };
-    state.leakSide = f.fx.leak === 'random' ? (Math.random() < 0.5 ? 'left' : 'right') : f.fx.leak;
+    state.fx = { grain: f.fx.grain, leak: f.fx.leak, vignette: f.fx.vignette, bloom: f.fx.bloom, halation: f.fx.halation == null ? 30 : f.fx.halation };
+    state.leakSide = f.fx.leak === 'random' ? randomLeakSide('') : f.fx.leak;
     state.grade = { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 };
   }
 
@@ -3617,9 +5299,13 @@
     });
     panelEls.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tab));
     if (sheetBody) sheetBody.scrollTop = 0;
+    // 보정(편집·핀치 줌) 탭에서는 스테이지를 직접 만질 수 있게 배경 레이어가 포인터를 통과시킨다
+    if (sheetBackdrop) sheetBackdrop.classList.toggle('pass-stage', tab === 'grade');
+    applyZoomTransform();
   }
 
   function openSheet(tab) {
+    if (tapGlow.open) closeTapGlow();
     closeEraser();
     closeRoll();
     switchTab(tab || 'fx');
@@ -3628,6 +5314,7 @@
     sheetBackdrop.hidden = false;
     sheetOpen = true;
     requestAnimationFrame(() => fitViewfinder());
+    applyZoomTransform();
   }
   function closeSheet() {
     if (!sheetOpen) return;
@@ -3638,6 +5325,7 @@
     sheet.classList.remove('tm-tab');
     app.classList.remove('tm-tab');
     requestAnimationFrame(() => fitViewfinder());
+    applyZoomTransform();
   }
 
   toolButtons.forEach((b) => b.addEventListener('click', () => {
@@ -3653,6 +5341,7 @@
 
   /* ════════════════════════════ 효과·보정 컨트롤 ════════════════════════════ */
   grainRange.addEventListener('input', () => { state.fx.grain = Number(grainRange.value); grainVal.textContent = state.fx.grain + '%'; setRangeFill(grainRange); updateToolDots(); schedulePreview(); });
+  if (halationRange) halationRange.addEventListener('input', () => { state.fx.halation = Number(halationRange.value); halationVal.textContent = state.fx.halation + '%'; setRangeFill(halationRange); updateToolDots(); schedulePreview(); });
   vignetteRange.addEventListener('input', () => { state.fx.vignette = Number(vignetteRange.value); vignetteVal.textContent = state.fx.vignette + '%'; setRangeFill(vignetteRange); updateToolDots(); schedulePreview(); });
   bloomRange.addEventListener('input', () => { state.fx.bloom = Number(bloomRange.value); bloomVal.textContent = state.fx.bloom + '%'; setRangeFill(bloomRange); updateToolDots(); schedulePreview(); });
 
@@ -3660,7 +5349,8 @@
     b.addEventListener('click', () => {
       const v = b.dataset.leak;
       state.fx.leak = v;
-      state.leakSide = v === 'random' ? (Math.random() < 0.5 ? 'left' : 'right') : v;
+      if (v === 'random') state.leakSide = randomLeakSide(state.leakSide);
+      else state.leakSide = v;
       syncUI();
       schedulePreview();
     });
@@ -3709,12 +5399,33 @@
     state.ratio = r;
     state.collage.layout = 'full';
     if (state.ratio === 'polaroid') state.frameTab = 'basic';
+    if (zoom.z !== 1) resetZoom();
     savePrefs();
     updateSourceUI();
     syncUI();
     fitViewfinder();
     schedulePreview();
   }
+  function bindStyleStrip(strip, dataKey, edition, field) {
+    if (!strip) return;
+    Array.from(strip.querySelectorAll('button')).forEach((b) => {
+      b.addEventListener('click', () => {
+        const st = b.dataset[dataKey];
+        if (!st) return;
+        state[edition][field] = st;
+        applyStylePresets(edition, st);
+        savePrefs();
+        syncUI();
+        schedulePreview();
+      });
+    });
+  }
+  bindStyleStrip(newsStyleStrip, 'nstyle', 'news', 'style');
+  bindStyleStrip(bromideStyleSeg, 'bstyle', 'bromide', 'style');
+  bindStyleStrip(magStyleSeg, 'mstyle', 'magazine', 'style');
+  bindStyleStrip(cassetteStyleSeg, 'cstyle', 'cassette', 'style');
+  bindStyleStrip(cinemaStyleStrip, 'fstyle', 'cinema', 'style');
+  bindStyleStrip(cdStyleStrip, 'dstyle', 'cd', 'style');
   ratioButtons.forEach((b) => b.addEventListener('click', () => selectRatio(b.dataset.ratio)));
   ftabButtons.forEach((b) => b.addEventListener('click', () => {
     state.frameTab = b.dataset.ftab;   // 타임머신 탭은 티저 화면만 바꾸고 메인 사진·프레임은 그대로 둔다
@@ -3828,6 +5539,7 @@
   }
 
   if (tmCard) tmCard.addEventListener('click', tmSoon);
+  if (comicCard) comicCard.addEventListener('click', () => { toast(t('toast.comicSoon')); });
 
   // 콜라주 칸 탭 → 그 칸 사진 교체
   preview.addEventListener('click', (e) => {
@@ -4154,6 +5866,7 @@
   });
 
   async function handleShutter() {
+    shutterKick();
     if (state.live) { captureFrame(); return; }
     if (state.compare) { state.compare = false; updateCompareUI(); schedulePreview(); }
     const f = currentFilter();
@@ -4489,6 +6202,7 @@
       if (!viewerBackdrop.hidden) { closeViewer(); return; }
       if (!proBackdrop.hidden) { closePro(); return; }
       if (rollOpen) { closeRoll(); return; }
+      if (tapGlow.open) { closeTapGlow(); return; }
       if (eraser.open) { closeEraser(); return; }
       if (sheetOpen) closeSheet();
     }
@@ -4510,13 +6224,15 @@
     return { lang: 'en', fromQuery: false };
   }
 
-  /* 사용자가 직접 수정하지 않은 기본 프리셋(어느 언어의 기본값이든)만 현재 언어 기본값으로 바뀐다 */
+  /* 사용자가 직접 수정하지 않은 기본 프리셋(어느 언어·스타일의 기본값이든)만 현재 언어·스타일 기본값으로 바뀐다 */
   function applyPresetLanguage(l) {
-    Object.keys(PRESET_DEFAULTS.ko).forEach((sec) => {
-      Object.keys(PRESET_DEFAULTS.ko[sec]).forEach((key) => {
+    Object.keys(EDITION_BASE_STYLE).forEach((sec) => {
+      const st = (state[sec] && state[sec].style) || EDITION_BASE_STYLE[sec];
+      const table = STYLE_PRESETS[l] || STYLE_PRESETS.ko;
+      const def = (table[sec] && table[sec][st]) || STYLE_PRESETS.ko[sec][EDITION_BASE_STYLE[sec]];
+      Object.keys(def).forEach((key) => {
         const cur = String(state[sec][key] || '').trim();
-        const allDefs = LANGS.map((x) => PRESET_DEFAULTS[x][sec][key]);
-        if (!cur || allDefs.indexOf(cur) !== -1) state[sec][key] = PRESET_DEFAULTS[l][sec][key];
+        if (!cur || isPresetText(sec, key, cur)) state[sec][key] = def[key];
       });
     });
   }
@@ -4627,8 +6343,8 @@
       } catch (e) { /* 무시 */ }
     }
 
-    window.addEventListener('resize', () => { fitViewfinder(); });
-    window.addEventListener('orientationchange', () => { setTimeout(fitViewfinder, 250); });
+    window.addEventListener('resize', () => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); });
+    window.addEventListener('orientationchange', () => { setTimeout(() => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); }, 250); });
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {

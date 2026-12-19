@@ -331,11 +331,11 @@ def main():
         ov = page.evaluate("""() => {
           const sheet = document.getElementById('sheet');
           const bad = [];
-          sheet.querySelectorAll('button').forEach(b => { const r = b.getBoundingClientRect(); if (r.right > 391 || r.left < -1) bad.push(b.innerText.trim() + ':' + Math.round(r.right)); });
+          sheet.querySelectorAll('button').forEach(b => { const r = b.getBoundingClientRect(); if (b.closest('.style-strip')) return; if (r.width === 0) return; if (r.right > 391 || r.left < -1) bad.push(b.innerText.trim() + ':' + Math.round(r.right)); });
           sheet.querySelectorAll('.ftab,.edition-grid button').forEach(b => { if (b.scrollWidth > b.clientWidth + 1) bad.push('clip ' + b.innerText.trim()); });
           return {bad, pageW: document.documentElement.scrollWidth};
         }""")
-        check('에디션 탭 버튼·그리드 넘침/잘림 0', len(ov['bad']) == 0 and ov['pageW'] <= 390, ov)
+        check('에디션 탭 버튼·그리드 넘침/잘림 0 (스타일 칩 스트립은 가로 스크롤 영역)', len(ov['bad']) == 0 and ov['pageW'] <= 390, ov)
 
         ed_sigs = {}
         for rid in ['newspaper', 'bromide', 'magazine', 'cassette', 'cinema', 'cd']:
@@ -576,7 +576,7 @@ def main():
         check('타임머신 탭 — 얼굴 슬라이더·올리기 버튼 0개 (오버레이 UI 완전 제거)',
               face_ui['ranges'] == 0 and face_ui['ids'] == 0 and face_ui['upload'] == 0, face_ui)
         code_clean = page.evaluate("""async () => {
-          const t = await (await fetch('js/app.js?v=5')).text();
+          const t = await (await fetch('js/app.js?v=6')).text();
           return !/FACE_ANCHORS|drawTmFace|drawTmWork|tmFaceBtn|tmSizeRange|tmOpRange|destination-in/.test(t);
         }""")
         check('js/app.js — FACE_ANCHORS·얼굴 페더 오버레이 코드 제거 확인', code_clean, code_clean)
@@ -666,12 +666,219 @@ def main():
               page.eval_on_selector('#youthVal', 'el => el.textContent'))
         close_sheet(page)
 
+        # ───────── 11) v6: 에디션 6종 × 스타일 5종 = 30종 ─────────
+        open_frame(page, 'edition')
+        style_specs = [
+            ('newspaper', 'nstyle', ['정통 조간', '스포츠·연예 특종', '긴급 호외 특보', '90s 컬러 주말판', '복고 타블로이드'], ['classic', 'sports', 'extra', 'weekend', 'tabloid']),
+            ('bromide', 'bstyle', ['90s 하이틴', '80s 아이돌', '청춘 영화', '콘서트 기념', '흑백 화보'], ['teen', 'idol', 'cinema', 'concert', 'mono']),
+            ('magazine', 'mstyle', ['패션 모던', '인물 인터뷰', '시네마 룩', '스트릿 매거진', '여행 에세이'], ['fashion', 'interview', 'cinema', 'street', 'travel']),
+            ('cassette', 'cstyle', ['90s 가요', '밤 드라이브', '인디 테이프', '네온 시티팝', '크림 발라드'], ['gayo', 'drive', 'indie', 'citypop', 'ballad']),
+            ('cinema', 'fstyle', ['대개봉 클래식', '청춘 멜로', '누아르 스릴러', '액션 블록버스터', '독립영화제'], ['classic', 'romance', 'noir', 'action', 'indie']),
+            ('cd', 'dstyle', ['겨울 믹스테이프', 'Y2K 홀로그램', '투명 크리스탈', '흑백 데모CD', '골드 베스트'], ['winter', 'holo', 'crystal', 'mono', 'gold']),
+        ]
+        all_hashes = {}
+        labels_ok = True; strip_ok = True; style_detail = {}
+        for rid, dk, labels, keys in style_specs:
+            page.click(f'#editionGrid button[data-ratio="{rid}"]'); page.wait_for_timeout(420)
+            got = page.evaluate(f"() => Array.from(document.querySelectorAll('[data-{dk}]')).map(b => b.innerText.trim())")
+            if got != labels: labels_ok = False; style_detail[rid] = got
+            sc = page.evaluate(f"() => {{ const s = document.querySelector('[data-{dk}]').parentElement; const cs = getComputedStyle(s); const r = s.getBoundingClientRect(); return {{n: s.querySelectorAll('button').length, ox: cs.overflowX, sw: s.scrollWidth, cw: s.clientWidth, right: Math.round(r.right)}}; }}")
+            if sc['n'] != 5 or sc['ox'] not in ('auto', 'scroll') or sc['right'] > 391: strip_ok = False; style_detail['strip_' + rid] = sc
+            for st in keys:
+                page.click(f'[data-{dk}="{st}"]'); page.wait_for_timeout(360)
+                all_hashes[(rid, st)] = sig(page)['h']
+        check('에디션 6종 각각 스타일 칩 5종 라벨 정확 · 가로 스크롤 스트립 5칩', labels_ok and strip_ok, style_detail or 'ok')
+        check('에디션 6×5=30종 스타일 모두 렌더링 · 서로 다른 픽셀 결과 30/30', len(set(all_hashes.values())) == 30, f"unique {len(set(all_hashes.values()))}/30")
+        page.click('#editionGrid button[data-ratio="newspaper"]'); page.wait_for_timeout(350)
+        page.click('[data-nstyle="sports"]'); page.wait_for_timeout(450)
+        s_sports = sig(page)
+        dec_hidden = page.eval_on_selector('#newsDecadeCtl', 'el => el.hidden')
+        page.fill('#newsHeadline', '내가 쓴 제목'); page.wait_for_timeout(450)
+        page.click('[data-nstyle="extra"]'); page.wait_for_timeout(500)
+        s_extra = sig(page)
+        custom_kept = page.input_value('#newsHeadline') == '내가 쓴 제목'
+        page.click('[data-nstyle="classic"]'); page.wait_for_timeout(350)
+        dec_back = not page.eval_on_selector('#newsDecadeCtl', 'el => el.hidden')
+        check('신문 스타일 — 시대/인쇄 조정은 정통 조간에서만 표시 · 다른 스타일 클릭 시 픽셀 변경', dec_hidden and dec_back and s_sports['h'] != s_extra['h'], f"hidden {dec_hidden}/{dec_back}")
+        check('스타일 전환 시 직접 입력한 문구 보존', custom_kept, page.input_value('#newsHeadline'))
+        page.fill('#newsHeadline', '드디어 해냈다!'); page.wait_for_timeout(250)
+        page.click('[data-nstyle="tabloid"]'); page.wait_for_timeout(450)
+        preset_changed = page.input_value('#newsHeadline') != '드디어 해냈다!'
+        page.click('[data-nstyle="classic"]'); page.wait_for_timeout(400)
+        check('신문 스타일 전환 — 기본 프리셋 문구가 스타일에 맞게 자동 변경', preset_changed and page.input_value('#newsHeadline') == '드디어 해냈다!', page.input_value('#newsHeadline'))
+        close_sheet(page); page.wait_for_timeout(250)
+        # 일반 3:4 프레임으로 복귀(필름 효과·톡톡 보정은 일반 프레임에서 동작)
+        open_frame(page, 'basic'); page.wait_for_timeout(200)
+        page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(420)
+        close_sheet(page); page.wait_for_timeout(280)
+
+        # ───────── 12) v6: 리얼 35mm 그레인 · 할레이션 · 빛샘 4패턴 ─────────
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(300)
+        page.click('.tool[data-sheet="fx"]'); page.wait_for_timeout(350)
+        leak_labels = page.eval_on_selector_all('#leakSeg button', 'els => els.map(e => e.innerText.trim())')
+        check('빛샘 6버튼 — 없음·좌·우·상단·대각선·랜덤', leak_labels == ['없음', '왼쪽', '오른쪽', '상단', '대각선', '랜덤'], leak_labels)
+        hal_default = page.evaluate("() => ({v: document.getElementById('halationRange').value, txt: document.getElementById('halationVal').innerText.trim(), range: document.getElementById('halationRange').min + '-' + document.getElementById('halationRange').max})")
+        check('할레이션 슬라이더(0~100%) 표시 · 필름별 기본 강도', hal_default['txt'] == hal_default['v'] + '%' and int(hal_default['v']) > 0 and hal_default['range'] == '0-100', hal_default)
+        page.eval_on_selector('#halationRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(320)
+        h0 = sig(page)
+        page.evaluate("""() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); window.__h0 = x.getImageData(0,0,c.width,c.height).data.slice(); }""")
+        page.eval_on_selector('#halationRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(420)
+        h100 = sig(page)
+        hal = page.evaluate("""() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); const d = x.getImageData(0,0,c.width,c.height).data; const h0 = window.__h0; let r0=0,g0=0,b0=0,r1=0,g1=0,b1=0,n=0; for (let i=0;i<d.length;i+=4){ const lum = h0[i]*0.299+h0[i+1]*0.587+h0[i+2]*0.114; if (lum > 120 && lum < 210){ r0+=h0[i]; g0+=h0[i+1]; b0+=h0[i+2]; r1+=d[i]; g1+=d[i+1]; b1+=d[i+2]; n++; } } return {n, redLift: +(((r1-b1)-(r0-b0))/n).toFixed(2), meanLift: +((r1+g1+b1)-(r0+g0+b0))/(3*n)}; }""")
+        check('할레이션 0→100 — 픽셀 변경 + 하이라이트 주변 붉은·주황빛 번짐', h0['h'] != h100['h'] and hal['n'] > 500 and hal['redLift'] > 4, hal)
+        page.eval_on_selector('#halationRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(320)
+        def top_mean():
+            return page.evaluate("""() => { const c=document.getElementById('preview'); const x=c.getContext('2d'); const d=x.getImageData(0,0,c.width,Math.floor(c.height*0.2)).data; let s=0; for(let i=0;i<d.length;i+=4) s+=d[i]+d[i+1]+d[i+2]; return Math.round(s/(d.length/4)/3); }""")
+        top0 = top_mean()
+        page.click('#leakSeg button[data-leak="top"]'); page.wait_for_timeout(360)
+        top1 = top_mean(); s_top = sig(page)
+        page.click('#leakSeg button[data-leak="diag"]'); page.wait_for_timeout(360)
+        s_diag = sig(page)
+        page.click('#leakSeg button[data-leak="none"]'); page.wait_for_timeout(300)
+        seen = set()
+        for _ in range(8):
+            page.click('#leakSeg button[data-leak="random"]'); page.wait_for_timeout(260)
+            seen.add(sig(page)['h'])
+        check('빛샘 상단 — 상단 밝아짐 · 대각선 패턴 픽셀 변경 · 랜덤은 누를 때마다 다른 빛샘', top1 > top0 + 6 and s_diag['h'] != s_top['h'] and s_diag['h'] != h0['h'] and len(seen) >= 3, f"top {top0}→{top1} / diag {s_diag['h']} / random unique {len(seen)}")
+        page.click('#leakSeg button[data-leak="none"]'); page.wait_for_timeout(260)
+        page.eval_on_selector('#grainRange', "el => { el.value = 0; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(320)
+        page.evaluate("""() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); window.__g0 = x.getImageData(0,0,c.width,c.height).data.slice(); }""")
+        page.eval_on_selector('#grainRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(450)
+        gr = page.evaluate("""() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); const d = x.getImageData(0,0,c.width,c.height).data; const g0 = window.__g0; let dk=0,dn=0,br=0,bn=0; for (let i=0;i<d.length;i+=4){ const lum = g0[i]*0.299+g0[i+1]*0.587+g0[i+2]*0.114; const df = Math.abs((d[i]+d[i+1]+d[i+2])-(g0[i]+g0[i+1]+g0[i+2]))/3; if (lum<80){ dk+=df; dn++; } else if (lum>190){ br+=df; bn++; } } return {dark: +(dk/Math.max(1,dn)).toFixed(2), bright: +(br/Math.max(1,bn)).toFixed(2), dn, bn}; }""")
+        check('리얼 35mm 필름 그레인 — 어두운 영역·중간톤에 더 잘 살아나는 유기적 입자', gr['dn'] > 500 and gr['bn'] > 500 and gr['dark'] > gr['bright'] * 1.15 and gr['dark'] > 3, gr)
+        page.eval_on_selector('#grainRange', "el => { el.value = 44; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(260)
+        close_sheet(page); page.wait_for_timeout(260)
+
+        # ───────── 13) v6: 쫀득한 셔터 손맛 (기계식 블랙아웃 + 진동) ─────────
+        page.evaluate("() => { window.__vib = []; navigator.vibrate = (p) => { window.__vib.push(p); return true; }; window.__flashLog = []; const fl = document.getElementById('flash'); new MutationObserver(() => window.__flashLog.push(fl.className)).observe(fl, {attributes: true, attributeFilter: ['class']}); }")
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(650)
+        vib = page.evaluate("() => window.__vib"); flog = page.evaluate("() => window.__flashLog")
+        close_saved(page)
+        check('셔터 클릭 — 기계식 블랙아웃 + navigator.vibrate(25) 진동', any('shutter-black' in c for c in flog) and 25 in vib, f"flash {flog[:5]} / vib {vib}")
+
+        # ───────── 14) v6: 편집 화면 핀치 줌 (1×~3×) ─────────
+        page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(350)
+        zb = page.evaluate("() => ({hidden: document.getElementById('vfZoom').hidden, labels: Array.from(document.querySelectorAll('#vfZoom button')).map(b => b.innerText.trim())})")
+        check('보정 시트(편집) — 1×/2×/3× 배율 버튼 표시', (not zb['hidden']) and zb['labels'] == ['1×', '2×', '3×'], zb)
+        base_rect = page.eval_on_selector('#preview', 'el => { const r = el.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height)}; }')
+        page.click('#vfZoom button[data-zoom="2"]'); page.wait_for_timeout(200)
+        z2 = page.evaluate("() => { const p = document.getElementById('preview'); const r = p.getBoundingClientRect(); return {tf: p.style.transform, w: Math.round(r.width), h: Math.round(r.height), mTf: document.getElementById('eraseMask').style.transform}; }")
+        check('2× 버튼 — 미리보기·마스크 캔버스가 2배 확대(동일 변환)', 'scale(2' in z2['tf'] and z2['w'] == base_rect['w'] * 2 and z2['mTf'] == z2['tf'], f"{base_rect} → {z2}")
+        vfr = page.eval_on_selector('#vf', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
+        cx, cy = vfr['x'] + vfr['w'] / 2, vfr['y'] + vfr['h'] * 0.3
+        page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx + 40, cy + 10, steps=6); page.mouse.up(); page.wait_for_timeout(200)
+        pan_tf = page.evaluate("() => document.getElementById('preview').style.transform")
+        check('확대 상태에서 한 손가락 드래그 — 이동(팬) 반영됨', 'translate' in pan_tf and 'scale(2' in pan_tf and pan_tf != z2['tf'], pan_tf)
+        page.evaluate("""() => { const p = document.getElementById('preview'); const r = document.getElementById('vf').getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height * 0.3;
+          const ev = (t, id, x, y) => p.dispatchEvent(new PointerEvent(t, {bubbles:true, cancelable:true, pointerId:id, clientX:x, clientY:y, pointerType:'touch', isPrimary:id===11}));
+          ev('pointerdown', 11, cx - 50, cy); ev('pointerdown', 12, cx + 50, cy); ev('pointermove', 11, cx - 100, cy); ev('pointermove', 12, cx + 100, cy); ev('pointerup', 11, cx - 100, cy); ev('pointerup', 12, cx + 100, cy); }""")
+        page.wait_for_timeout(200)
+        pinch_tf = page.evaluate("() => document.getElementById('preview').style.transform")
+        check('핀치 줌(두 손가락) — 확대 배율이 최대 3×로 변경', 'scale(3' in pinch_tf and pinch_tf != pan_tf, pinch_tf)
+        page.click('#vfZoom button[data-zoom="1"]'); page.wait_for_timeout(180)
+        check('1× 버튼 — 확대·이동 초기화', page.evaluate("() => document.getElementById('preview').style.transform") == '', page.evaluate("() => document.getElementById('preview').style.transform"))
+        close_sheet(page); page.wait_for_timeout(260)
+
+        # ───────── 15) v6: 톡톡 보정 (파운데이션 퍼프 브러쉬) ─────────
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(300)
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(500)
+        base_path = os.path.join(SHOTDIR, '_tmp_base_v6.jpg'); dl.value.save_as(base_path); close_saved(page)
+        # 저장이 그레인 타일을 바꿔 두었으니 미리보기를 한 번 동기화
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(380)
+        page.click('.tool[data-sheet="grade"]'); page.wait_for_timeout(350)
+        entry = page.evaluate("() => { const y = document.querySelector('.youth-ctl').getBoundingClientRect(); const t = document.getElementById('tapGlowEntry').getBoundingClientRect(); return {below: t.top >= y.bottom - 1, text: document.getElementById('tapGlowEntry').innerText.trim(), w: Math.round(t.width)}; }")
+        check('보정 시트 동안 보정 바로 아래 “톡톡 보정” 진입 버튼', entry['below'] and entry['text'].startswith('톡톡 보정') and entry['w'] > 200, entry)
+        page.click('#tapGlowEntry'); page.wait_for_timeout(450)
+        ts = page.evaluate("() => ({open: !document.getElementById('tapGlowSheet').hidden, title: document.getElementById('tapGlowTitle').innerText.trim(), zoom: !document.getElementById('vfZoom').hidden, undoDisabled: document.getElementById('tapUndo').disabled, resetDisabled: document.getElementById('tapReset').disabled, sliders: document.querySelectorAll('#tapGlowSheet input[type=range]').length, buttons: Array.from(document.querySelectorAll('.tap-actions button')).map(b => b.innerText.trim())})")
+        check('톡톡 보정 모드 — 시트(퍼프 크기·강도·되돌리기·초기화·적용) + 확대 버튼 표시', ts['open'] and ts['title'] == '톡톡 보정' and ts['zoom'] and ts['undoDisabled'] and ts['resetDisabled'] and ts['sliders'] == 2 and ts['buttons'] == ['되돌리기', '초기화', '적용', '닫기'], ts)
+        page.click('#vfZoom button[data-zoom="2"]'); page.wait_for_timeout(200)
+        def local_mean():
+            return page.evaluate("() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); const W = c.width, H = c.height; const d = x.getImageData(W/2-16, H/2-16, 32, 32).data; let s = 0; for (let i=0;i<d.length;i+=4) s += d[i]+d[i+1]+d[i+2]; return +(s/(d.length/4)/3).toFixed(1); }")
+        before_t = sig(page); before_local = local_mean()
+        page.evaluate("() => { window.__vib = []; navigator.vibrate = (p) => { window.__vib.push(p); return true; }; }")
+        bb = page.eval_on_selector('#eraseMask', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
+        def tap_center_once(ms=420):
+            page.mouse.move(bb['x'] + bb['w'] * 0.5, bb['y'] + bb['h'] * 0.5); page.mouse.down(); page.wait_for_timeout(65); page.mouse.up(); page.wait_for_timeout(ms)
+        page.mouse.move(bb['x'] + bb['w'] * 0.5, bb['y'] + bb['h'] * 0.5); page.mouse.down(); page.wait_for_timeout(70)
+        puff = page.evaluate("() => { const els = document.querySelectorAll('#puffLayer .puff'); const core = els[0] ? els[0].querySelector('.puff-core') : null; const ring = els[0] ? els[0].querySelector('.puff-ring') : null; return {n: els.length, core: !!core, ring: !!ring, sparks: els[0] ? els[0].querySelectorAll('.spark').length : 0, anim: core ? getComputedStyle(core).animationName : '', dur: core ? getComputedStyle(core).animationDuration : '', inCanvas: false}; }")
+        page.mouse.up(); page.wait_for_timeout(520)
+        after_t = sig(page); after_local = local_mean(); vib_tap = page.evaluate("() => window.__vib")
+        check('톡톡 — 탭한 원형 영역만 밝고 매끈해짐(미리보기 픽셀 변경 + 국소 밝기 상승)', before_t['h'] != after_t['h'] and after_local >= before_local + 4, f"local {before_local}→{after_local} / hash {before_t['h']}→{after_t['h']}")
+        check('톡톡 오버레이 — 퍼프 코어·링·반짝이 4개가 0.45초 파동 애니메이션(DOM 전용 · 저장본 미포함)', puff['n'] >= 1 and puff['core'] and puff['ring'] and puff['sparks'] == 4 and 'puff' in puff['anim'].lower() and puff['dur'].startswith('0.45'), puff)
+        check('톡톡 햅틱 — navigator.vibrate(10)', 10 in vib_tap, vib_tap)
+        check('퍼프 오버레이 자동 소멸(0.45초 후 DOM 정리)', page.evaluate("() => document.querySelectorAll('#puffLayer .puff').length") == 0, '')
+        page.click('#tapUndo'); page.wait_for_timeout(350)
+        undone = sig(page)
+        check('톡톡 되돌리기(Undo) — 탭 전 픽셀로 정확히 복원', undone['h'] == before_t['h'], f"{after_t['h']}→{undone['h']} (원본 {before_t['h']})")
+        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(120)
+        tap_center_once(); hi_local = local_mean()
+        page.click('#tapUndo'); page.wait_for_timeout(300)
+        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 20; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(120)
+        tap_center_once(); lo_local = local_mean()
+        check('강도 슬라이더 — 100%가 20%보다 더 화사하게 보정', hi_local > lo_local + 2 and hi_local > before_local, f"before {before_local} / 20% {lo_local} / 100% {hi_local}")
+        page.click('#tapReset'); page.wait_for_timeout(380)
+        reset_sig = sig(page)
+        check('톡톡 초기화 — 처음 상태로 복원 · 되돌리기 비활성', reset_sig['h'] == before_t['h'] and page.eval_on_selector('#tapUndo', 'el => el.disabled'), reset_sig)
+        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 60; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(100)
+        def diff_count():
+            return page.evaluate("() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); const d = x.getImageData(0,0,c.width,c.height).data; const g = window.__tb; let n = 0; for (let i=0;i<d.length;i+=4){ if (Math.abs(d[i]-g[i])+Math.abs(d[i+1]-g[i+1])+Math.abs(d[i+2]-g[i+2]) > 6) n++; } return n; }")
+        page.evaluate("() => { const c = document.getElementById('preview'); const x = c.getContext('2d'); window.__tb = x.getImageData(0,0,c.width,c.height).data.slice(); }")
+        page.eval_on_selector('#tapBrushRange', "el => { el.value = 14; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(100)
+        tap_center_once(); small_n = diff_count()
+        page.click('#tapReset'); page.wait_for_timeout(350)
+        page.eval_on_selector('#tapBrushRange', "el => { el.value = 76; el.dispatchEvent(new Event('input', {bubbles:true})); }"); page.wait_for_timeout(100)
+        tap_center_once(); large_n = diff_count()
+        check('퍼프 크기 슬라이더 — 큰 퍼프가 작은 퍼프보다 넓은 영역 보정', large_n > small_n * 2.2 and small_n > 30, f"small {small_n}px / large {large_n}px")
+        # 적용 → 3× 확대 상태에서 저장 (원본 전체 화질 유지 검증)
+        page.click('#tapReset'); page.wait_for_timeout(320)
+        page.eval_on_selector('#tapBrushRange', "el => { el.value = 44; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+        page.eval_on_selector('#tapStrengthRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+        page.click('#vfZoom button[data-zoom="3"]'); page.wait_for_timeout(200)
+        tap_center_once()
+        page.click('#tapDone'); page.wait_for_timeout(280)
+        done_toast = page.inner_text('#toast').strip()
+        zoom_after = page.evaluate("() => document.getElementById('preview').style.transform")
+        check('톡톡 적용 — 시트 닫힘 + 적용 토스트', page.eval_on_selector('#tapGlowSheet', 'el => el.hidden') and done_toast == '톡톡 보정을 적용했어요.', done_toast)
+        with page.expect_download() as dl:
+            page.click('#shutterBtn')
+        page.wait_for_timeout(550)
+        tap_path = os.path.join(SHOTDIR, '_tmp_tap_v6.jpg'); dl.value.save_as(tap_path); close_saved(page)
+        tsize, tok = pil_verify(tap_path)
+        from PIL import Image, ImageStat
+        def region_mean(p, box):
+            return sum(ImageStat.Stat(Image.open(p).convert('RGB').crop(box)).mean) / 3
+        base_c = region_mean(base_path, (510, 690, 570, 750)); tap_c = region_mean(tap_path, (510, 690, 570, 750))
+        base_corner = region_mean(base_path, (0, 0, 120, 120)); tap_corner = region_mean(tap_path, (0, 0, 120, 120))
+        check('확대(3×) 상태에서 저장 — 1080×1440 원본 전체 화질·비율 그대로(크롭 없음)', zoom_after != '' and tsize == (1080, 1440) and tok and abs(tap_corner - base_corner) < 8, f"size {tsize} / zoom '{zoom_after}' / corner {base_corner:.1f}→{tap_corner:.1f}")
+        check('톡톡 보정이 저장본(JPG 1080×1440) 중앙 영역에 실제 반영(더 화사)', tap_c > base_c + 4, f"center {base_c:.1f} → {tap_c:.1f}")
+        page.click('#vfZoom button[data-zoom="1"]'); page.wait_for_timeout(180)
+
+        # ───────── 16) v6: AI 만화·웹툰 변환 부록 티저 (PRO · 곧 오픈) ─────────
+        s_before_c = sig(page)
+        open_frame(page, 'timemachine'); page.wait_for_timeout(500)
+        page.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
+        page.wait_for_timeout(350)
+        cinfo = page.evaluate("""() => { const body = document.querySelector('.sheet-body'); const br = body.getBoundingClientRect(); const tc = document.getElementById('tmCard').getBoundingClientRect(); const cc = document.getElementById('comicCard').getBoundingClientRect(); return {badge: document.getElementById('comicBadge').innerText.trim(), title: document.getElementById('comicTitle').innerText.trim(), desc: document.querySelector('.comic-card .tm-card-txt span').innerText.trim(), tmBottom: Math.round(tc.bottom), ccBottom: Math.round(cc.bottom), bodyBottom: Math.round(br.bottom), inTm: !!document.querySelector('[data-fgroup="timemachine"] #comicCard'), scrolls: body.scrollHeight > body.clientHeight + 1}; }""")
+        check('타임머신 탭 아래 AI 만화·웹툰 부록 — “청춘 웹툰 · 감성 일러스트풍” + “PRO · 곧 오픈”', cinfo['inTm'] and cinfo['badge'] == 'PRO · 곧 오픈' and cinfo['title'] == '청춘 웹툰 · 감성 일러스트풍' and '서버 AI' in cinfo['desc'], cinfo)
+        check('타임머신 + AI 만화 카드 — 스크롤 없이 한눈에 들어옴', cinfo['tmBottom'] <= cinfo['bodyBottom'] + 1 and cinfo['ccBottom'] <= cinfo['bodyBottom'] + 1 and not cinfo['scrolls'], cinfo)
+        page.click('#comicCard'); page.wait_for_timeout(220)
+        ctoast = page.inner_text('#toast').strip(); cshow = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
+        s_after_c = sig(page)
+        check('AI 만화 카드 클릭 — “AI 만화 변환은 곧 업데이트됩니다!” 토스트만 · 캔버스 변화 없음', cshow and ctoast == 'AI 만화 변환은 곧 업데이트됩니다!' and s_after_c['h'] == s_before_c['h'], f"'{ctoast}' / {s_before_c['h']}→{s_after_c['h']}")
+        forbidden = page.evaluate("""async () => { const out = {}; const bad = /스즈메|디즈니|지브리|Suzume|Disney|Ghibli/i; const bad2 = /피클|Pickle|ピクル/i; for (const u of ['index.html', 'js/app.js?v=6', 'css/app.css?v=6', 'sw.js']) { const t = await (await fetch(u)).text(); out[u] = {trademark: bad.test(t), pickle: bad2.test(t)}; } return out; }""")
+        check('금지어 0 — 실제 작품·회사 상표(스즈메·디즈니·지브리 등) · 피클 문구 없음', all(not v['trademark'] and not v['pickle'] for v in forbidden.values()), forbidden)
+        close_sheet(page); page.wait_for_timeout(250)
+
         sw_ok = page.evaluate("""async () => {
           try { const r = await navigator.serviceWorker.ready; return !!(r && r.active); } catch (e) { return false; }
         }""")
         check('서비스 워커 등록·활성', sw_ok, '')
         sw_cache = page.evaluate("async () => await caches.keys()")
-        check('서비스 워커 캐시 retroon-shell-v5 적용', 'retroon-shell-v5' in sw_cache, sw_cache)
+        check('서비스 워커 캐시 retroon-shell-v6 적용', 'retroon-shell-v6' in sw_cache, sw_cache)
         check('콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
         check('pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])
         check('HTTP 4xx/5xx · 이미지 404 0', len(logs['bad']) == 0, logs['bad'][:5])
@@ -745,6 +952,51 @@ def main():
         print('saved', os.path.join(SHOTDIR, 'retroon-timemachine-toast.png'))
         c.close()
 
+        # ④-c v6: 신문 긴급 호외 특보 · 스포츠 특종 · CD Y2K 홀로그램
+        for rid, dk, st, fname in [
+            ('newspaper', 'nstyle', 'extra', 'retroon-v6-news-extra.png'),
+            ('newspaper', 'nstyle', 'sports', 'retroon-v6-news-sports.png'),
+            ('cd', 'dstyle', 'holo', 'retroon-v6-cd-holo.png'),
+        ]:
+            c, pg = shot_ctx()
+            open_frame(pg, 'edition')
+            pg.click(f'#editionGrid button[data-ratio="{rid}"]'); pg.wait_for_timeout(450)
+            pg.click(f'[data-{dk}="{st}"]'); pg.wait_for_timeout(850)
+            pg.screenshot(path=os.path.join(SHOTDIR, fname))
+            print('saved', os.path.join(SHOTDIR, fname))
+            c.close()
+
+        # ④-d v6: 할레이션·빛샘 효과 시트
+        c, pg = shot_ctx()
+        pg.click('.tool[data-sheet="fx"]'); pg.wait_for_timeout(320)
+        pg.click('#leakSeg button[data-leak="left"]'); pg.wait_for_timeout(320)
+        pg.eval_on_selector('#halationRange', "el => { el.value = 100; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+        pg.wait_for_timeout(500)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v6-halation.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-v6-halation.png'))
+        c.close()
+
+        # ④-e v6: 타임머신 + AI 만화·웹툰 부록 티저 (PRO · 곧 오픈)
+        c, pg = shot_ctx()
+        pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
+        pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(450)
+        pg.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
+        pg.wait_for_timeout(650)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v6-comic-teaser.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-v6-comic-teaser.png'))
+        c.close()
+
+        # ④-f v6: 톡톡 보정 (퍼프 + 반짝이 파동 순간)
+        c, pg = shot_ctx()
+        pg.click('.tool[data-sheet="grade"]'); pg.wait_for_timeout(320)
+        pg.click('#tapGlowEntry'); pg.wait_for_timeout(450)
+        pg.click('#vfZoom button[data-zoom="2"]'); pg.wait_for_timeout(220)
+        bb = pg.eval_on_selector('#eraseMask', 'el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }')
+        pg.mouse.move(bb['x'] + bb['w'] * 0.5, bb['y'] + bb['h'] * 0.42); pg.mouse.down(); pg.wait_for_timeout(45); pg.mouse.up(); pg.wait_for_timeout(110)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v6-tap-glow.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-v6-tap-glow.png'))
+        c.close()
+
         # ⑤ 동안 보정 70% — 보정 시트 + 화사해진 미리보기 (인물 사진 = 화보 크롭)
         face_path = os.path.join(SHOTDIR, '_tmp_face.jpg')
         try:
@@ -771,7 +1023,7 @@ def main():
 
     # 임시 파일 정리
     for tmp in ['_tmp_eraser_paint.png', '_tmp_erased_bw.jpg', '_tmp_newspaper.jpg', '_tmp_collage.jpg', '_tmp_redl.jpg', '_tmp_save.png',
-                '_tmp_face.jpg', '_tmp_tm.jpg', '_tmp_y0.jpg', '_tmp_y70.jpg']:
+                '_tmp_face.jpg', '_tmp_tm.jpg', '_tmp_y0.jpg', '_tmp_y70.jpg', '_tmp_base_v6.jpg', '_tmp_tap_v6.jpg']:
         try: os.remove(os.path.join(SHOTDIR, tmp))
         except OSError: pass
 
