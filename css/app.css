@@ -263,6 +263,9 @@ button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
   margin-top:auto;padding-top:10px;font-size:10.5px;color:var(--muted);letter-spacing:-.015em;
 }
 .local-note svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.privacy-note{flex:none;display:flex;justify-content:center;margin-top:3px;font-size:10.5px;letter-spacing:-.015em}
+.privacy-note a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:2px 6px}
+.privacy-note a:active{color:var(--amber-hi)}
 
 /* ── 바텀시트 ── */
 .sheet-backdrop,.modal-backdrop{
@@ -272,7 +275,7 @@ button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
 .sheet-backdrop{background:rgba(5,5,7,.26);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* 시트가 열리면 미리보기를 위로 줄여 슬라이더 조정 중에도 사진이 다 보이게 */
 .app.sheet-open .stage{height:min(42vh,356px)}
-.app.sheet-open .film-strip-wrap,.app.sheet-open .tools,.app.sheet-open .dock,.app.sheet-open .local-note{display:none}
+.app.sheet-open .film-strip-wrap,.app.sheet-open .tools,.app.sheet-open .dock,.app.sheet-open .local-note,.app.sheet-open .privacy-note{display:none}
 .modal-backdrop{
   z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;
   background:rgba(4,4,6,.72);animation:fadeIn .18s ease;
@@ -461,6 +464,8 @@ input[type=range]::-moz-range-thumb{
 .plan-was{font-size:11px;font-weight:600;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;white-space:nowrap}
 .plan-badge{display:inline-flex;align-items:center;align-self:flex-start;height:18px;padding:0 7px;border-radius:999px;background:linear-gradient(180deg,#ffa15a,var(--amber));color:#1d0e04;font-size:9.5px;font-weight:800;font-style:normal;letter-spacing:.02em;white-space:nowrap;margin-bottom:2px}
 .pro-foot{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:10px}
+.pro-privacy{font-size:10.5px;line-height:1.4;margin-top:4px;text-align:center}
+.pro-privacy a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:2px 6px}
 .btn-primary{
   width:100%;height:46px;margin-top:12px;border-radius:14px;border:0;
   background:linear-gradient(180deg,#ff8e47,var(--amber));color:#1d0e04;

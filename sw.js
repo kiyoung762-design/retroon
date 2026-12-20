@@ -4,6 +4,7 @@ const CACHE = 'retroon-shell-v13';
 const FILES = [
   './',
   './index.html',
+  './privacy.html',
   './css/app.css?v=13',
   './vendor/qrcode.js?v=13',
   './js/app.js?v=13',

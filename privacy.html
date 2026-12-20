@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>개인정보처리방침 — 레트로ON</title>
+  <meta name="description" content="레트로ON 개인정보처리방침 — 사진·영상·카메라 프레임은 100% 기기 안에서만 처리되고 외부 서버로 전송·저장되지 않습니다. (KO / EN / JA)" />
+  <meta name="theme-color" content="#101012" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" />
+  <link rel="icon" href="icons/icon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <style>
+    :root{
+      --bg:#101012; --bg-deep:#0b0b0d; --panel:#18181c; --panel2:#1f1f24; --line:#2a2a31; --line2:#3b3b44;
+      --cream:#F4EFE6; --cream-dim:#cfc8bb; --muted:#989186;
+      --amber:#FF7A2F; --amber-hi:#ffac6c; --amber-soft:rgba(255,122,47,.12);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans JP','Malgun Gothic','Hiragino Sans',sans-serif;
+      background:
+        radial-gradient(900px 460px at 50% -160px, rgba(255,122,47,.14), transparent 70%),
+        linear-gradient(180deg,#141416 0%,#101012 36%,#0b0b0d 100%);
+      background-attachment:fixed;
+      color:var(--cream);
+      min-height:100dvh;
+      line-height:1.78;
+      font-size:14.5px;
+      letter-spacing:-.01em;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    .wrap{max-width:760px;margin:0 auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom))}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream)}
+    .brand-mark{position:relative;width:28px;height:28px;border-radius:9px;flex:none;
+      background:linear-gradient(150deg,#ffa15a,var(--amber) 55%,#e55f12);
+      box-shadow:0 4px 12px -2px rgba(255,122,47,.45), inset 0 1px 0 rgba(255,255,255,.35);
+      display:grid;place-items:center}
+    .brand-mark::before{content:"";width:15px;height:15px;border-radius:50%;
+      background:radial-gradient(circle at 34% 31%, #F4EFE6 0 16%, #141416 17% 100%);
+      box-shadow:0 0 0 2px #141416}
+    .brand-mark::after{content:"";position:absolute;top:3px;right:4px;width:4px;height:4px;border-radius:50%;background:#141416;opacity:.85}
+    .brand-name{font-size:18px;font-weight:800;letter-spacing:-.035em;line-height:1}
+    .brand-name em{font-style:normal;color:var(--amber);margin-left:1px}
+    .back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;
+      border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--cream-dim);
+      font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+    .back:active{transform:scale(.96)}
+    .langs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+    .langs button{
+      flex:1 1 0;min-width:92px;min-height:40px;border-radius:12px;border:1px solid var(--line2);
+      background:var(--panel);color:var(--cream-dim);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+      letter-spacing:.01em
+    }
+    .langs button[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-soft);color:var(--amber-hi)}
+    .langs button:focus-visible,.back:focus-visible,a:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+    .doc{display:none}
+    .doc.on{display:block}
+    .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--amber-hi);background:var(--amber-soft);border:1px solid rgba(255,122,47,.28);
+      border-radius:999px;padding:4px 10px;margin-bottom:12px}
+    h1{font-size:25px;line-height:1.28;letter-spacing:-.035em;font-weight:900;color:#FBF7F0}
+    .effective{margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:600}
+    .lead{margin-top:12px;color:var(--cream-dim);font-size:14px}
+    .summary{
+      margin:18px 0 4px;padding:15px 15px 13px;border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,122,47,.13), rgba(255,122,47,.05));
+      border:1px solid rgba(255,122,47,.32);
+    }
+    .summary h2{margin:0 0 8px;padding:0;border:0;font-size:13.5px;color:var(--amber-hi);letter-spacing:-.01em}
+    .summary ul{list-style:none;display:grid;gap:7px}
+    .summary li{position:relative;padding-left:19px;font-size:13.5px;color:#F7F2E9;line-height:1.6}
+    .summary li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;
+      background:linear-gradient(150deg,#ffa15a,var(--amber))}
+    .summary strong{color:#fff;font-weight:800}
+    h2{font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:#FBF7F0;
+      margin:28px 0 9px;padding-left:11px;position:relative;line-height:1.35}
+    h2::before{content:"";position:absolute;left:0;top:.32em;bottom:.22em;width:3px;border-radius:2px;
+      background:linear-gradient(180deg,#ffa15a,var(--amber))}
+    h3{font-size:14px;font-weight:800;color:#F7F2E9;margin:14px 0 4px}
+    p{margin:6px 0;color:var(--cream-dim)}
+    p strong, li strong{color:#FBF7F0;font-weight:800}
+    ul.list{list-style:none;margin:7px 0 0;display:grid;gap:6px}
+    ul.list li{position:relative;padding-left:15px;color:var(--cream-dim)}
+    ul.list li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--amber);opacity:.85}
+    .note{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
+      font-size:13px;color:var(--cream-dim)}
+    .note b{color:#F7F2E9}
+    .kv{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+    .kv .row{display:grid;grid-template-columns:minmax(96px,32%) 1fr;gap:0;border-top:1px solid var(--line)}
+    .kv .row:first-child{border-top:0}
+    .kv .k{padding:10px 12px;font-size:12.5px;font-weight:800;color:var(--cream-dim);background:rgba(255,255,255,.025)}
+    .kv .v{padding:10px 12px;font-size:13px;color:#F7F2E9;word-break:keep-all;overflow-wrap:anywhere}
+    .kv .v code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--amber-hi)}
+    a{color:var(--amber-hi);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+    .biz{margin-top:12px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line2)}
+    .biz dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+    .biz dt{color:var(--muted);font-weight:700;white-space:nowrap}
+    .biz dd{color:#F7F2E9;min-width:0;overflow-wrap:anywhere}
+    footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+      font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+    footer a{color:var(--cream-dim)}
+    @media (max-width:420px){
+      .wrap{padding:18px 16px calc(36px + env(safe-area-inset-bottom))}
+      h1{font-size:22px}
+      body{font-size:14px}
+      .kv .row{grid-template-columns:1fr;}
+      .kv .k{padding:8px 12px 4px;background:transparent}
+      .kv .v{padding:2px 12px 10px}
+      .biz dl{grid-template-columns:1fr;gap:2px}
+      .biz dd{margin-bottom:7px}
+    }
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./" aria-label="레트로ON">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">레트로<em>ON</em></span>
+      </a>
+      <a class="back" id="backLink" href="./">← 앱으로</a>
+    </div>
+
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">English</button>
+      <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">日本語</button>
+    </div>
+
+    <!-- ═══════════════════ 한국어 ═══════════════════ -->
+    <article class="doc on" data-doc="ko" lang="ko">
+      <span class="eyebrow">레트로ON · 다온소프트</span>
+      <h1>개인정보처리방침</h1>
+      <p class="effective">시행일: 2026년 12월 20일</p>
+      <p class="lead">「레트로ON」(이하 “앱”)은 <strong>다온소프트(DAONSOFT)</strong>가 운영합니다. 앱은 이용자의 개인정보를 소중히 여기며, 관계 법령을 준수합니다. 이 방침은 앱이 어떤 정보를 어떤 방식으로 다루는지 알려 드립니다.</p>
+
+      <div class="summary">
+        <h2>핵심만 먼저</h2>
+        <ul>
+          <li><strong>사진·영상·카메라 프레임은 100% 기기 안에서만</strong> 처리됩니다. 외부 서버로 전송·저장되는 사진은 <strong>0건</strong>입니다.</li>
+          <li><strong>카메라 권한</strong>은 앱 안에서 촬영(카메라)을 켰을 때만 사용합니다.</li>
+          <li><strong>위치 권한</strong>은 ‘위치 QR 스티커’를 직접 켠 경우에만 그 순간의 위치를 사진에 새기며, 위치는 <strong>저장·전송하지 않습니다</strong>.</li>
+          <li>회원가입·계정이 없고, <strong>광고·제3자 추적 SDK가 없습니다</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>1. 수집하는 정보</h2>
+      <ul class="list">
+        <li><strong>개인정보(이름·이메일·전화번호·주소·계정):</strong> 수집하지 않습니다. 회원가입과 로그인이 없습니다.</li>
+        <li><strong>사진·영상·카메라 프레임:</strong> 이용자가 고른 사진, 카메라로 찍은 화면, 편집 중인 프레임은 <strong>100% 기기(브라우저·앱) 안에서만</strong> 처리되고, 외부 서버로 전송·저장되지 않습니다.</li>
+        <li><strong>기기에만 저장되는 정보:</strong> 설정(필터, 저장 형식, 셔터음, 날짜 스탬프, 폴라로이드 메모, 서명 문구, 언어), ‘내 필름롤’에 보관한 사진(IndexedDB), 맛보기 사용 여부(localStorage). 이 정보는 기기를 벗어나지 않습니다.</li>
+        <li><strong>위치 정보(선택):</strong> ‘현재 위치(GPS)로 켜기’를 눌렀을 때만 위치 권한을 요청하고, 그 순간의 좌표를 위치 QR 스티커에 새깁니다. 위치 정보는 저장하지 않고 서버로 전송하지 않으며, 기본값은 꺼져 있습니다. 장소명·좌표를 직접 입력할 수도 있습니다.</li>
+        <li><strong>카메라:</strong> ‘카메라’ 버튼으로 촬영을 켠 동안에만 사용하며(전·후면 전환), 촬영 화면은 기기 안에서만 처리됩니다.</li>
+        <li><strong>사진 선택:</strong> ‘앨범’을 누르면 기기의 시스템 사진 선택기가 열리고, 이용자가 직접 고른 사진 1장만 앱에 전달됩니다. 앨범 전체에 접근하지 않습니다.</li>
+      </ul>
+
+      <h2>2. 앱 권한과 사용 목적</h2>
+      <div class="kv">
+        <div class="row"><div class="k">카메라</div><div class="v">앱 안 실시간 촬영(전·후면). ‘카메라’를 켰을 때만 묻습니다. 거부해도 앨범 불러오기·편집·저장은 그대로 쓸 수 있습니다.</div></div>
+        <div class="row"><div class="k">위치 (선택)</div><div class="v">‘현재 위치(GPS)로 켜기’를 눌렀을 때만 사용합니다. 좌표는 사진의 위치 QR 스티커에만 쓰이고 저장·전송되지 않습니다.</div></div>
+        <div class="row"><div class="k">사진·파일 선택</div><div class="v">시스템 사진 선택기로 이용자가 고른 사진 1장만 읽습니다. 사진첩 전체 접근 권한을 요청하지 않습니다.</div></div>
+        <div class="row"><div class="k">진동</div><div class="v">셔터를 눌렀을 때의 짧은 손맛(진동)에만 사용합니다.</div></div>
+        <div class="row"><div class="k">인터넷</div><div class="v">앱 파일과 글꼴을 불러오는 데만 사용합니다. 사진·편집 내용은 전송하지 않습니다.</div></div>
+      </div>
+
+      <h2>3. 외부 서비스 및 제3자</h2>
+      <p>앱은 <strong>광고를 싣지 않고, 제3자 분석·추적 SDK를 사용하지 않습니다.</strong> 앱이 화면과 글꼴을 불러오기 위해 아래 외부 서비스를 이용하며, 이때 일반적인 웹 요청 정보(접속 IP 등)가 전달될 수 있습니다. 사진과 편집 내용은 어디에도 전달되지 않습니다.</p>
+      <ul class="list">
+        <li><strong>글꼴 CDN:</strong> Pretendard(jsDelivr), Gaegu·Nanum Myeongjo(Google Fonts) — 글꼴 파일 요청에 한함.</li>
+        <li><strong>지도 앱(구글맵·카카오맵·네이버지도):</strong> 위치 QR 스티커의 지도 앱 버튼을 누르거나 QR을 스캔했을 때만 해당 지도 서비스가 열립니다. 앱이 별도로 위치를 보내지 않습니다.</li>
+        <li><strong>GitHub Pages:</strong> 앱 파일을 제공하는 정적 호스팅. 접속 시 일반적인 서버 요청 기록이 남을 수 있습니다.</li>
+        <li><strong>결제(스토어 출시 후):</strong> 유료 이용권은 구글 플레이 인앱결제로 제공되며, 결제 정보는 Google Play가 처리합니다. 앱은 카드·결제 정보를 수집·저장하지 않습니다.</li>
+      </ul>
+
+      <h2>4. 보관 및 파기</h2>
+      <p>앱은 이용자 데이터를 <strong>서버에 저장하지 않습니다.</strong> 설정과 ‘내 필름롤’은 이용자 기기의 저장소(localStorage·IndexedDB)에만 보관됩니다. ‘내 필름롤’에서 사진을 삭제하거나 기기 설정에서 앱 데이터를 지우거나 앱을 삭제하면 함께 삭제되며, 서버에 남는 사본이 없습니다.</p>
+
+      <h2>5. 아동의 개인정보</h2>
+      <p>앱은 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다. 애초에 계정과 수집하는 개인정보가 없습니다.</p>
+
+      <h2>6. 이용자의 권리</h2>
+      <p>카메라·위치 권한은 기기 설정에서 언제든 끄거나 철회할 수 있습니다. 기기에 저장된 설정과 ‘내 필름롤’ 사진은 앱 안에서 바로 삭제할 수 있고, 앱 데이터 삭제나 앱 삭제로도 모두 지워집니다.</p>
+
+      <h2>7. 방침의 변경</h2>
+      <p>이 방침이 바뀌면 이 페이지에 시행일과 함께 공지합니다.</p>
+
+      <h2>8. 사업자 정보 및 문의</h2>
+      <div class="biz">
+        <dl>
+          <dt>앱</dt><dd>레트로ON (RetroON · レトロON)</dd>
+          <dt>사업자</dt><dd>다온소프트 (DAONSOFT)</dd>
+          <dt>대표</dt><dd>김기영</dd>
+          <dt>사업자등록번호</dt><dd>428-17-02859</dd>
+          <dt>문의</dt><dd><a href="mailto:kiyoung762@gmail.com">kiyoung762@gmail.com</a></dd>
+          <dt>시행일</dt><dd>2026년 12월 20일</dd>
+        </dl>
+      </div>
+      <p class="note">개인정보 관련 문의는 위 이메일로 보내 주세요. 이 페이지는 앱과 같은 도메인에서 제공되며, 앱의 ‘개인정보처리방침’ 링크로 언제든 다시 열 수 있습니다.</p>
+      <footer>
+        <span>© 2026 다온소프트 (DAONSOFT) · 레트로ON</span>
+        <a href="./">앱으로 돌아가기</a>
+      </footer>
+    </article>
+
+    <!-- ═══════════════════ English ═══════════════════ -->
+    <article class="doc" data-doc="en" lang="en">
+      <span class="eyebrow">RetroON · DAONSOFT</span>
+      <h1>Privacy Policy</h1>
+      <p class="effective">Effective date: December 20, 2026</p>
+      <p class="lead">RetroON (the “App”) is operated by <strong>DAONSOFT</strong>. We take your privacy seriously and comply with applicable laws. This policy explains what information the App handles and how.</p>
+
+      <div class="summary">
+        <h2>In short</h2>
+        <ul>
+          <li><strong>Photos, videos, and camera frames are 100% processed on your device.</strong> Nothing is uploaded or stored on an external server — <strong>zero transfers</strong>.</li>
+          <li><strong>Camera permission</strong> is used only while the in-app camera is switched on.</li>
+          <li><strong>Location permission</strong> is used only when you turn on the “Location QR sticker”; the location at that moment is stamped on the photo and is <strong>never stored or transmitted</strong>.</li>
+          <li>No account or sign-up, and <strong>no ads or third-party tracking SDKs</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>1. Information We Handle</h2>
+      <ul class="list">
+        <li><strong>Personal information (name, email, phone number, address, account):</strong> Not collected. There is no sign-up or login.</li>
+        <li><strong>Photos, videos, and camera frames:</strong> Photos you select, the live camera view, and frames being edited are <strong>processed entirely on your device</strong> (browser/app) and are never sent to or stored on an external server.</li>
+        <li><strong>Information stored only on your device:</strong> Settings (filter, save format, shutter sound, date stamp, Polaroid memo, signature text, language), photos kept in “My Film Roll” (IndexedDB), and trial-use flags (localStorage). This information never leaves your device.</li>
+        <li><strong>Location (optional):</strong> Only when you tap “Turn on with current location (GPS)” does the App request location permission and stamp that moment’s coordinates onto the location QR sticker. Location is not stored and not transmitted; it is off by default. You can also type a place name or coordinates manually.</li>
+        <li><strong>Camera:</strong> Used only while the in-app camera is on (front/rear switching). The camera view is processed only on your device.</li>
+        <li><strong>Photo selection:</strong> Tapping “Album” opens your device’s system photo picker, and only the single photo you pick is passed to the App. The App does not access your entire photo library.</li>
+      </ul>
+
+      <h2>2. Permissions and Their Purpose</h2>
+      <div class="kv">
+        <div class="row"><div class="k">Camera</div><div class="v">In-app live capture (front/rear). Requested only when you turn the camera on. If you decline, album import, editing, and saving still work.</div></div>
+        <div class="row"><div class="k">Location (optional)</div><div class="v">Used only when you tap “Turn on with current location (GPS)”. The coordinates are used only for the photo’s location QR sticker and are not stored or transmitted.</div></div>
+        <div class="row"><div class="k">Photo/file picker</div><div class="v">Reads only the single photo you choose via the system picker. The App does not request full photo-library access.</div></div>
+        <div class="row"><div class="k">Vibration</div><div class="v">Used only for a short shutter feedback vibration.</div></div>
+        <div class="row"><div class="k">Internet</div><div class="v">Used only to load app files and fonts. Photos and edits are never sent.</div></div>
+      </div>
+
+      <h2>3. External Services and Third Parties</h2>
+      <p>The App contains <strong>no advertising and no third-party analytics or tracking SDKs</strong>. To display the screen and load fonts, the App uses the services below, which may receive standard web request information (such as your IP address). Photos and edits are never sent anywhere.</p>
+      <ul class="list">
+        <li><strong>Font CDNs:</strong> Pretendard (jsDelivr), Gaegu and Nanum Myeongjo (Google Fonts) — for font file requests only.</li>
+        <li><strong>Map apps (Google Maps, KakaoMap, Naver Map):</strong> Opened only when you tap a map button on the location QR sticker or scan the QR code. The App does not send your location on its own.</li>
+        <li><strong>GitHub Pages:</strong> Static hosting that serves the app files. Standard server request logs may be kept when you connect.</li>
+        <li><strong>Payments (after store release):</strong> Paid passes are provided through Google Play in-app billing, and payment information is handled by Google Play. The App does not collect or store card or payment details.</li>
+      </ul>
+
+      <h2>4. Storage and Deletion</h2>
+      <p>The App <strong>does not store user data on a server.</strong> Settings and “My Film Roll” live only in your device’s storage (localStorage and IndexedDB). They are deleted when you remove a photo from “My Film Roll,” clear the app’s data in your device settings, or uninstall the App. No copy remains on a server.</p>
+
+      <h2>5. Children’s Privacy</h2>
+      <p>The App does not knowingly collect personal information from children under 14. There are no accounts and no personal information collected in the first place.</p>
+
+      <h2>6. Your Choices</h2>
+      <p>You can turn off or revoke camera and location permissions at any time in your device settings. Settings and “My Film Roll” photos stored on your device can be deleted in the App, or by clearing app data or uninstalling the App.</p>
+
+      <h2>7. Changes to This Policy</h2>
+      <p>If this policy changes, we will post the update on this page together with its effective date.</p>
+
+      <h2>8. Business Information and Contact</h2>
+      <div class="biz">
+        <dl>
+          <dt>App</dt><dd>RetroON (레트로ON · レトロON)</dd>
+          <dt>Business</dt><dd>DAONSOFT</dd>
+          <dt>Representative</dt><dd>Kim Giyeong</dd>
+          <dt>Business registration No.</dt><dd>428-17-02859</dd>
+          <dt>Contact</dt><dd><a href="mailto:kiyoung762@gmail.com">kiyoung762@gmail.com</a></dd>
+          <dt>Effective</dt><dd>December 20, 2026</dd>
+        </dl>
+      </div>
+      <p class="note">For privacy-related questions, please email the address above. This page is hosted on the same domain as the App and can be reopened anytime via the “Privacy Policy” link in the App.</p>
+      <footer>
+        <span>© 2026 DAONSOFT · RetroON</span>
+        <a href="./">Back to the app</a>
+      </footer>
+    </article>
+
+    <!-- ═══════════════════ 日本語 ═══════════════════ -->
+    <article class="doc" data-doc="ja" lang="ja">
+      <span class="eyebrow">レトロON · DAONSOFT</span>
+      <h1>プライバシーポリシー</h1>
+      <p class="effective">施行日: 2026年12月20日</p>
+      <p class="lead">「レトロON」（以下「本アプリ」）は <strong>DAONSOFT（ダオンソフト）</strong>が運営しています。本アプリは利用者のプライバシーを大切にし、関係法令を遵守します。本ポリシーは、本アプリがどのような情報をどのように扱うかをご説明します。</p>
+
+      <div class="summary">
+        <h2>まず要点だけ</h2>
+        <ul>
+          <li><strong>写真・動画・カメラフレームは100%端末内で処理</strong>されます。外部サーバーへ送信・保存される写真は<strong>0件</strong>です。</li>
+          <li><strong>カメラ権限</strong>は、アプリ内のカメラ撮影をオンにしたときだけ使用します。</li>
+          <li><strong>位置情報権限</strong>は「位置QRステッカー」を自分でオンにしたときだけ、その瞬間の位置を写真に刻印し、位置は<strong>保存・送信しません</strong>。</li>
+          <li>会員登録・アカウントはなく、<strong>広告・第三者トラッキングSDKはありません</strong>。</li>
+        </ul>
+      </div>
+
+      <h2>1. 取得する情報</h2>
+      <ul class="list">
+        <li><strong>個人情報（氏名・メール・電話番号・住所・アカウント）：</strong> 取得しません。会員登録・ログインはありません。</li>
+        <li><strong>写真・動画・カメラフレーム：</strong> 選択した写真、カメラで撮影した画面、編集中のフレームは<strong>100%端末（ブラウザ・アプリ）内でのみ</strong>処理され、外部サーバーへ送信・保存されません。</li>
+        <li><strong>端末にのみ保存される情報：</strong> 設定（フィルター・保存形式・シャッター音・日付スタンプ・ポラロイドのメモ・署名テキスト・言語）、「マイフィルムロール」の写真（IndexedDB）、お試し利用の有無（localStorage）。これらの情報は端末の外に出ません。</li>
+        <li><strong>位置情報（任意）：</strong> 「現在地（GPS）でオン」を押したときだけ位置情報権限を求め、その瞬間の座標を位置QRステッカーに刻印します。位置情報は保存せず、サーバーにも送信しません。初期値はオフです。場所名・座標の手入力もできます。</li>
+        <li><strong>カメラ：</strong> 「カメラ」ボタンで撮影をオンにしている間だけ使用します（インカメラ・アウトカメラ切替）。撮影画面は端末内でのみ処理されます。</li>
+        <li><strong>写真の選択：</strong> 「アルバム」を押すと端末のシステム写真ピッカーが開き、利用者が選んだ写真1枚だけがアプリに渡されます。アルバム全体にはアクセスしません。</li>
+      </ul>
+
+      <h2>2. アプリの権限と利用目的</h2>
+      <div class="kv">
+        <div class="row"><div class="k">カメラ</div><div class="v">アプリ内のリアルタイム撮影（イン・アウト切替）。「カメラ」をオンにしたときだけ確認します。拒否してもアルバム読み込み・編集・保存はそのまま利用できます。</div></div>
+        <div class="row"><div class="k">位置情報（任意）</div><div class="v">「現在地（GPS）でオン」を押したときだけ使用します。座標は写真の位置QRステッカーにのみ使われ、保存・送信されません。</div></div>
+        <div class="row"><div class="k">写真・ファイル選択</div><div class="v">システムの写真ピッカーで選んだ写真1枚だけを読み込みます。写真ライブラリ全体へのアクセス権限は求めません。</div></div>
+        <div class="row"><div class="k">振動</div><div class="v">シャッターを押したときの短い手応え（振動）にのみ使用します。</div></div>
+        <div class="row"><div class="k">インターネット</div><div class="v">アプリのファイルとフォントの読み込みにのみ使用します。写真・編集内容は送信しません。</div></div>
+      </div>
+
+      <h2>3. 外部サービスと第三者</h2>
+      <p>本アプリは<strong>広告を表示せず、第三者の分析・トラッキングSDKも使用しません。</strong>画面とフォントを読み込むために以下の外部サービスを利用しており、その際に一般的なウェブリクエスト情報（接続IPなど）が送られることがあります。写真や編集内容はどこにも送信されません。</p>
+      <ul class="list">
+        <li><strong>フォントCDN：</strong> Pretendard（jsDelivr）、Gaegu・Nanum Myeongjo（Google Fonts）— フォントファイルのリクエストに限ります。</li>
+        <li><strong>地図アプリ（Googleマップ・カカオマップ・NAVERマップ）：</strong> 位置QRステッカーの地図アプリボタンを押すか、QRコードをスキャンしたときだけ該当地図サービスが開きます。アプリが別途位置を送ることはありません。</li>
+        <li><strong>GitHub Pages：</strong> アプリファイルを配信する静的ホスティング。接続時に一般的なサーバーリクエスト記録が残ることがあります。</li>
+        <li><strong>決済（ストア公開後）：</strong> 有料パスはGoogle Playのアプリ内課金で提供され、決済情報はGoogle Playが処理します。本アプリはカード・決済情報を取得・保存しません。</li>
+      </ul>
+
+      <h2>4. 保管と削除</h2>
+      <p>本アプリは利用者データを<strong>サーバーに保存しません。</strong>設定と「マイフィルムロール」は利用者端末のストレージ（localStorage・IndexedDB）にのみ保管されます。「マイフィルムロール」から写真を削除する、端末設定でアプリデータを消去する、アプリをアンインストールすると、あわせて削除され、サーバーに控えは残りません。</p>
+
+      <h2>5. 児童の個人情報</h2>
+      <p>本アプリは14歳未満の児童の個人情報を意図的に取得しません。そもそもアカウントも取得する個人情報もありません。</p>
+
+      <h2>6. 利用者の権利</h2>
+      <p>カメラ・位置情報の権限は端末の設定からいつでもオフ・取り消しができます。端末に保存された設定と「マイフィルムロール」の写真はアプリ内ですぐ削除でき、アプリデータの消去やアンインストールでもすべて消えます。</p>
+
+      <h2>7. ポリシーの変更</h2>
+      <p>本ポリシーを変更する場合は、このページに施行日とあわせて掲載します。</p>
+
+      <h2>8. 事業者情報・お問い合わせ</h2>
+      <div class="biz">
+        <dl>
+          <dt>アプリ</dt><dd>レトロON（RetroON · 레트로ON）</dd>
+          <dt>事業者</dt><dd>DAONSOFT（ダオンソフト）</dd>
+          <dt>代表者</dt><dd>キム・ギヨン（김기영）</dd>
+          <dt>事業者登録番号</dt><dd>428-17-02859</dd>
+          <dt>お問い合わせ</dt><dd><a href="mailto:kiyoung762@gmail.com">kiyoung762@gmail.com</a></dd>
+          <dt>施行日</dt><dd>2026年12月20日</dd>
+        </dl>
+      </div>
+      <p class="note">プライバシーに関するお問い合わせは上記メールまでお送りください。このページは本アプリと同じドメインで配信されており、アプリ内の「プライバシーポリシー」リンクからいつでも開けます。</p>
+      <footer>
+        <span>© 2026 DAONSOFT · レトロON</span>
+        <a href="./">アプリに戻る</a>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+  (function () {
+    var TITLES = {
+      ko: '개인정보처리방침 — 레트로ON',
+      en: 'Privacy Policy — RetroON',
+      ja: 'プライバシーポリシー — レトロON'
+    };
+    var BACK = { ko: '← 앱으로', en: '← Back to app', ja: '← アプリへ' };
+    var docs = document.querySelectorAll('.doc[data-doc]');
+    var btns = document.querySelectorAll('[data-lang-btn]');
+    var back = document.getElementById('backLink');
+    var cur = 'ko';
+
+    function pick() {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'ko' || q === 'en' || q === 'ja') return q;
+      } catch (e) { /* ignore */ }
+      try {
+        var s = localStorage.getItem('retroon_lang');
+        if (s === 'ko' || s === 'en' || s === 'ja') return s;
+      } catch (e) { /* ignore */ }
+      var nav = String(navigator.language || 'ko').toLowerCase();
+      if (nav.indexOf('ko') === 0) return 'ko';
+      if (nav.indexOf('ja') === 0) return 'ja';
+      return 'en';
+    }
+
+    function apply(lang, push) {
+      if (lang !== 'ko' && lang !== 'en' && lang !== 'ja') return;
+      cur = lang;
+      document.documentElement.lang = lang;
+      document.title = TITLES[lang];
+      for (var i = 0; i < docs.length; i++) docs[i].classList.toggle('on', docs[i].getAttribute('data-doc') === lang);
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+      if (back) back.textContent = BACK[lang];
+      if (push) {
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('lang', lang);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].addEventListener('click', function () { apply(this.getAttribute('data-lang-btn'), true); });
+    }
+    apply(pick(), false);
+  })();
+  </script>
+</body>
+</html>
