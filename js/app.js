@@ -5981,6 +5981,77 @@
       osc.start(t); osc.stop(t + 0.035);
     } catch (e) { /* 소리가 막혀 있어도 저장은 계속 */ }
   }
+  /* ── v12 오프닝 음성 — 표지가 닫히며 깨끗한 첫 화면으로 넘어가는 순간 1회 재생 ──
+     · 지금 언어(ko/en/ja)에 맞는 밝은 안내 음성 MP3를 1회 재생한다.
+     · 헤더 사운드 토글(🔊/🔇)이 OFF면 재생하지 않는다.
+     · 표지를 탭해서 닫으면 사용자 제스처 안에서 바로 재생.
+     · 1.4초 자동 닫힘 때 브라우저가 자동재생을 막으면(NotAllowedError) 조용히 넘기고,
+       직후 첫 터치·클릭·키 입력에서 한 번 자연스럽게 재생한다(콘솔 오류 0). */
+  const INTRO_SRC = {
+    ko: 'assets/audio/intro_ko.mp3?v=12',
+    en: 'assets/audio/intro_en.mp3?v=12',
+    ja: 'assets/audio/intro_ja.mp3?v=12'
+  };
+  const introAudios = {};
+  let introFallbackArmed = false;
+  let introFallbackHandler = null;
+
+  function ensureIntroAudio(code) {
+    const key = (code === 'en' || code === 'ja') ? code : 'ko';
+    let a = introAudios[key];
+    if (!a) {
+      try {
+        a = new Audio();
+        a.preload = 'auto';
+        a.volume = 0.9;
+        a.setAttribute('playsinline', '');
+        a.src = INTRO_SRC[key];
+        a.load();
+        introAudios[key] = a;
+      } catch (e) { return null; }
+    }
+    return a;
+  }
+  function disarmIntroFallback() {
+    if (!introFallbackArmed) return;
+    introFallbackArmed = false;
+    if (introFallbackHandler) {
+      ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => document.removeEventListener(ev, introFallbackHandler, true));
+      introFallbackHandler = null;
+    }
+  }
+  function armIntroFallback() {
+    if (introFallbackArmed) return;
+    introFallbackArmed = true;
+    introFallbackHandler = (e) => {
+      if (!state.sound) { disarmIntroFallback(); return; }
+      // 표지가 아직 떠 있으면(닫히는 중은 제외) 표지 닫힘에서 재생한다
+      if (splashEl && !splashEl.hidden && !splashEl.classList.contains('closing')) return;
+      const tg = e && e.target;
+      if (tg && tg.closest && tg.closest('#soundBtn, #brand')) { disarmIntroFallback(); return; }
+      disarmIntroFallback();
+      playIntro(false);
+    };
+    ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, introFallbackHandler, true));
+  }
+  function playIntro(allowFallback) {
+    if (!state.sound) { disarmIntroFallback(); return; }
+    const a = ensureIntroAudio(lang);
+    if (!a) return;
+    try {
+      a.pause();
+      a.currentTime = 0;
+      const p = a.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { disarmIntroFallback(); }).catch(() => {
+          /* 자동재생 정책으로 막혀도 조용히 삼킨다 — 첫 터치·클릭 때 한 번 재생 */
+          if (allowFallback) armIntroFallback();
+        });
+      }
+    } catch (e) {
+      if (allowFallback) armIntroFallback();
+    }
+  }
   function updateSoundUI() {
     soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
     soundBtn.setAttribute('aria-label', state.sound ? t('sound.ariaOff') : t('sound.ariaOn'));
@@ -5989,6 +6060,8 @@
   soundBtn.addEventListener('click', () => {
     state.sound = !state.sound;
     savePrefs();
+    if (!state.sound) disarmIntroFallback();
+    else ensureIntroAudio(lang);
     updateSoundUI();
     if (state.sound) playShutterSound();
     toast(state.sound ? t('toast.soundOn') : t('toast.soundOff'));
@@ -6277,6 +6350,7 @@
   function setLang(next) {
     if (next !== 'ko' && next !== 'en' && next !== 'ja') return;
     lang = next;
+    if (state.sound) ensureIntroAudio(lang);   // v12 — 바뀐 언어의 오프닝 음성을 미리 준비
     try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* 무시 */ }
     try {
       const url = new URL(location.href);
@@ -6302,12 +6376,17 @@
   const SPLASH_FADE_MS = 540;
   let splashTimer = 0;
   let splashHideTimer = 0;
+  let splashIntroPlayed = false;
 
   function hideSplash(instant) {
     if (!splashEl || splashEl.hidden) return;
     clearTimeout(splashTimer);
     clearTimeout(splashHideTimer);
     splashTimer = 0;
+    if (!splashIntroPlayed) {
+      splashIntroPlayed = true;
+      playIntro(true);   // v12 — 표지가 닫히며 첫 화면으로 넘어가는 순간 1회 재생
+    }
     if (instant) {
       splashHideTimer = 0;
       splashEl.classList.remove('live', 'closing');
@@ -6328,6 +6407,8 @@
     clearTimeout(splashHideTimer);
     splashTimer = 0;
     splashHideTimer = 0;
+    splashIntroPlayed = false;
+    disarmIntroFallback();
     splashEl.classList.remove('live', 'closing');
     splashEl.hidden = false;
     void splashEl.offsetWidth;   // 표지 타이포·진행선 애니메이션 다시 시작
@@ -6380,6 +6461,7 @@
     applyDynamicLanguage();
     fitViewfinder();
     drawPreview();
+    if (state.sound) ensureIntroAudio(lang);   // v12 — 표지가 닫히기 전에 오프닝 음성을 미리 불러 둔다
     showSplash(true);   // v11 앱 실행 표지 — v9 타이포 복원
 
     allSamplesReady().then(() => { if (!state.live) drawPreview(); });

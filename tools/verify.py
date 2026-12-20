@@ -13,6 +13,8 @@
 - v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원: 9:16 표지(1080×1920) cover · 하단 그라데이션 · 앰버 카메라 아이콘 · 레트로ON 워드마크 · 주황 밑줄 · “90년대 필름 감성 카메라” 태그라인 · 하단 3px 진행선 · 약 1.4초 뒤 페이드 아웃(누적 ~2초 hidden) · 탭 즉시 닫힘 · 헤더 로고 다시 보기 · retroon-v11-splash.png(390×844 @2x)
 - v11 깨끗한 첫 화면: 표지가 닫힌 직후 프레임 없는 기본 샘플 사진(카페 라떼 · 3:4) · 샘플 배지·원본 칩·점 인디케이터 기본 숨김(is-clean · opacity 0 · pointer-events none) · 탭하면 2.2초 peek · 좌우 스와이프 샘플 전환 · 길게 누르기 원본 비교 · 저장된 에디션(cinema 포스터 등) ratio는 다시 열 때 복원 0 · retroon-v11-home-clean.png
 - v11 소스·캐시: index.html ?v=11 · sw.js retroon-shell-v11 + splash_cover 프리캐시 · .vf.is-clean CSS/JS · 진입 시 state.ratio='3:4' 강제
+- v12 오프닝 음성: 표지가 닫히며 깨끗한 첫 화면으로 넘어가는 순간 지금 언어의 밝은 안내 음성(intro_ko/en/ja.mp3 ?v=12) 1회 재생 · 사운드 토글 OFF면 미재생 · 표지 탭 닫힘 즉시 재생 · 1.4초 자동 닫힘에서 자동재생이 막히면(NotAllowedError) 조용히 삼키고 첫 터치·클릭에서 1회 폴백 재생(콘솔 오류 0) · 헤더 로고로 다시 열어 닫을 때도 재생 · 3개 MP3 HTTP 200 · audio/mpeg · 1.5~2.2초 · 30~80KB
+- v12 소스·캐시: index.html ?v=12 · sw.js retroon-shell-v12 + intro_ko/en/ja.mp3 프리캐시
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
 - 대표 스크린샷 저장: retroon-v11-splash / retroon-v11-home-clean / retroon-v8-ai-eraser / retroon-v8-clean-photo / retroon-v8-qr-slim / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
 """
@@ -67,6 +69,33 @@ REGION_JS = """() => {
 def sig(page):
     return page.evaluate(SIG_JS)
 
+MEDIA_SPY_JS = """(() => {
+  window.__mediaLog = [];
+  const orig = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    const src = this.src || this.currentSrc || '';
+    const rec = { src: src, t: Math.round(performance.now()), ok: null, err: null };
+    window.__mediaLog.push(rec);
+    window.__lastAudio = this;
+    // 테스트 전용: 다음 intro 재생 1회를 자동재생 정책 차단(NotAllowedError)으로 시뮬레이션
+    if (window.__blockNextIntro && /intro_(ko|en|ja)\.mp3/.test(src)) {
+      window.__blockNextIntro = false;
+      rec.err = 'NotAllowedError';
+      return Promise.reject(new DOMException('play() failed because the user did not interact with the document first.', 'NotAllowedError'));
+    }
+    let p;
+    try { p = orig.apply(this, arguments); } catch (e) { rec.err = (e && e.name) || 'Error'; throw e; }
+    if (p && typeof p.then === 'function') {
+      p.then(() => { rec.ok = true; }).catch((e) => { rec.err = (e && e.name) || 'Error'; });
+    }
+    return p;
+  };
+})();"""
+
+def intro_calls(page):
+    return page.evaluate("""() => (window.__mediaLog || []).filter(x => /intro_(ko|en|ja)\.mp3/.test(x.src))
+      .map(x => ({src: x.src.split('/').slice(-1)[0], ok: x.ok, err: x.err}))""")
+
 def region(page):
     return page.evaluate(REGION_JS)
 
@@ -105,6 +134,7 @@ def wait_ready(page):
 def new_page(browser, logs, accept_downloads=True):
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2,
                               locale='ko-KR', timezone_id='Asia/Seoul', accept_downloads=accept_downloads)
+    ctx.add_init_script(MEDIA_SPY_JS)
     page = ctx.new_page()
     page.on('console', lambda m: logs['console'].append({'type': m.type, 'text': m.text}) if m.type == 'error' else None)
     page.on('pageerror', lambda e: logs['pageerror'].append(str(e)))
@@ -278,13 +308,109 @@ def main():
           const m = await fetch('manifest.json').then(r => r.json());
           out.manifest = m.name + ' / ' + m.icons.length + ' icons';
           const urls = ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-192-maskable.png', 'icons/icon-512-maskable.png',
-                        'icons/apple-touch-icon.png', 'assets/splash_cover.jpg?v=11', 'assets/samples/cafe-latte.jpg', 'assets/samples/seoul-night.jpg',
-                        'assets/samples/sunset-beach.jpg', 'assets/samples/daily-walk.jpg'];
+                        'icons/apple-touch-icon.png', 'assets/splash_cover.jpg?v=12', 'assets/samples/cafe-latte.jpg', 'assets/samples/seoul-night.jpg',
+                        'assets/samples/sunset-beach.jpg', 'assets/samples/daily-walk.jpg',
+                        'assets/audio/intro_ko.mp3?v=12', 'assets/audio/intro_en.mp3?v=12', 'assets/audio/intro_ja.mp3?v=12'];
           out.status = [];
           for (const u of urls) out.status.push((await fetch(u)).status);
           return out;
         }""")
-        check('PWA manifest·아이콘·샘플 4장 모두 200', all(s == 200 for s in assets_ok['status']) and '레트로ON' in assets_ok['manifest'], assets_ok)
+        check('PWA manifest·아이콘·샘플 4장·오프닝 음성 3개 모두 200', all(s == 200 for s in assets_ok['status']) and '레트로ON' in assets_ok['manifest'], assets_ok)
+
+        # ───────── 1-a) v12 오프닝 음성 — 3개국 MP3 · 표지 탭 닫힘 재생 · 사운드 OFF 미재생 · 자동재생 차단 폴백 ─────────
+        intro_http = page.evaluate("""async () => {
+          const out = {};
+          for (const L of ['ko', 'en', 'ja']) {
+            const u = 'assets/audio/intro_' + L + '.mp3?v=12';
+            const r = await fetch(u);
+            const buf = await r.arrayBuffer();
+            const a = new Audio(u);
+            const dur = await new Promise((res) => {
+              a.addEventListener('loadedmetadata', () => res(a.duration), { once: true });
+              a.addEventListener('error', () => res(-1), { once: true });
+              setTimeout(() => res(-2), 5000);
+              a.load();
+            });
+            out[L] = { status: r.status, type: r.headers.get('content-type') || '', bytes: buf.byteLength, dur: +dur.toFixed(2),
+                       head: Array.from(new Uint8Array(buf.slice(0, 3))).map(b => b.toString(16).padStart(2, '0')).join(' ') };
+          }
+          return out;
+        }""")
+        check('v12 오프닝 음성 3개 — HTTP 200 · audio/mpeg · 1.5~2.2초 · 30~80KB · MP3 헤더(ID3/MPEG 동기)',
+              all(v['status'] == 200 and 'audio/mpeg' in v['type'] and 1.5 <= v['dur'] <= 2.25 and 30000 <= v['bytes'] <= 80000
+                  and (v['head'].startswith('49 44 33') or v['head'].startswith('ff f')) for v in intro_http.values()), intro_http)
+
+        # 표지를 탭해서 닫을 때 → 사용자 제스처 안에서 intro_ko.mp3 즉시 1회 재생
+        page.evaluate("() => { window.__mediaLog.length = 0; window.__lastAudio = null; }")
+        page.click('#brand')
+        page.wait_for_function("() => { const s = document.getElementById('splash'); return s.classList.contains('live') && !s.hidden; }", timeout=3000)
+        page.wait_for_timeout(220)
+        page.mouse.click(195, 360)   # 표지 탭 → 즉시 닫힘 + 오프닝 음성
+        page.wait_for_function("() => document.getElementById('splash').hidden", timeout=1200)
+        page.wait_for_timeout(650)
+        iko = page.evaluate("""() => { const a = window.__lastAudio;
+          return {calls: (window.__mediaLog || []).filter(x => /intro_ko\.mp3/.test(x.src)).map(x => ({ok: x.ok, err: x.err})),
+                  paused: a ? a.paused : null, ct: a ? +a.currentTime.toFixed(2) : null, dur: a ? +a.duration.toFixed(2) : null,
+                  vol: a ? a.volume : null, sound: document.getElementById('soundBtn').getAttribute('aria-pressed')}; }""")
+        check('v12 KO — 표지를 탭해 닫으면 intro_ko.mp3 즉시 재생(1회) · 재생 중 · 길이 ~1.96초 · 사운드 ON',
+              len(iko['calls']) == 1 and iko['calls'][0]['ok'] is True and iko['calls'][0]['err'] is None
+              and iko['paused'] is False and iko['ct'] is not None and iko['ct'] > 0.2 and 1.8 <= (iko['dur'] or 0) <= 2.2
+              and iko['sound'] == 'true', iko)
+
+        # 사운드 토글 OFF — 자동 닫힘·탭 닫힘 모두 재생하지 않음
+        l_off = {'console': [], 'pageerror': [], 'bad': [], 'failed': [], 'downloads': []}
+        c_off, p_off = new_page(browser, l_off)
+        c_off.add_init_script("try { localStorage.setItem('retroon_prefs_v1', JSON.stringify({format:'jpg', sound:false, stamp:'98', memo:''})); } catch (e) {}")
+        p_off.goto(URL, wait_until='domcontentloaded')
+        wait_ready(p_off)
+        p_off.wait_for_timeout(500)
+        off_auto = intro_calls(p_off)
+        p_off.click('#brand')
+        p_off.wait_for_function("() => { const s = document.getElementById('splash'); return s.classList.contains('live') && !s.hidden; }", timeout=3000)
+        p_off.wait_for_timeout(200)
+        p_off.mouse.click(195, 360)
+        p_off.wait_for_function("() => document.getElementById('splash').hidden", timeout=1200)
+        p_off.wait_for_timeout(420)
+        off_tap = intro_calls(p_off)
+        off_btn = p_off.evaluate("() => document.getElementById('soundBtn').getAttribute('aria-pressed')")
+        check('v12 사운드 OFF — 자동 닫힘·표지 탭 닫힘 모두 오프닝 음성 미재생 · 토글 aria-pressed=false',
+              len(off_auto) == 0 and len(off_tap) == 0 and off_btn == 'false',
+              f"auto {off_auto} / tap {off_tap} / soundBtn {off_btn}")
+        check('v12 사운드 OFF 컨텍스트 콘솔·pageerror·HTTP 4xx/5xx 0',
+              not l_off['console'] and not l_off['pageerror'] and not l_off['bad'] and not l_off['failed'],
+              (l_off['console'][:2], l_off['pageerror'][:2], l_off['bad'][:2]))
+        c_off.close()
+
+        # 자동재생 차단 시뮬레이션 컨텍스트 — 1.4초 자동 닫힘의 첫 재생이 NotAllowedError로 막히면 조용히 넘기고 첫 터치에서 1회 폴백 재생
+        # (Playwright 헤드리스 Chromium은 자동재생을 허용하므로 정책 차단을 play() 거부로 재현한다)
+        l_ap = {'console': [], 'pageerror': [], 'bad': [], 'failed': [], 'downloads': []}
+        c_ap, p_ap = new_page(browser, l_ap)
+        c_ap.add_init_script("window.__blockNextIntro = true;")
+        p_ap.goto(URL, wait_until='domcontentloaded')
+        wait_ready(p_ap)   # 제스처 없는 자동 닫힘
+        p_ap.wait_for_timeout(500)
+        ap_blocked = intro_calls(p_ap)
+        check('v12 자동 닫힘(제스처 없음) — 자동재생 차단(NotAllowedError)을 조용히 삼킴 · 콘솔 오류 0 · 폴백 대기',
+              len(ap_blocked) == 1 and ap_blocked[0]['ok'] is None and ap_blocked[0]['err'] == 'NotAllowedError'
+              and ap_blocked[0]['src'].startswith('intro_ko.mp3') and not l_ap['console'] and not l_ap['pageerror'],
+              f"{ap_blocked} / console {l_ap['console'][:2]} / pageerror {l_ap['pageerror'][:2]}")
+        p_ap.mouse.click(195, 300)   # 첫 터치 → 폴백 1회 재생
+        p_ap.wait_for_timeout(650)
+        ap_play = p_ap.evaluate("""() => { const a = window.__lastAudio;
+          return {calls: (window.__mediaLog || []).filter(x => /intro_ko\.mp3/.test(x.src)).map(x => ({ok: x.ok, err: x.err})),
+                  paused: a ? a.paused : null, ct: a ? +a.currentTime.toFixed(2) : null, dur: a ? +a.duration.toFixed(2) : null}; }""")
+        check('v12 폴백 — 자동 닫힘 뒤 첫 터치에서 intro_ko.mp3 1회 재생(재생 중 · 길이 ~1.96초)',
+              len(ap_play['calls']) == 2 and ap_play['calls'][1]['ok'] is True and ap_play['calls'][1]['err'] is None
+              and ap_play['paused'] is False and ap_play['ct'] is not None and ap_play['ct'] > 0.2
+              and 1.8 <= (ap_play['dur'] or 0) <= 2.2, ap_play)
+        p_ap.mouse.click(195, 300)
+        p_ap.wait_for_timeout(350)
+        ap_after = intro_calls(p_ap)
+        check('v12 폴백 — 재생 뒤 추가 터치로 중복 재생 0 (차단 1 + 성공 1 = 2회)', len(ap_after) == 2, ap_after)
+        check('v12 자동재생 차단·폴백 컨텍스트 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0',
+              not l_ap['console'] and not l_ap['pageerror'] and not l_ap['bad'] and not l_ap['failed'],
+              (l_ap['console'][:2], l_ap['pageerror'][:2], l_ap['bad'][:2]))
+        c_ap.close()
 
         # ───────── 1-b) v11 깨끗한 첫 화면 제스처 — 탭 peek · 스와이프 샘플 · 길게 누르기 원본 비교 ─────────
         page.mouse.click(195, 300)   # 탭 → 오버레이 2.2초
@@ -1285,7 +1411,7 @@ def main():
         }""")
         check('서비스 워커 등록·활성', sw_ok, '')
         sw_cache = page.evaluate("async () => await caches.keys()")
-        check('서비스 워커 캐시 retroon-shell-v11 적용', 'retroon-shell-v11' in sw_cache, sw_cache)
+        check('서비스 워커 캐시 retroon-shell-v12 적용', 'retroon-shell-v12' in sw_cache, sw_cache)
         check('콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
         check('pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])
         check('HTTP 4xx/5xx · 이미지 404 0', len(logs['bad']) == 0, logs['bad'][:5])
@@ -1318,7 +1444,7 @@ def main():
         check('v11 첫 실행 — v9 타이포 표지 복원 · 9:16 고화질 표지(1080×1920) cover · 화면 꽉 채움 · z 최상단 · 사진+그라데이션+타이포+진행선',
               sp['position'] == 'fixed' and sp['rect'] == [0, 0, 390, 844] and sp['natW'] == 1080 and sp['natH'] == 1920
               and abs(sp['natW'] / sp['natH'] - 9 / 16) < 0.005 and sp['fit'] == 'cover' and int(sp['z']) >= 900
-              and sp['src'] == 'assets/splash_cover.jpg?v=11' and sp['imgRect'][0] >= 390 and sp['imgRect'][1] >= 844
+              and sp['src'] == 'assets/splash_cover.jpg?v=12' and sp['imgRect'][0] >= 390 and sp['imgRect'][1] >= 844
               and sp['kids'] == ['splashPhoto', 'splash-shade', 'splash-inner', 'splash-progress']
               and 'linear-gradient' in sp['shadeBg'],
               f"{sp['src']} / {sp['natW']}×{sp['natH']} / {sp['fit']} {sp['pos']} / rect {sp['rect']} / img {sp['imgRect']} / z {sp['z']} / kids {sp['kids']} / hemi {sp['shadeBg']}")
@@ -1417,21 +1543,24 @@ def main():
         v11_src = p9.evaluate("""async () => {
           const idx = await (await fetch('index.html')).text();
           const sw = await (await fetch('sw.js')).text();
-          const css = await (await fetch('css/app.css?v=11')).text();
-          const js = await (await fetch('js/app.js?v=11')).text();
+          const css = await (await fetch('css/app.css?v=12')).text();
+          const js = await (await fetch('js/app.js?v=12')).text();
           const swReady = await navigator.serviceWorker.ready.then(r => !!(r && r.active)).catch(() => false);
           const keys = await caches.keys();
-          return {idx: idx.includes('assets/splash_cover.jpg?v=11') && idx.includes('css/app.css?v=11') && idx.includes('js/app.js?v=11') && idx.includes('id="splash"')
-                      && ['splashWord', 'splashTag', 'splash-tag', 'splash-progress', 'splash-shade', 'splash-inner', 'splash-mark'].every(x => idx.includes(x)) && !idx.includes('?v=10'),
+          return {idx: idx.includes('assets/splash_cover.jpg?v=12') && idx.includes('css/app.css?v=12') && idx.includes('js/app.js?v=12') && idx.includes('id="splash"')
+                      && ['splashWord', 'splashTag', 'splash-tag', 'splash-progress', 'splash-shade', 'splash-inner', 'splash-mark'].every(x => idx.includes(x)) && !idx.includes('?v=11'),
                   css: css.includes('.splash-word') && css.includes('.splash-shade') && css.includes('.splash-progress') && css.includes('splashBar') && css.includes('splashRise')
                       && css.includes('.vf.is-clean') && css.includes('.vf.is-clean .vf-chip'),
                   js: js.includes('showSplash') && js.includes('splashWord') && js.includes("'splash.tag'") && js.includes('peekVfOverlays') && js.includes('is-clean')
-                      && js.includes("state.ratio = '3:4'") && !js.includes('if (p.ratio && BASE_DIMS[p.ratio])'),
-                  sw: sw.includes('retroon-shell-v11') && sw.includes("'./assets/splash_cover.jpg?v=11'") && sw.includes('js/app.js?v=11') && sw.includes('css/app.css?v=11') && !sw.includes('?v=10'),
+                      && js.includes("state.ratio = '3:4'") && !js.includes('if (p.ratio && BASE_DIMS[p.ratio])')
+                      && js.includes('playIntro') && js.includes('armIntroFallback') && js.includes('disarmIntroFallback')
+                      && js.includes('assets/audio/intro_ko.mp3?v=12') && js.includes('assets/audio/intro_en.mp3?v=12') && js.includes('assets/audio/intro_ja.mp3?v=12'),
+                  sw: sw.includes('retroon-shell-v12') && sw.includes("'./assets/splash_cover.jpg?v=12'") && sw.includes('js/app.js?v=12') && sw.includes('css/app.css?v=12')
+                      && ['./assets/audio/intro_ko.mp3?v=12', './assets/audio/intro_en.mp3?v=12', './assets/audio/intro_ja.mp3?v=12'].every(x => sw.includes(x)) && !sw.includes('?v=11'),
                   keys, swReady};
         }""")
-        check('v11 소스·캐시 — index.html ?v=11 · sw.js retroon-shell-v11 + splash_cover 프리캐시 · v9 타이포 마크업/CSS 복원 · is-clean CSS/JS · ratio 저장값 미복원 · SW 캐시 적용',
-              v11_src['idx'] and v11_src['css'] and v11_src['js'] and v11_src['sw'] and v11_src['swReady'] and 'retroon-shell-v11' in v11_src['keys'], v11_src)
+        check('v12 소스·캐시 — index.html ?v=12 · sw.js retroon-shell-v12 + splash_cover·intro_ko/en/ja.mp3 프리캐시 · v9 타이포/is-clean 유지 · ratio 저장값 미복원 · playIntro/폴백 코드 · SW 캐시 적용',
+              v11_src['idx'] and v11_src['css'] and v11_src['js'] and v11_src['sw'] and v11_src['swReady'] and 'retroon-shell-v12' in v11_src['keys'], v11_src)
         check('v11 표지 컨텍스트 콘솔·pageerror·HTTP 4xx/5xx 0',
               not l9['console'] and not l9['pageerror'] and not l9['bad'] and not l9['failed'], (l9['console'][:2], l9['pageerror'][:2], l9['bad'][:2], l9['failed'][:2]))
         c9.close()

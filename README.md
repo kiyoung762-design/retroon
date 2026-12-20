@@ -32,7 +32,8 @@
 - **내 필름롤**: IndexedDB에 보관, 다시 보기·기기에 저장·삭제
 - **다국어 (레트로ON / RetroON / レトロON)**: `?lang=ko|en|ja` → `localStorage` → 브라우저 언어 순으로 결정, 상단 `KO → EN → JA → KO` 순환 버튼. UI·시트·모달·토스트·캔버스 문구까지 즉시 전환되고, 에디션 6종 기본 프리셋(신문 `추억일보`/`DAILY RETRO`/`思い出日報` 등)은 직접 수정하지 않은 기본값일 때만 언어에 맞춰 바뀐다.
 - **앱 실행 표지 (v11 · v9 타이포 복원)**: 앱을 열면 골든아워 서울 골목에서 은색 필름 SLR을 든 작가와 지나가는 여성의 표지(`assets/splash_cover.jpg` · 1080×1920 · 9:16)가 페이드 인 → 하단 그라데이션 · 앰버 카메라 아이콘 · `레트로ON`(`RetroON`/`レトロON`) 워드마크 · 주황 밑줄 · `90년대 필름 감성 카메라`(`90s Film Camera`/`90年代フィルムカメラ`) 태그라인 · 하단 3px 진행선이 올라오고 → 1.4초 뒤 부드럽게 페이드 아웃. 화면을 탭하면 즉시 닫히고, 헤더 로고를 누르면 다시 볼 수 있다.
-- PWA: `manifest.json`, `sw.js`(`retroon-shell-v11` · `?v=11`), 아이콘 세트(192/512/maskable)
+- **오프닝 음성 (v12 · 3개국어)**: 표지가 닫히며 깨끗한 첫 화면으로 넘어가는 순간 지금 언어의 밝은 안내 음성이 1회 재생된다 — KO `기분 좋은 시작, 레트로ON!` (`assets/audio/intro_ko.mp3`) · EN `A bright new start, RetroON!` (`intro_en.mp3`) · JA `気持ちいいスタート、レトロオン！` (`intro_ja.mp3`). 헤더 사운드 토글(🔊/🔇)이 OFF면 재생하지 않고, 표지를 탭해 닫으면 사용자 제스처로 즉시 재생된다. 1.4초 자동 닫힘 때 모바일 브라우저가 자동재생을 막으면(`NotAllowedError`) 조용히 삼키고 직후 첫 터치·클릭에서 한 번 재생한다(콘솔 오류 0). 헤더 로고로 표지를 다시 열어 닫을 때도 소리 ON이면 재생된다.
+- PWA: `manifest.json`, `sw.js`(`retroon-shell-v12` · `?v=12` · 오프닝 음성 3개 프리캐시), 아이콘 세트(192/512/maskable)
 
 ## 구조
 
@@ -42,6 +43,7 @@ css/app.css            다크 매트 카메라 바디 (#101012 · #F4EFE6 · #FF
 js/app.js              렌더 파이프라인 · UI · 카메라 · IndexedDB 필름롤 · 워터마크 3종
 vendor/qrcode.js       로컬 QR 코드 생성 라이브러리(MIT · 외부 API 없음)
 assets/splash_cover.jpg  v11 앱 실행 표지 (1080×1920 · 9:16)
+assets/audio/intro_{ko,en,ja}.mp3  v12 오프닝 음성 (KO/EN/JA · 44.1kHz mono 128kbps · -15 LUFS)
 assets/samples/*.jpg   샘플 실사 사진 4장 (720×960)
 assets/timemachine/*.jpg  타임머신 티저 화보 6장 (864×1152)
 icons/*                앱 아이콘

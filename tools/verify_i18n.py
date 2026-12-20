@@ -10,6 +10,7 @@
 - 타임머신 PRO · Coming Soon / PRO · まもなく公開 + 6종 라벨 + 안내 토스트
 - v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원: EN/JA 워드마크(RetroON / レトロON)·태그라인(90s Film Camera / 90年代フィルムカメラ) 번역 · aria/alt 번역 · 잔존 한글 0자 · 탭 즉시 닫힘 · 스크린샷 retroon-en-splash.png · retroon-ja-splash.png
 - v11 깨끗한 첫 화면 — 표지가 닫힌 뒤 기본 샘플 사진 · 오버레이 기본 숨김(is-clean) · 잔존 한글 0자
+- v12 오프닝 음성 — EN/JA 표지를 탭해 닫으면 그 언어의 안내 음성(intro_en.mp3 · intro_ja.mp3) 1회 재생 · 재생 중 · 길이 ~2초 · ?v=12
 - v8 AI 지우개(PRO · Soon / PRO · 公開予定) 티저 시트 번역 · 토스트 · 한글 0자 · 톡톡 보정 0건
 - v7 워터마크 3종: 서명 · 로고 각인 · 위치 QR 번역 라벨, 한글 0자, 기본값(로고 ON · 서명/QR OFF · EN/JA 기본 구글맵)
 - JPG/PNG 저장(매직 바이트 · PIL verify · 1080×1440) · 저장 완료 미리보기 · PRO 모달 · 필름롤
@@ -229,6 +230,21 @@ def wait_ready(page):
 def new_page(browser, logs, locale='ko-KR'):
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2,
                               locale=locale, timezone_id='Asia/Seoul', accept_downloads=True)
+    ctx.add_init_script("""(() => {
+      window.__mediaLog = [];
+      const orig = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        const rec = { src: this.src || this.currentSrc || '', t: Math.round(performance.now()), ok: null, err: null };
+        window.__mediaLog.push(rec);
+        window.__lastAudio = this;
+        let p;
+        try { p = orig.apply(this, arguments); } catch (e) { rec.err = (e && e.name) || 'Error'; throw e; }
+        if (p && typeof p.then === 'function') {
+          p.then(() => { rec.ok = true; }).catch((e) => { rec.err = (e && e.name) || 'Error'; });
+        }
+        return p;
+      };
+    })();""")
     page = ctx.new_page()
     page.on('console', lambda m: logs['console'].append(m.text) if m.type == 'error' else None)
     page.on('pageerror', lambda e: logs['pageerror'].append(str(e)))
@@ -291,13 +307,13 @@ def lang_flow(browser, L, spec):
     sp_shot = os.path.join(SHOTDIR, f'retroon-{L}-splash.png')
     page.screenshot(path=sp_shot)
     print('saved', sp_shot)
-    check(f'[{L}] v11 스플래시 — v9 타이포 표지 복원 · 워드마크/태그라인/aria/alt 번역 · 한글 0자 · 9:16 표지 cover · ?v=11',
+    check(f'[{L}] v11 스플래시 — v9 타이포 표지 복원 · 워드마크/태그라인/aria/alt 번역 · 한글 0자 · 9:16 표지 cover · ?v=12',
           sp['live'] and not sp['hidden'] and sp['word'] == spec['splashWord'] and sp['tag'] == spec['splashTag']
           and sp['kids'] == ['splashPhoto', 'splash-shade', 'splash-inner', 'splash-progress'] and sp['innerOp'] >= 0.9
           and 'linear-gradient' in sp['shade'] and sp['progH'] == 3
           and sp['aria'] == spec['splashAria'] and sp['alt'] == spec['splashAlt'] and sp['brandTitle'] == spec['brandTitle']
           and sp['nat'] == [1080, 1920] and sp['fit'] == 'cover' and sp['rect'] == [390, 844]
-          and sp['src'] == 'assets/splash_cover.jpg?v=11' and not sp_hangul and nSP == 0,
+          and sp['src'] == 'assets/splash_cover.jpg?v=12' and not sp_hangul and nSP == 0,
           f"word '{sp['word']}' / tag '{sp['tag']}' / {sp['aria']} / {sp['alt'][:44]}… / {sp['nat']} / kids {sp['kids']} / innerOp {sp['innerOp']} / hangul {hSP if nSP else 0}")
     # 스플래시를 탭하면 즉시 닫히고(촬영 방해 0) 메인 화면이 바로 나온다
     # (스크린샷 뒤 자동 닫힘을 기다린 다음, 헤더 로고로 다시 띄워 탭 닫힘을 확인한다)
@@ -305,11 +321,22 @@ def lang_flow(browser, L, spec):
     page.click('#brand')
     page.wait_for_function("() => { const s = document.getElementById('splash'); return s.classList.contains('live') && !s.hidden; }", timeout=3000)
     page.wait_for_timeout(260)
+    page.evaluate("() => { window.__mediaLog.length = 0; window.__lastAudio = null; }")
     t_tap = time.time()
     page.mouse.click(195, 360)
     wait_splash_gone(page)
     tap_ms = (time.time() - t_tap) * 1000
     check(f'[{L}] v11 스플래시 — 화면을 탭하면 즉시 닫힘', tap_ms < 1200, f'{tap_ms:.0f}ms')
+    page.wait_for_timeout(700)   # v12 오프닝 음성 재생 진행 확인
+    intro = page.evaluate("""() => { const log = (window.__mediaLog || []).filter(x => /intro_(ko|en|ja)\\.mp3/.test(x.src));
+      const a = window.__lastAudio;
+      return {calls: log.map(x => ({src: x.src.split('/').slice(-1)[0], ok: x.ok, err: x.err})),
+              paused: a ? a.paused : null, ct: a ? +a.currentTime.toFixed(2) : null, dur: a ? +a.duration.toFixed(2) : null}; }""")
+    exp_intro = f'intro_{L}.mp3?v=12'
+    check(f'[{L}] v12 오프닝 음성 — 표지를 탭해 닫으면 {exp_intro} 1회 재생(재생 중 · 길이 ~2초)',
+          len(intro['calls']) == 1 and intro['calls'][0]['src'] == exp_intro and intro['calls'][0]['ok'] is True
+          and intro['calls'][0]['err'] is None and intro['paused'] is False and intro['ct'] is not None and intro['ct'] > 0.2
+          and 1.5 <= (intro['dur'] or 0) <= 2.3, intro)
     wait_ready(page); page.wait_for_timeout(500)
     page.wait_for_function("() => document.getElementById('vf').classList.contains('is-clean')", timeout=4500)
     page.wait_for_timeout(350)   # 오버레이 페이드 아웃(0.28초) 완료 후 측정
