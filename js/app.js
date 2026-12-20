@@ -14,61 +14,61 @@
   /* 필름 10종 — 모두 오리지널 네이밍. g: 컬러 그레이드, fx: 기본 효과값 */
   const FILTERS = [
     {
-      id: 'd98', name: '98 디카', nameEn: '98 Digicam', nameJa: '98 デジカメ', pro: false,
+      id: 'd98', name: '98 디카', nameEn: '98 Digicam', nameJa: '98 デジカメ',
       sw: ['#dbe6c8', '#c9b278', '#3d4a39'],
       g: { sat: 0.94, exp: 0.1, con: -14, temp: 9, tint: 8, fade: 20, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
       fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 0 },
     },
     {
-      id: 'seoul', name: '서울 필름', nameEn: 'Seoul Film', nameJa: 'ソウルフィルム', pro: false,
+      id: 'seoul', name: '서울 필름', nameEn: 'Seoul Film', nameJa: 'ソウルフィルム',
       sw: ['#f2b45f', '#3f7f86', '#12242a'],
       g: { sat: 1.04, exp: 0.0, con: 16, temp: 4, tint: -4, fade: 10, gam: [1.03, 1.02, 1.03], gain: [1.0, 0.99, 1.0], sh: [-0.55, 0.55, 1.0], hi: [1.0, 0.42, -0.35], mat: null },
       fx: { grain: 34, leak: 'none', vignette: 24, bloom: 18, halation: 0 },
     },
     {
-      id: 'dispo800', name: '일회용 800', nameEn: 'Disposable 800', nameJa: '使い捨て 800', pro: false,
+      id: 'dispo800', name: '일회용 800', nameEn: 'Disposable 800', nameJa: '使い捨て 800',
       sw: ['#fff0d2', '#dc8a5c', '#1f1b24'],
       g: { sat: 1.18, exp: 0.14, con: 24, temp: -2, tint: -2, fade: 5, gam: [1.02, 1.0, 1.02], gain: [1.02, 1.0, 1.02], sh: [-0.1, 0.05, 0.45], hi: [0.55, 0.4, 0.35], mat: null },
       fx: { grain: 58, leak: 'none', vignette: 44, bloom: 14, halation: 0 },
     },
     {
-      id: 'cafe400', name: '카페 400', nameEn: 'Cafe 400', nameJa: 'カフェ 400', pro: false,
+      id: 'cafe400', name: '카페 400', nameEn: 'Cafe 400', nameJa: 'カフェ 400',
       sw: ['#f8dcab', '#c88f5d', '#402b1f'],
       g: { sat: 0.86, exp: 0.16, con: -8, temp: 22, tint: 4, fade: 17, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
       fx: { grain: 30, leak: 'none', vignette: 16, bloom: 32, halation: 0 },
     },
     {
-      id: 'bw400', name: '흑백 400', nameEn: 'B&W 400', nameJa: 'モノクロ 400', pro: false,
+      id: 'bw400', name: '흑백 400', nameEn: 'B&W 400', nameJa: 'モノクロ 400',
       sw: ['#ececec', '#8a8a8a', '#121212'],
       g: { sat: 0, exp: -0.02, con: 34, temp: 0, tint: 0, fade: 5, gam: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], sh: [-0.1, 0.0, 0.2], hi: [0.2, 0.2, 0.25], mat: null },
       fx: { grain: 56, leak: 'none', vignette: 32, bloom: 8, halation: 0 },
     },
     {
-      id: 'cream', name: '크림 웨딩', nameEn: 'Cream Wedding', nameJa: 'クリームウェディング', pro: true,
+      id: 'cream', name: '크림 웨딩', nameEn: 'Cream Wedding', nameJa: 'クリームウェディング',
       sw: ['#fff7ec', '#f4cbc4', '#a89390'],
       g: { sat: 0.82, exp: 0.42, con: -12, temp: 10, tint: -4, fade: 26, gam: [1.13, 1.09, 1.07], gain: [1.03, 1.0, 0.98], sh: [0.5, 0.3, 0.6], hi: [0.55, 0.45, 0.45], mat: null },
       fx: { grain: 20, leak: 'none', vignette: 8, bloom: 52, halation: 0 },
     },
     {
-      id: 'hongdae', name: '홍대 밤', nameEn: 'Hongdae Night', nameJa: '弘大の夜', pro: true,
+      id: 'hongdae', name: '홍대 밤', nameEn: 'Hongdae Night', nameJa: '弘大の夜',
       sw: ['#ff5fb6', '#5b4bff', '#0d0b28'],
       g: { sat: 1.26, exp: -0.18, con: 30, temp: -24, tint: -6, fade: 0, gam: [0.96, 0.98, 1.12], gain: [0.98, 0.96, 1.06], sh: [-0.7, 0.05, 1.0], hi: [1.0, 0.15, 0.95], mat: null },
       fx: { grain: 42, leak: 'none', vignette: 44, bloom: 36, halation: 0 },
     },
     {
-      id: 'summer', name: '여름 바닷가', nameEn: 'Summer Beach', nameJa: '夏の海辺', pro: true,
+      id: 'summer', name: '여름 바닷가', nameEn: 'Summer Beach', nameJa: '夏の海辺',
       sw: ['#c4f4ec', '#22bcc8', '#075c7c'],
       g: { sat: 1.3, exp: 0.3, con: 12, temp: 4, tint: 10, fade: 4, gam: [1.02, 1.09, 1.09], gain: [0.98, 1.01, 1.04], sh: [-0.55, 0.9, 0.95], hi: [0.75, 0.7, 0.15], mat: null },
       fx: { grain: 28, leak: 'none', vignette: 14, bloom: 26, halation: 0 },
     },
     {
-      id: 'europe', name: '유럽 200', nameEn: 'Europe 200', nameJa: 'ヨーロッパ 200', pro: true,
+      id: 'europe', name: '유럽 200', nameEn: 'Europe 200', nameJa: 'ヨーロッパ 200',
       sw: ['#ebdcae', '#8e9c62', '#35321f'],
       g: { sat: 0.92, exp: 0.06, con: 4, temp: 14, tint: 8, fade: 18, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
       fx: { grain: 36, leak: 'none', vignette: 24, bloom: 14, halation: 0 },
     },
     {
-      id: 'sunset160', name: '노을 160', nameEn: 'Sunset 160', nameJa: '夕焼け 160', pro: true,
+      id: 'sunset160', name: '노을 160', nameEn: 'Sunset 160', nameJa: '夕焼け 160',
       sw: ['#ffd57e', '#ff7a2f', '#5c1e30'],
       g: { sat: 1.22, exp: 0.1, con: 14, temp: 36, tint: -2, fade: 10, gam: [1.09, 0.98, 0.9], gain: [1.05, 0.98, 0.9], sh: [0.65, -0.05, 0.45], hi: [1.0, 0.55, 0.0], mat: null },
       fx: { grain: 38, leak: 'none', vignette: 30, bloom: 56, halation: 0 },
@@ -85,8 +85,6 @@
   const LIVE_SCALE = 0.34;
   const MAX_ROLL = 24;
   const LS_PREFS = 'retroon_prefs_v1';
-  const LS_TASTE = 'retroon_pro_taste_v1';
-  const LS_LOGO_TASTE = 'retroon_pro_logo_v1';
   const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', top: '상단', diag: '대각선', random: '랜덤' };
   const LEAK_SIDES = ['left', 'right', 'top', 'diag'];
   function randomLeakSide(exclude) {
@@ -128,7 +126,7 @@
       'album.aria': '앨범에서 사진 불러오기', 'album': '앨범',
       'shutter.aria': '사진 저장', 'shutter.captureAria': '사진 찍기', 'shutter.label': '저장',
       'camera.aria': '카메라로 찍기', 'camera.label': '카메라', 'camera.flip': '전환', 'camera.flipAria': '전면·후면 카메라 바꾸기',
-      'localNote': '사진은 이 브라우저에서만 처리돼요 · 서버 전송 0',
+      'localNote': '100% 무료 · 광고 없음 · 가입 없음 · 기기 내 처리(사진 서버 전송 0)',
       'privacy.link': '개인정보처리방침',
       'sheet.close': '닫기',
       'sheet.tabs.aria': '조정 종류',
@@ -149,10 +147,9 @@
       'wm.sig.pos': '위치', 'wm.pos.bl': '좌하', 'wm.pos.br': '우하', 'wm.pos.tl': '좌상', 'wm.pos.tr': '우상',
       'wm.sig.size': '크기', 'wm.sig.opacity': '투명도',
       'wm.sig.hint': '비워 두면 사진에 새겨지지 않아요. 입력한 서명은 이 기기에만 저장돼요.',
-      'wm.logo.title': '앱 로고 각인', 'wm.logo.off': '로고 각인 끄기', 'wm.logo.toggleAria': '로고 각인 끄기 (PRO)',
+      'wm.logo.title': '앱 로고 각인', 'wm.logo.off': '로고 각인 끄기', 'wm.logo.toggleAria': '로고 각인 끄기',
       'wm.logo.desc': "'98 필름 카메라 각인처럼 작고 세련되게 모서리에 새겨져요.",
-      'wm.logo.try': '끄기는 PRO 혜택 · 지금은 맛보기로 1장까지 끌 수 있어요.',
-      'wm.logo.used': '맛보기 1장을 썼어요 · PRO에서 제한 없이 끌 수 있어요.',
+      'wm.logo.free': '끄고 싶으면 언제든 끌 수 있어요 · 무료',
       'wm.qr.title': '위치 QR 워터마크', 'wm.qr.toggleAria': '위치 QR 워터마크 켜기·끄기',
       'wm.qr.notice': '기본은 꺼져 있어요. 카페·여행지에서만 켜 주세요.',
       'wm.qr.place': '장소명', 'wm.qr.placePh': '예: 연남동 카페', 'wm.qr.coord': '좌표 (선택)',
@@ -202,19 +199,6 @@
       'collage.hint': '사진 칸을 탭하면 그 칸의 사진을 앨범에서 바꿀 수 있어요. 필름·그레인·날짜 스탬프도 통째로 적용돼요.',
       'collage.gap': '테두리 두께', 'collage.border': '테두리 색상', 'collage.radius': '모서리 둥글기',
       'border.white': '화이트', 'border.black': '블랙', 'border.cream': '크림', 'border.gold': '골드', 'border.gold.val': '레트로 골드',
-      'pro.close': '닫기',
-      'pro.title': 'PRO 필름 5종을<br>제한 없이 저장하세요',
-      'pro.titleLogo': '로고 각인 끄기부터<br>PRO 필름까지 제한 없이',
-      'pro.desc': '미리보기는 무료예요. 저장할 때만 이용권이 필요해요.',
-      'pro.plan.monthly': '월 구독', 'pro.plan.monthlySub': '매달 결제 · PRO 혜택 전부', 'pro.price.monthly': '월 1,000원',
-      'pro.plan.lifetime': '평생 이용권', 'pro.plan.lifetimeSub': '한 번 결제 · 평생 사용!', 'pro.price.lifetime': '평생 소장 3,000원',
-      'pro.event.badge': '오픈 이벤트 특가', 'pro.price.lifetimeWas': '4,000원',
-      'pro.foot': '다온소프트 · 결제는 스토어 출시 후 구글 플레이 인앱결제로 열려요.',
-      'pro.later': '무료 필름으로 계속하기',
-      'pro.try': 'PRO 필름 맛보기 저장 1회를 이미 썼어요.',
-      'pro.perks': 'PRO 필름 5종 무제한 저장 · 로고 각인 끄기',
-      'pro.trust': '100% 기기 내 처리 · 사진 서버 전송 0 · 광고 없음',
-      'pro.logoNote': '로고 각인 끄기는 PRO 혜택이에요. 맛보기 1장을 이미 썼어요.',
       'roll.title': '내 필름롤',
       'roll.total': (n) => n + '장',
       'roll.empty': '아직 필름롤이 비어 있어요.<br>마음에 드는 샷을 <b>저장</b>하면 여기에 담겨요.',
@@ -230,7 +214,6 @@
       'source.sample': (i, n, name) => `샘플 ${i}/${n} · ${name}`,
       'source.nextAria': '다음 샘플 사진 보기', 'source.backAria': '샘플 사진으로 돌아가기',
       'source.album': '앨범에서 고른 사진', 'source.captured': '방금 찍은 사진',
-      'filter.aria': (name, pro) => name + (pro ? ' (PRO 필름)' : ''),
       'layout.full': '1칸', 'layout.col2': '세로 2분할', 'layout.row2': '가로 2분할', 'layout.diag2': '사선 2분할',
       'layout.top2bot1': '상 2 + 하 1', 'layout.top1bot2': '상 1 + 하 2', 'layout.left1right2': '좌 1 + 우 2', 'layout.left2right1': '좌 2 + 우 1',
       'layout.rows3': '가로 3단', 'layout.cols3': '세로 3단', 'layout.lambda3': '사선 3분할 (Λ)',
@@ -252,8 +235,8 @@
       'toast.shareUnsupported': '이 브라우저는 공유하기를 지원하지 않아요. 사진을 길게 눌러 “이미지 저장”을 눌러 주세요.',
       'toast.shareFailed': '공유 창을 열지 못했어요. 사진을 길게 눌러 저장해 주세요.',
       'toast.saveFailed': '저장 파일을 만들지 못했어요. 다시 시도해 주세요.',
-      'toast.proTaste': (fmt, dims) => `PRO 맛보기 저장 완료 · ${fmt} ${dims} · 다음 저장부터는 이용권이 필요해요`,
       'toast.saved': (fmt, dims) => `저장했어요 · ${fmt} ${dims} · 필름롤에 담김`,
+      'toast.logoOff': '로고 각인을 껐어요 · 이제 각인 없이 저장돼요.', 'toast.logoOn': '로고 각인을 켰어요.',
       'toast.soundOn': '셔터음을 켰어요.', 'toast.soundOff': '셔터음을 껐어요.',
       'toast.formatChanged': (f) => `저장 형식을 ${f}로 바꿨어요.`,
       'toast.photoSavedDevice': '사진을 기기에 저장했어요.',
@@ -261,9 +244,6 @@
       'toast.rollRemoved': '필름롤에서 지웠어요.',
       'toast.sigEmpty': '서명 문구를 입력하면 사진에 새겨져요.',
       'toast.sigOn': '서명 워터마크를 켰어요.', 'toast.sigOff': '서명 워터마크를 껐어요.',
-      'toast.logoTaste': 'PRO 맛보기 · 이번 한 장은 로고 각인 없이 저장돼요.',
-      'toast.logoSavedTaste': (fmt, dims) => `로고 각인 끄기 맛보기 저장 완료 · ${fmt} ${dims} · 다음 저장부터는 기본 각인이 들어가요`,
-      'toast.logoPro': '로고 각인 끄기는 PRO 혜택이에요.',
       'toast.qrOn': (map) => `위치 QR 워터마크를 켰어요 · ${map}`,
       'toast.qrOff': '위치 QR 워터마크를 껐어요.',
       'toast.qrNeed': '장소명이나 좌표를 입력하거나 현재 위치(GPS)를 눌러 주세요.',
@@ -300,7 +280,7 @@
       'album.aria': 'Load a photo from your album', 'album': 'Album',
       'shutter.aria': 'Save photo', 'shutter.captureAria': 'Capture photo', 'shutter.label': 'Save',
       'camera.aria': 'Take a photo with the camera', 'camera.label': 'Camera', 'camera.flip': 'Flip', 'camera.flipAria': 'Switch between front and back camera',
-      'localNote': 'Processed locally on your device · Zero uploads',
+      'localNote': '100% Free · No Ads · No Sign-up · On-device Processing (Zero Photo Uploads)',
       'privacy.link': 'Privacy Policy',
       'sheet.close': 'Close',
       'sheet.tabs.aria': 'Adjustment type',
@@ -321,10 +301,9 @@
       'wm.sig.pos': 'Position', 'wm.pos.bl': 'Bottom Left', 'wm.pos.br': 'Bottom Right', 'wm.pos.tl': 'Top Left', 'wm.pos.tr': 'Top Right',
       'wm.sig.size': 'Size', 'wm.sig.opacity': 'Opacity',
       'wm.sig.hint': 'Leave it blank and nothing is added. Your signature is saved only on this device.',
-      'wm.logo.title': 'Logo Engraving', 'wm.logo.off': 'Turn Off Logo', 'wm.logo.toggleAria': 'Turn off logo engraving (PRO)',
+      'wm.logo.title': 'Logo Engraving', 'wm.logo.off': 'Turn Off Logo', 'wm.logo.toggleAria': 'Turn off logo engraving',
       'wm.logo.desc': 'A tiny, classy ’98 film-camera style engraving sits in the corner.',
-      'wm.logo.try': 'Turning it off is a PRO perk · one free trial photo for now.',
-      'wm.logo.used': 'Trial photo used · turn it off freely with PRO.',
+      'wm.logo.free': 'Turn it off anytime · Free',
       'wm.qr.title': 'Location QR Watermark', 'wm.qr.toggleAria': 'Toggle location QR watermark',
       'wm.qr.notice': 'Off by default. Turn it on only at a café or travel spot.',
       'wm.qr.place': 'Place name', 'wm.qr.placePh': 'e.g. Yeonnam-dong cafe', 'wm.qr.coord': 'Coordinates (optional)',
@@ -374,19 +353,6 @@
       'collage.hint': 'Tap a cell to swap its photo from your album. Film, grain, and date stamp apply to the whole collage.',
       'collage.gap': 'Border Width', 'collage.border': 'Border Color', 'collage.radius': 'Corner Roundness',
       'border.white': 'White', 'border.black': 'Black', 'border.cream': 'Cream', 'border.gold': 'Gold', 'border.gold.val': 'Retro Gold',
-      'pro.close': 'Close',
-      'pro.title': 'Save all 5 PRO films<br>without limits',
-      'pro.titleLogo': 'From turning off the logo<br>to all 5 PRO films',
-      'pro.desc': 'Previewing is free. A pass is only needed when you save.',
-      'pro.plan.monthly': 'Monthly Plan', 'pro.plan.monthlySub': 'Billed monthly · all PRO perks', 'pro.price.monthly': '$0.99 / mo',
-      'pro.plan.lifetime': 'Lifetime Pass', 'pro.plan.lifetimeSub': 'One-time payment · yours forever', 'pro.price.lifetime': '$1.99 Lifetime',
-      'pro.event.badge': 'Launch Event', 'pro.price.lifetimeWas': '$2.99',
-      'pro.foot': 'DaonSoft · Reference pricing · Payment opens with Google Play in-app purchase after the store release.',
-      'pro.later': 'Continue with Free Films',
-      'pro.try': 'You’ve already used your one-time PRO film trial save.',
-      'pro.perks': 'Unlimited saves with 5 PRO films · Turn off logo engraving',
-      'pro.trust': '100% on-device processing · Zero photo uploads · No ads',
-      'pro.logoNote': 'Turning off the logo engraving is a PRO perk. You’ve already used the one-time trial photo.',
       'roll.title': 'My Film Roll',
       'roll.total': (n) => n + (n === 1 ? ' photo' : ' photos'),
       'roll.empty': 'Your film roll is still empty.<br>Tap <b>Save</b> on a shot you like and it will land here.',
@@ -402,7 +368,6 @@
       'source.sample': (i, n, name) => `Sample ${i}/${n} · ${name}`,
       'source.nextAria': 'Show next sample photo', 'source.backAria': 'Back to sample photos',
       'source.album': 'Photo from Album', 'source.captured': 'Just Captured',
-      'filter.aria': (name, pro) => name + (pro ? ' (PRO film)' : ''),
       'layout.full': 'Single', 'layout.col2': '2 Columns', 'layout.row2': '2 Rows', 'layout.diag2': 'Diagonal 2',
       'layout.top2bot1': 'Top 2 + Bottom 1', 'layout.top1bot2': 'Top 1 + Bottom 2', 'layout.left1right2': 'Left 1 + Right 2', 'layout.left2right1': 'Left 2 + Right 1',
       'layout.rows3': '3 Rows', 'layout.cols3': '3 Columns', 'layout.lambda3': 'Diagonal 3 (Λ)',
@@ -424,8 +389,8 @@
       'toast.shareUnsupported': 'This browser doesn’t support sharing. Press and hold the photo and choose “Save Image”.',
       'toast.shareFailed': 'Couldn’t open the share sheet. Press and hold the photo to save.',
       'toast.saveFailed': 'Couldn’t create the file. Please try again.',
-      'toast.proTaste': (fmt, dims) => `PRO trial save complete · ${fmt} ${dims} · a pass is needed for your next save`,
       'toast.saved': (fmt, dims) => `Saved · ${fmt} ${dims} · added to Film Roll`,
+      'toast.logoOff': 'Logo engraving off · saves without it from now on.', 'toast.logoOn': 'Logo engraving on.',
       'toast.soundOn': 'Shutter sound on.', 'toast.soundOff': 'Shutter sound off.',
       'toast.formatChanged': (f) => `Save format set to ${f}.`,
       'toast.photoSavedDevice': 'Photo saved to your device.',
@@ -433,9 +398,6 @@
       'toast.rollRemoved': 'Removed from Film Roll.',
       'toast.sigEmpty': 'Type a signature and it will be stamped on your photo.',
       'toast.sigOn': 'Signature watermark on.', 'toast.sigOff': 'Signature watermark off.',
-      'toast.logoTaste': 'PRO trial · this photo saves without the logo engraving.',
-      'toast.logoSavedTaste': (fmt, dims) => `Logo-off trial save · ${fmt} ${dims} · engraving returns on your next save`,
-      'toast.logoPro': 'Turning off the logo engraving is a PRO perk.',
       'toast.qrOn': (map) => `Location QR watermark on · ${map}`,
       'toast.qrOff': 'Location QR watermark off.',
       'toast.qrNeed': 'Enter a place name or coordinates, or tap Current Location (GPS).',
@@ -472,7 +434,7 @@
       'album.aria': 'アルバムから写真を読み込む', 'album': 'アルバム',
       'shutter.aria': '写真を保存', 'shutter.captureAria': '写真を撮る', 'shutter.label': '保存',
       'camera.aria': 'カメラで撮影', 'camera.label': 'カメラ', 'camera.flip': '切替', 'camera.flipAria': '前面・背面カメラを切り替える',
-      'localNote': '写真はこのブラウザ内だけで処理されます · サーバー送信 0',
+      'localNote': '100%無料 · 広告なし · 登録不要 · 端末内で処理(写真サーバー送信 0)',
       'privacy.link': 'プライバシーポリシー',
       'sheet.close': '閉じる',
       'sheet.tabs.aria': '調整の種類',
@@ -493,10 +455,9 @@
       'wm.sig.pos': '位置', 'wm.pos.bl': '左下', 'wm.pos.br': '右下', 'wm.pos.tl': '左上', 'wm.pos.tr': '右上',
       'wm.sig.size': 'サイズ', 'wm.sig.opacity': '不透明度',
       'wm.sig.hint': '空欄なら写真に入りません。入力したサインはこの端末にのみ保存されます。',
-      'wm.logo.title': 'ロゴ刻印', 'wm.logo.off': 'ロゴ刻印オフ', 'wm.logo.toggleAria': 'ロゴ刻印をオフにする (PRO)',
+      'wm.logo.title': 'ロゴ刻印', 'wm.logo.off': 'ロゴ刻印オフ', 'wm.logo.toggleAria': 'ロゴ刻印をオフにする',
       'wm.logo.desc': '’98フィルムカメラの刻印のように、小さく上品に隅へ入ります。',
-      'wm.logo.try': 'オフはPRO特典 · 今はお試しで1枚だけ無料',
-      'wm.logo.used': 'お試し1枚を使いました · PROなら無制限にオフできます',
+      'wm.logo.free': 'いつでもオフにできます · 無料',
       'wm.qr.title': '位置QRウォーターマーク', 'wm.qr.toggleAria': '位置QRウォーターマークのオン・オフ',
       'wm.qr.notice': '初期設定はオフです。カフェや旅先でだけオンにしてください。',
       'wm.qr.place': '場所名', 'wm.qr.placePh': '例：代官山カフェ', 'wm.qr.coord': '座標（任意）',
@@ -546,19 +507,6 @@
       'collage.hint': '写真のマスをタップすると、そのマスの写真をアルバムから差し替えられます。フィルム・グレイン・日付スタンプもまとめて適用されます。',
       'collage.gap': '枠線の太さ', 'collage.border': '枠線の色', 'collage.radius': '角の丸み',
       'border.white': 'ホワイト', 'border.black': 'ブラック', 'border.cream': 'クリーム', 'border.gold': 'ゴールド', 'border.gold.val': 'レトロゴールド',
-      'pro.close': '閉じる',
-      'pro.title': 'PROフィルム5種を<br>制限なく保存できます',
-      'pro.titleLogo': 'ロゴ刻印オフから<br>PROフィルムまで制限なく',
-      'pro.desc': 'プレビューは無料です。保存するときだけ利用券が必要です。',
-      'pro.plan.monthly': '月額プラン', 'pro.plan.monthlySub': '毎月の支払い · PRO特典すべて', 'pro.price.monthly': '¥120 / 月',
-      'pro.plan.lifetime': '買い切りパス', 'pro.plan.lifetimeSub': '一度の支払いでずっと使える', 'pro.price.lifetime': '¥360 買い切り',
-      'pro.event.badge': 'オープン記念', 'pro.price.lifetimeWas': '¥480',
-      'pro.foot': 'ダオンソフト · 参考価格 · 決済はストア公開後にGoogle Playアプリ内課金でご利用いただけます。',
-      'pro.later': '無料フィルムで続ける',
-      'pro.try': 'PROフィルムのお試し保存1回はすでに使いました。',
-      'pro.perks': 'PROフィルム5種を無制限に保存 · ロゴ刻印オフ',
-      'pro.trust': '100% 端末内で処理 · 写真サーバー送信 0 · 広告なし',
-      'pro.logoNote': 'ロゴ刻印オフはPROの特典です。お試し1枚はすでに使いました。',
       'roll.title': 'マイフィルムロール',
       'roll.total': (n) => n + '枚',
       'roll.empty': 'まだフィルムロールは空です。<br>気に入ったショットを<b>保存</b>するとここにたまります。',
@@ -574,7 +522,6 @@
       'source.sample': (i, n, name) => `サンプル ${i}/${n} · ${name}`,
       'source.nextAria': '次のサンプル写真を見る', 'source.backAria': 'サンプル写真に戻る',
       'source.album': 'アルバムで選んだ写真', 'source.captured': 'いま撮った写真',
-      'filter.aria': (name, pro) => name + (pro ? '（PROフィルム）' : ''),
       'layout.full': '1マス', 'layout.col2': '縦2分割', 'layout.row2': '横2分割', 'layout.diag2': '斜め2分割',
       'layout.top2bot1': '上2 + 下1', 'layout.top1bot2': '上1 + 下2', 'layout.left1right2': '左1 + 右2', 'layout.left2right1': '左2 + 右1',
       'layout.rows3': '横3段', 'layout.cols3': '縦3段', 'layout.lambda3': '斜め3分割（Λ）',
@@ -596,8 +543,8 @@
       'toast.shareUnsupported': 'このブラウザは共有に対応していません。写真を長押しして「画像を保存」を押してください。',
       'toast.shareFailed': '共有シートを開けませんでした。写真を長押しして保存してください。',
       'toast.saveFailed': '保存ファイルを作れませんでした。もう一度お試しください。',
-      'toast.proTaste': (fmt, dims) => `PROお試し保存 完了 · ${fmt} ${dims} · 次の保存からは利用券が必要です`,
       'toast.saved': (fmt, dims) => `保存しました · ${fmt} ${dims} · フィルムロールに入りました`,
+      'toast.logoOff': 'ロゴ刻印をオフにしました · これからは刻印なしで保存されます。', 'toast.logoOn': 'ロゴ刻印をオンにしました。',
       'toast.soundOn': 'シャッター音をオンにしました。', 'toast.soundOff': 'シャッター音をオフにしました。',
       'toast.formatChanged': (f) => `保存形式を ${f} に変えました。`,
       'toast.photoSavedDevice': '写真を端末に保存しました。',
@@ -605,9 +552,6 @@
       'toast.rollRemoved': 'フィルムロールから消しました。',
       'toast.sigEmpty': 'サインを入力すると写真に入ります。',
       'toast.sigOn': 'サインウォーターマークをオンにしました。', 'toast.sigOff': 'サインウォーターマークをオフにしました。',
-      'toast.logoTaste': 'PROお試し · この1枚はロゴ刻印なしで保存されます。',
-      'toast.logoSavedTaste': (fmt, dims) => `ロゴ刻印オフの体験保存 · ${fmt} ${dims} · 次の保存からは刻印が入ります`,
-      'toast.logoPro': 'ロゴ刻印オフはPROの特典です。',
       'toast.qrOn': (map) => `位置QRウォーターマークをオンにしました · ${map}`,
       'toast.qrOff': '位置QRウォーターマークをオフにしました。',
       'toast.qrNeed': '場所名か座標を入力するか、現在地(GPS)を押してください。',
@@ -834,8 +778,6 @@
   };
 
   let pipe = null;
-  let proTasteUsed = false;
-  let logoOffTasteUsed = false;
 
   /* ════════════════════════════ DOM ════════════════════════════ */
   const $ = (id) => document.getElementById(id);
@@ -941,11 +883,6 @@
   const borderSwatches = $('borderSwatches'), borderColorVal = $('borderColorVal');
   const collageInput = $('collageInput');
 
-  const proBackdrop = $('proBackdrop');
-  const proClose = $('proClose');
-  const proLater = $('proLater');
-  const proList = $('proList');
-
   const rollBackdrop = $('rollBackdrop');
   const rollSheet = $('rollSheet');
   const rollClose = $('rollClose');
@@ -971,10 +908,9 @@
   const wmSigStyleSeg = $('sigStyleSeg'), wmSigPosSeg = $('sigPosSeg');
   const wmSigSizeRange = $('sigSizeRange'), wmSigSizeVal = $('sigSizeVal');
   const wmSigOpacityRange = $('sigOpacityRange'), wmSigOpacityVal = $('sigOpacityVal');
-  const wmLogoOffToggle = $('logoOffToggle'), wmLogoTryNote = $('logoTryNote');
+  const wmLogoOffToggle = $('logoOffToggle');
   const wmQrToggle = $('qrToggle'), wmQrLabelInput = $('qrLabelInput'), wmQrCoordInput = $('qrCoordInput');
   const wmQrGpsBtn = $('qrGpsBtn'), wmQrMapSeg = $('qrMapSeg'), wmQrUrlPreview = $('qrUrlPreview');
-  const proTryNote = $('proTryNote'), proLogoNote = $('proLogoNote');
 
   /* ════════════════════════════ 작은 유틸 ════════════════════════════ */
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -1053,8 +989,6 @@
           state.wm.sig.on = !!sg.on && !!state.wm.sig.text.trim();
         }
       }
-      proTasteUsed = localStorage.getItem(LS_TASTE) === '1';
-      logoOffTasteUsed = localStorage.getItem(LS_LOGO_TASTE) === '1';
     } catch (e) { /* 저장된 설정이 없거나 막혀 있으면 기본값 */ }
   }
   function savePrefs() {
@@ -1063,10 +997,6 @@
         news: state.news, bromide: state.bromide, magazine: state.magazine, cassette: state.cassette, cinema: state.cinema, cd: state.cd,
         sig: { on: state.wm.sig.on, text: state.wm.sig.text, style: state.wm.sig.style, pos: state.wm.sig.pos, size: state.wm.sig.size, opacity: state.wm.sig.opacity } }));
     } catch (e) { /* 무시 */ }
-  }
-  function setTasteUsed(v) {
-    proTasteUsed = !!v;
-    try { if (v) localStorage.setItem(LS_TASTE, '1'); else localStorage.removeItem(LS_TASTE); } catch (e) { /* 무시 */ }
   }
 
   /* ════════════════════════════ 컬러 파이프라인 ════════════════════════════ */
@@ -4744,7 +4674,6 @@
     if (wmSigSizeRange) { wmSigSizeRange.value = wm.sig.size; wmSigSizeVal.textContent = wm.sig.size + '%'; setRangeFill(wmSigSizeRange); }
     if (wmSigOpacityRange) { wmSigOpacityRange.value = wm.sig.opacity; wmSigOpacityVal.textContent = wm.sig.opacity + '%'; setRangeFill(wmSigOpacityRange); }
     if (wmLogoOffToggle) wmLogoOffToggle.setAttribute('aria-checked', wm.logoOn ? 'false' : 'true');
-    if (wmLogoTryNote) wmLogoTryNote.textContent = logoOffTasteUsed ? t('wm.logo.used') : t('wm.logo.try');
     if (wmQrToggle) wmQrToggle.setAttribute('aria-checked', wm.qr.on ? 'true' : 'false');
     syncRadioSeg(wmQrMapSeg, 'map', wm.qr.map || 'google');
     if (wmQrLabelInput && wmQrLabelInput.value !== wm.qr.label) wmQrLabelInput.value = wm.qr.label;
@@ -4910,16 +4839,7 @@
   /* ════════════════════════════ 필름 필터 ════════════════════════════ */
   function buildFilters() {
     filterStrip.innerHTML = '';
-    let sepAdded = false;
     FILTERS.forEach((f) => {
-      if (f.pro && !sepAdded) {
-        sepAdded = true;
-        const sep = document.createElement('span');
-        sep.className = 'fsep';
-        sep.textContent = 'PRO';
-        sep.setAttribute('aria-hidden', 'true');
-        filterStrip.appendChild(sep);
-      }
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'fchip';
@@ -4927,11 +4847,11 @@
       b.setAttribute('role', 'radio');
       b.setAttribute('aria-checked', f.id === state.filterId ? 'true' : 'false');
       const nm = filterName(f);
-      b.setAttribute('aria-label', t('filter.aria', nm, f.pro));
+      b.setAttribute('aria-label', nm);
       b.style.setProperty('--s1', f.sw[0]);
       b.style.setProperty('--s2', f.sw[1]);
       b.style.setProperty('--s3', f.sw[2]);
-      b.innerHTML = `<span class="fsw" aria-hidden="true"></span><span class="fn">${nm}</span>${f.pro ? '<span class="pro" aria-hidden="true">PRO</span>' : ''}`;
+      b.innerHTML = `<span class="fsw" aria-hidden="true"></span><span class="fn">${nm}</span>`;
       b.addEventListener('click', () => selectFilter(f.id, true));
       filterStrip.appendChild(b);
     });
@@ -5112,21 +5032,11 @@
     wmRefresh(true);
   });
 
-  /* ② 로고 각인 끄기 — 기본 ON, 끄기는 PRO 혜택(맛보기 1장) */
+  /* ② 로고 각인 끄기 — 기본 ON, v14부터 언제든 무료로 자유롭게 켜고 끈다 */
   if (wmLogoOffToggle) wmLogoOffToggle.addEventListener('click', () => {
-    if (!state.wm.logoOn) {
-      state.wm.logoOn = true;
-      updateWmUI(); updateToolDots(); schedulePreview();
-      return;
-    }
-    if (logoOffTasteUsed) {
-      openProModal(null, 'logo');
-      toast(t('toast.logoPro'), 3200);
-      return;
-    }
-    state.wm.logoOn = false;
+    state.wm.logoOn = !state.wm.logoOn;
     updateWmUI(); updateToolDots(); schedulePreview();
-    toast(t('toast.logoTaste'), 3200);
+    toast(t(state.wm.logoOn ? 'toast.logoOn' : 'toast.logoOff'), 3000);
   });
 
   /* ③ 위치 QR — 기본 OFF · 장소명/좌표 직접 입력 또는 GPS */
@@ -5605,7 +5515,7 @@
     toast(t('toast.cameraOff'));
   });
 
-  /* ════════════════════════════ 저장 & PRO ════════════════════════════ */
+  /* ════════════════════════════ 저장 (v14 — 전 기능 100% 무료) ════════════════════════════ */
   /* 매직 넘버 검증: JPG = FF D8 FF, PNG = 89 50 4E 47 0D 0A 1A 0A */
   function bytesMatchMagic(b, mime) {
     if (!b || b.length < 8) return false;
@@ -5726,21 +5636,11 @@
     shutterKick();
     if (state.live) { captureFrame(); return; }
     if (state.compare) { state.compare = false; updateCompareUI(); schedulePreview(); }
-    const f = currentFilter();
-    if (f.pro) {
-      if (!proTasteUsed) {
-        setTasteUsed(true);
-        await doSave(f, true);
-      } else {
-        openProModal(f);
-      }
-      return;
-    }
-    await doSave(f, false);
+    await doSave(currentFilter());
   }
   shutterBtn.addEventListener('click', handleShutter);
 
-  async function doSave(filter, isTaste) {
+  async function doSave(filter) {
     shutterBtn.classList.remove('is-saving');
     void shutterBtn.offsetWidth;
     shutterBtn.classList.add('is-saving');
@@ -5750,7 +5650,6 @@
     const out = makeCanvas();
     noiseIdx = (noiseIdx + 1) % noiseTiles.length;
     renderScene(out, 1, { compare: false });
-    const logoOffSaved = !state.wm.logoOn;
 
     const isPng = state.format === 'png';
     const mime = isPng ? 'image/png' : 'image/jpeg';
@@ -5791,43 +5690,10 @@
     await refreshRoll();
     flash();
     openSavedModal(enc, filename, out.width, out.height);
-    if (logoOffSaved) {
-      logoOffTasteUsed = true;
-      try { localStorage.setItem(LS_LOGO_TASTE, '1'); } catch (e) { /* 무시 */ }
-      state.wm.logoOn = true;
-      updateWmUI();
-      updateToolDots();
-      schedulePreview();
-    }
     const dims = out.width + '×' + out.height;
     const fmtTag = isPng ? 'PNG' : 'JPG';
-    if (isTaste) {
-      toast(t('toast.proTaste', fmtTag, dims), 3600);
-    } else if (logoOffSaved) {
-      toast(t('toast.logoSavedTaste', fmtTag, dims), 3800);
-    } else {
-      toast(t('toast.saved', fmtTag, dims));
-    }
+    toast(t('toast.saved', fmtTag, dims));
   }
-
-  function renderProList() {
-    const proFilters = FILTERS.filter((x) => x.pro);
-    proList.innerHTML = proFilters.map((x) => `<span class="pro-chip"><i style="--s1:${x.sw[0]};--s2:${x.sw[1]};--s3:${x.sw[2]}"></i>${filterName(x)}</span>`).join('');
-  }
-  function openProModal(f, source) {
-    renderProList();
-    const fromLogo = source === 'logo';
-    const proTitleEl = $('proTitle');
-    if (proTitleEl) proTitleEl.innerHTML = fromLogo ? t('pro.titleLogo') : t('pro.title');
-    if (proTryNote) proTryNote.hidden = fromLogo;
-    if (proLogoNote) proLogoNote.hidden = !fromLogo;
-    proBackdrop.hidden = false;
-    setTimeout(() => { try { proLater.focus(); } catch (e) { /* 무시 */ } }, 30);
-  }
-  function closePro() { proBackdrop.hidden = true; }
-  proClose.addEventListener('click', closePro);
-  proLater.addEventListener('click', closePro);
-  proBackdrop.addEventListener('click', (e) => { if (e.target === proBackdrop) closePro(); });
 
   /* ── 셔터음 (Web Audio 합성) ── */
   let audioCtx = null;
@@ -5871,9 +5737,9 @@
      · 1.4초 자동 닫힘 때 브라우저가 자동재생을 막으면(NotAllowedError) 조용히 넘기고,
        직후 첫 터치·클릭·키 입력에서 한 번 자연스럽게 재생한다(콘솔 오류 0). */
   const INTRO_SRC = {
-    ko: 'assets/audio/intro_ko.mp3?v=13',
-    en: 'assets/audio/intro_en.mp3?v=13',
-    ja: 'assets/audio/intro_ja.mp3?v=13'
+    ko: 'assets/audio/intro_ko.mp3?v=14',
+    en: 'assets/audio/intro_en.mp3?v=14',
+    ja: 'assets/audio/intro_ja.mp3?v=14'
   };
   const introAudios = {};
   let introFallbackArmed = false;
@@ -6145,7 +6011,6 @@
     if (e.key === 'Escape') {
       if (savedBackdrop && !savedBackdrop.hidden) { closeSaved(); return; }
       if (!viewerBackdrop.hidden) { closeViewer(); return; }
-      if (!proBackdrop.hidden) { closePro(); return; }
       if (rollOpen) { closeRoll(); return; }
       if (sheetOpen) closeSheet();
     }
@@ -6223,7 +6088,6 @@
     updateCompareUI();
     updateSoundUI();
     refreshRoll();
-    if (proBackdrop && !proBackdrop.hidden) renderProList();
     renderViewerMeta();
   }
 

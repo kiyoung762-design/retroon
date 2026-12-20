@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """레트로ON 라이브 검증 — Playwright (390×844).
 
+[기록] 이 스크립트는 v13 시점(PRO 이용권·요금표) 기준입니다. v14 전 기능 100% 무료 개편 이후의
+검증은 tools/verify_v14.py 를 실행하세요. (v13 PRO 검사 항목들은 v14에서 의도적으로 무효입니다.)
+
     python3 tools/verify.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 
 - 기존: 샘플 로드 · 필터 10종 · 날짜 스탬프 · 빛샘 · 폴라로이드 · 원본 비교 · PRO · 필름롤 · PWA
