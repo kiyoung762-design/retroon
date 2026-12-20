@@ -10,10 +10,11 @@
 - 콜라주(분할): 15종 레이아웃 · 테두리 색/두께 · 모서리 · 칸 사진 교체 · 필터·저장 연동
 - 타임머신(PRO AI · 준비 중 티저): PRO · 곧 오픈 배지 · 화보 6장 갤러리 · 안내 카드 · 얼굴 슬라이더 0개 · 카드/썸네일 클릭은 안내 토스트만 · 메인 캔버스 불변
 - v7 워터마크 3종: 나만의 서명(타자기체·손글씨·오렌지 도장, 위치 4곳, 크기·투명도, localStorage) · 앱 로고 각인(기본 ON, PRO 맛보기 끄기) · 위치 QR(기본 OFF, 장소/좌표/GPS, 지도 3종, 실제 저장본 cv2 디코딩)
-- v10 앱 실행 표지(스플래시) — 순수 사진 한 장: 글자·아이콘·그라데이션·로딩바 0 · 자식은 사진 1개뿐 · assets/splash_cover.jpg(1080×1920) 9:16 cover · 약 1.4초 뒤 페이드 아웃(누적 ~2초 hidden) · 탭 즉시 닫힘 · 헤더 로고 다시 보기 · retroon-v10-photo-splash.png(390×844 @2x · 하단 그라데이션/주황 바 없음)
-- v10 소스·캐시: index.html ?v=10 · sw.js retroon-shell-v10 + splash_cover 프리캐시 · 구 오버레이 클래스/문구 0
+- v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원: 9:16 표지(1080×1920) cover · 하단 그라데이션 · 앰버 카메라 아이콘 · 레트로ON 워드마크 · 주황 밑줄 · “90년대 필름 감성 카메라” 태그라인 · 하단 3px 진행선 · 약 1.4초 뒤 페이드 아웃(누적 ~2초 hidden) · 탭 즉시 닫힘 · 헤더 로고 다시 보기 · retroon-v11-splash.png(390×844 @2x)
+- v11 깨끗한 첫 화면: 표지가 닫힌 직후 프레임 없는 기본 샘플 사진(카페 라떼 · 3:4) · 샘플 배지·원본 칩·점 인디케이터 기본 숨김(is-clean · opacity 0 · pointer-events none) · 탭하면 2.2초 peek · 좌우 스와이프 샘플 전환 · 길게 누르기 원본 비교 · 저장된 에디션(cinema 포스터 등) ratio는 다시 열 때 복원 0 · retroon-v11-home-clean.png
+- v11 소스·캐시: index.html ?v=11 · sw.js retroon-shell-v11 + splash_cover 프리캐시 · .vf.is-clean CSS/JS · 진입 시 state.ratio='3:4' 강제
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
-- 대표 스크린샷 저장: retroon-v10-photo-splash / retroon-v8-ai-eraser / retroon-v8-clean-photo / retroon-v8-qr-slim / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
+- 대표 스크린샷 저장: retroon-v11-splash / retroon-v11-home-clean / retroon-v8-ai-eraser / retroon-v8-clean-photo / retroon-v8-qr-slim / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
 """
 import sys, os, json, re, time
 from playwright.sync_api import sync_playwright
@@ -70,8 +71,24 @@ def region(page):
     return page.evaluate(REGION_JS)
 
 def wait_splash_gone(page):
-    """v10 앱 실행 표지가 사라질 때까지 기다린다 (자동 1.4초 + 페이드 0.54초)."""
+    """앱 실행 표지가 사라질 때까지 기다린다 (자동 1.4초 + 페이드 0.54초)."""
     page.wait_for_function("() => { const s = document.getElementById('splash'); return !s || s.hidden; }", timeout=10000)
+
+def peek_vf(page, x=195, y=300):
+    """깨끗한 뷰파인더를 한 번 탭해 오버레이를 잠깐 띄운다 (2.2초)."""
+    page.mouse.click(x, y)
+    page.wait_for_timeout(320)
+
+def long_press_compare(page, x=195, y=300, ms=430):
+    """뷰파인더를 길게 누르는 동안 원본 비교 → 놓으면 복귀."""
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.wait_for_timeout(ms)
+    during = page.evaluate("() => ({pressed: document.getElementById('compareBtn').getAttribute('aria-pressed'), clean: document.getElementById('vf').classList.contains('is-clean')})")
+    page.mouse.up()
+    page.wait_for_timeout(320)
+    after = page.evaluate("() => ({pressed: document.getElementById('compareBtn').getAttribute('aria-pressed'), clean: document.getElementById('vf').classList.contains('is-clean')})")
+    return during, after
 
 def wait_ready(page):
     page.wait_for_function("""() => {
@@ -210,6 +227,39 @@ def main():
         src_label = page.inner_text('#sourceLabel')
         s0 = sig(page)
         check('기본 샘플 로드 (샘플 1/4 · 카페 라떼)', '샘플 1/4 · 카페 라떼' in src_label and s0['mean'] > 60, f"{src_label} / mean {s0['mean']} / {s0['w']}x{s0['hh']}")
+
+        # ── v11 깨끗한 첫 화면 — 스플래시가 닫힌 직후, 프레임 없는 카페 라떼 사진만 ──
+        home_png = os.path.join(SHOTDIR, 'retroon-v11-home-clean.png')
+        page.screenshot(path=home_png)
+        print('saved', home_png)
+        hs, hok = pil_verify(home_png)
+        hm = pil_mean(home_png)
+        clean0 = page.evaluate("""() => {
+          const vf = document.getElementById('vf'), pv = document.getElementById('preview');
+          const top = document.querySelector('.vf-top'), foot = document.querySelector('.vf-foot');
+          const sb = document.getElementById('sourceBtn'), cb = document.getElementById('compareBtn'), sd = document.getElementById('sampleDots');
+          const csb = getComputedStyle(sb), ccb = getComputedStyle(cb), ctop = getComputedStyle(top), cfoot = getComputedStyle(foot);
+          const r = sb.getBoundingClientRect(), r2 = cb.getBoundingClientRect(), r3 = sd.getBoundingClientRect();
+          const at = (x, y) => { const el = document.elementFromPoint(x, y); return el ? (el.id || el.className || el.tagName) : ''; };
+          return {cls: vf.className, w: pv.width, h: pv.height, ratioActive: (document.querySelector('#ratioGrid button[data-ratio].is-active') || {}).dataset.ratio,
+                  paper: vf.classList.contains('is-paper'), clean: vf.classList.contains('is-clean'),
+                  topOp: parseFloat(ctop.opacity), footOp: parseFloat(cfoot.opacity), sbPE: csb.pointerEvents, cbPE: ccb.pointerEvents,
+                  hitChip: at(r.left + r.width / 2, r.top + r.height / 2), hitCmp: at(r2.left + r2.width / 2, r2.top + r2.height / 2),
+                  hitDots: at(r3.left + r3.width / 2, r3.top + r3.height / 2),
+                  activeRatioBtn: Array.from(document.querySelectorAll('#ratioGrid button.is-active')).map(b => b.dataset.ratio),
+                  frameDot: document.querySelector('.tool[data-sheet="frame"] .tool-dot').hidden};
+        }""")
+        check('v11 첫 화면 — 스플래시 닫힌 직후 프레임 없는 기본 샘플 사진(카페 라떼 · 3:4) · 에디션(포스터) 프레임 0',
+              clean0['clean'] and not clean0['paper'] and clean0['ratioActive'] == '3:4' and clean0['activeRatioBtn'] == ['3:4']
+              and abs(clean0['w'] / clean0['h'] - 0.75) < 0.01 and clean0['frameDot'] is True,
+              f"{clean0['cls']} / {clean0['w']}x{clean0['h']} / ratio {clean0['ratioActive']} / paper {clean0['paper']} / frameDot {clean0['frameDot']}")
+        check('v11 첫 화면 오버레이 0 — 샘플 배지·원본 칩·점 인디케이터 투명(opacity 0) · pointer-events none · 그 자리를 캔버스가 받음',
+              clean0['topOp'] == 0 and clean0['footOp'] == 0 and clean0['sbPE'] == 'none' and clean0['cbPE'] == 'none'
+              and clean0['hitChip'] in ('preview', 'vf') and clean0['hitCmp'] in ('preview', 'vf') and clean0['hitDots'] in ('preview', 'vf'),
+              f"op {clean0['topOp']}/{clean0['footOp']} / pe {clean0['sbPE']} / hits {clean0['hitChip']},{clean0['hitCmp']},{clean0['hitDots']}")
+        check('v11 대표 스크린샷 retroon-v11-home-clean.png — 깨끗한 첫 화면(390×844 @2x = 780×1688) · 사진 밝고 선명',
+              hs == (780, 1688) and hok and hm[0] > 60 and os.path.getsize(home_png) > 250000,
+              f"{hs} / mean RGB {[round(x, 1) for x in hm]} / {os.path.getsize(home_png)}B")
         tools = page.evaluate("""() => Array.from(document.querySelectorAll('.tools .tool')).map(b => {
           const r = b.getBoundingClientRect();
           return {t: b.innerText.trim(), y: Math.round(r.y), w: Math.round(r.width), sw: b.scrollWidth, cw: b.clientWidth, x: Math.round(r.x)};
@@ -228,13 +278,88 @@ def main():
           const m = await fetch('manifest.json').then(r => r.json());
           out.manifest = m.name + ' / ' + m.icons.length + ' icons';
           const urls = ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-192-maskable.png', 'icons/icon-512-maskable.png',
-                        'icons/apple-touch-icon.png', 'assets/splash_cover.jpg?v=10', 'assets/samples/cafe-latte.jpg', 'assets/samples/seoul-night.jpg',
+                        'icons/apple-touch-icon.png', 'assets/splash_cover.jpg?v=11', 'assets/samples/cafe-latte.jpg', 'assets/samples/seoul-night.jpg',
                         'assets/samples/sunset-beach.jpg', 'assets/samples/daily-walk.jpg'];
           out.status = [];
           for (const u of urls) out.status.push((await fetch(u)).status);
           return out;
         }""")
         check('PWA manifest·아이콘·샘플 4장 모두 200', all(s == 200 for s in assets_ok['status']) and '레트로ON' in assets_ok['manifest'], assets_ok)
+
+        # ───────── 1-b) v11 깨끗한 첫 화면 제스처 — 탭 peek · 스와이프 샘플 · 길게 누르기 원본 비교 ─────────
+        page.mouse.click(195, 300)   # 탭 → 오버레이 2.2초
+        page.wait_for_timeout(360)
+        pk = page.evaluate("""() => {
+          const vf = document.getElementById('vf'), top = document.querySelector('.vf-top'), sb = document.getElementById('sourceBtn');
+          const r = sb.getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return {clean: vf.classList.contains('is-clean'), topOp: parseFloat(getComputedStyle(top).opacity), sbPE: getComputedStyle(sb).pointerEvents,
+                  hit: el ? (el.id || el.className || el.tagName) : ''};
+        }""")
+        check('v11 뷰파인더 탭 → 샘플 배지·원본 칩·점이 잠깐(2.2초) 드러남 · 칩 다시 누를 수 있음',
+              (not pk['clean']) and pk['topOp'] >= 0.9 and pk['sbPE'] == 'auto' and pk['hit'] in ('sourceBtn', 'sourceLabel'), pk)
+        page.wait_for_timeout(2500)
+        pk2 = page.evaluate("() => ({clean: document.getElementById('vf').classList.contains('is-clean'), topOp: parseFloat(getComputedStyle(document.querySelector('.vf-top')).opacity)})")
+        check('v11 peek 종료 — 2.2초 뒤 오버레이 다시 숨김(깨끗한 사진 복귀)', pk2['clean'] and pk2['topOp'] == 0, pk2)
+
+        def swipe_vf(pg, x1, x2, y=300):
+            pg.mouse.move(x1, y); pg.mouse.down()
+            pg.mouse.move((x1 + x2) / 2, y + 2, steps=6)
+            pg.mouse.move(x2, y + 2, steps=6)
+            pg.mouse.up(); pg.wait_for_timeout(460)
+
+        swipe_vf(page, 290, 140)   # 왼쪽 스와이프 → 다음 샘플
+        sw = page.evaluate("""() => ({label: document.getElementById('sourceLabel').innerText.trim(), clean: document.getElementById('vf').classList.contains('is-clean'),
+          dots: Array.from(document.querySelectorAll('#sampleDots i')).findIndex(d => d.classList.contains('on'))})""")
+        s_seoul = sig(page)
+        check('v11 왼쪽 스와이프 → 다음 샘플(서울 야경 2/4) · 전환 직후 오버레이 잠깐 표시 · 점 인디케이터 2번째',
+              sw['label'] == '샘플 2/4 · 서울 야경' and not sw['clean'] and sw['dots'] == 1 and s_seoul['h'] != s0['h'],
+              f"{sw} / hash {s0['h']}→{s_seoul['h']}")
+        page.wait_for_timeout(2400)
+        swipe_vf(page, 140, 290)   # 오른쪽 스와이프 → 이전 샘플
+        sw2 = page.evaluate("() => ({label: document.getElementById('sourceLabel').innerText.trim(), clean: document.getElementById('vf').classList.contains('is-clean')})")
+        s_back_home = sig(page)
+        check('v11 오른쪽 스와이프 → 이전 샘플(카페 라떼 1/4) 복귀 · 픽셀 복원',
+              sw2['label'] == '샘플 1/4 · 카페 라떼' and s_back_home['h'] == s0['h'], f"{sw2} / hash {s_back_home['h']} vs {s0['h']}")
+        page.wait_for_timeout(2400)
+
+        # 길게 누르기 → 누르는 동안 원본 비교 (놓으면 보정본·깨끗한 화면으로 복귀)
+        page.mouse.move(195, 300); page.mouse.down(); page.wait_for_timeout(440)
+        lp_during = page.evaluate("""() => { const c = document.getElementById('preview'); const t = document.createElement('canvas'); t.width = 40; t.height = 40;
+          const x = t.getContext('2d'); x.drawImage(c, 0, 0, 40, 40); const d = x.getImageData(0, 0, 40, 40).data; let h = 0;
+          for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i+1] * 3 + d[i+2] * 7) >>> 0;
+          return {h, pressed: document.getElementById('compareBtn').getAttribute('aria-pressed'), clean: document.getElementById('vf').classList.contains('is-clean')}; }""")
+        page.mouse.up(); page.wait_for_timeout(340)
+        lp_after = page.evaluate("""() => { const c = document.getElementById('preview'); const t = document.createElement('canvas'); t.width = 40; t.height = 40;
+          const x = t.getContext('2d'); x.drawImage(c, 0, 0, 40, 40); const d = x.getImageData(0, 0, 40, 40).data; let h = 0;
+          for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i+1] * 3 + d[i+2] * 7) >>> 0;
+          return {h, pressed: document.getElementById('compareBtn').getAttribute('aria-pressed'), clean: document.getElementById('vf').classList.contains('is-clean')}; }""")
+        check('v11 길게 누르기 → 누르는 동안 원본 비교(원본 칩 pressed 표시) · 놓으면 보정본·깨끗한 화면으로 복귀',
+              lp_during['pressed'] == 'true' and lp_during['h'] != s0['h'] and not lp_during['clean']
+              and lp_after['pressed'] == 'false' and lp_after['h'] == s0['h'] and lp_after['clean'],
+              f"{lp_during} → {lp_after}")
+
+        # 저장된 에디션 프레임(cinema 포스터) 무시 — 예전에 고른 포스터가 첫 화면에 다시 뜨지 않는다
+        l_st = {'console': [], 'pageerror': [], 'bad': [], 'failed': [], 'downloads': []}
+        cst, pst = new_page(browser, l_st)
+        pst.goto(URL, wait_until='domcontentloaded')
+        wait_ready(pst)
+        pst.evaluate("""() => localStorage.setItem('retroon_prefs_v1', JSON.stringify({format:'jpg', sound:true, stamp:'98', ratio:'cinema', memo:'',
+          news:{style:'classic', decade:'1980', print:'mono'}, bromide:{style:'teen'}, magazine:{style:'fashion'}, cassette:{style:'gayo'},
+          cinema:{style:'classic', title:'겨울의 기적', cast:'주연 오늘의 주인공', copy:'웃음과 감동의 초대작!'}, cd:{style:'winter'}}))""")
+        pst.reload(wait_until='domcontentloaded')
+        wait_ready(pst)
+        pst.wait_for_timeout(450)
+        stale = pst.evaluate("""() => { const vf = document.getElementById('vf'), pv = document.getElementById('preview');
+          return {cls: vf.className, w: pv.width, h: pv.height, paper: vf.classList.contains('is-paper'),
+                  activeRatio: (document.querySelector('#ratioGrid button[data-ratio].is-active') || {}).dataset.ratio,
+                  label: document.getElementById('sourceLabel').innerText.trim(), clean: vf.classList.contains('is-clean')}; }""")
+        check('v11 저장값에 극장 포스터(ratio=cinema)가 남아 있어도 앱을 다시 열면 3:4 카페 라떼 사진(포스터 아님 · 깨끗한 화면)',
+              stale['clean'] and not stale['paper'] and stale['activeRatio'] == '3:4' and abs(stale['w'] / stale['h'] - 0.75) < 0.01
+              and stale['label'] == '샘플 1/4 · 카페 라떼' and 'is-paper' not in stale['cls'], stale)
+        check('v11 저장값 무시 컨텍스트 콘솔·pageerror·HTTP 4xx/5xx 0',
+              not l_st['console'] and not l_st['pageerror'] and not l_st['bad'] and not l_st['failed'],
+              (l_st['console'][:2], l_st['pageerror'][:2], l_st['bad'][:2]))
+        cst.close()
 
         # ───────── 2) 필터 10종 ─────────
         page.click('.fchip[data-id="bw400"]'); page.wait_for_timeout(280)
@@ -281,6 +406,7 @@ def main():
         close_sheet(page)
 
         filtered = sig(page)
+        peek_vf(page)   # v11 — 깨끗한 화면에서는 탭해서 칩을 띄운 뒤 원본 비교
         page.click('#compareBtn'); page.wait_for_timeout(350)
         pressed = page.get_attribute('#compareBtn', 'aria-pressed')
         comp = sig(page)
@@ -333,6 +459,7 @@ def main():
         er_closed = page.eval_on_selector('#eraserSheet', 'el => el.hidden')
         page.click('.fchip[data-id="bw400"]'); page.wait_for_timeout(320)
         s_bw_f = sig(page)
+        peek_vf(page)
         page.click('#compareBtn'); page.wait_for_timeout(350)
         s_cmp_f = sig(page)
         page.click('#compareBtn'); page.wait_for_timeout(300)
@@ -1158,14 +1285,14 @@ def main():
         }""")
         check('서비스 워커 등록·활성', sw_ok, '')
         sw_cache = page.evaluate("async () => await caches.keys()")
-        check('서비스 워커 캐시 retroon-shell-v10 적용', 'retroon-shell-v10' in sw_cache, sw_cache)
+        check('서비스 워커 캐시 retroon-shell-v11 적용', 'retroon-shell-v11' in sw_cache, sw_cache)
         check('콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
         check('pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])
         check('HTTP 4xx/5xx · 이미지 404 0', len(logs['bad']) == 0, logs['bad'][:5])
         check('요청 실패 0', len(logs['failed']) == 0, logs['failed'][:5])
         ctx.close()
 
-        # ───────── 18) v10: 앱 실행 표지(스플래시) — 순수 사진 한 장 ─────────
+        # ───────── 18) v11: 앱 실행 표지(스플래시) — v9 타이포 표지 복원 + 깨끗한 첫 화면 ─────────
         l9 = {'console': [], 'pageerror': [], 'bad': [], 'failed': [], 'downloads': []}
         c9, p9 = new_page(browser, l9)
         p9.goto(URL, wait_until='domcontentloaded')
@@ -1173,38 +1300,45 @@ def main():
         p9.wait_for_function("() => { const i = document.getElementById('splashPhoto'); return !!(i && i.complete && i.naturalWidth > 0); }", timeout=10000)
         t_live = time.time()
         sp = p9.evaluate("""() => {
-          const s = document.getElementById('splash'), i = document.getElementById('splashPhoto');
-          const r = s.getBoundingClientRect(), ir = i.getBoundingClientRect();
-          const cs = getComputedStyle(s), ci = getComputedStyle(i);
-          const sb = getComputedStyle(s, '::before'), sa = getComputedStyle(s, '::after');
-          const all = Array.from(s.querySelectorAll('*'));
-          const kids = Array.from(s.children).map(e => e.id || e.className || e.tagName);
-          const visible = all.filter(e => { const c = getComputedStyle(e), b = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0 && b.width > 0 && b.height > 0; });
-          const oldSel = ['.splash-shade', '.splash-inner', '.splash-mark', '.splash-word', '.splash-rule', '.splash-tag', '.splash-progress'];
-          const stray = oldSel.filter(q => document.querySelector(q));
-          const tops = [[30,30],[195,30],[360,30],[30,422],[195,422],[360,422],[30,814],[195,814],[360,814]].map(([x,y]) => { const el = document.elementFromPoint(x, y); return el ? (el.id || el.className || el.tagName) : ''; });
-          return {text: s.innerText.trim(), htmlLen: s.innerHTML.length, kids, visibleCount: visible.length, stray, tops,
-                  aria: s.getAttribute('aria-label'), alt: i.getAttribute('alt'), src: i.getAttribute('src'),
-                  natW: i.naturalWidth, natH: i.naturalHeight, fit: ci.objectFit, pos: ci.objectPosition,
+          const s = document.getElementById('splash'), i = document.getElementById('splashPhoto'), w = document.getElementById('splashWord'), tg = document.getElementById('splashTag');
+          const mk = document.querySelector('.splash-mark'), ru = document.querySelector('.splash-rule'), pr = document.querySelector('.splash-progress'), sh = document.querySelector('.splash-shade'), inn = document.querySelector('.splash-inner');
+          const r = s.getBoundingClientRect(), ir = i.getBoundingClientRect(), wr = w.getBoundingClientRect(), tr = tg.getBoundingClientRect(), mr = mk.getBoundingClientRect(), rr = ru.getBoundingClientRect(), prr = pr.getBoundingClientRect();
+          const cs = getComputedStyle(s), ci = getComputedStyle(i), cw = getComputedStyle(w), ct = getComputedStyle(tg), csh = getComputedStyle(sh), cpr = getComputedStyle(pr), cinn = getComputedStyle(inn), cm = getComputedStyle(mk), cru = getComputedStyle(ru);
+          return {word: w.innerText.trim(), tag: tg.innerText.trim(), aria: s.getAttribute('aria-label'), alt: i.getAttribute('alt'),
+                  src: i.getAttribute('src'), natW: i.naturalWidth, natH: i.naturalHeight, fit: ci.objectFit, pos: ci.objectPosition,
                   z: cs.zIndex, position: cs.position, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
-                  imgRect: [Math.round(ir.width), Math.round(ir.height)],
-                  splashBg: cs.backgroundImage, beforeContent: sb.content, afterContent: sa.content,
-                  imgFilter: ci.filter, imgAnim: ci.animationName,
+                  imgRect: [Math.round(ir.width), Math.round(ir.height)], wordW: Math.round(wr.width), fontPx: parseFloat(cw.fontSize),
+                  weight: parseInt(cw.fontWeight, 10), wordLeft: Math.round(wr.left), wordRight: Math.round(wr.right),
+                  tagY: Math.round(tr.top), tagH: Math.round(tr.height), markSize: [Math.round(mr.width), Math.round(mr.height)], markBg: cm.backgroundImage.slice(0, 40),
+                  ruleSize: [Math.round(rr.width), Math.round(rr.height)], ruleBg: cru.backgroundImage.slice(0, 40),
+                  progH: Math.round(prr.height), progBg: cpr.backgroundColor, shadeBg: csh.backgroundImage.slice(0, 60), innerOp: parseFloat(cinn.opacity),
+                  kids: Array.from(s.children).map(e => e.id || e.className || e.tagName),
                   brandTitle: document.getElementById('brand').getAttribute('title'), brandRole: document.getElementById('brand').getAttribute('role')};
         }""")
-        check('v10 첫 실행 — 순수 사진 한 장(1080×1920 · 9:16) cover · 화면 꽉 채움 · z 최상단 · 표지 안 자식은 사진 1개뿐',
+        check('v11 첫 실행 — v9 타이포 표지 복원 · 9:16 고화질 표지(1080×1920) cover · 화면 꽉 채움 · z 최상단 · 사진+그라데이션+타이포+진행선',
               sp['position'] == 'fixed' and sp['rect'] == [0, 0, 390, 844] and sp['natW'] == 1080 and sp['natH'] == 1920
               and abs(sp['natW'] / sp['natH'] - 9 / 16) < 0.005 and sp['fit'] == 'cover' and int(sp['z']) >= 900
-              and sp['src'] == 'assets/splash_cover.jpg?v=10' and sp['imgRect'][0] >= 390 and sp['imgRect'][1] >= 844
-              and sp['kids'] == ['splashPhoto'] and sp['visibleCount'] == 1 and sp['htmlLen'] < 420,
-              f"{sp['src']} / {sp['natW']}×{sp['natH']} / {sp['fit']} {sp['pos']} / rect {sp['rect']} / img {sp['imgRect']} / z {sp['z']} / kids {sp['kids']} / visible {sp['visibleCount']}")
-        check('v10 표지 위 오버레이 0 — 글자·아이콘·그라데이션·로딩바 없음 · 3×3 지점 모두 사진/표지 · 배경 그라데이션 0 · ::before/::after 0',
-              sp['text'] == '' and not sp['stray'] and sp['splashBg'] == 'none'
-              and sp['beforeContent'] in ('none', 'normal', '') and sp['afterContent'] in ('none', 'normal', '')
-              and all(t in ('splash', 'splash-photo') for t in sp['tops'])
+              and sp['src'] == 'assets/splash_cover.jpg?v=11' and sp['imgRect'][0] >= 390 and sp['imgRect'][1] >= 844
+              and sp['kids'] == ['splashPhoto', 'splash-shade', 'splash-inner', 'splash-progress']
+              and 'linear-gradient' in sp['shadeBg'],
+              f"{sp['src']} / {sp['natW']}×{sp['natH']} / {sp['fit']} {sp['pos']} / rect {sp['rect']} / img {sp['imgRect']} / z {sp['z']} / kids {sp['kids']} / hemi {sp['shadeBg']}")
+        check('v11 표지 타이포 KO — “레트로ON” + “90년대 필름 감성 카메라” · 앰버 카메라 아이콘(38px) · 주황 밑줄(64×3) · 하단 3px 진행선 · 제목 굵게 한 줄',
+              sp['word'] == '레트로ON' and sp['tag'] == '90년대 필름 감성 카메라' and sp['wordLeft'] >= 16 and sp['wordRight'] <= 374
+              and sp['fontPx'] >= 44 and sp['weight'] >= 800 and sp['markSize'] == [38, 38] and 'linear-gradient' in sp['markBg']
+              and sp['ruleSize'] == [64, 3] and 'linear-gradient' in sp['ruleBg'] and sp['progH'] == 3 and sp['tagH'] >= 14
               and '탭' in sp['aria'] and '골든아워' in sp['alt'],
-              f"text '{sp['text']}' / stray {sp['stray']} / tops {sp['tops']} / bg {sp['splashBg']} / before {sp['beforeContent']} / after {sp['afterContent']} / {sp['aria']}")
+              f"'{sp['word']}' / '{sp['tag']}' / {sp['fontPx']}px w{sp['wordW']} x{sp['wordLeft']}..{sp['wordRight']} / mark {sp['markSize']} / rule {sp['ruleSize']} / prog {sp['progH']}px / {sp['aria']}")
         p9.wait_for_function("() => document.getElementById('splash').hidden", timeout=5000)   # 첫 실행 — 타이머로 자동 닫힘
+        # 표지가 닫힌 직후 그다음 화면 — 깨끗한 기본 샘플 사진(3:4 카페 라떼 · 프레임 없음 · 오버레이 숨김)
+        first_after = p9.evaluate("""() => { const vf = document.getElementById('vf'), pv = document.getElementById('preview');
+          return {cls: vf.className, clean: vf.classList.contains('is-clean'), paper: vf.classList.contains('is-paper'),
+                  w: pv.width, h: pv.height, ratio: (document.querySelector('#ratioGrid button[data-ratio].is-active') || {}).dataset.ratio,
+                  label: document.getElementById('sourceLabel').innerText.trim(),
+                  topOp: parseFloat(getComputedStyle(document.querySelector('.vf-top')).opacity), footOp: parseFloat(getComputedStyle(document.querySelector('.vf-foot')).opacity)}; }""")
+        check('v11 표지가 닫힌 직후 첫 화면 — 프레임 없는 기본 샘플 사진(카페 라떼 3:4) · 에디션(포스터) 0 · 오버레이 숨김',
+              first_after['clean'] and not first_after['paper'] and first_after['ratio'] == '3:4' and abs(first_after['w'] / first_after['h'] - 0.75) < 0.01
+              and first_after['label'] == '샘플 1/4 · 카페 라떼' and first_after['topOp'] == 0 and first_after['footOp'] == 0,
+              first_after)
         # 헤더 로고를 눌러 다시 재생 → 1.4초 타이머 · 페이드 아웃 · hidden 을 페이지 안 시계로 정밀 측정
         timing = p9.evaluate("""async () => {
           const s = document.getElementById('splash');
@@ -1219,20 +1353,20 @@ def main():
           while (!s.hidden) await raf();
           return {showMs: Math.round(showMs), closingMs: Math.round(closingMs), hiddenMs: Math.round(performance.now() - t0), fadeStartOpacity};
         }""")
-        check('v10 자동 닫힘 — 다시 보기 후 약 1.4초 뒤 페이드 아웃 시작(완전 불투명에서) · 약 0.5초 페이드 후 ~2초 만에 hidden',
+        check('v11 자동 닫힘 — 다시 보기 후 약 1.4초 뒤 페이드 아웃 시작(완전 불투명에서) · 약 0.5초 페이드 후 ~2초 만에 hidden',
               1200 <= timing['closingMs'] <= 1680 and 1780 <= timing['hiddenMs'] <= 2280
               and 380 <= timing['hiddenMs'] - timing['closingMs'] <= 700 and timing['fadeStartOpacity'] >= 0.9,
               timing)
         p9.wait_for_timeout(250)
-        after_s = p9.evaluate("""() => { const s = document.getElementById('splash'); const el = document.elementFromPoint(195, 420); return {hidden: s.hidden, live: s.classList.contains('live'), closing: s.classList.contains('closing'), top: el ? (el.id || el.className || el.tagName) : ''}; }""")
-        check('v10 표지가 사라진 뒤 메인 화면 조작 가능 (덮개 잔존 0 · pointer-events 해제)',
-              after_s['hidden'] and not after_s['live'] and not after_s['closing'] and 'splash' not in str(after_s['top']), after_s)
+        after_s = p9.evaluate("""() => { const s = document.getElementById('splash'); const el = document.elementFromPoint(195, 420); return {hidden: s.hidden, live: s.classList.contains('live'), closing: s.classList.contains('closing'), top: el ? (el.id || el.className || el.tagName) : '', clean: document.getElementById('vf').classList.contains('is-clean')}; }""")
+        check('v11 표지가 사라진 뒤 메인 화면 조작 가능 (덮개 잔존 0 · pointer-events 해제 · 깨끗한 첫 화면 유지)',
+              after_s['hidden'] and not after_s['live'] and not after_s['closing'] and 'splash' not in str(after_s['top']) and after_s['clean'], after_s)
 
         # 헤더 로고 클릭 → 표지 다시 보기 → 950ms 시점 대표 스크린샷(390×844 @2x = 780×1688)
         p9.click('#brand')
         p9.wait_for_function("() => { const s = document.getElementById('splash'); return s.classList.contains('live') && !s.hidden; }", timeout=3000)
         p9.wait_for_timeout(950)
-        cover_png = os.path.join(SHOTDIR, 'retroon-v10-photo-splash.png')
+        cover_png = os.path.join(SHOTDIR, 'retroon-v11-splash.png')
         p9.screenshot(path=cover_png)
         cs, cok = pil_verify(cover_png)
         cm = pil_mean(cover_png)
@@ -1241,11 +1375,19 @@ def main():
         _W, _H = _im.size
         _bmean = [round(x, 1) for x in _PILImageStat.Stat(_im.crop((0, int(_H * 0.92), _W, _H))).mean]
         _lastrows = _PILImageStat.Stat(_im.crop((0, _H - 6, _W, _H))).mean
-        check('v10 대표 스크린샷 retroon-v10-photo-splash.png — 순수 사진 스플래시(390×844 @2x = 780×1688) · 사진 밝고 선명',
-              cs == (780, 1688) and cok and cm[0] > 80 and cm[1] > 65 and cm[2] > 50 and os.path.getsize(cover_png) > 400000,
-              f'{cs} / mean RGB {[round(x,1) for x in cm]} / {os.path.getsize(cover_png)}B')
-        check('v10 스크린샷 하단 — 검정 그라데이션·주황 로딩바 없음(아래 8%가 사진 그대로 밝고 따뜻함 · 맨 아래 6px 주황 바 아님)',
-              _bmean[0] > 55 and _bmean[1] > 45 and _bmean[2] > 35 and not (_lastrows[0] > 140 and _lastrows[0] - _lastrows[2] > 70),
+        _band = _im.crop((0, int(_H * 0.55), _W, int(_H * 0.82))); _bpx = _band.load(); _bw, _bh = _band.size
+        _bright = _orange = 0
+        for _y in range(0, _bh, 2):
+            for _x in range(0, _bw, 2):
+                _r, _g, _b = _bpx[_x, _y]
+                if _r > 210 and _g > 195 and _b > 170: _bright += 1
+                if _r > 190 and 60 < _g < 170 and _b < 90: _orange += 1
+        check('v11 대표 스크린샷 retroon-v11-splash.png — v9 타이포 표지(390×844 @2x = 780×1688) · 사진 밝고 선명 · 타이포·주황 강조 픽셀 존재',
+              cs == (780, 1688) and cok and cm[0] > 80 and cm[1] > 65 and cm[2] > 50 and os.path.getsize(cover_png) > 400000
+              and _bright > 150 and _orange > 150,
+              f'{cs} / mean RGB {[round(x,1) for x in cm]} / {os.path.getsize(cover_png)}B / band bright {_bright} orange {_orange}')
+        check('v11 스플래시 스크린샷 하단 — 검정 그라데이션(아래 8% 어두움) + 맨 아래 주황 진행선(3px)',
+              _bmean[0] < 45 and _bmean[1] < 35 and _bmean[2] < 30 and _lastrows[0] > 140 and _lastrows[0] - _lastrows[2] > 70,
               f'bottom 8% RGB {_bmean} / last6 rows {[round(x,1) for x in _lastrows]}')
         print('saved', cover_png)
         p9.wait_for_function("() => document.getElementById('splash').hidden", timeout=5000)   # 다시 보기 → 자동으로 또 닫힘
@@ -1259,36 +1401,38 @@ def main():
         p9.wait_for_function("() => document.getElementById('splash').hidden", timeout=600)
         tap_ms = (time.time() - t_tap) * 1000
         tap_state = p9.evaluate("() => { const s = document.getElementById('splash'); return {hidden: s.hidden, live: s.classList.contains('live'), closing: s.classList.contains('closing')}; }")
-        check('v10 표지를 탭하면 즉시 닫힘 (탭 후 수백 ms 안 hidden · 촬영 방해 0)',
+        check('v11 표지를 탭하면 즉시 닫힘 (탭 후 수백 ms 안 hidden · 촬영 방해 0)',
               tap_state['hidden'] and not tap_state['live'] and not tap_state['closing'] and tap_ms < 450, f'{tap_ms:.0f}ms / {tap_state}')
 
         # 로고 다시 보기(재생) → 자동으로 또 닫힘
         p9.click('#brand')
         p9.wait_for_function("() => { const s = document.getElementById('splash'); return s.classList.contains('live') && !s.hidden; }", timeout=3000)
-        replay_visible = p9.evaluate("() => ({live: document.getElementById('splash').classList.contains('live'), hidden: document.getElementById('splash').hidden, text: document.getElementById('splash').innerText.trim(), kids: document.getElementById('splash').children.length, title: document.getElementById('brand').getAttribute('title'), role: document.getElementById('brand').getAttribute('role')})")
+        replay_visible = p9.evaluate("() => ({live: document.getElementById('splash').classList.contains('live'), hidden: document.getElementById('splash').hidden, word: document.getElementById('splashWord').innerText.trim(), tag: document.getElementById('splashTag').innerText.trim(), kids: document.getElementById('splash').children.length, title: document.getElementById('brand').getAttribute('title'), role: document.getElementById('brand').getAttribute('role')})")
         p9.wait_for_function("() => document.getElementById('splash').hidden", timeout=5000)
-        check('v10 헤더 로고 클릭 — 표지 다시 보기(재생) 후 자동으로 닫힘 · 로고 role=button + 안내 타이틀',
-              replay_visible['live'] and not replay_visible['hidden'] and replay_visible['text'] == '' and replay_visible['kids'] == 1
+        check('v11 헤더 로고 클릭 — 표지 다시 보기(재생) 후 자동으로 닫힘 · 타이포 “레트로ON” + 태그라인 · 로고 role=button + 안내 타이틀',
+              replay_visible['live'] and not replay_visible['hidden'] and replay_visible['word'] == '레트로ON'
+              and replay_visible['tag'] == '90년대 필름 감성 카메라' and replay_visible['kids'] == 4
               and replay_visible['role'] == 'button' and replay_visible['title'] == '표지 다시 보기', replay_visible)
 
-        v10_src = p9.evaluate("""async () => {
+        v11_src = p9.evaluate("""async () => {
           const idx = await (await fetch('index.html')).text();
           const sw = await (await fetch('sw.js')).text();
-          const css = await (await fetch('css/app.css?v=10')).text();
-          const js = await (await fetch('js/app.js?v=10')).text();
+          const css = await (await fetch('css/app.css?v=11')).text();
+          const js = await (await fetch('js/app.js?v=11')).text();
           const swReady = await navigator.serviceWorker.ready.then(r => !!(r && r.active)).catch(() => false);
           const keys = await caches.keys();
-          const oldIdx = ['splashWord', 'splashTag', 'splash-word', 'splash-tag', 'splash-rule', 'splash-shade', 'splash-inner', 'splash-mark', 'splash-progress'];
-          const oldCss = ['.splash-shade', '.splash-inner', '.splash-mark', '.splash-word', '.splash-rule', '.splash-tag', '.splash-progress', 'splashBar', 'splashRise'];
-          return {idx: idx.includes('assets/splash_cover.jpg?v=10') && idx.includes('css/app.css?v=10') && idx.includes('js/app.js?v=10') && idx.includes('id="splash"') && oldIdx.every(x => !idx.includes(x)),
-                  css: css.includes('.splash-photo') && oldCss.every(x => !css.includes(x)),
-                  js: js.includes('showSplash') && !js.includes('splashWord') && !js.includes("'splash.tag'"),
-                  sw: sw.includes('retroon-shell-v10') && sw.includes("'./assets/splash_cover.jpg?v=10'") && sw.includes('js/app.js?v=10') && sw.includes('css/app.css?v=10'),
+          return {idx: idx.includes('assets/splash_cover.jpg?v=11') && idx.includes('css/app.css?v=11') && idx.includes('js/app.js?v=11') && idx.includes('id="splash"')
+                      && ['splashWord', 'splashTag', 'splash-tag', 'splash-progress', 'splash-shade', 'splash-inner', 'splash-mark'].every(x => idx.includes(x)) && !idx.includes('?v=10'),
+                  css: css.includes('.splash-word') && css.includes('.splash-shade') && css.includes('.splash-progress') && css.includes('splashBar') && css.includes('splashRise')
+                      && css.includes('.vf.is-clean') && css.includes('.vf.is-clean .vf-chip'),
+                  js: js.includes('showSplash') && js.includes('splashWord') && js.includes("'splash.tag'") && js.includes('peekVfOverlays') && js.includes('is-clean')
+                      && js.includes("state.ratio = '3:4'") && !js.includes('if (p.ratio && BASE_DIMS[p.ratio])'),
+                  sw: sw.includes('retroon-shell-v11') && sw.includes("'./assets/splash_cover.jpg?v=11'") && sw.includes('js/app.js?v=11') && sw.includes('css/app.css?v=11') && !sw.includes('?v=10'),
                   keys, swReady};
         }""")
-        check('v10 소스·캐시 — index.html ?v=10 · sw.js retroon-shell-v10 + splash_cover 프리캐시 · 구 오버레이 마크업/CSS/문구 0 · SW 캐시 적용',
-              v10_src['idx'] and v10_src['css'] and v10_src['js'] and v10_src['sw'] and v10_src['swReady'] and 'retroon-shell-v10' in v10_src['keys'], v10_src)
-        check('v10 표지 컨텍스트 콘솔·pageerror·HTTP 4xx/5xx 0',
+        check('v11 소스·캐시 — index.html ?v=11 · sw.js retroon-shell-v11 + splash_cover 프리캐시 · v9 타이포 마크업/CSS 복원 · is-clean CSS/JS · ratio 저장값 미복원 · SW 캐시 적용',
+              v11_src['idx'] and v11_src['css'] and v11_src['js'] and v11_src['sw'] and v11_src['swReady'] and 'retroon-shell-v11' in v11_src['keys'], v11_src)
+        check('v11 표지 컨텍스트 콘솔·pageerror·HTTP 4xx/5xx 0',
               not l9['console'] and not l9['pageerror'] and not l9['bad'] and not l9['failed'], (l9['console'][:2], l9['pageerror'][:2], l9['bad'][:2], l9['failed'][:2]))
         c9.close()
 

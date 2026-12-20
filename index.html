@@ -14,7 +14,7 @@
   <meta property="og:description" content="90년대 올드폰·필름 감성 필터 10종과 날짜 스탬프·폴라로이드 프레임" />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=10" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=11" fetchpriority="high" />
   <link rel="icon" href="icons/icon-32.png" sizes="32x32" />
   <link rel="icon" href="icons/icon-16.png" sizes="16x16" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -23,14 +23,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=10" />
+  <link rel="stylesheet" href="css/app.css?v=11" />
 </head>
 <body>
-  <!-- v10 앱 실행 표지(스플래시) — 골든아워 서울 골목의 순수 필름 사진 한 장.
-       글자·아이콘·그라데이션·로딩바 없이 사진만 1.4초간 조용히 페이드 인/아웃한다.
-       화면을 탭하면 즉시 닫히고, 헤더 로고를 누르면 다시 볼 수 있다. -->
+  <!-- v11 앱 실행 표지(스플래시) — v9의 타이포 표지 복원.
+       골든아워 서울 골목에서 은색 필름 카메라를 든 작가와 지나가는 여성 위로
+       하단 그라데이션 · 앰버 카메라 아이콘 · 레트로ON 워드마크 · 주황 밑줄 · 태그라인 · 3px 진행선이 올라온다.
+       앱을 열면 1.4초 뒤 부드럽게 사라지고, 화면을 탭하면 즉시 닫힌다. 헤더 로고를 누르면 다시 볼 수 있다. -->
   <div id="splash" class="splash" role="button" tabindex="0" data-i18n-aria="splash.aria" aria-label="레트로ON 표지 — 탭하면 닫기">
-    <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=10" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
+    <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=11" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
+    <div class="splash-shade" aria-hidden="true"></div>
+    <div class="splash-inner">
+      <span class="splash-mark" aria-hidden="true"><i></i></span>
+      <div class="splash-word" id="splashWord">레트로<em>ON</em></div>
+      <span class="splash-rule" aria-hidden="true"></span>
+      <p class="splash-tag" id="splashTag" data-i18n="splash.tag">90년대 필름 감성 카메라</p>
+    </div>
+    <div class="splash-progress" aria-hidden="true"><i></i></div>
   </div>
   <div id="app" class="app">
     <header class="topbar">
@@ -642,7 +651,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">레트로ON은 자바스크립트가 필요해요.</p></noscript>
-  <script src="vendor/qrcode.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="vendor/qrcode.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

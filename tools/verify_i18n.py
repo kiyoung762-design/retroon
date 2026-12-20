@@ -8,7 +8,8 @@
 - 헤더/도구/시트/모달 넘침·잘림 0 · 한 줄 유지 · 390px 페이지 가로 넘침 0
 - 에디션 6종 기본 프리셋(신문 DAILY RETRO / 思い出日報 등) 언어별 전환 + 직접 수정값은 유지
 - 타임머신 PRO · Coming Soon / PRO · まもなく公開 + 6종 라벨 + 안내 토스트
-- v10 앱 실행 표지(스플래시) — 순수 사진 한 장(오버레이 0): EN/JA aria-label·alt 번역 · 잔존 한글 0자 · 탭 즉시 닫힘 · 스크린샷 retroon-en-splash.png · retroon-ja-splash.png
+- v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원: EN/JA 워드마크(RetroON / レトロON)·태그라인(90s Film Camera / 90年代フィルムカメラ) 번역 · aria/alt 번역 · 잔존 한글 0자 · 탭 즉시 닫힘 · 스크린샷 retroon-en-splash.png · retroon-ja-splash.png
+- v11 깨끗한 첫 화면 — 표지가 닫힌 뒤 기본 샘플 사진 · 오버레이 기본 숨김(is-clean) · 잔존 한글 0자
 - v8 AI 지우개(PRO · Soon / PRO · 公開予定) 티저 시트 번역 · 토스트 · 한글 0자 · 톡톡 보정 0건
 - v7 워터마크 3종: 서명 · 로고 각인 · 위치 QR 번역 라벨, 한글 0자, 기본값(로고 ON · 서명/QR OFF · EN/JA 기본 구글맵)
 - JPG/PNG 저장(매직 바이트 · PIL verify · 1080×1440) · 저장 완료 미리보기 · PRO 모달 · 필름롤
@@ -72,6 +73,7 @@ SPEC = {
         },
         'deleteArmed': 'Tap Again to Delete',
         'splashAlt': 'A photographer holding a silver film camera shoots a passing woman in a golden-hour Seoul alley', 'splashAria': 'RetroON cover — tap to close', 'brandTitle': 'Replay cover',
+        'splashWord': 'RetroON', 'splashTag': '90s Film Camera',
     },
     'ja': {
         'title': 'レトロON — エモいフィルムカメラ',
@@ -113,6 +115,7 @@ SPEC = {
         },
         'deleteArmed': 'もう一度押すと削除',
         'splashAlt': 'ゴールデンアワーのソウルの路地で、シルバーのフィルムカメラを構える写真家と通りすがりの女性', 'splashAria': 'レトロON カバー — タップで閉じる', 'brandTitle': 'カバーをもう一度見る',
+        'splashWord': 'レトロON', 'splashTag': '90年代フィルムカメラ',
     },
 }
 
@@ -268,19 +271,19 @@ def lang_flow(browser, L, spec):
     ctx, page = new_page(browser, logs, locale='ko-KR')   # 브라우저 언어 ko → ?lang= 쿼리가 이겨야 한다
     page.goto(URL + '?lang=' + L, wait_until='domcontentloaded')
 
-    # ── 0) v10 앱 실행 표지(스플래시) — 순수 사진 한 장 · 언어별 접근성 문구 · 잔존 한글 0자
+    # ── 0) v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원 · 언어별 번역 · 잔존 한글 0자
     page.wait_for_function("() => { const s = document.getElementById('splash'); return !!(s && s.classList.contains('live') && !s.hidden); }", timeout=20000)
     page.wait_for_function("() => { const i = document.getElementById('splashPhoto'); return !!(i && i.complete && i.naturalWidth > 0); }", timeout=15000)
     page.wait_for_timeout(820)
     sp = page.evaluate("""() => {
-      const s = document.getElementById('splash'), i = document.getElementById('splashPhoto');
+      const s = document.getElementById('splash'), i = document.getElementById('splashPhoto'), w = document.getElementById('splashWord'), tg = document.getElementById('splashTag');
       const r = s.getBoundingClientRect();
-      const oldSel = ['.splash-shade', '.splash-inner', '.splash-mark', '.splash-word', '.splash-rule', '.splash-tag', '.splash-progress'];
-      return {live: s.classList.contains('live'), hidden: s.hidden, text: s.innerText.trim(),
+      const inner = document.querySelector('.splash-inner'), sh = document.querySelector('.splash-shade'), pr = document.querySelector('.splash-progress');
+      return {live: s.classList.contains('live'), hidden: s.hidden, word: w.innerText.trim(), tag: tg.innerText.trim(),
               kids: Array.from(s.children).map(e => e.id || e.className || e.tagName),
-              stray: oldSel.filter(q => document.querySelector(q)),
               aria: s.getAttribute('aria-label'), alt: i.getAttribute('alt'), src: i.getAttribute('src'), nat: [i.naturalWidth, i.naturalHeight],
               fit: getComputedStyle(i).objectFit, rect: [Math.round(r.width), Math.round(r.height)],
+              innerOp: parseFloat(getComputedStyle(inner).opacity), shade: getComputedStyle(sh).backgroundImage.slice(0, 20), progH: Math.round(pr.getBoundingClientRect().height),
               brandTitle: document.getElementById('brand').getAttribute('title'), splashText: s.innerText};
     }""")
     sp_hangul = bool(re.search(r'[\u3131-\u318e\uac00-\ud7a3]', sp['splashText'] + sp['aria'] + sp['alt'] + sp['brandTitle']))
@@ -288,19 +291,39 @@ def lang_flow(browser, L, spec):
     sp_shot = os.path.join(SHOTDIR, f'retroon-{L}-splash.png')
     page.screenshot(path=sp_shot)
     print('saved', sp_shot)
-    check(f'[{L}] v10 스플래시 — 순수 사진 한 장(오버레이 0) · EN/JA 접근성 문구 번역 · 한글 0자 · 9:16 표지 cover · ?v=10',
-          sp['live'] and not sp['hidden'] and sp['text'] == '' and sp['kids'] == ['splashPhoto'] and not sp['stray']
+    check(f'[{L}] v11 스플래시 — v9 타이포 표지 복원 · 워드마크/태그라인/aria/alt 번역 · 한글 0자 · 9:16 표지 cover · ?v=11',
+          sp['live'] and not sp['hidden'] and sp['word'] == spec['splashWord'] and sp['tag'] == spec['splashTag']
+          and sp['kids'] == ['splashPhoto', 'splash-shade', 'splash-inner', 'splash-progress'] and sp['innerOp'] >= 0.9
+          and 'linear-gradient' in sp['shade'] and sp['progH'] == 3
           and sp['aria'] == spec['splashAria'] and sp['alt'] == spec['splashAlt'] and sp['brandTitle'] == spec['brandTitle']
           and sp['nat'] == [1080, 1920] and sp['fit'] == 'cover' and sp['rect'] == [390, 844]
-          and sp['src'] == 'assets/splash_cover.jpg?v=10' and not sp_hangul and nSP == 0,
-          f"text '{sp['text']}' / {sp['aria']} / {sp['alt'][:44]}… / {sp['nat']} / kids {sp['kids']} / hangul {hSP if nSP else 0}")
+          and sp['src'] == 'assets/splash_cover.jpg?v=11' and not sp_hangul and nSP == 0,
+          f"word '{sp['word']}' / tag '{sp['tag']}' / {sp['aria']} / {sp['alt'][:44]}… / {sp['nat']} / kids {sp['kids']} / innerOp {sp['innerOp']} / hangul {hSP if nSP else 0}")
     # 스플래시를 탭하면 즉시 닫히고(촬영 방해 0) 메인 화면이 바로 나온다
+    # (스크린샷 뒤 자동 닫힘을 기다린 다음, 헤더 로고로 다시 띄워 탭 닫힘을 확인한다)
+    wait_splash_gone(page)
+    page.click('#brand')
+    page.wait_for_function("() => { const s = document.getElementById('splash'); return s.classList.contains('live') && !s.hidden; }", timeout=3000)
+    page.wait_for_timeout(260)
     t_tap = time.time()
     page.mouse.click(195, 360)
     wait_splash_gone(page)
     tap_ms = (time.time() - t_tap) * 1000
-    check(f'[{L}] v10 스플래시 — 화면을 탭하면 즉시 닫힘', tap_ms < 1200, f'{tap_ms:.0f}ms')
+    check(f'[{L}] v11 스플래시 — 화면을 탭하면 즉시 닫힘', tap_ms < 1200, f'{tap_ms:.0f}ms')
     wait_ready(page); page.wait_for_timeout(500)
+    page.wait_for_function("() => document.getElementById('vf').classList.contains('is-clean')", timeout=4500)
+    page.wait_for_timeout(350)   # 오버레이 페이드 아웃(0.28초) 완료 후 측정
+
+    # ── 0-b) v11 깨끗한 첫 화면 — 표지가 닫힌 뒤 기본 샘플 사진 · 오버레이 숨김 · 잔존 한글 0자
+    clean_home = page.evaluate("""() => { const vf = document.getElementById('vf'), sb = document.getElementById('sourceBtn');
+      return {clean: vf.classList.contains('is-clean'), topOp: parseFloat(getComputedStyle(document.querySelector('.vf-top')).opacity),
+              footOp: parseFloat(getComputedStyle(document.querySelector('.vf-foot')).opacity), pe: getComputedStyle(sb).pointerEvents,
+              paper: vf.classList.contains('is-paper')}; }""")
+    nCH, hCH = hangul_scan(page)
+    check(f'[{L}] v11 깨끗한 첫 화면 — 표지가 닫힌 뒤 기본 샘플 사진(프레임 없음) · 오버레이(배지·칩·점) 숨김 · 한글 0자',
+          clean_home['clean'] and clean_home['topOp'] == 0 and clean_home['footOp'] == 0 and clean_home['pe'] == 'none'
+          and not clean_home['paper'] and nCH == 0,
+          f"{clean_home} / hangul {hCH if nCH else 0}")
 
     # ── 1) 진입: 타이틀 · 브랜드 · 언어 버튼 · localStorage
     info = page.evaluate("""() => ({

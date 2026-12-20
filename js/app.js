@@ -120,6 +120,7 @@
       'lang.title': '언어',
       'splash.aria': '레트로ON 표지 — 탭하면 닫기',
       'splash.alt': '골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습',
+      'splash.tag': '90년대 필름 감성 카메라',
       'brand.title': '표지 다시 보기',
       'format.aria': '저장 형식 바꾸기 (JPG / PNG)',
       'format.title': '저장 형식',
@@ -305,6 +306,7 @@
       'lang.title': 'Language',
       'splash.aria': 'RetroON cover — tap to close',
       'splash.alt': 'A photographer holding a silver film camera shoots a passing woman in a golden-hour Seoul alley',
+      'splash.tag': '90s Film Camera',
       'brand.title': 'Replay cover',
       'format.aria': 'Change save format (JPG / PNG)',
       'format.title': 'Save format',
@@ -490,6 +492,7 @@
       'lang.title': '言語',
       'splash.aria': 'レトロON カバー — タップで閉じる',
       'splash.alt': 'ゴールデンアワーのソウルの路地で、シルバーのフィルムカメラを構える写真家と通りすがりの女性',
+      'splash.tag': '90年代フィルムカメラ',
       'brand.title': 'カバーをもう一度見る',
       'format.aria': '保存形式を切り替える (JPG / PNG)',
       'format.title': '保存形式',
@@ -894,6 +897,7 @@
   const brandEl = $('brand');
   const brandNameEl = $('brandName');
   const splashEl = $('splash');
+  const splashWordEl = $('splashWord');
   const preview = $('preview');
   const stage = $('stage');
   const vf = $('vf');
@@ -1092,7 +1096,8 @@
         if (p.format === 'png' || p.format === 'jpg') state.format = p.format;
         if (p.sound === false) state.sound = false;
         if (p.stamp && STAMP_LABEL[p.stamp]) state.stamp = p.stamp;
-        if (p.ratio && BASE_DIMS[p.ratio]) state.ratio = p.ratio;
+        /* v11 — 프레임(ratio)은 저장값을 복원하지 않는다. 앱을 열면 항상 프레임 없는 기본 사진(3:4)으로 시작한다.
+           (예전에 고른 극장 포스터·신문 같은 에디션이 첫 화면에 다시 뜨던 문제 방지) */
         if (typeof p.memo === 'string') state.memo = p.memo.slice(0, 24);
         if (p.news && typeof p.news === 'object') Object.assign(state.news, sanitizeTexts(p.news, { style: ['classic', 'sports', 'extra', 'weekend', 'tabloid'], decade: ['1970', '1980', '1990'], print: ['mono', 'color'] }));
         if (p.bromide && typeof p.bromide === 'object') Object.assign(state.bromide, sanitizeTexts(p.bromide, { style: ['teen', 'idol', 'cinema', 'concert', 'mono'] }));
@@ -1116,7 +1121,7 @@
   }
   function savePrefs() {
     try {
-      localStorage.setItem(LS_PREFS, JSON.stringify({ format: state.format, sound: state.sound, stamp: state.stamp, ratio: state.ratio, memo: state.memo,
+      localStorage.setItem(LS_PREFS, JSON.stringify({ format: state.format, sound: state.sound, stamp: state.stamp, memo: state.memo,
         news: state.news, bromide: state.bromide, magazine: state.magazine, cassette: state.cassette, cinema: state.cinema, cd: state.cd,
         sig: { on: state.wm.sig.on, text: state.wm.sig.text, style: state.wm.sig.style, pos: state.wm.sig.pos, size: state.wm.sig.size, opacity: state.wm.sig.opacity } }));
     } catch (e) { /* 무시 */ }
@@ -4713,8 +4718,30 @@
     el.style.setProperty('--fill', p.toFixed(1) + '%');
   }
 
+  /* ════════════════════════════ v11 깨끗한 첫 화면 ════════════════════════════
+     표지(스플래시)가 열리면 첫 샘플 사진(카페 라떼 · 프레임 없음) 위에 아무 UI도 덮이지 않는다.
+     샘플 배지 · 원본 칩 · 점 인디케이터는 기본 숨김(is-clean). 사진을 탭하거나 스와이프하면 2.2초 동안만 드러나고,
+     사진을 길게 누르면 누르는 동안 원본과 비교된다. */
+  let vfClean = true;
+  let vfPeekTimer = 0;
+  function vfCleanEligible() {
+    return !state.live && state.source.kind === 'sample';
+  }
+  function applyVfClean() {
+    if (!vf) return;
+    const clean = vfCleanEligible() && vfClean && !cmpActive && !state.compare;
+    vf.classList.toggle('is-clean', clean);
+  }
+  function peekVfOverlays(ms) {
+    vfClean = false;
+    applyVfClean();
+    clearTimeout(vfPeekTimer);
+    vfPeekTimer = setTimeout(() => { vfPeekTimer = 0; vfClean = true; applyVfClean(); }, ms || 2200);
+  }
+
   function updateCompareUI() {
     compareBtn.setAttribute('aria-pressed', state.compare ? 'true' : 'false');
+    applyVfClean();
   }
 
   function updateLiveUI() {
@@ -4732,6 +4759,7 @@
       shutterInner.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>';
       shutterLabel.textContent = t('shutter.label');
     }
+    applyVfClean();
   }
 
   function updateSourceUI() {
@@ -4758,6 +4786,7 @@
     } else {
       sampleDots.hidden = true;
     }
+    applyVfClean();
   }
 
   function syncStyleStrip(strip, dataKey, current) {
@@ -5495,9 +5524,10 @@
   }
 
   /* ════════════════════════════ 소스 전환 ════════════════════════════ */
-  function cycleSource() {
+  function cycleSource(dir) {
+    const step = dir === -1 ? -1 : 1;
     if (state.source.kind === 'sample') {
-      state.source = { kind: 'sample', index: (state.source.index + 1) % SAMPLES.length };
+      state.source = { kind: 'sample', index: (state.source.index + step + SAMPLES.length) % SAMPLES.length };
     } else {
       state.source = { kind: 'sample', index: 0 };
     }
@@ -5505,10 +5535,72 @@
     state.collage.custom = {};
     updateSourceUI();
     updateLiveUI();
+    peekVfOverlays(2200);   // v11 — 샘플을 바꾸면 배지·점을 잠깐 보여 준다
     allSamplesReady().then(() => drawPreview());
     toast(t('toast.sampleChanged'));
   }
-  sourceBtn.addEventListener('click', cycleSource);
+  sourceBtn.addEventListener('click', () => cycleSource(1));
+
+  /* ════════════════════════════ v11 깨끗한 첫 화면 제스처 ════════════════════════════
+     탭: 샘플 배지·원본 칩·점을 2.2초 동안 보기 · 좌우 스와이프: 이전/다음 샘플 · 길게 누르기: 누르는 동안 원본 비교 */
+  const vfG = { id: -1, x: 0, y: 0, t: 0, moved: false, timer: 0, holding: false, cmpPrev: false, active: false };
+  function vfGestureAllowed() {
+    return !state.live && !(sheetOpen && activeTab === 'grade') && zoom.z <= 1.001;
+  }
+  function cancelVfHold() {
+    if (vfG.timer) { clearTimeout(vfG.timer); vfG.timer = 0; }
+  }
+  function endVfHold() {
+    cancelVfHold();
+    if (!vfG.holding) return;
+    vfG.holding = false;
+    state.compare = vfG.cmpPrev;
+    updateCompareUI();
+    schedulePreview();
+  }
+  preview.addEventListener('pointerdown', (e) => {
+    if (!vfGestureAllowed()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (state.source.kind !== 'sample') { peekVfOverlays(2200); return; }   // 앨범·촬영 사진은 칩으로 샘플 복귀
+    if (vfG.active) return;
+    vfG.active = true; vfG.id = e.pointerId; vfG.x = e.clientX; vfG.y = e.clientY;
+    vfG.t = performance.now(); vfG.moved = false; vfG.holding = false; vfG.cmpPrev = state.compare;
+    cancelVfHold();
+    vfG.timer = setTimeout(() => {
+      vfG.timer = 0;
+      if (!vfG.active || vfG.moved) return;
+      vfG.holding = true;
+      state.compare = true;
+      updateCompareUI();
+      schedulePreview();
+    }, 340);
+  });
+  preview.addEventListener('pointermove', (e) => {
+    if (!vfG.active || e.pointerId !== vfG.id) return;
+    if (Math.hypot(e.clientX - vfG.x, e.clientY - vfG.y) > 12 && !vfG.holding) {
+      vfG.moved = true;
+      cancelVfHold();
+    }
+  });
+  preview.addEventListener('pointerup', (e) => {
+    if (!vfG.active || e.pointerId !== vfG.id) return;
+    vfG.active = false;
+    if (vfG.holding) { endVfHold(); return; }
+    cancelVfHold();
+    const dx = e.clientX - vfG.x, dy = e.clientY - vfG.y;
+    const dt = performance.now() - vfG.t;
+    if (vfG.moved && Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      cycleSource(dx < 0 ? 1 : -1);
+    } else if (!vfG.moved && dt < 420) {
+      peekVfOverlays(2200);
+    }
+  });
+  preview.addEventListener('pointercancel', (e) => {
+    if (!vfG.active || e.pointerId !== vfG.id) return;
+    vfG.active = false;
+    endVfHold();
+  });
+  preview.addEventListener('contextmenu', (e) => e.preventDefault());
 
   albumBtn.addEventListener('click', () => {
     if (state.live) stopCamera(false);
@@ -6148,6 +6240,7 @@
     setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
     if (brandNameEl) brandNameEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
     if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
+    if (splashWordEl) splashWordEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
@@ -6202,9 +6295,9 @@
     setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
   });
 
-  /* ════════════════════════════ v10 앱 실행 표지 (스플래시) — 순수 사진 한 장 ════════════════════════════
-     앱을 열면 1.4초 동안 사진만 조용히 보여 주고 부드럽게 사라진다. 화면을 탭하면 즉시 닫히고,
-     헤더의 로고를 누르면 다시 볼 수 있다. */
+  /* ════════════════════════════ v11 앱 실행 표지 (스플래시) — v9 타이포 표지 복원 ════════════════════════════
+     앱을 열면 1.4초 동안 타이포 표지(레트로ON + 90년대 필름 감성 카메라 + 진행선)를 보여 주고 부드럽게 사라진다.
+     화면을 탭하면 즉시 닫히고, 헤더의 로고를 누르면 다시 볼 수 있다. */
   const SPLASH_MS = 1400;
   const SPLASH_FADE_MS = 540;
   let splashTimer = 0;
@@ -6237,7 +6330,7 @@
     splashHideTimer = 0;
     splashEl.classList.remove('live', 'closing');
     splashEl.hidden = false;
-    void splashEl.offsetWidth;   // 사진 페이드 인 애니메이션 다시 시작
+    void splashEl.offsetWidth;   // 표지 타이포·진행선 애니메이션 다시 시작
     splashEl.classList.add('live');
     if (autoClose !== false) splashTimer = setTimeout(() => hideSplash(false), SPLASH_MS);
   }
@@ -6273,13 +6366,21 @@
     lang = resolved.lang;
     if (resolved.fromQuery) { try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* 무시 */ } }
     loadPrefs();
+    /* v11 — 첫 화면은 언제나 프레임 없는 기본 샘플 사진(카페 라떼 · 3:4)으로 시작한다.
+       (예전 저장값에 극장 포스터·신문 같은 에디션 프레임이 남아 있어도 무시) */
+    state.ratio = '3:4';
+    state.frameTab = 'basic';
+    state.collage.layout = 'full';
+    state.collage.custom = {};
+    state.compare = false;
+    state.source = { kind: 'sample', index: 0 };
     applyPresetLanguage(lang);
     applyFilterDefaults(currentFilter());
     applyStaticLanguage();
     applyDynamicLanguage();
     fitViewfinder();
     drawPreview();
-    showSplash(true);   // v10 앱 실행 표지 — 순수 사진
+    showSplash(true);   // v11 앱 실행 표지 — v9 타이포 복원
 
     allSamplesReady().then(() => { if (!state.live) drawPreview(); });
 
