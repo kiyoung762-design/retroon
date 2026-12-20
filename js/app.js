@@ -120,7 +120,6 @@
       'lang.title': '언어',
       'splash.aria': '레트로ON 표지 — 탭하면 닫기',
       'splash.alt': '골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습',
-      'splash.tag': '90년대 필름 감성 카메라',
       'brand.title': '표지 다시 보기',
       'format.aria': '저장 형식 바꾸기 (JPG / PNG)',
       'format.title': '저장 형식',
@@ -306,7 +305,6 @@
       'lang.title': 'Language',
       'splash.aria': 'RetroON cover — tap to close',
       'splash.alt': 'A photographer holding a silver film camera shoots a passing woman in a golden-hour Seoul alley',
-      'splash.tag': '90s Film Camera',
       'brand.title': 'Replay cover',
       'format.aria': 'Change save format (JPG / PNG)',
       'format.title': 'Save format',
@@ -492,7 +490,6 @@
       'lang.title': '言語',
       'splash.aria': 'レトロON カバー — タップで閉じる',
       'splash.alt': 'ゴールデンアワーのソウルの路地で、シルバーのフィルムカメラを構える写真家と通りすがりの女性',
-      'splash.tag': '90年代フィルムカメラ',
       'brand.title': 'カバーをもう一度見る',
       'format.aria': '保存形式を切り替える (JPG / PNG)',
       'format.title': '保存形式',
@@ -897,7 +894,6 @@
   const brandEl = $('brand');
   const brandNameEl = $('brandName');
   const splashEl = $('splash');
-  const splashWordEl = $('splashWord');
   const preview = $('preview');
   const stage = $('stage');
   const vf = $('vf');
@@ -6152,7 +6148,6 @@
     setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
     if (brandNameEl) brandNameEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
     if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
-    if (splashWordEl) splashWordEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
@@ -6207,8 +6202,8 @@
     setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
   });
 
-  /* ════════════════════════════ v9 앱 실행 표지 (스플래시) ════════════════════════════
-     앱을 열면 1.4초 동안 표지를 보여 주고 부드럽게 사라진다. 화면을 탭하면 즉시 닫히고,
+  /* ════════════════════════════ v10 앱 실행 표지 (스플래시) — 순수 사진 한 장 ════════════════════════════
+     앱을 열면 1.4초 동안 사진만 조용히 보여 주고 부드럽게 사라진다. 화면을 탭하면 즉시 닫히고,
      헤더의 로고를 누르면 다시 볼 수 있다. */
   const SPLASH_MS = 1400;
   const SPLASH_FADE_MS = 540;
@@ -6242,7 +6237,7 @@
     splashHideTimer = 0;
     splashEl.classList.remove('live', 'closing');
     splashEl.hidden = false;
-    void splashEl.offsetWidth;   // 애니메이션(mark) 다시 시작
+    void splashEl.offsetWidth;   // 사진 페이드 인 애니메이션 다시 시작
     splashEl.classList.add('live');
     if (autoClose !== false) splashTimer = setTimeout(() => hideSplash(false), SPLASH_MS);
   }
@@ -6284,7 +6279,7 @@
     applyDynamicLanguage();
     fitViewfinder();
     drawPreview();
-    showSplash(true);   // v9 앱 실행 표지
+    showSplash(true);   // v10 앱 실행 표지 — 순수 사진
 
     allSamplesReady().then(() => { if (!state.live) drawPreview(); });
 

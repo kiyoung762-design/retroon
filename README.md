@@ -30,8 +30,8 @@
 - **고화질 저장** JPG / PNG (1080×1440 · 1080×1080 · 1080×1920 · 폴라로이드 1200×1400) — 매직 넘버(FF D8 FF · 89 50 4E 47) 검증 후 `retroon_YYYYMMDD_HHMMSS.jpg|png`로 저장, blob URL 60초 유지 + 저장 완료 미리보기 모달(길게 눌러 저장 · `공유하기` · 다시 저장)으로 안드로이드 인앱 웹뷰까지 대응
 - **내 필름롤**: IndexedDB에 보관, 다시 보기·기기에 저장·삭제
 - **다국어 (레트로ON / RetroON / レトロON)**: `?lang=ko|en|ja` → `localStorage` → 브라우저 언어 순으로 결정, 상단 `KO → EN → JA → KO` 순환 버튼. UI·시트·모달·토스트·캔버스 문구까지 즉시 전환되고, 에디션 6종 기본 프리셋(신문 `추억일보`/`DAILY RETRO`/`思い出日報` 등)은 직접 수정하지 않은 기본값일 때만 언어에 맞춰 바뀐다.
-- **앱 실행 표지 (v9)**: 앱을 열면 골든아워 서울 골목에서 은색 필름 SLR을 든 작가와 지나가는 여성의 표지(`assets/splash_cover.jpg` · 1080×1920 · 9:16)가 페이드 인 → 1.4초간 표시 → 부드럽게 페이드 아웃. 화면을 탭하면 즉시 닫히고, 헤더 로고를 누르면 다시 볼 수 있다. 제목 오버레이는 HTML/CSS 타이포로 언어별 전환(KO `레트로ON` / `90년대 필름 감성 카메라` · EN `RetroON` / `90s Film Camera` · JA `レトロON` / `90年代フィルムカメラ`)
-- PWA: `manifest.json`, `sw.js`(`retroon-shell-v9` · `?v=9`), 아이콘 세트(192/512/maskable)
+- **앱 실행 표지 (v10 · 순수 사진)**: 앱을 열면 골든아워 서울 골목에서 은색 필름 SLR을 든 작가와 지나가는 여성의 필름 사진(`assets/splash_cover.jpg` · 1080×1920 · 9:16) 한 장만 화면 가득 페이드 인 → 1.4초간 조용히 표시 → 부드럽게 페이드 아웃. 글자·아이콘·그라데이션·로딩바 오버레이 0. 화면을 탭하면 즉시 닫히고, 헤더 로고를 누르면 다시 볼 수 있다(접근성 문구 `aria-label`·`alt`는 KO/EN/JA 번역).
+- PWA: `manifest.json`, `sw.js`(`retroon-shell-v10` · `?v=10`), 아이콘 세트(192/512/maskable)
 
 ## 구조
 
@@ -40,7 +40,7 @@ index.html · manifest.json · sw.js · .nojekyll
 css/app.css            다크 매트 카메라 바디 (#101012 · #F4EFE6 · #FF7A2F)
 js/app.js              렌더 파이프라인 · UI · 카메라 · IndexedDB 필름롤 · 워터마크 3종
 vendor/qrcode.js       로컬 QR 코드 생성 라이브러리(MIT · 외부 API 없음)
-assets/splash_cover.jpg  v9 앱 실행 표지 (1080×1920 · 9:16)
+assets/splash_cover.jpg  앱 실행 표지 사진 (v10 · 1080×1920 · 9:16 · 오버레이 없는 순수 사진)
 assets/samples/*.jpg   샘플 실사 사진 4장 (720×960)
 assets/timemachine/*.jpg  타임머신 티저 화보 6장 (864×1152)
 icons/*                앱 아이콘

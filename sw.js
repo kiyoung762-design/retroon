@@ -1,12 +1,12 @@
 /* 레트로ON 서비스 워커 — 앱 껍데기와 샘플 사진을 캐시해 오프라인에서도 열린다.
    사진은 이 기기의 브라우저 안에서만 처리되고 서버로 보내지 않는다. */
-const CACHE = 'retroon-shell-v9';
+const CACHE = 'retroon-shell-v10';
 const FILES = [
   './',
   './index.html',
-  './css/app.css?v=9',
-  './vendor/qrcode.js?v=9',
-  './js/app.js?v=9',
+  './css/app.css?v=10',
+  './vendor/qrcode.js?v=10',
+  './js/app.js?v=10',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -15,7 +15,7 @@ const FILES = [
   './icons/apple-touch-icon.png',
   './icons/icon-32.png',
   './icons/icon-16.png',
-  './assets/splash_cover.jpg?v=9',
+  './assets/splash_cover.jpg?v=10',
   './assets/samples/cafe-latte.jpg',
   './assets/samples/seoul-night.jpg',
   './assets/samples/sunset-beach.jpg',
