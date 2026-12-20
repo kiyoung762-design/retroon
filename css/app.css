@@ -194,7 +194,7 @@ button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
 .fsep::before,.fsep::after{content:"";width:1px;flex:1;background:linear-gradient(var(--amber),transparent);opacity:.4}
 .fsep::after{background:linear-gradient(transparent,var(--amber))}
 
-/* ── 도구 버튼 (효과·보정·날짜·프레임·지우개) ── */
+/* ── 도구 버튼 (효과·보정·날짜·프레임) ── */
 .tools{flex:none;display:flex;gap:5px;margin-top:3px}
 .tool{
   position:relative;flex:1;min-width:0;height:40px;border-radius:13px;border:1px solid var(--line);
@@ -203,8 +203,6 @@ button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
   font-size:11.5px;font-weight:700;color:var(--cream);letter-spacing:-.02em;
   transition:background .15s,transform .08s;
 }
-.tool-eraser{border-color:rgba(255,122,47,.34)}
-.tool-eraser.is-active{background:rgba(255,122,47,.16);border-color:var(--amber)}
 @media (max-width:359px){
   .tools{gap:4px}
   .tool{font-size:10.5px;gap:3px}
@@ -275,7 +273,6 @@ button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
 /* 시트가 열리면 미리보기를 위로 줄여 슬라이더 조정 중에도 사진이 다 보이게 */
 .app.sheet-open .stage{height:min(42vh,356px)}
 .app.sheet-open .film-strip-wrap,.app.sheet-open .tools,.app.sheet-open .dock,.app.sheet-open .local-note{display:none}
-.app.ai-eraser-open .stage{height:min(46vh,400px)}
 .modal-backdrop{
   z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;
   background:rgba(4,4,6,.72);animation:fadeIn .18s ease;
@@ -421,10 +418,6 @@ input[type=range]::-moz-range-thumb{
 }
 .hl-chips button:active{transform:scale(.96);background:rgba(255,122,47,.22)}
 
-/* ── AI 지우개 (PRO · 곧 오픈 티저) 시트 ── */
-.ai-eraser-sheet{z-index:52;padding-top:8px;max-height:54dvh}
-.ai-eraser-card{margin-top:9px}
-
 /* ── PRO 모달 ── */
 .modal{
   position:relative;width:100%;max-width:360px;max-height:calc(100dvh - 40px);overflow-y:auto;
@@ -464,6 +457,9 @@ input[type=range]::-moz-range-thumb{
 .plan-price{font-size:19px;font-weight:800;color:var(--amber-hi);white-space:nowrap;letter-spacing:-.02em}
 .plan-price span{font-size:10.5px;font-weight:600;color:var(--muted);margin-left:2px}
 .plan-price.small{font-size:13px;color:var(--cream)}
+.plan-price-col{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none}
+.plan-was{font-size:11px;font-weight:600;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;white-space:nowrap}
+.plan-badge{display:inline-flex;align-items:center;align-self:flex-start;height:18px;padding:0 7px;border-radius:999px;background:linear-gradient(180deg,#ffa15a,var(--amber));color:#1d0e04;font-size:9.5px;font-weight:800;font-style:normal;letter-spacing:.02em;white-space:nowrap;margin-bottom:2px}
 .pro-foot{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:10px}
 .btn-primary{
   width:100%;height:46px;margin-top:12px;border-radius:14px;border:0;
@@ -590,10 +586,6 @@ input[type=range]::-moz-range-thumb{
 .swatches button i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 1px rgba(0,0,0,.4);flex:none}
 .swatches button.is-active{border-color:var(--amber);background:rgba(255,122,47,.12);color:var(--cream)}
 
-/* AI 지우개 시트: 독 숨김 + 토스트를 시트 위로 */
-.app.ai-eraser-open .dock,.app.ai-eraser-open .local-note{display:none}
-.app.ai-eraser-open ~ #toast{bottom:calc(296px + env(safe-area-inset-bottom))}
-
 /* ── 보정: 동안 보정 ── */
 .youth-ctl{margin-top:2px;padding:10px 12px 8px;border-radius:14px;border:1px solid rgba(255,122,47,.34);background:rgba(255,122,47,.06)}
 .youth-ctl .ctl-head{margin-bottom:4px}
@@ -601,50 +593,6 @@ input[type=range]::-moz-range-thumb{
 .youth-ctl .hint.small{margin-top:2px;font-size:10.5px}
 .youth-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffe3bd 0%,#ffb36b var(--fill),#2d2d34 var(--fill),#2d2d34 100%)}
 .youth-range::-moz-range-track{background:linear-gradient(90deg,#ffe3bd 0%,#ffb36b var(--fill),#2d2d34 var(--fill),#2d2d34 100%)}
-
-/* ── 프레임: 타임머신 (PRO AI · 준비 중 티저) ── */
-.ftab-dot{
-  position:absolute;top:5px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--amber);
-  box-shadow:0 0 0 2px rgba(255,122,47,.22);
-}
-.ftab{position:relative}
-/* 타임머신 탭을 보는 동안은 시트를 조금 더 열어 화보 6장과 안내 카드가 한눈에 들어오게 */
-.sheet.tm-tab{max-height:60dvh}
-.app.tm-tab.sheet-open .stage{height:min(32vh,270px)}
-.tm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.tm-head-title{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
-.tm-badge{
-  display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
-  background:linear-gradient(180deg,#ffa15a,var(--amber));color:#1d0e04;
-  font-size:10.5px;font-weight:800;letter-spacing:.03em;white-space:nowrap;
-  box-shadow:0 6px 14px -6px rgba(255,122,47,.65);
-}
-.tm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:330px;margin:7px auto 0}
-.tm-btn{
-  position:relative;display:block;width:100%;padding:0;border-radius:12px;overflow:hidden;
-  border:1px solid var(--line);background:#0c0c0f;aspect-ratio:1/1;text-align:left;
-}
-.tm-btn img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
-.tm-btn span{
-  position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;
-  font-size:10px;font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  background:linear-gradient(transparent,rgba(8,8,10,.88));
-}
-.tm-btn:active{transform:scale(.97)}
-.tm-card{
-  display:flex;align-items:center;gap:9px;width:100%;margin-top:7px;padding:8px 11px;text-align:left;
-  border-radius:14px;border:1px solid rgba(255,122,47,.38);
-  background:linear-gradient(180deg,rgba(255,122,47,.12),rgba(255,122,47,.05));
-}
-.tm-card:active{transform:scale(.985);background:rgba(255,122,47,.18)}
-.tm-card-ic{
-  flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;
-  background:rgba(255,122,47,.16);color:var(--amber-hi);
-}
-.tm-card-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tm-card-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.tm-card-txt strong{font-size:12.5px;font-weight:800;color:var(--cream);letter-spacing:-.01em}
-.tm-card-txt span{font-size:10.5px;line-height:1.45;color:var(--cream-dim);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
 
 /* ── 저장 완료 미리보기 모달 ── */
 .saved-modal{text-align:center;padding-top:22px}
@@ -749,27 +697,6 @@ html[lang="en"] .seg.leak-seg button,html[lang="ja"] .seg.leak-seg button{font-s
   100%{opacity:0}
 }
 
-/* 타임머신 탭 — AI 만화·웹툰 부록 티저 */
-.comic-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
-.comic-badge{background:linear-gradient(180deg,#ffc07a,#ff9a3c);color:#2a1404}
-.comic-card{
-  margin-top:6px;border-color:rgba(255,173,120,.44);
-  background:linear-gradient(180deg,rgba(255,176,120,.14),rgba(255,122,47,.05));
-}
-.comic-card .comic-ic{background:rgba(255,196,160,.2);color:#ffd7bd}
-.comic-card:active{background:rgba(255,160,100,.2)}
-.sheet.tm-tab{max-height:71dvh}
-.app.tm-tab.sheet-open .stage{height:min(24vh,200px)}
-.sheet.tm-tab .tm-grid{max-width:296px}
-.sheet.tm-tab .comic-head{margin-top:7px}
-.sheet.tm-tab .comic-card{margin-top:5px}
-/* 타임머신 탭: 화보 6장 + 안내 카드 2장이 스크롤 없이 한눈에 */
-@media (max-height:760px){
-  .sheet.tm-tab{max-height:76dvh}
-  .app.tm-tab.sheet-open .stage{height:min(20vh,168px)}
-  .sheet.tm-tab .tm-grid{max-width:260px}
-}
-
 /* 보정(편집) 탭에서는 확대·이동을 위해 스테이지가 배경 레이어를 통과해 직접 만져진다 */
 .sheet-backdrop.pass-stage{pointer-events:none}
 
@@ -816,6 +743,7 @@ html[lang="en"] .seg.leak-seg button,html[lang="ja"] .seg.leak-seg button{font-s
 html[lang="en"] .wm-seg button,html[lang="ja"] .wm-seg button{font-size:10px;letter-spacing:-.02em}
 html[lang="en"] .wm-card-title,html[lang="ja"] .wm-card-title{font-size:12px}
 .pro-perks{font-size:11px;font-weight:700;color:var(--cream-dim);margin-top:10px;line-height:1.5;letter-spacing:-.01em}
+.pro-trust{font-size:10.5px;font-weight:700;color:var(--amber-hi);margin-top:5px;line-height:1.5;letter-spacing:-.01em}
 
 /* ════════════════════ v11 앱 실행 표지 (스플래시) — v9 타이포 표지 복원 ════════════════════ */
 .splash{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#0b0a0a;cursor:pointer;opacity:1;transition:opacity .52s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

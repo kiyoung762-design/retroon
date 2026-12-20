@@ -11,17 +11,6 @@
     { id: 'daily',  name: '햇살 산책', nameEn: 'Sunny Walk', nameJa: '日差しの散歩', src: 'assets/samples/daily-walk.jpg',    alt: '햇살 좋은 골목을 걷는 사람' },
   ];
 
-  /* 타임머신 — 그 시절 교복·옛날 버스 창가·다방 화보 6장 (모두 오리지널 생성 이미지)
-     PRO AI 타임머신(준비 중) 티저 갤러리의 원본 화보로만 쓴다. 얼굴 합성·오버레이는 없다. */
-  const TM_SCENES = [
-    { id: 'uniform_70s_m', name: '70s 남자 교복', nameEn: '70s Boy Uniform', nameJa: '70s 男子制服', src: 'assets/timemachine/uniform_70s_m.jpg', alt: '1970년대 남자 검은 교복 차림의 청년' },
-    { id: 'uniform_70s_f', name: '70s 여자 교복', nameEn: '70s Girl Uniform', nameJa: '70s 女子制服', src: 'assets/timemachine/uniform_70s_f.jpg', alt: '1970년대 여자 교복 차림의 청춘' },
-    { id: 'uniform_90s_m', name: '90s 남자 교복', nameEn: '90s Boy Uniform', nameJa: '90s 男子制服', src: 'assets/timemachine/uniform_90s_m.jpg', alt: '1990년대 남자 교복 차림의 학생' },
-    { id: 'uniform_90s_f', name: '90s 여자 교복', nameEn: '90s Girl Uniform', nameJa: '90s 女子制服', src: 'assets/timemachine/uniform_90s_f.jpg', alt: '1990년대 여자 교복 차림의 학생' },
-    { id: 'bus_80s_window', name: '80s 시내버스', nameEn: '80s City Bus', nameJa: '80s 市内バス', src: 'assets/timemachine/bus_80s_window.jpg', alt: '1980년대 시내버스 창가에 앉은 청년' },
-    { id: 'dabang_90s', name: '90s 다방 창가', nameEn: '90s Dabang', nameJa: '90s 喫茶店', src: 'assets/timemachine/dabang_90s.jpg', alt: '1990년대 다방 창가에 앉은 여성' },
-  ];
-
   /* 필름 10종 — 모두 오리지널 네이밍. g: 컬러 그레이드, fx: 기본 효과값 */
   const FILTERS = [
     {
@@ -134,7 +123,7 @@
       'stripWrap.aria': '필름 필터 고르기',
       'strip.aria': '필름 필터',
       'tools.aria': '세부 조정',
-      'tool.fx': '효과', 'tool.grade': '보정', 'tool.stamp': '날짜', 'tool.frame': '프레임', 'tool.eraser': '지우개',
+      'tool.fx': '효과', 'tool.grade': '보정', 'tool.stamp': '날짜', 'tool.frame': '프레임',
       'dock.aria': '촬영과 저장',
       'album.aria': '앨범에서 사진 불러오기', 'album': '앨범',
       'shutter.aria': '사진 저장', 'shutter.captureAria': '사진 찍기', 'shutter.label': '저장',
@@ -170,7 +159,7 @@
       'wm.qr.map.google': '구글맵', 'wm.qr.map.kakao': '카카오맵', 'wm.qr.map.naver': '네이버지도',
       'wm.qr.hint': '켠 동안에만 사진에 새겨지고 위치 정보는 저장되지 않아요 · 서버 전송 0',
       'ftabs.aria': '프레임 종류',
-      'ftab.basic': '일반', 'ftab.edition': '에디션', 'ftab.collage': '분할', 'ftab.timemachine': '타임머신', 'ftab.timemachine.aria': '타임머신 (PRO · 곧 오픈)',
+      'ftab.basic': '일반', 'ftab.edition': '에디션', 'ftab.collage': '분할',
       'ratio.aria': '사진 비율', 'ratio.polaroid': '폴라로이드',
       'memo.label': '폴라로이드 한 줄 메모', 'memo.ph': '예: 2026 겨울, 우리 동네', 'memo.hint': '흰 여백 아래쪽에 손글씨로 새겨져요.',
       'edition.aria': '에디션 프레임',
@@ -212,25 +201,18 @@
       'collage.hint': '사진 칸을 탭하면 그 칸의 사진을 앨범에서 바꿀 수 있어요. 필름·그레인·날짜 스탬프도 통째로 적용돼요.',
       'collage.gap': '테두리 두께', 'collage.border': '테두리 색상', 'collage.radius': '모서리 둥글기',
       'border.white': '화이트', 'border.black': '블랙', 'border.cream': '크림', 'border.gold': '골드', 'border.gold.val': '레트로 골드',
-      'tm.head': '그 시절 추억 화보 미리보기', 'tm.badge': 'PRO · 곧 오픈',
-      'tm.grid.aria': '타임머신 추억 화보 6종 미리보기', 'tm.card.aria': 'AI 타임머신 업데이트 예정 안내',
-      'tm.card.title': 'AI 타임머신 · 업데이트 예정',
-      'tm.card.desc': '내 사진 한 장으로 머리·피부톤·조명까지 그 시절 한 사람처럼 자연스럽게 변신시켜 드릴 예정이에요. (서버 AI 연결 준비 중)',
-      'tm.soonAria': (n) => n + ' — AI 타임머신 준비 중',
-      'comic.head': 'AI 만화·웹툰 변환 미리보기', 'comic.badge': 'PRO · 곧 오픈',
-      'comic.title': '청춘 웹툰 · 감성 일러스트풍',
-      'comic.desc': '내 사진 한 장이 따뜻한 만화·웹툰 한 컷으로 바뀌는 감성 변환. (서버 AI 연결 준비 중)',
-      'comic.aria': 'AI 만화·웹툰 변환 곧 오픈 안내',
       'pro.close': '닫기',
       'pro.title': 'PRO 필름 5종을<br>제한 없이 저장하세요',
       'pro.titleLogo': '로고 각인 끄기부터<br>PRO 필름까지 제한 없이',
       'pro.desc': '미리보기는 무료예요. 저장할 때만 이용권이 필요해요.',
-      'pro.plan.monthly': '월 구독', 'pro.plan.monthlySub': 'PRO 필름 5종 무제한 저장', 'pro.price.monthly': '2,500<span>원 / 월</span>',
-      'pro.plan.lifetime': '평생 소장', 'pro.plan.lifetimeSub': '한 번 결제로 평생 사용', 'pro.plan.lifetimePrice': '1회 결제',
-      'pro.foot': '다온소프트 · 결제와 이용권은 앱스토어 정식 출시와 함께 열려요.',
+      'pro.plan.monthly': '월 구독', 'pro.plan.monthlySub': '매달 결제 · PRO 혜택 전부', 'pro.price.monthly': '월 1,000원',
+      'pro.plan.lifetime': '평생 이용권', 'pro.plan.lifetimeSub': '한 번 결제 · 평생 사용!', 'pro.price.lifetime': '평생 소장 3,000원',
+      'pro.event.badge': '오픈 이벤트 특가', 'pro.price.lifetimeWas': '4,000원',
+      'pro.foot': '다온소프트 · 결제는 스토어 출시 후 구글 플레이 인앱결제로 열려요.',
       'pro.later': '무료 필름으로 계속하기',
       'pro.try': 'PRO 필름 맛보기 저장 1회를 이미 썼어요.',
       'pro.perks': 'PRO 필름 5종 무제한 저장 · 로고 각인 끄기',
+      'pro.trust': '100% 기기 내 처리 · 사진 서버 전송 0 · 광고 없음',
       'pro.logoNote': '로고 각인 끄기는 PRO 혜택이에요. 맛보기 1장을 이미 썼어요.',
       'roll.title': '내 필름롤',
       'roll.total': (n) => n + '장',
@@ -239,12 +221,7 @@
       'roll.itemAria': (n) => n + ' 사진 보기',
       'viewer.aria': '필름롤 사진', 'viewerImg.alt': '필름롤에 저장한 사진',
       'viewer.download': '기기에 저장', 'viewer.delete': '삭제', 'viewer.deleteArmed': '한 번 더 누르면 삭제', 'viewer.close': '닫기',
-      'viewerRatio.polaroid': '폴라로이드', 'viewerRatio.newspaper': '신문 1면', 'viewerRatio.bromide': '브로마이드', 'viewerRatio.magazine': '잡지 표지', 'viewerRatio.cassette': '카세트 자켓', 'viewerRatio.cinema': '극장 포스터', 'viewerRatio.cd': 'CD 라벨', 'viewerRatio.timemachine': '타임머신',
-      'eraser.title': 'AI 지우개',
-      'eraser.head': 'AI 지우개 미리보기', 'eraser.badge': 'PRO · 곧 오픈',
-      'eraser.card.title': 'AI 지우개',
-      'eraser.card.desc': '사람·전봇대·원치 않는 물체를 AI로 감쪽같이 지워요. 곧 PRO에서 열려요.',
-      'eraser.card.aria': 'AI 지우개 PRO 오픈 예정 안내',
+      'viewerRatio.polaroid': '폴라로이드', 'viewerRatio.newspaper': '신문 1면', 'viewerRatio.bromide': '브로마이드', 'viewerRatio.magazine': '잡지 표지', 'viewerRatio.cassette': '카세트 자켓', 'viewerRatio.cinema': '극장 포스터', 'viewerRatio.cd': 'CD 라벨',
       'saved.badge': '저장 완료', 'saved.title': '사진을 저장했어요',
       'saved.desc': '파일이 안 열리면 아래 사진을 <b>길게 눌러 “이미지 저장”</b>을 누르거나 <b>공유하기</b>를 눌러 주세요.',
       'saved.imgAlt': '저장한 사진 미리보기', 'saved.download': '기기에 다시 저장', 'saved.share': '공유하기',
@@ -257,9 +234,6 @@
       'layout.top2bot1': '상 2 + 하 1', 'layout.top1bot2': '상 1 + 하 2', 'layout.left1right2': '좌 1 + 우 2', 'layout.left2right1': '좌 2 + 우 1',
       'layout.rows3': '가로 3단', 'layout.cols3': '세로 3단', 'layout.lambda3': '사선 3분할 (Λ)',
       'layout.rows4': '가로 4단', 'layout.cols4': '세로 4단', 'layout.left3right1': '좌 3 + 우 1', 'layout.top3bot1': '상 3 + 하 1',
-      'toast.aiEraserSoon': 'AI 지우개는 곧 PRO에서 열려요!',
-      'toast.tmSoon': 'AI 타임머신은 곧 업데이트됩니다!',
-      'toast.comicSoon': 'AI 만화 변환은 곧 업데이트됩니다!',
       'toast.onlyImages': '사진 파일만 불러올 수 있어요.',
       'toast.collageReplaced': (i) => `${i}번 칸 사진을 바꿨어요.`,
       'toast.openFailed': '이 사진은 열지 못했어요. 다른 사진을 골라 보세요.',
@@ -320,7 +294,7 @@
       'stripWrap.aria': 'Choose a film filter',
       'strip.aria': 'Film filters',
       'tools.aria': 'Fine adjustments',
-      'tool.fx': 'Effects', 'tool.grade': 'Adjust', 'tool.stamp': 'Date', 'tool.frame': 'Frame', 'tool.eraser': 'Eraser',
+      'tool.fx': 'Effects', 'tool.grade': 'Adjust', 'tool.stamp': 'Date', 'tool.frame': 'Frame',
       'dock.aria': 'Capture and save',
       'album.aria': 'Load a photo from your album', 'album': 'Album',
       'shutter.aria': 'Save photo', 'shutter.captureAria': 'Capture photo', 'shutter.label': 'Save',
@@ -356,7 +330,7 @@
       'wm.qr.map.google': 'Google Maps', 'wm.qr.map.kakao': 'Kakao Maps', 'wm.qr.map.naver': 'Naver Map',
       'wm.qr.hint': 'Only added while on — your location is never saved · Zero uploads',
       'ftabs.aria': 'Frame type',
-      'ftab.basic': 'Classic', 'ftab.edition': 'Edition', 'ftab.collage': 'Collage', 'ftab.timemachine': 'Time Machine', 'ftab.timemachine.aria': 'Time Machine (PRO · Coming Soon)',
+      'ftab.basic': 'Classic', 'ftab.edition': 'Edition', 'ftab.collage': 'Collage',
       'ratio.aria': 'Photo ratio', 'ratio.polaroid': 'Polaroid',
       'memo.label': 'Polaroid Caption', 'memo.ph': 'e.g. Winter 2026, Memories', 'memo.hint': 'Written in handwriting on the white bottom margin.',
       'edition.aria': 'Edition frames',
@@ -398,25 +372,18 @@
       'collage.hint': 'Tap a cell to swap its photo from your album. Film, grain, and date stamp apply to the whole collage.',
       'collage.gap': 'Border Width', 'collage.border': 'Border Color', 'collage.radius': 'Corner Roundness',
       'border.white': 'White', 'border.black': 'Black', 'border.cream': 'Cream', 'border.gold': 'Gold', 'border.gold.val': 'Retro Gold',
-      'tm.head': 'A glimpse of the throwback photo shoots', 'tm.badge': 'PRO · Coming Soon',
-      'tm.grid.aria': 'Time Machine preview: 6 throwback photo shoots', 'tm.card.aria': 'AI Time Machine upcoming update notice',
-      'tm.card.title': 'AI Time Machine · Coming Soon',
-      'tm.card.desc': 'One photo of you will become a natural portrait from that era — hair, skin tone, and lighting included. (Server AI integration in progress)',
-      'tm.soonAria': (n) => n + ' — AI Time Machine coming soon',
-      'comic.head': 'AI Comic & Webtoon Preview', 'comic.badge': 'PRO · Coming Soon',
-      'comic.title': '3D Storybook · Cinema Anime',
-      'comic.desc': 'Turn one photo into a warm comic or webtoon panel. (Server AI integration in progress)',
-      'comic.aria': 'AI Comic & Anime coming soon notice',
       'pro.close': 'Close',
       'pro.title': 'Save all 5 PRO films<br>without limits',
       'pro.titleLogo': 'From turning off the logo<br>to all 5 PRO films',
       'pro.desc': 'Previewing is free. A pass is only needed when you save.',
-      'pro.plan.monthly': 'Monthly Plan', 'pro.plan.monthlySub': 'Unlimited saves with 5 PRO films', 'pro.price.monthly': '₩2,500<span> / month</span>',
-      'pro.plan.lifetime': 'Lifetime Ownership', 'pro.plan.lifetimeSub': 'One-time payment, yours forever', 'pro.plan.lifetimePrice': 'One-time',
-      'pro.foot': 'DaonSoft · Payments and passes open with the official app store release.',
+      'pro.plan.monthly': 'Monthly Plan', 'pro.plan.monthlySub': 'Billed monthly · all PRO perks', 'pro.price.monthly': '$0.99 / mo',
+      'pro.plan.lifetime': 'Lifetime Pass', 'pro.plan.lifetimeSub': 'One-time payment · yours forever', 'pro.price.lifetime': '$1.99 Lifetime',
+      'pro.event.badge': 'Launch Event', 'pro.price.lifetimeWas': '$2.99',
+      'pro.foot': 'DaonSoft · Reference pricing · Payment opens with Google Play in-app purchase after the store release.',
       'pro.later': 'Continue with Free Films',
       'pro.try': 'You’ve already used your one-time PRO film trial save.',
       'pro.perks': 'Unlimited saves with 5 PRO films · Turn off logo engraving',
+      'pro.trust': '100% on-device processing · Zero photo uploads · No ads',
       'pro.logoNote': 'Turning off the logo engraving is a PRO perk. You’ve already used the one-time trial photo.',
       'roll.title': 'My Film Roll',
       'roll.total': (n) => n + (n === 1 ? ' photo' : ' photos'),
@@ -425,12 +392,7 @@
       'roll.itemAria': (n) => 'View ' + n + ' photo',
       'viewer.aria': 'Film roll photo', 'viewerImg.alt': 'Photo saved in the film roll',
       'viewer.download': 'Save to Device', 'viewer.delete': 'Delete', 'viewer.deleteArmed': 'Tap Again to Delete', 'viewer.close': 'Close',
-      'viewerRatio.polaroid': 'Polaroid', 'viewerRatio.newspaper': 'Newspaper Front Page', 'viewerRatio.bromide': 'Bromide', 'viewerRatio.magazine': 'Magazine Cover', 'viewerRatio.cassette': 'Cassette Jacket', 'viewerRatio.cinema': 'Cinema Poster', 'viewerRatio.cd': 'CD Label', 'viewerRatio.timemachine': 'Time Machine',
-      'eraser.title': 'AI Eraser',
-      'eraser.head': 'AI Eraser Preview', 'eraser.badge': 'PRO · Soon',
-      'eraser.card.title': 'AI Eraser',
-      'eraser.card.desc': 'Remove people, poles & distractions seamlessly with AI. Coming soon to PRO.',
-      'eraser.card.aria': 'AI Eraser coming soon to PRO notice',
+      'viewerRatio.polaroid': 'Polaroid', 'viewerRatio.newspaper': 'Newspaper Front Page', 'viewerRatio.bromide': 'Bromide', 'viewerRatio.magazine': 'Magazine Cover', 'viewerRatio.cassette': 'Cassette Jacket', 'viewerRatio.cinema': 'Cinema Poster', 'viewerRatio.cd': 'CD Label',
       'saved.badge': 'Saved', 'saved.title': 'Photo Saved',
       'saved.desc': 'If the file won’t open, <b>press and hold</b> the photo below and choose <b>“Save Image”</b>, or tap <b>Share</b>.',
       'saved.imgAlt': 'Saved photo preview', 'saved.download': 'Save to Device Again', 'saved.share': 'Share',
@@ -443,9 +405,6 @@
       'layout.top2bot1': 'Top 2 + Bottom 1', 'layout.top1bot2': 'Top 1 + Bottom 2', 'layout.left1right2': 'Left 1 + Right 2', 'layout.left2right1': 'Left 2 + Right 1',
       'layout.rows3': '3 Rows', 'layout.cols3': '3 Columns', 'layout.lambda3': 'Diagonal 3 (Λ)',
       'layout.rows4': '4 Rows', 'layout.cols4': '4 Columns', 'layout.left3right1': 'Left 3 + Right 1', 'layout.top3bot1': 'Top 3 + Bottom 1',
-      'toast.aiEraserSoon': 'AI Eraser is coming soon to PRO!',
-      'toast.tmSoon': 'AI Time Machine is coming soon!',
-      'toast.comicSoon': 'AI Comic & Anime is coming soon!',
       'toast.onlyImages': 'Only image files can be loaded.',
       'toast.collageReplaced': (i) => `Replaced the photo in cell ${i}.`,
       'toast.openFailed': 'Couldn’t open this photo. Try another one.',
@@ -506,7 +465,7 @@
       'stripWrap.aria': 'フィルムフィルターを選ぶ',
       'strip.aria': 'フィルムフィルター',
       'tools.aria': '詳細調整',
-      'tool.fx': 'エフェクト', 'tool.grade': '補正', 'tool.stamp': '日付', 'tool.frame': 'フレーム', 'tool.eraser': '消しゴム',
+      'tool.fx': 'エフェクト', 'tool.grade': '補正', 'tool.stamp': '日付', 'tool.frame': 'フレーム',
       'dock.aria': '撮影と保存',
       'album.aria': 'アルバムから写真を読み込む', 'album': 'アルバム',
       'shutter.aria': '写真を保存', 'shutter.captureAria': '写真を撮る', 'shutter.label': '保存',
@@ -542,7 +501,7 @@
       'wm.qr.map.google': 'Googleマップ', 'wm.qr.map.kakao': 'Kakaoマップ', 'wm.qr.map.naver': 'NAVERマップ',
       'wm.qr.hint': 'オンの間だけ写真に入り、位置情報は保存されません · サーバー送信 0',
       'ftabs.aria': 'フレームの種類',
-      'ftab.basic': 'クラシック', 'ftab.edition': 'エディション', 'ftab.collage': 'コラージュ', 'ftab.timemachine': 'タイムマシン', 'ftab.timemachine.aria': 'タイムマシン（PRO · まもなく公開）',
+      'ftab.basic': 'クラシック', 'ftab.edition': 'エディション', 'ftab.collage': 'コラージュ',
       'ratio.aria': '写真の比率', 'ratio.polaroid': 'ポラロイド',
       'memo.label': 'ポラロイドのひとことメモ', 'memo.ph': '例：2026年 冬、私たちの街', 'memo.hint': '白い余白の下に手書き風に入ります。',
       'edition.aria': 'エディションフレーム',
@@ -584,25 +543,18 @@
       'collage.hint': '写真のマスをタップすると、そのマスの写真をアルバムから差し替えられます。フィルム・グレイン・日付スタンプもまとめて適用されます。',
       'collage.gap': '枠線の太さ', 'collage.border': '枠線の色', 'collage.radius': '角の丸み',
       'border.white': 'ホワイト', 'border.black': 'ブラック', 'border.cream': 'クリーム', 'border.gold': 'ゴールド', 'border.gold.val': 'レトロゴールド',
-      'tm.head': 'あの頃の思い出グラビア プレビュー', 'tm.badge': 'PRO · まもなく公開',
-      'tm.grid.aria': 'タイムマシン思い出グラビア6種のプレビュー', 'tm.card.aria': 'AIタイムマシンのアップデート予定のお知らせ',
-      'tm.card.title': 'AIタイムマシン · アップデート予定',
-      'tm.card.desc': 'あなたの写真1枚で、髪型・肌の色・光の当たり方まで、あの頃のひとりのように自然に変身させてくれる予定です。（サーバーAIとの接続を準備中）',
-      'tm.soonAria': (n) => n + ' — AIタイムマシン準備中',
-      'comic.head': 'AIマンガ・ウェブトゥーン変換プレビュー', 'comic.badge': 'PRO · まもなく公開',
-      'comic.title': 'シネマアニメ風 · 光と夕焼け',
-      'comic.desc': '写真1枚が温かいマンガ・ウェブトゥーンの1コマに変わる感性変換。（サーバーAIとの接続を準備中）',
-      'comic.aria': 'AIマンガ・アニメ変換まもなく公開のお知らせ',
       'pro.close': '閉じる',
       'pro.title': 'PROフィルム5種を<br>制限なく保存できます',
       'pro.titleLogo': 'ロゴ刻印オフから<br>PROフィルムまで制限なく',
       'pro.desc': 'プレビューは無料です。保存するときだけ利用券が必要です。',
-      'pro.plan.monthly': '月額プラン', 'pro.plan.monthlySub': 'PROフィルム5種を無制限に保存', 'pro.price.monthly': '₩2,500<span> / 月</span>',
-      'pro.plan.lifetime': '買い切り', 'pro.plan.lifetimeSub': '一度の支払いでずっと使える', 'pro.plan.lifetimePrice': '1回払い',
-      'pro.foot': 'ダオンソフト · 決済と利用券はアプリストアの正式リリースとともに開きます。',
+      'pro.plan.monthly': '月額プラン', 'pro.plan.monthlySub': '毎月の支払い · PRO特典すべて', 'pro.price.monthly': '¥120 / 月',
+      'pro.plan.lifetime': '買い切りパス', 'pro.plan.lifetimeSub': '一度の支払いでずっと使える', 'pro.price.lifetime': '¥360 買い切り',
+      'pro.event.badge': 'オープン記念', 'pro.price.lifetimeWas': '¥480',
+      'pro.foot': 'ダオンソフト · 参考価格 · 決済はストア公開後にGoogle Playアプリ内課金でご利用いただけます。',
       'pro.later': '無料フィルムで続ける',
       'pro.try': 'PROフィルムのお試し保存1回はすでに使いました。',
       'pro.perks': 'PROフィルム5種を無制限に保存 · ロゴ刻印オフ',
+      'pro.trust': '100% 端末内で処理 · 写真サーバー送信 0 · 広告なし',
       'pro.logoNote': 'ロゴ刻印オフはPROの特典です。お試し1枚はすでに使いました。',
       'roll.title': 'マイフィルムロール',
       'roll.total': (n) => n + '枚',
@@ -611,12 +563,7 @@
       'roll.itemAria': (n) => n + ' の写真を見る',
       'viewer.aria': 'フィルムロールの写真', 'viewerImg.alt': 'フィルムロールに保存した写真',
       'viewer.download': '端末に保存', 'viewer.delete': '削除', 'viewer.deleteArmed': 'もう一度押すと削除', 'viewer.close': '閉じる',
-      'viewerRatio.polaroid': 'ポラロイド', 'viewerRatio.newspaper': '新聞1面', 'viewerRatio.bromide': 'ブロマイド', 'viewerRatio.magazine': '雑誌カバー', 'viewerRatio.cassette': 'カセットジャケット', 'viewerRatio.cinema': '映画ポスター', 'viewerRatio.cd': 'CDラベル', 'viewerRatio.timemachine': 'タイムマシン',
-      'eraser.title': 'AI消しゴム',
-      'eraser.head': 'AI消しゴム プレビュー', 'eraser.badge': 'PRO · 公開予定',
-      'eraser.card.title': 'AI消しゴム',
-      'eraser.card.desc': '人・電柱・不要なものをAIで自然に消去。PROで近日公開予定です。',
-      'eraser.card.aria': 'AI消しゴム PRO公開予定のお知らせ',
+      'viewerRatio.polaroid': 'ポラロイド', 'viewerRatio.newspaper': '新聞1面', 'viewerRatio.bromide': 'ブロマイド', 'viewerRatio.magazine': '雑誌カバー', 'viewerRatio.cassette': 'カセットジャケット', 'viewerRatio.cinema': '映画ポスター', 'viewerRatio.cd': 'CDラベル',
       'saved.badge': '保存完了', 'saved.title': '写真を保存しました',
       'saved.desc': 'ファイルが開かないときは、下の写真を<b>長押しして「画像を保存」</b>を選ぶか、<b>共有</b>を押してください。',
       'saved.imgAlt': '保存した写真のプレビュー', 'saved.download': '端末にもう一度保存', 'saved.share': '共有',
@@ -629,9 +576,6 @@
       'layout.top2bot1': '上2 + 下1', 'layout.top1bot2': '上1 + 下2', 'layout.left1right2': '左1 + 右2', 'layout.left2right1': '左2 + 右1',
       'layout.rows3': '横3段', 'layout.cols3': '縦3段', 'layout.lambda3': '斜め3分割（Λ）',
       'layout.rows4': '横4段', 'layout.cols4': '縦4段', 'layout.left3right1': '左3 + 右1', 'layout.top3bot1': '上3 + 下1',
-      'toast.aiEraserSoon': 'AI消しゴムは近日PROで公開予定です！',
-      'toast.tmSoon': 'AIタイムマシンはまもなくアップデート予定です！',
-      'toast.comicSoon': 'AIアニメ変換はまもなくアップデート予定です！',
       'toast.onlyImages': '写真ファイルだけ読み込めます。',
       'toast.collageReplaced': (i) => `${i}番のマスの写真を替えました。`,
       'toast.openFailed': 'この写真は開けませんでした。別の写真を選んでみてください。',
@@ -944,7 +888,6 @@
   const newsDecadeCtl = $('newsDecadeCtl'), newsPrintCtl = $('newsPrintCtl');
   const cinemaStyleStrip = $('cinemaStyleStrip'), cinemaStyleVal = $('cinemaStyleVal');
   const cdStyleStrip = $('cdStyleStrip'), cdStyleVal = $('cdStyleVal');
-  const comicCard = $('comicCard');
   const youthRange = $('youthRange'), youthVal = $('youthVal');
   const exposureRange = $('exposureRange'), exposureVal = $('exposureVal');
   const contrastRange = $('contrastRange'), contrastVal = $('contrastVal');
@@ -989,18 +932,11 @@
   const cdWrap = $('cdWrap');
   const cdTitle = $('cdTitle'), cdTitleCount = $('cdTitleCount');
   const cdLine = $('cdLine'), cdLineCount = $('cdLineCount');
-  const tmGrid = $('tmGrid');
-  const tmCard = $('tmCard');
   const collageGrid = $('collageGrid'), collageName = $('collageName');
   const gapRange = $('gapRange'), gapVal = $('gapVal');
   const radiusRange = $('radiusRange'), radiusVal = $('radiusVal');
   const borderSwatches = $('borderSwatches'), borderColorVal = $('borderColorVal');
   const collageInput = $('collageInput');
-
-  const eraserToolBtn = $('eraserToolBtn');
-  const eraserSheet = $('eraserSheet');
-  const eraserClose = $('eraserClose');
-  const eraserCard = $('eraserCard');
 
   const proBackdrop = $('proBackdrop');
   const proClose = $('proClose');
@@ -1043,7 +979,6 @@
   function currentFilter() { return FILTERS.find((f) => f.id === state.filterId) || FILTERS[0]; }
   function filterName(f) { return L3(f.name, f.nameEn || f.name, f.nameJa || f.name); }
   function sampleName(s) { return L3(s.name, s.nameEn || s.name, s.nameJa || s.name); }
-  function tmSceneName(s) { return L3(s.name, s.nameEn || s.name, s.nameJa || s.name); }
   function filterNameOfItem(it) {
     const f = it ? FILTERS.find((x) => x.id === it.filterId) : null;
     return f ? filterName(f) : ((it && it.filterName) || '');
@@ -4132,32 +4067,6 @@
     else if (state.ratio === 'cd') drawCdPage(ctx2d, L, src);
   }
 
-  /* ════════════════════════════ AI 지우개 (PRO · 곧 오픈 티저) ════════════════════════════
-     로컬 지우개·인페인팅은 없다. AI 지우개는 PRO 오픈 예정 안내 카드만 보여 준다. */
-  let aiEraserOpen = false;
-  function openAiEraser() {
-    closeSheet(); closeRoll();
-    aiEraserOpen = true;
-    app.classList.add('ai-eraser-open');
-    eraserSheet.hidden = false;
-    eraserToolBtn.classList.add('is-active');
-    eraserToolBtn.setAttribute('aria-pressed', 'true');
-    requestAnimationFrame(() => { fitViewfinder(); applyZoomTransform(); });
-  }
-  function closeAiEraser() {
-    if (!aiEraserOpen) return;
-    aiEraserOpen = false;
-    app.classList.remove('ai-eraser-open');
-    eraserSheet.hidden = true;
-    eraserToolBtn.classList.remove('is-active');
-    eraserToolBtn.setAttribute('aria-pressed', 'false');
-    fitViewfinder(); applyZoomTransform();
-  }
-  eraserToolBtn.setAttribute('aria-pressed', 'false');
-  eraserToolBtn.addEventListener('click', () => { if (aiEraserOpen) closeAiEraser(); else openAiEraser(); });
-  eraserClose.addEventListener('click', closeAiEraser);
-  if (eraserCard) eraserCard.addEventListener('click', () => { toast(t('toast.aiEraserSoon')); });
-
   let pendingCollageCell = -1;
 
   /* ════════════════════════════ 핀치 줌 (편집 화면 1×~3× · 표시용) ════════════════════════════ */
@@ -4988,10 +4897,6 @@
       b.classList.toggle('is-active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
     borderColorVal.textContent = t('border.' + (BORDER_VAL_KEY[state.collage.color] || 'white'));
-    // 타임머신 탭(티저) — 시트를 조금 더 열어 화보 6장과 안내 카드가 한눈에 보이게
-    const tmTab = sheetOpen && state.frameTab === 'timemachine';
-    sheet.classList.toggle('tm-tab', tmTab);
-    app.classList.toggle('tm-tab', tmTab);
     // 형식
     formatBtn.textContent = state.format.toUpperCase();
     updateWmUI();
@@ -5074,7 +4979,6 @@
   }
 
   function openSheet(tab) {
-    closeAiEraser();
     closeRoll();
     switchTab(tab || 'fx');
     app.classList.add('sheet-open');
@@ -5090,8 +4994,6 @@
     sheetBackdrop.hidden = true;
     sheetOpen = false;
     app.classList.remove('sheet-open');
-    sheet.classList.remove('tm-tab');
-    app.classList.remove('tm-tab');
     sheet.classList.remove('stamp-tab');
     app.classList.remove('stamp-tab');
     requestAnimationFrame(() => fitViewfinder());
@@ -5339,7 +5241,7 @@
   bindStyleStrip(cdStyleStrip, 'dstyle', 'cd', 'style');
   ratioButtons.forEach((b) => b.addEventListener('click', () => selectRatio(b.dataset.ratio)));
   ftabButtons.forEach((b) => b.addEventListener('click', () => {
-    state.frameTab = b.dataset.ftab;   // 타임머신 탭은 티저 화면만 바꾸고 메인 사진·프레임은 그대로 둔다
+    state.frameTab = b.dataset.ftab;
     syncUI();
     requestAnimationFrame(() => fitViewfinder());
   }));
@@ -5430,31 +5332,9 @@
     syncUI(); schedulePreview();
   }));
 
-  /* ── 타임머신 (PRO AI · 준비 중 티저 — 누르면 안내 토스트만) ── */
-  function tmSoon() { toast(t('toast.tmSoon')); }
-
-  function buildTmGrid() {
-    tmGrid.innerHTML = '';
-    TM_SCENES.forEach((s) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'tm-btn'; b.dataset.tm = s.id;
-      const nm = tmSceneName(s);
-      b.setAttribute('aria-label', t('tm.soonAria', nm)); b.title = nm;
-      const im = document.createElement('img');
-      im.src = s.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-      const sp = document.createElement('span'); sp.textContent = nm;
-      b.appendChild(im); b.appendChild(sp);
-      b.addEventListener('click', tmSoon);
-      tmGrid.appendChild(b);
-    });
-  }
-
-  if (tmCard) tmCard.addEventListener('click', tmSoon);
-  if (comicCard) comicCard.addEventListener('click', () => { toast(t('toast.comicSoon')); });
-
   // 콜라주 칸 탭 → 그 칸 사진 교체
   preview.addEventListener('click', (e) => {
-    if (!collageOn() || aiEraserOpen || state.live) return;
+    if (!collageOn() || state.live) return;
     if (state.ratio !== '3:4' && state.ratio !== '1:1') return;
     const rect = preview.getBoundingClientRect();
     const L = layoutFor(state.ratio, previewScaleNow);
@@ -5988,9 +5868,9 @@
      · 1.4초 자동 닫힘 때 브라우저가 자동재생을 막으면(NotAllowedError) 조용히 넘기고,
        직후 첫 터치·클릭·키 입력에서 한 번 자연스럽게 재생한다(콘솔 오류 0). */
   const INTRO_SRC = {
-    ko: 'assets/audio/intro_ko.mp3?v=12',
-    en: 'assets/audio/intro_en.mp3?v=12',
-    ja: 'assets/audio/intro_ja.mp3?v=12'
+    ko: 'assets/audio/intro_ko.mp3?v=13',
+    en: 'assets/audio/intro_en.mp3?v=13',
+    ja: 'assets/audio/intro_ja.mp3?v=13'
   };
   const introAudios = {};
   let introFallbackArmed = false;
@@ -6181,7 +6061,6 @@
   let rollOpen = false;
   function openRoll() {
     closeSheet();
-    closeAiEraser();
     rollOpen = true;
     rollBackdrop.hidden = false;
     rollSheet.hidden = false;
@@ -6265,7 +6144,6 @@
       if (!viewerBackdrop.hidden) { closeViewer(); return; }
       if (!proBackdrop.hidden) { closePro(); return; }
       if (rollOpen) { closeRoll(); return; }
-      if (aiEraserOpen) { closeAiEraser(); return; }
       if (sheetOpen) closeSheet();
     }
   });
@@ -6335,7 +6213,6 @@
   function applyDynamicLanguage() {
     buildFilters();
     buildCollageGrid();
-    buildTmGrid();
     switchTab(activeTab);
     syncUI();
     updateSourceUI();

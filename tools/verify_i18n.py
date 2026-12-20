@@ -3,21 +3,21 @@
 
     python3 tools/verify_i18n.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 
-- ?lang=en · ?lang=ja 진입: 타이틀·브랜드·샘플·필름 10종·도구 바·시트·모달·토스트 전부 번역
+- ?lang=en · ?lang=ja 진입: 타이틀·브랜드·샘플·필름 10종·도구 바(4개)·시트·모달·토스트 전부 번역
 - 화면·시트·모달에 남은 한글 0자 (텍스트 노드 · aria-label/title/placeholder/alt · 입력값 · title)
 - 헤더/도구/시트/모달 넘침·잘림 0 · 한 줄 유지 · 390px 페이지 가로 넘침 0
 - 에디션 6종 기본 프리셋(신문 DAILY RETRO / 思い出日報 등) 언어별 전환 + 직접 수정값은 유지
-- 타임머신 PRO · Coming Soon / PRO · まもなく公開 + 6종 라벨 + 안내 토스트
+- v13 AI 미구현 티저 3종 제거(EN/JA): AI Eraser · Time Machine · AI Comic/Webtoon · Coming Soon · 準備中 문구 0 · 도구 4개 · 프레임 탭 3개(Classic/Edition/Collage · クラシック/エディション/コラージュ)
+- v13 PRO 요금표(EN/JA): $0.99 / mo · Launch Event ~~$2.99~~ → $1.99 Lifetime (reference pricing) / ¥120 / 月 · オープン記念 ~~¥480~~ → ¥360 買い切り (参考価格) · 100% on-device · No ads · 취소선(line-through) 표시
 - v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원: EN/JA 워드마크(RetroON / レトロON)·태그라인(90s Film Camera / 90年代フィルムカメラ) 번역 · aria/alt 번역 · 잔존 한글 0자 · 탭 즉시 닫힘 · 스크린샷 retroon-en-splash.png · retroon-ja-splash.png
 - v11 깨끗한 첫 화면 — 표지가 닫힌 뒤 기본 샘플 사진 · 오버레이 기본 숨김(is-clean) · 잔존 한글 0자
-- v12 오프닝 음성 — EN/JA 표지를 탭해 닫으면 그 언어의 안내 음성(intro_en.mp3 · intro_ja.mp3) 1회 재생 · 재생 중 · 길이 ~2초 · ?v=12
-- v8 AI 지우개(PRO · Soon / PRO · 公開予定) 티저 시트 번역 · 토스트 · 한글 0자 · 톡톡 보정 0건
+- v12 오프닝 음성 — EN/JA 표지를 탭해 닫으면 그 언어의 안내 음성(intro_en.mp3 · intro_ja.mp3) 1회 재생 · 재생 중 · 길이 ~2초 · ?v=13
 - v7 워터마크 3종: 서명 · 로고 각인 · 위치 QR 번역 라벨, 한글 0자, 기본값(로고 ON · 서명/QR OFF · EN/JA 기본 구글맵)
 - JPG/PNG 저장(매직 바이트 · PIL verify · 1080×1440) · 저장 완료 미리보기 · PRO 모달 · 필름롤
 - KO → EN → JA → KO 순환 토글 · localStorage 유지 · URL ?lang= 우선순위 · navigator.language 추론
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
-- 검수 스크린샷: retroon-en-camera.png · retroon-en-newspaper.png · retroon-en-timemachine.png ·
-  retroon-ja-camera.png · retroon-ja-newspaper.png
+- 검수 스크린샷: retroon-en-camera.png · retroon-en-newspaper.png · retroon-en-frames.png ·
+  retroon-ja-camera.png · retroon-ja-newspaper.png · retroon-ja-frames.png
 """
 import sys, os, json, re, time
 from playwright.sync_api import sync_playwright
@@ -39,19 +39,14 @@ SPEC = {
         'brand': 'RetroON',
         'code': 'EN',
         'sample': 'Sample 1/4 · Cafe Latte',
-        'tools': ['Effects', 'Adjust', 'Date', 'Frame', 'Eraser'],
+        'tools': ['Effects', 'Adjust', 'Date', 'Frame'],
         'filters': ['98 Digicam', 'Seoul Film', 'Disposable 800', 'Cafe 400', 'B&W 400', 'Cream Wedding', 'Hongdae Night', 'Summer Beach', 'Europe 200', 'Sunset 160'],
-        'ftabs': ['Classic', 'Edition', 'Collage', 'Time Machine'],
+        'ftabs': ['Classic', 'Edition', 'Collage'],
         'editions': ['Newspaper', 'Bromide', 'Magazine', 'Cassette', 'Cinema Poster', 'CD Label'],
         'news': {'masthead': 'DAILY RETRO', 'headline': 'WHAT A DAY!', 'caption': 'Today’s star in the spotlight'},
         'presets': {'bromideTitle': 'STAR OF TODAY', 'magTitle': 'PERSON OF THE YEAR', 'cassetteTitle': 'OUR WINTER', 'cassetteArtist': 'Star of Today',
                     'cinemaTitle': 'WINTER MIRACLE', 'cinemaCast': 'Starring Today’s Star', 'cinemaCopy': 'A heartwarming holiday hit!',
                     'cdTitle': 'WINTER MIXTAPE', 'cdLine': '2026.12 · My Winter Picks'},
-        'tmBadge': 'PRO · Coming Soon',
-        'tmLabels': ['70s Boy Uniform', '70s Girl Uniform', '90s Boy Uniform', '90s Girl Uniform', '80s City Bus', '90s Dabang'],
-        'tmTitle': 'AI Time Machine · Coming Soon',
-        'tmToast': 'AI Time Machine is coming soon!',
-        'comicBadge': 'PRO · Coming Soon', 'comicTitle': '3D Storybook · Cinema Anime', 'comicToast': 'AI Comic & Anime is coming soon!',
         'halation': 'Halation', 'leakLabels': ['None', 'Left', 'Right', 'Top', 'Diag', 'Random'],
         'styleLabels': {
             'nstyle': ['Classic Broadsheet', 'Sports Scoop', 'Extra Edition', '90s Weekend Color', 'Retro Tabloid'],
@@ -61,9 +56,9 @@ SPEC = {
             'fstyle': ['Big Release Classic', 'Youth Melodrama', 'Noir Thriller', 'Action Blockbuster', 'Indie Film Fest'],
             'dstyle': ['Winter Mixtape', 'Y2K Hologram', 'Clear Crystal', 'B&W Demo CD', 'Gold Best'],
         },
-        'proTexts': ['Monthly Plan', 'Lifetime Ownership', '₩2,500', 'Continue with Free Films'],
+        'proTexts': ['Monthly Plan', 'Lifetime Pass', '$0.99 / mo', 'Launch Event', '$2.99', '$1.99 Lifetime', 'Reference pricing', 'Continue with Free Films', '100% on-device processing · Zero photo uploads · No ads'],
+        'proMonthly': '$0.99 / mo', 'proEventBadge': 'Launch Event', 'proWas': '$2.99', 'proLifetime': '$1.99 Lifetime',
         'rollTotal': '3 photos',
-        'aiEraser': {'title': 'AI Eraser', 'badge': 'PRO · Soon', 'head': 'AI Eraser Preview', 'desc': 'Remove people, poles & distractions seamlessly with AI. Coming soon to PRO.', 'aria': 'AI Eraser coming soon to PRO notice', 'toast': 'AI Eraser is coming soon to PRO!'},
         'savedDesc': 'press and hold',
         'wm': {
             'head': 'Watermark', 'sigTitle': 'My Signature', 'logoTitle': 'Logo Engraving', 'logoOff': 'Turn Off Logo', 'qrTitle': 'Location QR Watermark',
@@ -81,19 +76,14 @@ SPEC = {
         'brand': 'レトロON',
         'code': 'JA',
         'sample': 'サンプル 1/4 · カフェラテ',
-        'tools': ['エフェクト', '補正', '日付', 'フレーム', '消しゴム'],
+        'tools': ['エフェクト', '補正', '日付', 'フレーム'],
         'filters': ['98 デジカメ', 'ソウルフィルム', '使い捨て 800', 'カフェ 400', 'モノクロ 400', 'クリームウェディング', '弘大の夜', '夏の海辺', 'ヨーロッパ 200', '夕焼け 160'],
-        'ftabs': ['クラシック', 'エディション', 'コラージュ', 'タイムマシン'],
+        'ftabs': ['クラシック', 'エディション', 'コラージュ'],
         'editions': ['新聞', 'ブロマイド', '雑誌', 'カセット', '映画ポスター', 'CDラベル'],
         'news': {'masthead': '思い出日報', 'headline': 'ついにやった！', 'caption': '今日の主役、カメラの前に立つ'},
         'presets': {'bromideTitle': '今日の主役', 'magTitle': '今年の人', 'cassetteTitle': '私たちの冬', 'cassetteArtist': '今日の主役',
                     'cinemaTitle': '冬の奇跡', 'cinemaCast': '主演 今日の主役', 'cinemaCopy': '笑いと感動の話題作！',
                     'cdTitle': '冬ミックステープ', 'cdLine': '2026.12 · わたしの選曲'},
-        'tmBadge': 'PRO · まもなく公開',
-        'tmLabels': ['70s 男子制服', '70s 女子制服', '90s 男子制服', '90s 女子制服', '80s 市内バス', '90s 喫茶店'],
-        'tmTitle': 'AIタイムマシン · アップデート予定',
-        'tmToast': 'AIタイムマシンはまもなくアップデート予定です！',
-        'comicBadge': 'PRO · まもなく公開', 'comicTitle': 'シネマアニメ風 · 光と夕焼け', 'comicToast': 'AIアニメ変換はまもなくアップデート予定です！',
         'halation': 'ハレーション', 'leakLabels': ['なし', '左', '右', '上', '斜め', 'ランダム'],
         'styleLabels': {
             'nstyle': ['王道朝刊', 'スポーツ特ダネ', '緊急号外 特報', '90s 週末カラー版', 'レトロタブロイド'],
@@ -103,9 +93,9 @@ SPEC = {
             'fstyle': ['大公開クラシック', '青春メロドラマ', 'ノワール・スリラー', 'アクション大作', 'インディー映画祭'],
             'dstyle': ['冬ミックステープ', 'Y2Kホログラム', 'クリアクリスタル', 'モノクロデモCD', 'ゴールドベスト'],
         },
-        'proTexts': ['月額プラン', '買い切り', '₩2,500', '無料フィルムで続ける'],
+        'proTexts': ['月額プラン', '買い切りパス', '¥120 / 月', 'オープン記念', '¥480', '¥360 買い切り', '参考価格', '無料フィルムで続ける', '100% 端末内で処理 · 写真サーバー送信 0 · 広告なし'],
+        'proMonthly': '¥120 / 月', 'proEventBadge': 'オープン記念', 'proWas': '¥480', 'proLifetime': '¥360 買い切り',
         'rollTotal': '3枚',
-        'aiEraser': {'title': 'AI消しゴム', 'badge': 'PRO · 公開予定', 'head': 'AI消しゴム プレビュー', 'desc': '人・電柱・不要なものをAIで自然に消去。PROで近日公開予定です。', 'aria': 'AI消しゴム PRO公開予定のお知らせ', 'toast': 'AI消しゴムは近日PROで公開予定です！'},
         'savedDesc': '長押しして',
         'wm': {
             'head': 'ウォーターマーク', 'sigTitle': 'マイサイン', 'logoTitle': 'ロゴ刻印', 'logoOff': 'ロゴ刻印オフ', 'qrTitle': '位置QRウォーターマーク',
@@ -307,13 +297,13 @@ def lang_flow(browser, L, spec):
     sp_shot = os.path.join(SHOTDIR, f'retroon-{L}-splash.png')
     page.screenshot(path=sp_shot)
     print('saved', sp_shot)
-    check(f'[{L}] v11 스플래시 — v9 타이포 표지 복원 · 워드마크/태그라인/aria/alt 번역 · 한글 0자 · 9:16 표지 cover · ?v=12',
+    check(f'[{L}] v11 스플래시 — v9 타이포 표지 복원 · 워드마크/태그라인/aria/alt 번역 · 한글 0자 · 9:16 표지 cover · ?v=13',
           sp['live'] and not sp['hidden'] and sp['word'] == spec['splashWord'] and sp['tag'] == spec['splashTag']
           and sp['kids'] == ['splashPhoto', 'splash-shade', 'splash-inner', 'splash-progress'] and sp['innerOp'] >= 0.9
           and 'linear-gradient' in sp['shade'] and sp['progH'] == 3
           and sp['aria'] == spec['splashAria'] and sp['alt'] == spec['splashAlt'] and sp['brandTitle'] == spec['brandTitle']
           and sp['nat'] == [1080, 1920] and sp['fit'] == 'cover' and sp['rect'] == [390, 844]
-          and sp['src'] == 'assets/splash_cover.jpg?v=12' and not sp_hangul and nSP == 0,
+          and sp['src'] == 'assets/splash_cover.jpg?v=13' and not sp_hangul and nSP == 0,
           f"word '{sp['word']}' / tag '{sp['tag']}' / {sp['aria']} / {sp['alt'][:44]}… / {sp['nat']} / kids {sp['kids']} / innerOp {sp['innerOp']} / hangul {hSP if nSP else 0}")
     # 스플래시를 탭하면 즉시 닫히고(촬영 방해 0) 메인 화면이 바로 나온다
     # (스크린샷 뒤 자동 닫힘을 기다린 다음, 헤더 로고로 다시 띄워 탭 닫힘을 확인한다)
@@ -332,7 +322,7 @@ def lang_flow(browser, L, spec):
       const a = window.__lastAudio;
       return {calls: log.map(x => ({src: x.src.split('/').slice(-1)[0], ok: x.ok, err: x.err})),
               paused: a ? a.paused : null, ct: a ? +a.currentTime.toFixed(2) : null, dur: a ? +a.duration.toFixed(2) : null}; }""")
-    exp_intro = f'intro_{L}.mp3?v=12'
+    exp_intro = f'intro_{L}.mp3?v=13'
     check(f'[{L}] v12 오프닝 음성 — 표지를 탭해 닫으면 {exp_intro} 1회 재생(재생 중 · 길이 ~2초)',
           len(intro['calls']) == 1 and intro['calls'][0]['src'] == exp_intro and intro['calls'][0]['ok'] is True
           and intro['calls'][0]['err'] is None and intro['paused'] is False and intro['ct'] is not None and intro['ct'] > 0.2
@@ -366,7 +356,7 @@ def lang_flow(browser, L, spec):
           info['title'] == spec['title'] and info['htmlLang'] == L and info['brand'] == spec['brand']
           and info['langBtn'] == spec['code'] and info['stored'] == L,
           f"{info['title']} / {info['brand']} / btn {info['langBtn']} / stored {info['stored']}")
-    check(f'[{L}] 샘플 라벨 · 도구 5개 · 필름 10종 이름',
+    check(f'[{L}] 샘플 라벨 · 도구 4개 · 필름 10종 이름',
           info['sample'] == spec['sample'] and info['tools'] == spec['tools'] and info['filters'] == spec['filters'],
           f"{info['sample']} / {info['tools']} / {info['filters'][:3]}…")
 
@@ -382,7 +372,7 @@ def lang_flow(browser, L, spec):
       const r = b.getBoundingClientRect();
       return {t: b.innerText.trim(), y: Math.round(r.y), x: Math.round(r.x), w: Math.round(r.width), sw: b.scrollWidth, cw: b.clientWidth};
     })""")
-    check(f'[{L}] 도구 5개 한 줄 · 넘침/잘림 0',
+    check(f'[{L}] 도구 4개 한 줄 · 넘침/잘림 0 (지우개 버튼 0)',
           len(set(t['y'] for t in tools_ov)) == 1 and all(t['sw'] <= t['cw'] + 1 for t in tools_ov) and all(t['x'] >= 0 and t['x'] + t['w'] <= 390 for t in tools_ov),
           [(t['t'], t['sw'], t['cw']) for t in tools_ov])
 
@@ -413,7 +403,7 @@ def lang_flow(browser, L, spec):
 
     # ── 5) 프레임 탭 · 에디션 6종 · 프리셋
     ftabs = page.evaluate("() => Array.from(document.querySelectorAll('.ftab')).map(b => b.innerText.trim())")
-    check(f'[{L}] 프레임 탭 4종 라벨', ftabs == spec['ftabs'], ftabs)
+    check(f'[{L}] 프레임 탭 3종 라벨 (타임머신 탭 0)', ftabs == spec['ftabs'], ftabs)
     page.click('.ftab[data-ftab="edition"]'); page.wait_for_timeout(250)
     ed_labels = page.evaluate("() => Array.from(document.querySelectorAll('#editionGrid button')).map(b => b.innerText.trim())")
     check(f'[{L}] 에디션 6종 라벨', ed_labels == spec['editions'], ed_labels)
@@ -472,75 +462,44 @@ def lang_flow(browser, L, spec):
     restored_bad = {k: (restored[k], v) for k, v in [('news', spec['news']['headline']), ('bromide', spec['presets']['bromideTitle']), ('mag', spec['presets']['magTitle']), ('cassette', spec['presets']['cassetteTitle']), ('cinema', spec['presets']['cinemaTitle']), ('cd', spec['presets']['cdTitle'])] if restored[k] != v}
     check(f'[{L}] 스타일 순회 후 기본 스타일·기본 프리셋 문구 복귀', not restored_bad, restored_bad or restored)
 
-    # ── 6) 콜라주 탭 · 타임머신 탭
+    # ── 6) 콜라주 탭 · v13: AI 티저 3종 DOM 0건 (EN/JA) · 프레임 탭 3개
     page.click('.ftab[data-ftab="collage"]'); page.wait_for_timeout(280)
     n4, h4 = hangul_scan(page)
     coll = page.evaluate("""() => ({name: collageName.innerText.trim(), layouts: Array.from(document.querySelectorAll('#collageGrid .cbtn')).map(b => b.getAttribute('aria-label'))})""")
     check(f'[{L}] 콜라주 탭 — 레이아웃 이름 번역 · 한글 0자 · 15종',
           n4 == 0 and len(coll['layouts']) == 15 and coll['name'] not in ('1칸', ''), f"{coll['name']} / {coll['layouts'][:4]} / hangul {h4 if n4 else 0}")
+    if L in ('en', 'ja'):
+        page.screenshot(path=os.path.join(SHOTDIR, f'retroon-{L}-frames.png'))
+        print('saved', os.path.join(SHOTDIR, f'retroon-{L}-frames.png'))
 
-    page.click('.ftab[data-ftab="timemachine"]'); page.wait_for_timeout(500)
-    page.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=20000)
-    page.wait_for_timeout(600)
-    tm = page.evaluate("""() => ({badge: tmBadge.innerText.trim(),
-      labels: Array.from(document.querySelectorAll('#tmGrid .tm-btn')).map(b => b.innerText.trim()),
-      title: document.querySelector('.tm-card-txt strong').innerText.trim(),
-      card: tmCard.getBoundingClientRect().bottom <= document.querySelector('.sheet-body').getBoundingClientRect().bottom + 1})""")
+    v13_dom = page.evaluate("""() => {
+      const BAD = [/AI\\s*Eraser/i, /Time\\s*Machine/i, /AI\\s*Comic/i, /Comic\\s*&\\s*Webtoon/i, /Coming\\s*Soon/i, /AI\\s*Erase/i, /AI\\s*アニメ/, /AI\\s*マンガ/, /ウェブトゥーン/, /タイムマシン/, /AI消しゴム/, /消しゴム/, /まもなく公開/, /公開予定/, /準備中/, /サーバーAI/, /Server\\s*AI/i];
+      const txt = document.body.innerText || '';
+      const hits = BAD.filter(re => re.test(txt)).map(re => re.source);
+      const hiddenTxt = Array.from(document.querySelectorAll('[hidden]')).map(el => el.textContent || '').join(' ');
+      const hiddenHits = BAD.filter(re => re.test(hiddenTxt)).map(re => re.source);
+      const ids = ['eraserSheet','eraserToolBtn','tmGrid','tmCard','comicCard','comicBadge'].filter(id => document.getElementById(id));
+      return {hits, hiddenHits, ids, tools: Array.from(document.querySelectorAll('.tools .tool')).map(b => b.innerText.trim()),
+              ftabs: Array.from(document.querySelectorAll('.ftab')).map(b => b.innerText.trim()),
+              groups: Array.from(document.querySelectorAll('.fgroup')).map(g => g.dataset.fgroup), pageW: document.documentElement.scrollWidth};
+    }""")
+    check(f'[{L}] v13 AI 티저 3종 DOM 0건 — AI Eraser · Time Machine · AI Comic/Webtoon · Coming Soon · 준비 중 문구 0 (숨은 요소 포함)',
+          not v13_dom['hits'] and not v13_dom['hiddenHits'] and not v13_dom['ids'] and v13_dom['pageW'] <= 390, v13_dom)
+    check(f'[{L}] v13 도구 4개 · 프레임 탭 3개 — 지우개·타임머신 0',
+          v13_dom['tools'] == spec['tools'] and v13_dom['ftabs'] == spec['ftabs'] and v13_dom['groups'] == ['basic', 'edition', 'collage'],
+          f"{v13_dom['tools']} / {v13_dom['ftabs']} / {v13_dom['groups']}")
     n5, h5 = hangul_scan(page)
-    check(f'[{L}] 타임머신 탭 — 배지 · 화보 6종 라벨 · 안내 카드 제목 · 한글 0자',
-          tm['badge'] == spec['tmBadge'] and tm['labels'] == spec['tmLabels'] and tm['title'] == spec['tmTitle'] and n5 == 0 and tm['card'],
-          f"{tm['badge']} / {tm['labels']} / {tm['title']} / fits {tm['card']} / hangul {h5 if n5 else 0}")
-    if L == 'en':
-        page.screenshot(path=os.path.join(SHOTDIR, 'retroon-en-timemachine.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-en-timemachine.png'))
-    page.click('#tmCard'); page.wait_for_timeout(260)
-    tm_toast = page.inner_text('#toast').strip()
-    tm_ov = page.evaluate(OVERFLOW_JS, '#sheet')
-    check(f'[{L}] 타임머신 안내 카드 클릭 — 안내 토스트 · 넘침 0',
-          tm_toast == spec['tmToast'] and not tm_ov['bad'] and tm_ov['pageW'] <= 390, f"'{tm_toast}' / {tm_ov}")
-    page.wait_for_timeout(2700)
-    comic = page.evaluate("() => ({badge: comicBadge.innerText.trim(), title: comicTitle.innerText.trim(), fits: comicCard.getBoundingClientRect().bottom <= document.querySelector('.sheet-body').getBoundingClientRect().bottom + 1})")
-    nC, hC = hangul_scan(page)
-    page.click('#comicCard'); page.wait_for_timeout(220)
-    c_toast = page.inner_text('#toast').strip()
-    check(f'[{L}] AI 만화·웹툰 부록 티저 — 배지·제목·안내 토스트 번역 · 한글 0자',
-          comic['badge'] == spec['comicBadge'] and comic['title'] == spec['comicTitle'] and comic['fits'] and nC == 0 and c_toast == spec['comicToast'],
-          f"{comic} / '{c_toast}' / hangul {hC if nC else 0}")
-    page.wait_for_timeout(2600)
+    check(f'[{L}] v13 프레임 시트 — 잔존 한글 0자 · 넘침 0', n5 == 0 and not page.evaluate(OVERFLOW_JS, '#sheet')['bad'], h5 if n5 else '')
 
-    # ── 7) 기본 탭 복귀 → 일반 3:4 → v8 AI 지우개(PRO 티저) 시트 · 톡톡 보정 0건
+    # ── 7) 기본 탭 복귀 → 일반 3:4 → 탭 전환 정상 (빈 화면 0)
     open_frame(page, 'basic'); page.wait_for_timeout(200)
     page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(400)
+    tab_counts = page.evaluate("""() => ({ratio: document.querySelectorAll('#ratioGrid button').length, edition: document.querySelectorAll('#editionGrid button').length, collage: document.querySelectorAll('#collageGrid .cbtn').length})""")
+    check(f'[{L}] v13 프레임 탭 전환 후 그리드 — 일반 4 · 에디션 6 · 분할 15 (빈 화면 0)',
+          tab_counts == {'ratio': 4, 'edition': 6, 'collage': 15}, tab_counts)
     close_sheet(page); page.wait_for_timeout(250)
-    s_before_er = sig(page)
-    page.click('#eraserToolBtn'); page.wait_for_timeout(450)
-    er = page.evaluate("""() => ({
-      open: !document.getElementById('eraserSheet').hidden,
-      title: document.getElementById('eraserTitle').innerText.trim(),
-      badge: document.getElementById('eraserBadge').innerText.trim(),
-      head: document.querySelector('.ai-eraser-head .tm-head-title').innerText.trim(),
-      strong: document.querySelector('#eraserCard strong').innerText.trim(),
-      desc: document.querySelector('#eraserCard .tm-card-txt span').innerText.trim(),
-      aria: document.getElementById('eraserCard').getAttribute('aria-label'),
-      legacy: ['brushRange','eraseUndo','eraseReset','eraseApply','eraseCloseBtn','tapGlowSheet','tapGlowEntry','puffLayer','retouchSurface'].filter(id => document.getElementById(id)).length,
-      tapEls: document.querySelectorAll('.tap-entry, .tap-btn, .tap-actions, #puffLayer').length,
-    })""")
-    n6, h6 = hangul_scan(page)
-    er_ov = page.evaluate(OVERFLOW_JS, '#eraserSheet')
-    es = spec['aiEraser']
-    check(f'[{L}] AI 지우개 시트 — “{es["title"]}” · 배지 “{es["badge"]}” · 설명 문구 번역 정확 · 한글 0자 · 넘침 0',
-          er['open'] and er['title'] == es['title'] and er['badge'] == es['badge'] and er['head'] == es['head']
-          and er['strong'] == es['title'] and er['desc'] == es['desc'] and er['aria'] == es['aria']
-          and n6 == 0 and not er_ov['bad'] and er_ov['pageW'] <= 390,
-          f"{er['title']} / {er['badge']} / {er['head']} / '{er['desc']}' / hangul {h6 if n6 else 0} / ov {er_ov['bad']}")
-    page.click('#eraserCard'); page.wait_for_timeout(260)
-    er_toast = page.inner_text('#toast').strip()
-    s_after_er = sig(page)
-    check(f'[{L}] AI 지우개 카드 클릭 — 번역 안내 토스트만 · 픽셀 불변 · 로컬 지우개/톡톡 보정 UI 0건',
-          er_toast == es['toast'] and s_after_er['h'] == s_before_er['h'] and er['legacy'] == 0 and er['tapEls'] == 0,
-          f"'{er_toast}' / {s_before_er['h']}→{s_after_er['h']} / legacy {er['legacy']} / tap {er['tapEls']}")
-    page.wait_for_timeout(2500)
-    page.click('#eraserClose'); page.wait_for_timeout(320)
+    s_before_save = sig(page)
+
 
     # ── 8) JPG 저장 → 저장 완료 모달 · 매직 바이트 · PIL
     with page.expect_download() as dl:
@@ -589,9 +548,14 @@ def lang_flow(browser, L, spec):
     pro_txt = page.inner_text('.pro-modal') if pro_open else ''
     pro_ov = page.evaluate(OVERFLOW_JS, '.pro-modal')
     n8, h8 = hangul_scan(page)
-    check(f'[{L}] PRO 안내 모달 — 번역 문구 · 한글 0자 · 넘침 0',
+    check(f'[{L}] PRO 안내 모달 — 번역 문구(구독·오픈 이벤트 평생·강점 한 줄) · 한글 0자 · 넘침 0',
           pro_open and all(s in pro_txt for s in spec['proTexts']) and n8 == 0 and not pro_ov['bad'],
-          f"{spec['proTexts'][:2]} / hangul {h8 if n8 else 0} / {pro_ov['bad']}")
+          f"{spec['proTexts'][:4]} / hangul {h8 if n8 else 0} / {pro_ov['bad']}")
+    pro_was = page.evaluate("""() => { const s = document.querySelector('.pro-modal .plan-was'); if (!s) return null; const cs = getComputedStyle(s); const r = s.getBoundingClientRect(); return {text: s.innerText.trim(), deco: cs.textDecorationLine, visible: r.width > 0 && r.height > 0}; }""")
+    check(f'[{L}] PRO 오픈 이벤트 — “{spec["proEventBadge"]}” 배지 · ~~{spec["proWas"]}~~ 취소선(line-through) → {spec["proLifetime"]} · {spec["proMonthly"]}',
+          pro_was is not None and pro_was['text'] == spec['proWas'] and 'line-through' in pro_was['deco'] and pro_was['visible']
+          and spec['proEventBadge'] in pro_txt and spec['proLifetime'] in pro_txt and spec['proMonthly'] in pro_txt,
+          {'was': pro_was, 'badge': spec['proEventBadge'], 'monthly': spec['proMonthly']})
     check(f'[{L}] PRO 첫 저장 맛보기 토스트 — 한국어 잔존 0', not re.search(r'[\uac00-\ud7a3]', toast_taste), f"'{toast_taste}'")
     page.click('#proLater'); page.wait_for_timeout(250)
     page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(280)

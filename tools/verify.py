@@ -4,21 +4,20 @@
     python3 tools/verify.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 
 - 기존: 샘플 로드 · 필터 10종 · 날짜 스탬프 · 빛샘 · 폴라로이드 · 원본 비교 · PRO · 필름롤 · PWA
-- v8 AI 지우개(PRO · 곧 오픈 티저): 로컬 지우개·인페인팅 0 · 배지·안내 카드 문구 정확 · 카드 클릭은 안내 토스트만 · 캔버스 불변
+- v13 AI 미구현 티저 3종 완전 제거: AI 지우개 · 타임머신 · AI 만화/웹툰 관련 버튼·탭·시트·카드·문자열·코드 0 · DOM/소스 0건 · “곧 오픈”·“준비 중”·“서버 AI” 0 · assets/timemachine 6장 404 · 하단 도구 4개(효과·보정·날짜·프레임) · 프레임 탭 3개(일반·에디션·분할)
+- v13 PRO 요금표: 월 1,000원 / 평생 소장 오픈 이벤트 특가 ~~4,000원~~ → 3,000원 (한 번 결제 · 평생 사용!) · 100% 기기 내 처리 · 사진 서버 전송 0 · 광고 없음 · 스토어 출시 후 결제 안내 (가짜 결제 0)
 - v8 화질: v5 필터 수치 복원(할레이션 기본 0 · 빛샘 기본 OFF) · 프리뷰 DPR 반영(고해상도) · JPG 품질 0.95 · 톡톡 보정 0건 · 로컬 지우개 소스 0건
-- 에디션 프레임: 신문(시대 전환·대제목 입력) · 브로마이드 · 잡지 · 카세트 · 극장 포스터 · CD 라벨
+- 에디션 프레임 6종 × 스타일 5종 = 30종: 신문 · 브로마이드 · 잡지 · 카세트 · 극장 포스터 · CD 라벨
 - 콜라주(분할): 15종 레이아웃 · 테두리 색/두께 · 모서리 · 칸 사진 교체 · 필터·저장 연동
-- 타임머신(PRO AI · 준비 중 티저): PRO · 곧 오픈 배지 · 화보 6장 갤러리 · 안내 카드 · 얼굴 슬라이더 0개 · 카드/썸네일 클릭은 안내 토스트만 · 메인 캔버스 불변
 - v7 워터마크 3종: 나만의 서명(타자기체·손글씨·오렌지 도장, 위치 4곳, 크기·투명도, localStorage) · 앱 로고 각인(기본 ON, PRO 맛보기 끄기) · 위치 QR(기본 OFF, 장소/좌표/GPS, 지도 3종, 실제 저장본 cv2 디코딩)
 - v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원: 9:16 표지(1080×1920) cover · 하단 그라데이션 · 앰버 카메라 아이콘 · 레트로ON 워드마크 · 주황 밑줄 · “90년대 필름 감성 카메라” 태그라인 · 하단 3px 진행선 · 약 1.4초 뒤 페이드 아웃(누적 ~2초 hidden) · 탭 즉시 닫힘 · 헤더 로고 다시 보기 · retroon-v11-splash.png(390×844 @2x)
 - v11 깨끗한 첫 화면: 표지가 닫힌 직후 프레임 없는 기본 샘플 사진(카페 라떼 · 3:4) · 샘플 배지·원본 칩·점 인디케이터 기본 숨김(is-clean · opacity 0 · pointer-events none) · 탭하면 2.2초 peek · 좌우 스와이프 샘플 전환 · 길게 누르기 원본 비교 · 저장된 에디션(cinema 포스터 등) ratio는 다시 열 때 복원 0 · retroon-v11-home-clean.png
-- v11 소스·캐시: index.html ?v=11 · sw.js retroon-shell-v11 + splash_cover 프리캐시 · .vf.is-clean CSS/JS · 진입 시 state.ratio='3:4' 강제
-- v12 오프닝 음성: 표지가 닫히며 깨끗한 첫 화면으로 넘어가는 순간 지금 언어의 밝은 안내 음성(intro_ko/en/ja.mp3 ?v=12) 1회 재생 · 사운드 토글 OFF면 미재생 · 표지 탭 닫힘 즉시 재생 · 1.4초 자동 닫힘에서 자동재생이 막히면(NotAllowedError) 조용히 삼키고 첫 터치·클릭에서 1회 폴백 재생(콘솔 오류 0) · 헤더 로고로 다시 열어 닫을 때도 재생 · 3개 MP3 HTTP 200 · audio/mpeg(서버에 따라 audio/mp3) · 1.5~2.2초 · 30~80KB
-- v12 소스·캐시: index.html ?v=12 · sw.js retroon-shell-v12 + intro_ko/en/ja.mp3 프리캐시
+- v12 오프닝 음성: 표지가 닫히며 깨끗한 첫 화면으로 넘어가는 순간 지금 언어의 밝은 안내 음성(intro_ko/en/ja.mp3 ?v=13) 1회 재생 · 사운드 토글 OFF면 미재생 · 표지 탭 닫힘 즉시 재생 · 1.4초 자동 닫힘에서 자동재생이 막히면(NotAllowedError) 조용히 삼키고 첫 터치·클릭에서 1회 폴백 재생(콘솔 오류 0) · 헤더 로고로 다시 열어 닫을 때도 재생 · 3개 MP3 HTTP 200 · audio/mpeg(서버에 따라 audio/mp3) · 1.5~2.2초 · 30~80KB
+- v13 소스·캐시: index.html ?v=13 · sw.js retroon-shell-v13 + splash_cover·intro_ko/en/ja.mp3 프리캐시
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
-- 대표 스크린샷 저장: retroon-v11-splash / retroon-v11-home-clean / retroon-v8-ai-eraser / retroon-v8-clean-photo / retroon-v8-qr-slim / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
+- 대표 스크린샷 저장: retroon-v13-home / retroon-v13-pro / retroon-v13-frames / retroon-v11-splash / retroon-v11-home-clean / retroon-v8-clean-photo / retroon-v8-qr-slim / newspaper / bromide / magazine / cassette / cinema / cd / collage / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
 """
-import sys, os, json, re, time
+import sys, os, json, re, time, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else 'https://kiyoung762-design.github.io/retroon/'
@@ -299,8 +298,8 @@ def main():
         no_clip = all(t['sw'] <= t['cw'] + 1 for t in tools)
         in_view = all(t['x'] >= 0 and t['x'] + t['w'] <= 390 for t in tools)
         page_ow = page.evaluate("() => document.documentElement.scrollWidth")
-        check('하단 도구 5개(효과·보정·날짜·프레임·지우개) 한 줄 · 넘침 없음',
-              labels == ['효과', '보정', '날짜', '프레임', '지우개'] and same_row and no_clip and in_view and page_ow <= 390,
+        check('하단 도구 4개(효과·보정·날짜·프레임) 한 줄 · 넘침 없음 · 지우개 버튼 0',
+              labels == ['효과', '보정', '날짜', '프레임'] and same_row and no_clip and in_view and page_ow <= 390,
               f"{labels} / row {same_row} / noClip {no_clip} / pageW {page_ow}")
 
         assets_ok = page.evaluate("""async () => {
@@ -308,9 +307,9 @@ def main():
           const m = await fetch('manifest.json').then(r => r.json());
           out.manifest = m.name + ' / ' + m.icons.length + ' icons';
           const urls = ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-192-maskable.png', 'icons/icon-512-maskable.png',
-                        'icons/apple-touch-icon.png', 'assets/splash_cover.jpg?v=12', 'assets/samples/cafe-latte.jpg', 'assets/samples/seoul-night.jpg',
+                        'icons/apple-touch-icon.png', 'assets/splash_cover.jpg?v=13', 'assets/samples/cafe-latte.jpg', 'assets/samples/seoul-night.jpg',
                         'assets/samples/sunset-beach.jpg', 'assets/samples/daily-walk.jpg',
-                        'assets/audio/intro_ko.mp3?v=12', 'assets/audio/intro_en.mp3?v=12', 'assets/audio/intro_ja.mp3?v=12'];
+                        'assets/audio/intro_ko.mp3?v=13', 'assets/audio/intro_en.mp3?v=13', 'assets/audio/intro_ja.mp3?v=13'];
           out.status = [];
           for (const u of urls) out.status.push((await fetch(u)).status);
           return out;
@@ -321,7 +320,7 @@ def main():
         intro_http = page.evaluate("""async () => {
           const out = {};
           for (const L of ['ko', 'en', 'ja']) {
-            const u = 'assets/audio/intro_' + L + '.mp3?v=12';
+            const u = 'assets/audio/intro_' + L + '.mp3?v=13';
             const r = await fetch(u);
             const buf = await r.arrayBuffer();
             const a = new Audio(u);
@@ -548,41 +547,33 @@ def main():
         # memo 지우기(폴라로이드 메모가 프레임 dot에 남지 않게)
         close_sheet(page)
 
-        # ───────── 4) AI 지우개 — PRO · 곧 오픈 티저 (로컬 지우개 없음) ─────────
+        # ───────── 4) v13: AI 미구현 티저 3종 완전 제거 (AI 지우개 · 타임머신 · AI 만화) ─────────
+        v13_dom = page.evaluate("""() => {
+          const BAD = [/AI\\s*지우개/, /타임머신/, /AI\\s*만화/, /웹툰/, /곧\\s*오픈/, /준비\\s*중/, /서버\\s*AI/, /PRO\\s*·\\s*곧/, /coming\\s*soon/i, /time\\s*machine/i, /AI\\s*eraser/i, /AI\\s*comic/i, /webtoon/i];
+          const txt = document.body.innerText || '';
+          const hits = BAD.filter(re => re.test(txt)).map(re => re.source);
+          const ids = ['eraserSheet','eraserToolBtn','eraserCard','eraserClose','eraserBadge','eraserTitle','tmGrid','tmCard','tmBadge','comicCard','comicBadge','comicTitle','tmFaceBtn','tmSizeRange','tmYRange','tmXRange','tmOpRange','tmReset','tmFaceStatus'].filter(id => document.getElementById(id));
+          const aria = Array.from(document.querySelectorAll('[aria-label]')).map(el => el.getAttribute('aria-label')).filter(a => BAD.some(re => re.test(a)));
+          const hiddenTxt = Array.from(document.querySelectorAll('[hidden]')).map(el => el.textContent || '').join(' ');
+          const hiddenHits = BAD.filter(re => re.test(hiddenTxt)).map(re => re.source);
+          return {hits, ids, aria, hiddenHits, tmImgs: document.querySelectorAll('img[src*="timemachine"]').length, pageW: document.documentElement.scrollWidth};
+        }""")
+        check('v13 AI 티저 3종 DOM 0건 — AI 지우개 · 타임머신 · AI 만화/웹툰 · “곧 오픈” · “준비 중” · “서버 AI” 문구 0 (숨은 요소 포함)',
+              not v13_dom['hits'] and not v13_dom['ids'] and not v13_dom['aria'] and not v13_dom['hiddenHits'] and v13_dom['tmImgs'] == 0 and v13_dom['pageW'] <= 390, v13_dom)
+        tool_now = page.evaluate("() => Array.from(document.querySelectorAll('.tools .tool')).map(b => b.innerText.trim())")
+        check('v13 하단 도구 4개(효과·보정·날짜·프레임) — 지우개 버튼 0', tool_now == ['효과', '보정', '날짜', '프레임'], tool_now)
+        tm_http = {}
+        for n in ['uniform_70s_m','uniform_70s_f','uniform_90s_m','uniform_90s_f','bus_80s_window','dabang_90s']:
+            try:
+                urllib.request.urlopen(URL + 'assets/timemachine/' + n + '.jpg', timeout=10)
+                tm_http[n] = 200
+            except urllib.error.HTTPError as e:
+                tm_http[n] = e.code
+            except Exception as e:
+                tm_http[n] = str(e)
+        check('v13 타임머신 더미 화보 6장 삭제 — assets/timemachine/*.jpg 모두 404', len(tm_http) == 6 and all(v == 404 for v in tm_http.values()), tm_http)
+
         s_pre = sig(page)
-        page.click('#eraserToolBtn'); page.wait_for_timeout(450)
-        er = page.evaluate("""() => ({
-          open: !document.getElementById('eraserSheet').hidden,
-          title: document.getElementById('eraserTitle').innerText.trim(),
-          badge: document.getElementById('eraserBadge').innerText.trim(),
-          head: document.querySelector('.ai-eraser-head .tm-head-title').innerText.trim(),
-          strong: document.querySelector('#eraserCard strong').innerText.trim(),
-          desc: document.querySelector('#eraserCard .tm-card-txt span').innerText.trim(),
-          aria: document.getElementById('eraserCard').getAttribute('aria-label'),
-          legacy: ['brushRange','eraseUndo','eraseReset','eraseApply','eraseCloseBtn','eraseMask','retouchSurface','tapGlowSheet','tapGlowEntry','puffLayer'].filter(id => document.getElementById(id)).length,
-          ranges: document.querySelectorAll('#eraserSheet input[type=range]').length,
-          buttons: Array.from(document.querySelectorAll('#eraserSheet button')).map(b => b.id || b.innerText.trim()),
-          pageW: document.documentElement.scrollWidth,
-        })""")
-        check('AI 지우개 시트 — “AI 지우개” · 배지 “PRO · 곧 오픈” · 설명 문구 정확',
-              er['open'] and er['title'] == 'AI 지우개' and er['badge'] == 'PRO · 곧 오픈' and er['strong'] == 'AI 지우개'
-              and er['desc'] == '사람·전봇대·원치 않는 물체를 AI로 감쪽같이 지워요. 곧 PRO에서 열려요.'
-              and er['aria'] == 'AI 지우개 PRO 오픈 예정 안내' and er['pageW'] <= 390,
-              f"{er['title']} / {er['badge']} / {er['desc']} / {er['aria']}")
-        check('AI 지우개 — 로컬 지우개·브러쉬·되돌리기·인페인팅 UI 0 (PRO 티저 카드만)',
-              er['legacy'] == 0 and er['ranges'] == 0 and er['buttons'] == ['eraserClose', 'eraserCard'], er)
-        er_card = page.evaluate("""() => { const c = document.getElementById('eraserCard').getBoundingClientRect(); const b = document.getElementById('eraserBadge').getBoundingClientRect(); const body = document.getElementById('eraserSheet').getBoundingClientRect(); return {cardIn: c.bottom <= body.bottom + 1 && c.top >= body.top - 1 && c.left >= 0 && c.right <= 391, badgeRight: b.right <= 391 && b.left >= 0, fits: body.bottom <= innerHeight + 1 && body.top >= 0}; }""")
-        check('AI 지우개 시트 — 배지·카드가 화면 안에 가지런히 (넘침·겹침 0)', er_card['cardIn'] and er_card['badgeRight'] and er_card['fits'], er_card)
-        page.click('#eraserCard'); page.wait_for_timeout(280)
-        er_toast = page.inner_text('#toast').strip()
-        er_show = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
-        s_after_er = sig(page)
-        check('AI 지우개 카드 클릭 — 안내 토스트만 · 미리보기 픽셀 변화 0(가짜 지우기 없음)',
-              er_show and er_toast == 'AI 지우개는 곧 PRO에서 열려요!' and s_after_er['h'] == s_pre['h'],
-              f"'{er_toast}' / {s_pre['h']}→{s_after_er['h']}")
-        page.wait_for_timeout(2500)
-        page.click('#eraserClose'); page.wait_for_timeout(420)
-        er_closed = page.eval_on_selector('#eraserSheet', 'el => el.hidden')
         page.click('.fchip[data-id="bw400"]'); page.wait_for_timeout(320)
         s_bw_f = sig(page)
         peek_vf(page)
@@ -590,9 +581,10 @@ def main():
         s_cmp_f = sig(page)
         page.click('#compareBtn'); page.wait_for_timeout(300)
         s_back_f = sig(page)
-        check('AI 지우개 닫힘 · 필름 필터(흑백 400) 적용 · 원본 비교 토글 복귀',
-              er_closed and s_bw_f['h'] != s_pre['h'] and s_cmp_f['h'] != s_bw_f['h'] and s_back_f['h'] == s_bw_f['h'],
-              f"closed {er_closed} / hash {s_pre['h']}→{s_bw_f['h']} / cmp {s_cmp_f['h']}")
+        check('v13 지우개 제거 후에도 필름 필터(흑백 400) 적용 · 원본 비교 토글 복귀',
+              s_bw_f['h'] != s_pre['h'] and s_cmp_f['h'] != s_bw_f['h'] and s_back_f['h'] == s_bw_f['h'],
+              f"hash {s_pre['h']}→{s_bw_f['h']} / cmp {s_cmp_f['h']}")
+
         # 고화질 저장(JPG) + 필름롤
         with page.expect_download() as dl:
             page.click('#shutterBtn')
@@ -808,7 +800,17 @@ def main():
         page.click('#shutterBtn'); page.wait_for_timeout(500)
         pro_open = not page.eval_on_selector('#proBackdrop', 'el => el.hidden')
         pro_text = page.inner_text('.pro-modal') if pro_open else ''
-        check('PRO 두 번째 저장 — 이용권 안내 모달 (월 2,500원 / 평생 소장)', pro_open and '2,500' in pro_text and '평생 소장' in pro_text, 'pro modal')
+        pro_deal = page.evaluate("""() => { const s = document.querySelector('.pro-modal .plan-was'); if (!s) return null; const cs = getComputedStyle(s); const r = s.getBoundingClientRect(); return {text: s.innerText.trim(), deco: cs.textDecorationLine, visible: r.width > 0 && r.height > 0, opacity: cs.opacity}; }""")
+        check('PRO 두 번째 저장 — 이용권 안내 모달 (월 1,000원 · 오픈 이벤트 특가 · ~~4,000원~~ 취소선 → 평생 소장 3,000원 · 한 번 결제 · 평생 사용! · 100% 기기 내 처리 · 사진 서버 전송 0 · 광고 없음)',
+              pro_open and '월 1,000원' in pro_text and '오픈 이벤트 특가' in pro_text and '3,000원' in pro_text and '평생 소장 3,000원' in pro_text
+              and pro_deal is not None and pro_deal['text'] == '4,000원' and 'line-through' in pro_deal['deco'] and pro_deal['visible']
+              and '한 번 결제 · 평생 사용!' in pro_text and '100% 기기 내 처리 · 사진 서버 전송 0 · 광고 없음' in pro_text
+              and '스토어 출시 후' in pro_text and '2,500' not in pro_text and '평생 소장 4,000원' not in pro_text,
+              {'text': pro_text.replace('\n', ' | ')[:320], 'was': pro_deal})
+        pro_box = page.evaluate("""() => { const m = document.querySelector('.pro-modal'); const r = m.getBoundingClientRect(); const rows = Array.from(m.querySelectorAll('.plan-row, .pro-trust, .pro-perks, .btn-primary')).map(el => { const b = el.getBoundingClientRect(); return {cls: String(el.className), left: Math.round(b.left), right: Math.round(b.right), clip: el.scrollWidth > el.clientWidth + 1}; }); return {top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), pageW: document.documentElement.scrollWidth, scrolls: m.scrollHeight > m.clientHeight + 1, rows}; }""")
+        check('v13 PRO 모달 배치 — 요금표·강점 한 줄이 390px 화면 안에 가지런히 (넘침·잘림 0)',
+              pro_box['left'] >= 0 and pro_box['right'] <= 391 and pro_box['top'] >= 0 and pro_box['bottom'] <= 845 and pro_box['pageW'] <= 390
+              and all(x['left'] >= 0 and x['right'] <= 391 and not x['clip'] for x in pro_box['rows']), pro_box)
         page.click('#proLater'); page.wait_for_timeout(250)
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(280)
         page.click('#rollBtn'); page.wait_for_timeout(500)
@@ -841,89 +843,38 @@ def main():
         close_saved(page)
         page.click('#formatBtn'); page.wait_for_timeout(150)    # PNG → JPG
 
-        # ───────── 9) 타임머신 — PRO AI · 준비 중 티저 (얼굴 합성 없음) ─────────
-        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(400)   # 직전 저장(doSave)이 그레인 타일을 바꿔 둔 미리보기를 한 번 동기화
+        # ───────── 9) v13: 프레임 시트 — 일반·에디션·분할 3탭만 (타임머신 티저 0) ─────────
+        page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(400)
         s_before_tm = sig(page)
         src_before_tm = page.inner_text('#sourceLabel')
-        open_frame(page, 'timemachine'); page.wait_for_timeout(500)
+        open_frame(page, 'basic'); page.wait_for_timeout(350)
         ftabs = page.evaluate("() => Array.from(document.querySelectorAll('.ftab')).map(b => b.innerText.trim())")
-        check('프레임 시트 탭 — 일반 / 에디션 / 분할 / 타임머신', ftabs == ['일반', '에디션', '분할', '타임머신'], ftabs)
-        tm_labels = page.evaluate("() => Array.from(document.querySelectorAll('#tmGrid .tm-btn')).map(b => b.innerText.trim())")
-        check('타임머신 화보 6종 — 70s·90s 교복(남/여) · 80s 시내버스 · 90s 다방 창가',
-              tm_labels == ['70s 남자 교복', '70s 여자 교복', '90s 남자 교복', '90s 여자 교복', '80s 시내버스', '90s 다방 창가'], tm_labels)
-        tm_assets = page.evaluate("""async () => {
-          const urls = ['uniform_70s_m','uniform_70s_f','uniform_90s_m','uniform_90s_f','bus_80s_window','dabang_90s'].map(n => 'assets/timemachine/' + n + '.jpg');
-          const out = {};
-          for (const u of urls) out[u] = (await fetch(u)).status;
-          return out;
-        }""")
-        page.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
-        tm_imgs_ok = page.evaluate("() => Array.from(document.querySelectorAll('#tmGrid .tm-btn img')).filter(im => im.complete && im.naturalWidth > 0).length")
-        check('타임머신 화보 6장 HTTP 200 로드 (깨끗한 원본 썸네일 6장 모두 표시)',
-              len(tm_assets) == 6 and all(v == 200 for v in tm_assets.values()) and tm_imgs_ok == 6, f"{tm_assets} / imgs {tm_imgs_ok}")
-        tm_badge = page.inner_text('#tmBadge').strip()
-        tm_badge_box = page.eval_on_selector('#tmBadge', "el => { const r = el.getBoundingClientRect(); return {x: Math.round(r.x), right: Math.round(r.right), y: Math.round(r.y)}; }")
-        check('“PRO · 곧 오픈” 배지 — 탭 오른쪽 상단 · 문구 정확',
-              tm_badge == 'PRO · 곧 오픈' and tm_badge_box['right'] > 300 and tm_badge_box['x'] > 200, f"'{tm_badge}' / {tm_badge_box}")
-        tm_title = page.inner_text('.tm-card-txt strong').strip()
-        tm_desc = page.inner_text('.tm-card-txt span').strip()
-        check('안내 카드 — “AI 타임머신 · 업데이트 예정” + 서버 AI 준비 중 문구',
-              tm_title == 'AI 타임머신 · 업데이트 예정'
-              and tm_desc == '내 사진 한 장으로 머리·피부톤·조명까지 그 시절 한 사람처럼 자연스럽게 변신시켜 드릴 예정이에요. (서버 AI 연결 준비 중)',
-              f"'{tm_title}' / '{tm_desc}'")
-        face_ui = page.evaluate("""() => ({
-          ranges: document.querySelectorAll('[data-fgroup="timemachine"] input[type=range]').length,
-          ids: ['tmFaceBtn','tmSizeRange','tmYRange','tmXRange','tmOpRange','tmReset','tmFaceStatus'].filter(id => document.getElementById(id)).length,
-          upload: Array.from(document.querySelectorAll('[data-fgroup="timemachine"] button')).filter(b => /얼굴/.test(b.innerText)).length,
-        })""")
-        check('타임머신 탭 — 얼굴 슬라이더·올리기 버튼 0개 (오버레이 UI 완전 제거)',
-              face_ui['ranges'] == 0 and face_ui['ids'] == 0 and face_ui['upload'] == 0, face_ui)
-        code_clean = page.evaluate("""async () => {
-          const t = await (await fetch('js/app.js?v=9')).text();
-          return !/FACE_ANCHORS|drawTmFace|drawTmWork|tmFaceBtn|tmSizeRange|tmOpRange|destination-in/.test(t);
-        }""")
-        check('js/app.js — FACE_ANCHORS·얼굴 페더 오버레이 코드 제거 확인', code_clean, code_clean)
-        sheet_vis = page.evaluate("""() => {
-          const body = document.querySelector('.sheet-body').getBoundingClientRect();
-          const card = document.getElementById('tmCard').getBoundingClientRect();
-          const grid = document.getElementById('tmGrid').getBoundingClientRect();
-          const badge = document.getElementById('tmBadge').getBoundingClientRect();
-          return {fits: card.bottom <= body.bottom + 1 && grid.top >= body.top - 1 && badge.top >= body.top - 1,
-                  cardBottom: Math.round(card.bottom), bodyBottom: Math.round(body.bottom)};
-        }""")
-        check('타임머신 탭 — 배지 · 화보 6장 · 안내 카드가 스크롤 없이 한눈에', sheet_vis['fits'], sheet_vis)
-        tm_canvas_same = sig(page)
-        check('타임머신 탭을 열어도 메인 사진·프레임 그대로 (흐름 유지)',
-              tm_canvas_same['h'] == s_before_tm['h'] and page.inner_text('#sourceLabel') == src_before_tm,
-              f"{s_before_tm['h']}→{tm_canvas_same['h']} / {page.inner_text('#sourceLabel')}")
-        page.click('#tmCard'); page.wait_for_timeout(250)
-        t_card = page.inner_text('#toast').strip()
-        card_show = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
-        s_after_card = sig(page)
-        check('안내 카드 클릭 — “AI 타임머신은 곧 업데이트됩니다!” 토스트만 · 캔버스 변화 없음',
-              card_show and t_card == 'AI 타임머신은 곧 업데이트됩니다!' and s_after_card['h'] == s_before_tm['h'], f"'{t_card}' / show {card_show}")
-        page.wait_for_timeout(2800)
-        page.click('.tm-btn[data-tm="uniform_70s_m"]'); page.wait_for_timeout(250)
-        t_thumb = page.inner_text('#toast').strip()
-        s_after_thumb = sig(page)
-        check('화보 썸네일 클릭 — 같은 안내 토스트 · 어설픈 얼굴 합성 없음 (캔버스 불변)',
-              t_thumb == 'AI 타임머신은 곧 업데이트됩니다!' and s_after_thumb['h'] == s_before_tm['h'] and s_after_thumb['w'] == s_before_tm['w'],
-              f"'{t_thumb}' / {s_before_tm['h']}→{s_after_thumb['h']}")
-        page.wait_for_timeout(2800)
-        ov_tm = page.evaluate("""() => {
+        check('v13 프레임 시트 탭 — 일반 / 에디션 / 분할 3개 (타임머신 탭 0)', ftabs == ['일반', '에디션', '분할'], ftabs)
+        fgroups_now = page.evaluate("() => Array.from(document.querySelectorAll('.fgroup')).map(g => g.dataset.fgroup)")
+        check('v13 프레임 그룹 — basic·edition·collage 3개만 (timemachine 그룹 0 · 빈자리 0)', fgroups_now == ['basic', 'edition', 'collage'], fgroups_now)
+        page.click('.ftab[data-ftab="edition"]'); page.wait_for_timeout(260)
+        ed_count = page.evaluate("() => document.querySelectorAll('#editionGrid button').length")
+        page.click('.ftab[data-ftab="collage"]'); page.wait_for_timeout(260)
+        col_count = page.evaluate("() => document.querySelectorAll('#collageGrid .cbtn').length")
+        page.click('.ftab[data-ftab="basic"]'); page.wait_for_timeout(260)
+        ratio_count = page.evaluate("() => document.querySelectorAll('#ratioGrid button').length")
+        check('v13 프레임 탭 전환 — 에디션 6종 · 분할 15종 · 일반 비율 4종 정상 (빈 화면 0)',
+              ed_count == 6 and col_count == 15 and ratio_count == 4, f"edition {ed_count} / collage {col_count} / ratio {ratio_count}")
+        ftab_fit = page.evaluate("""() => {
           const sheet = document.getElementById('sheet');
           const bad = [];
-          sheet.querySelectorAll('button').forEach(b => { const r = b.getBoundingClientRect(); if (r.right > 391 || r.left < -1) bad.push(b.innerText.trim() + ':' + Math.round(r.right)); });
-          sheet.querySelectorAll('.ftab,.tm-btn,.tm-card').forEach(b => { if (b.scrollWidth > b.clientWidth + 1) bad.push('clip ' + (b.innerText.trim() || b.id)); });
-          return {bad, pageW: document.documentElement.scrollWidth};
+          sheet.querySelectorAll('.ftab, #ratioGrid button, #editionGrid button, #collageGrid .cbtn').forEach(b => { const r = b.getBoundingClientRect(); if (r.width === 0) return; if (r.right > 391 || r.left < -1) bad.push(b.innerText.trim() || b.className); if (b.scrollWidth > b.clientWidth + 1) bad.push('clip ' + (b.innerText.trim() || b.className)); });
+          return {bad, pageW: document.documentElement.scrollWidth, fits: sheet.getBoundingClientRect().bottom <= innerHeight + 1};
         }""")
-        check('타임머신 탭 버튼·갤러리·카드 넘침/잘림 0', len(ov_tm['bad']) == 0 and ov_tm['pageW'] <= 390, ov_tm)
-        # 일반 탭 복귀 → 3:4 그대로
-        open_frame(page, 'basic'); page.wait_for_timeout(200)
+        check('v13 프레임 시트 — 탭·그리드 넘침/잘림 0 · 390px 가로 넘침 0 · 화면 안에 들어옴', not ftab_fit['bad'] and ftab_fit['pageW'] <= 390 and ftab_fit['fits'], ftab_fit)
+        tm_canvas_same = sig(page)
+        check('v13 프레임 시트를 열어도 메인 사진·프레임 그대로 (흐름 유지)',
+              tm_canvas_same['h'] == s_before_tm['h'] and page.inner_text('#sourceLabel') == src_before_tm,
+              f"{s_before_tm['h']}→{tm_canvas_same['h']} / {page.inner_text('#sourceLabel')}")
         page.click('#ratioGrid button[data-ratio="3:4"]'); page.wait_for_timeout(350)
         close_sheet(page); page.wait_for_timeout(280)
         s_back_tm = sig(page)
-        check('타임머신 탭 → 일반 3:4 복귀 — 메인 사진 그대로', s_back_tm['h'] == s_before_tm['h'] and s_back_tm['w'] == s_before_tm['w'] and s_back_tm['w'] >= 600, f"{s_back_tm['h']} / {s_back_tm['w']}x{s_back_tm['hh']}")
+        check('v13 프레임 시트 → 일반 3:4 복귀 — 메인 사진 그대로', s_back_tm['h'] == s_before_tm['h'] and s_back_tm['w'] == s_before_tm['w'] and s_back_tm['w'] >= 600, f"{s_back_tm['h']} / {s_back_tm['w']}x{s_back_tm['hh']}")
 
         # ───────── 10) 동안 보정 (0~100% 로컬 픽셀 처리) ─────────
         page.click('.fchip[data-id="d98"]'); page.wait_for_timeout(350)
@@ -1099,7 +1050,7 @@ def main():
               d98info)
         src_clean = page.evaluate("""async () => {
           const out = {};
-          for (const u of ['index.html', 'js/app.js?v=9', 'css/app.css?v=9', 'sw.js']) {
+          for (const u of ['index.html', 'js/app.js?v=13', 'css/app.css?v=13', 'sw.js']) {
             const t = await (await fetch(u)).text();
             out[u] = {
               legacyEraser: /inpaintMask|rasterizeEraseMask|applyErase|undoErase|eraseMask|brushRange|eraseApply|drawMaskOverlay|is-erasing|[.]strokes/.test(t),
@@ -1111,19 +1062,23 @@ def main():
         check('v8 소스 정리 — 로컬 지우개·인페인팅 0건 · 톡톡 보정(Tap Glow/ポンポン) 0건',
               all(not v['legacyEraser'] and not v['tapGlow'] for v in src_clean.values()), src_clean)
 
-        # ───────── 16) v6: AI 만화·웹툰 변환 부록 티저 (PRO · 곧 오픈) ─────────
+        # ───────── 16) v13: 소스 정리 — 미구현 티저 3종 문자열·코드 0건 ─────────
         s_before_c = sig(page)
-        open_frame(page, 'timemachine'); page.wait_for_timeout(500)
-        page.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
-        page.wait_for_timeout(350)
-        cinfo = page.evaluate("""() => { const body = document.querySelector('.sheet-body'); const br = body.getBoundingClientRect(); const tc = document.getElementById('tmCard').getBoundingClientRect(); const cc = document.getElementById('comicCard').getBoundingClientRect(); return {badge: document.getElementById('comicBadge').innerText.trim(), title: document.getElementById('comicTitle').innerText.trim(), desc: document.querySelector('.comic-card .tm-card-txt span').innerText.trim(), tmBottom: Math.round(tc.bottom), ccBottom: Math.round(cc.bottom), bodyBottom: Math.round(br.bottom), inTm: !!document.querySelector('[data-fgroup="timemachine"] #comicCard'), scrolls: body.scrollHeight > body.clientHeight + 1}; }""")
-        check('타임머신 탭 아래 AI 만화·웹툰 부록 — “청춘 웹툰 · 감성 일러스트풍” + “PRO · 곧 오픈”', cinfo['inTm'] and cinfo['badge'] == 'PRO · 곧 오픈' and cinfo['title'] == '청춘 웹툰 · 감성 일러스트풍' and '서버 AI' in cinfo['desc'], cinfo)
-        check('타임머신 + AI 만화 카드 — 스크롤 없이 한눈에 들어옴', cinfo['tmBottom'] <= cinfo['bodyBottom'] + 1 and cinfo['ccBottom'] <= cinfo['bodyBottom'] + 1 and not cinfo['scrolls'], cinfo)
-        page.click('#comicCard'); page.wait_for_timeout(220)
-        ctoast = page.inner_text('#toast').strip(); cshow = page.eval_on_selector('#toast', 'el => el.classList.contains("show")')
-        s_after_c = sig(page)
-        check('AI 만화 카드 클릭 — “AI 만화 변환은 곧 업데이트됩니다!” 토스트만 · 캔버스 변화 없음', cshow and ctoast == 'AI 만화 변환은 곧 업데이트됩니다!' and s_after_c['h'] == s_before_c['h'], f"'{ctoast}' / {s_before_c['h']}→{s_after_c['h']}")
-        forbidden = page.evaluate("""async () => { const out = {}; const bad = /스즈메|디즈니|지브리|Suzume|Disney|Ghibli/i; const bad2 = /피클|Pickle|ピクル/i; for (const u of ['index.html', 'js/app.js?v=9', 'css/app.css?v=9', 'sw.js']) { const t = await (await fetch(u)).text(); out[u] = {trademark: bad.test(t), pickle: bad2.test(t)}; } return out; }""")
+        v13_src = page.evaluate("""async () => {
+          const out = {};
+          const teaser = /타임머신|timemachine|Time\\s*Machine|AI\\s*지우개|AI\\s*Eraser|AI\\s*만화|AI\\s*Comic|웹툰|Webtoon|곧\\s*오픈|준비\\s*중|Coming\\s*Soon|まもなく公開|公開予定|準備中|서버\\s*AI|Server\\s*AI|tmSoon|comicSoon|aiEraserSoon|TM_SCENES|buildTmGrid|openAiEraser|eraserSheet|eraserToolBtn|tmGrid|tmCard|comicCard/i;
+          for (const u of ['index.html', 'js/app.js?v=13', 'css/app.css?v=13', 'sw.js']) {
+            const t = await (await fetch(u)).text();
+            const m = t.match(teaser);
+            out[u] = m ? m[0] : '';
+          }
+          return out;
+        }""")
+        check('v13 소스 정리 — index.html·app.js·app.css·sw.js에 AI 지우개·타임머신·AI 만화·곧 오픈·준비 중 문자열/코드 0건',
+              all(v == '' for v in v13_src.values()), v13_src)
+        check('v13 소스 정리 후 메인 캔버스 불변', sig(page)['h'] == s_before_c['h'], f"{s_before_c['h']}→{sig(page)['h']}")
+
+        forbidden = page.evaluate("""async () => { const out = {}; const bad = /스즈메|디즈니|지브리|Suzume|Disney|Ghibli/i; const bad2 = /피클|Pickle|ピクル/i; for (const u of ['index.html', 'js/app.js?v=13', 'css/app.css?v=13', 'sw.js']) { const t = await (await fetch(u)).text(); out[u] = {trademark: bad.test(t), pickle: bad2.test(t)}; } return out; }""")
         check('금지어 0 — 실제 작품·회사 상표(스즈메·디즈니·지브리 등) · 피클 문구 없음', all(not v['trademark'] and not v['pickle'] for v in forbidden.values()), forbidden)
         close_sheet(page); page.wait_for_timeout(250)
 
@@ -1211,8 +1166,8 @@ def main():
         pro_info = page.evaluate("""() => ({open: !document.getElementById('proBackdrop').hidden, text: document.querySelector('.pro-modal').innerText,
           aria: document.getElementById('logoOffToggle').getAttribute('aria-checked'), logo: preview.dataset.logo,
           logoNoteHidden: document.getElementById('proLogoNote').hidden, tryHidden: document.getElementById('proTryNote').hidden})""")
-        check('v7 로고 끄기 맛보기 소진 후 — PRO 안내 모달(로고 각인 끄기 혜택 · 월 2,500원) · 로고 각인은 ON 유지',
-              pro_info['open'] and '로고 각인 끄기' in pro_info['text'] and '2,500' in pro_info['text'] and '로고 각인 끄기부터' in pro_info['text']
+        check('v7 로고 끄기 맛보기 소진 후 — PRO 안내 모달(로고 각인 끄기 혜택 · 월 1,000원 · 오픈 이벤트 특가 평생 소장 3,000원) · 로고 각인은 ON 유지',
+              pro_info['open'] and '로고 각인 끄기' in pro_info['text'] and '월 1,000원' in pro_info['text'] and '오픈 이벤트 특가' in pro_info['text'] and '평생 소장 3,000원' in pro_info['text'] and '로고 각인 끄기부터' in pro_info['text']
               and pro_info['aria'] == 'false' and pro_info['logo'] == 'on' and not pro_info['logoNoteHidden'] and pro_info['tryHidden'],
               {k: v for k, v in pro_info.items() if k != 'text'})
         page.click('#proLater'); page.wait_for_timeout(260)
@@ -1411,7 +1366,7 @@ def main():
         }""")
         check('서비스 워커 등록·활성', sw_ok, '')
         sw_cache = page.evaluate("async () => await caches.keys()")
-        check('서비스 워커 캐시 retroon-shell-v12 적용', 'retroon-shell-v12' in sw_cache, sw_cache)
+        check('서비스 워커 캐시 retroon-shell-v13 적용', 'retroon-shell-v13' in sw_cache, sw_cache)
         check('콘솔 오류 0', len(logs['console']) == 0, logs['console'][:3])
         check('pageerror 0', len(logs['pageerror']) == 0, logs['pageerror'][:3])
         check('HTTP 4xx/5xx · 이미지 404 0', len(logs['bad']) == 0, logs['bad'][:5])
@@ -1444,7 +1399,7 @@ def main():
         check('v11 첫 실행 — v9 타이포 표지 복원 · 9:16 고화질 표지(1080×1920) cover · 화면 꽉 채움 · z 최상단 · 사진+그라데이션+타이포+진행선',
               sp['position'] == 'fixed' and sp['rect'] == [0, 0, 390, 844] and sp['natW'] == 1080 and sp['natH'] == 1920
               and abs(sp['natW'] / sp['natH'] - 9 / 16) < 0.005 and sp['fit'] == 'cover' and int(sp['z']) >= 900
-              and sp['src'] == 'assets/splash_cover.jpg?v=12' and sp['imgRect'][0] >= 390 and sp['imgRect'][1] >= 844
+              and sp['src'] == 'assets/splash_cover.jpg?v=13' and sp['imgRect'][0] >= 390 and sp['imgRect'][1] >= 844
               and sp['kids'] == ['splashPhoto', 'splash-shade', 'splash-inner', 'splash-progress']
               and 'linear-gradient' in sp['shadeBg'],
               f"{sp['src']} / {sp['natW']}×{sp['natH']} / {sp['fit']} {sp['pos']} / rect {sp['rect']} / img {sp['imgRect']} / z {sp['z']} / kids {sp['kids']} / hemi {sp['shadeBg']}")
@@ -1543,24 +1498,24 @@ def main():
         v11_src = p9.evaluate("""async () => {
           const idx = await (await fetch('index.html')).text();
           const sw = await (await fetch('sw.js')).text();
-          const css = await (await fetch('css/app.css?v=12')).text();
-          const js = await (await fetch('js/app.js?v=12')).text();
+          const css = await (await fetch('css/app.css?v=13')).text();
+          const js = await (await fetch('js/app.js?v=13')).text();
           const swReady = await navigator.serviceWorker.ready.then(r => !!(r && r.active)).catch(() => false);
           const keys = await caches.keys();
-          return {idx: idx.includes('assets/splash_cover.jpg?v=12') && idx.includes('css/app.css?v=12') && idx.includes('js/app.js?v=12') && idx.includes('id="splash"')
-                      && ['splashWord', 'splashTag', 'splash-tag', 'splash-progress', 'splash-shade', 'splash-inner', 'splash-mark'].every(x => idx.includes(x)) && !idx.includes('?v=11'),
+          return {idx: idx.includes('assets/splash_cover.jpg?v=13') && idx.includes('css/app.css?v=13') && idx.includes('js/app.js?v=13') && idx.includes('id="splash"')
+                      && ['splashWord', 'splashTag', 'splash-tag', 'splash-progress', 'splash-shade', 'splash-inner', 'splash-mark'].every(x => idx.includes(x)) && !idx.includes('?v=12'),
                   css: css.includes('.splash-word') && css.includes('.splash-shade') && css.includes('.splash-progress') && css.includes('splashBar') && css.includes('splashRise')
                       && css.includes('.vf.is-clean') && css.includes('.vf.is-clean .vf-chip'),
                   js: js.includes('showSplash') && js.includes('splashWord') && js.includes("'splash.tag'") && js.includes('peekVfOverlays') && js.includes('is-clean')
                       && js.includes("state.ratio = '3:4'") && !js.includes('if (p.ratio && BASE_DIMS[p.ratio])')
                       && js.includes('playIntro') && js.includes('armIntroFallback') && js.includes('disarmIntroFallback')
-                      && js.includes('assets/audio/intro_ko.mp3?v=12') && js.includes('assets/audio/intro_en.mp3?v=12') && js.includes('assets/audio/intro_ja.mp3?v=12'),
-                  sw: sw.includes('retroon-shell-v12') && sw.includes("'./assets/splash_cover.jpg?v=12'") && sw.includes('js/app.js?v=12') && sw.includes('css/app.css?v=12')
-                      && ['./assets/audio/intro_ko.mp3?v=12', './assets/audio/intro_en.mp3?v=12', './assets/audio/intro_ja.mp3?v=12'].every(x => sw.includes(x)) && !sw.includes('?v=11'),
+                      && js.includes('assets/audio/intro_ko.mp3?v=13') && js.includes('assets/audio/intro_en.mp3?v=13') && js.includes('assets/audio/intro_ja.mp3?v=13'),
+                  sw: sw.includes('retroon-shell-v13') && sw.includes("'./assets/splash_cover.jpg?v=13'") && sw.includes('js/app.js?v=13') && sw.includes('css/app.css?v=13')
+                      && ['./assets/audio/intro_ko.mp3?v=13', './assets/audio/intro_en.mp3?v=13', './assets/audio/intro_ja.mp3?v=13'].every(x => sw.includes(x)) && !sw.includes('?v=12'),
                   keys, swReady};
         }""")
-        check('v12 소스·캐시 — index.html ?v=12 · sw.js retroon-shell-v12 + splash_cover·intro_ko/en/ja.mp3 프리캐시 · v9 타이포/is-clean 유지 · ratio 저장값 미복원 · playIntro/폴백 코드 · SW 캐시 적용',
-              v11_src['idx'] and v11_src['css'] and v11_src['js'] and v11_src['sw'] and v11_src['swReady'] and 'retroon-shell-v12' in v11_src['keys'], v11_src)
+        check('v12 소스·캐시 — index.html ?v=13 · sw.js retroon-shell-v13 + splash_cover·intro_ko/en/ja.mp3 프리캐시 · v9 타이포/is-clean 유지 · ratio 저장값 미복원 · playIntro/폴백 코드 · SW 캐시 적용',
+              v11_src['idx'] and v11_src['css'] and v11_src['js'] and v11_src['sw'] and v11_src['swReady'] and 'retroon-shell-v13' in v11_src['keys'], v11_src)
         check('v11 표지 컨텍스트 콘솔·pageerror·HTTP 4xx/5xx 0',
               not l9['console'] and not l9['pageerror'] and not l9['bad'] and not l9['failed'], (l9['console'][:2], l9['pageerror'][:2], l9['bad'][:2], l9['failed'][:2]))
         c9.close()
@@ -1574,12 +1529,38 @@ def main():
             shot_logs.append(l)
             return c, pg
 
-        # ① v8 AI 지우개 — PRO · 곧 오픈 티저 시트
+        # ① v13 대표 캡처 — 깨끗한 첫 화면 · PRO 요금 모달 · 프레임 시트(3탭)
         c, pg = shot_ctx()
-        pg.click('#eraserToolBtn'); pg.wait_for_timeout(500)
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v8-ai-eraser.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-v8-ai-eraser.png'))
+        pg.wait_for_timeout(500)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v13-home.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-v13-home.png'))
+        pg.click('.fchip[data-id="cream"]'); pg.wait_for_timeout(350)
+        with pg.expect_download() as dlp:
+            pg.click('#shutterBtn')
+        pg.wait_for_timeout(800)
+        pg.click('#savedClose'); pg.wait_for_timeout(220)
+        pg.click('#shutterBtn'); pg.wait_for_timeout(420)
+        pg.wait_for_timeout(2500)   # 맛보기 토스트가 사라진 뒤 깔끔한 PRO 모달 캡처
+        pro_shot_open = pg.evaluate("() => !document.getElementById('proBackdrop').hidden")
+        pro_shot_text = pg.inner_text('.pro-modal') if pro_shot_open else ''
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v13-pro.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-v13-pro.png'))
+        check('v13 대표 캡처 retroon-v13-pro.png — 실제 흐름으로 PRO 모달 열림 · 월 1,000원 · 오픈 이벤트 특가 · 평생 소장 3,000원 표시',
+              pro_shot_open and '월 1,000원' in pro_shot_text and '오픈 이벤트 특가' in pro_shot_text and '3,000원' in pro_shot_text and '4,000원' in pro_shot_text and '100% 기기 내 처리' in pro_shot_text,
+              pro_shot_text.replace('\n', ' | ')[:220])
+        pg.click('#proLater'); pg.wait_for_timeout(200)
         c.close()
+
+        # ①-b v13 프레임 시트 (일반·에디션·분할 3탭 · 타임머신 탭 0)
+        c, pg = shot_ctx()
+        pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(340)
+        pg.click('.ftab[data-ftab="edition"]'); pg.wait_for_timeout(360)
+        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v13-frames.png'))
+        print('saved', os.path.join(SHOTDIR, 'retroon-v13-frames.png'))
+        check('v13 대표 캡처 retroon-v13-frames.png — 프레임 시트 탭 3개(일반·에디션·분할) · 타임머신 0',
+              pg.evaluate("() => Array.from(document.querySelectorAll('.ftab')).map(b => b.innerText.trim())") == ['일반', '에디션', '분할'])
+        c.close()
+
 
         # ② 에디션: 신문 / 브로마이드 / 잡지 / 카세트 / 극장 / CD
         shots = [
@@ -1606,26 +1587,6 @@ def main():
         print('saved', os.path.join(SHOTDIR, 'retroon-collage.png'))
         c.close()
 
-        # ④ 타임머신 — PRO AI · 준비 중 티저 (배지 · 화보 6장 · 안내 카드)
-        c, pg = shot_ctx()
-        pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
-        pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(500)
-        pg.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
-        pg.wait_for_timeout(700)
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-timemachine-soon.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-timemachine-soon.png'))
-        c.close()
-
-        # ④-b 안내 토스트가 보이는 순간 (참고용)
-        c, pg = shot_ctx()
-        pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
-        pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(500)
-        pg.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
-        pg.click('#tmCard'); pg.wait_for_timeout(260)
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-timemachine-toast.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-timemachine-toast.png'))
-        c.close()
-
         # ④-c v6: 신문 긴급 호외 특보 · 스포츠 특종 · CD Y2K 홀로그램
         for rid, dk, st, fname in [
             ('newspaper', 'nstyle', 'extra', 'retroon-v6-news-extra.png'),
@@ -1648,16 +1609,6 @@ def main():
         pg.wait_for_timeout(500)
         pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v6-halation.png'))
         print('saved', os.path.join(SHOTDIR, 'retroon-v6-halation.png'))
-        c.close()
-
-        # ④-e v6: 타임머신 + AI 만화·웹툰 부록 티저 (PRO · 곧 오픈)
-        c, pg = shot_ctx()
-        pg.click('.tool[data-sheet="frame"]'); pg.wait_for_timeout(320)
-        pg.click('.ftab[data-ftab="timemachine"]'); pg.wait_for_timeout(450)
-        pg.wait_for_function("() => { const ims = Array.from(document.querySelectorAll('#tmGrid .tm-btn img')); return ims.length === 6 && ims.every(im => im.complete && im.naturalWidth > 0); }", timeout=15000)
-        pg.wait_for_timeout(650)
-        pg.screenshot(path=os.path.join(SHOTDIR, 'retroon-v6-comic-teaser.png'))
-        print('saved', os.path.join(SHOTDIR, 'retroon-v6-comic-teaser.png'))
         c.close()
 
         # ④-g v8: 기본 저장본(QR 없음 · 깨끗한 사진) + 슬림 QR 켠 저장본 (cv2 디코딩 검증)
@@ -1697,7 +1648,7 @@ def main():
         face_path = os.path.join(SHOTDIR, '_tmp_face.jpg')
         try:
             from PIL import Image as _Im
-            _Im.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'timemachine', 'uniform_70s_f.jpg')).crop((132, 0, 732, 800)).save(face_path, quality=92)
+            _Im.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'splash_cover.jpg')).crop((580, 760, 1000, 1300)).save(face_path, quality=92)
         except Exception:
             pass
         c, pg = shot_ctx()
