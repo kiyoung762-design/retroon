@@ -13,7 +13,7 @@
 - v11 앱 실행 표지(스플래시) — v9 타이포 표지 복원: 9:16 표지(1080×1920) cover · 하단 그라데이션 · 앰버 카메라 아이콘 · 레트로ON 워드마크 · 주황 밑줄 · “90년대 필름 감성 카메라” 태그라인 · 하단 3px 진행선 · 약 1.4초 뒤 페이드 아웃(누적 ~2초 hidden) · 탭 즉시 닫힘 · 헤더 로고 다시 보기 · retroon-v11-splash.png(390×844 @2x)
 - v11 깨끗한 첫 화면: 표지가 닫힌 직후 프레임 없는 기본 샘플 사진(카페 라떼 · 3:4) · 샘플 배지·원본 칩·점 인디케이터 기본 숨김(is-clean · opacity 0 · pointer-events none) · 탭하면 2.2초 peek · 좌우 스와이프 샘플 전환 · 길게 누르기 원본 비교 · 저장된 에디션(cinema 포스터 등) ratio는 다시 열 때 복원 0 · retroon-v11-home-clean.png
 - v11 소스·캐시: index.html ?v=11 · sw.js retroon-shell-v11 + splash_cover 프리캐시 · .vf.is-clean CSS/JS · 진입 시 state.ratio='3:4' 강제
-- v12 오프닝 음성: 표지가 닫히며 깨끗한 첫 화면으로 넘어가는 순간 지금 언어의 밝은 안내 음성(intro_ko/en/ja.mp3 ?v=12) 1회 재생 · 사운드 토글 OFF면 미재생 · 표지 탭 닫힘 즉시 재생 · 1.4초 자동 닫힘에서 자동재생이 막히면(NotAllowedError) 조용히 삼키고 첫 터치·클릭에서 1회 폴백 재생(콘솔 오류 0) · 헤더 로고로 다시 열어 닫을 때도 재생 · 3개 MP3 HTTP 200 · audio/mpeg · 1.5~2.2초 · 30~80KB
+- v12 오프닝 음성: 표지가 닫히며 깨끗한 첫 화면으로 넘어가는 순간 지금 언어의 밝은 안내 음성(intro_ko/en/ja.mp3 ?v=12) 1회 재생 · 사운드 토글 OFF면 미재생 · 표지 탭 닫힘 즉시 재생 · 1.4초 자동 닫힘에서 자동재생이 막히면(NotAllowedError) 조용히 삼키고 첫 터치·클릭에서 1회 폴백 재생(콘솔 오류 0) · 헤더 로고로 다시 열어 닫을 때도 재생 · 3개 MP3 HTTP 200 · audio/mpeg(서버에 따라 audio/mp3) · 1.5~2.2초 · 30~80KB
 - v12 소스·캐시: index.html ?v=12 · sw.js retroon-shell-v12 + intro_ko/en/ja.mp3 프리캐시
 - 콘솔 오류 0 · pageerror 0 · HTTP 4xx/5xx 0
 - 대표 스크린샷 저장: retroon-v11-splash / retroon-v11-home-clean / retroon-v8-ai-eraser / retroon-v8-clean-photo / retroon-v8-qr-slim / newspaper / bromide / magazine / cassette / cinema / cd / collage / timemachine-soon / retroon-v7-watermark-sheet / retroon-v7-qr-photo / retroon-v7-saved-qr
@@ -336,8 +336,8 @@ def main():
           }
           return out;
         }""")
-        check('v12 오프닝 음성 3개 — HTTP 200 · audio/mpeg · 1.5~2.2초 · 30~80KB · MP3 헤더(ID3/MPEG 동기)',
-              all(v['status'] == 200 and 'audio/mpeg' in v['type'] and 1.5 <= v['dur'] <= 2.25 and 30000 <= v['bytes'] <= 80000
+        check('v12 오프닝 음성 3개 — HTTP 200 · audio/mpeg(mp3) · 1.5~2.2초 · 30~80KB · MP3 헤더(ID3/MPEG 동기)',
+              all(v['status'] == 200 and ('audio/mpeg' in v['type'] or 'audio/mp3' in v['type']) and 1.5 <= v['dur'] <= 2.25 and 30000 <= v['bytes'] <= 80000
                   and (v['head'].startswith('49 44 33') or v['head'].startswith('ff f')) for v in intro_http.values()), intro_http)
 
         # 표지를 탭해서 닫을 때 → 사용자 제스처 안에서 intro_ko.mp3 즉시 1회 재생
