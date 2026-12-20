@@ -61,7 +61,7 @@ def main():
             resp = pg.goto(URL + 'privacy.html' + (f'?lang={lang}' if lang != 'ko' else ''), wait_until='networkidle')
             info = pg.evaluate("""() => {
               const on = [...document.querySelectorAll('.doc')].filter(d => getComputedStyle(d).display !== 'none');
-              const txt = on.map(d => d.innerText).join('\n');
+              const txt = on.map(d => d.innerText).join('\\n');
               const over = [...document.querySelectorAll('.doc.on *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > 390.6 || r.left < -0.6); }).map(e => e.tagName + '.' + e.className).slice(0, 6);
               const btns = [...document.querySelectorAll('[data-lang-btn]')].filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.dataset.langBtn);
               return {lang: document.documentElement.lang, title: document.title, on: on.map(d => d.dataset.doc), txt,
