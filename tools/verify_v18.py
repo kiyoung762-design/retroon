@@ -199,7 +199,7 @@ def press_pin(page, digits, settle=True):
 
 def main():
     IS_LIVE = ARG != 'local'
-    HOME_SHOT = 'lumi_v18_original_home_live.png' if IS_LIVE else 'lumi_v18_local_home.png'
+    HOME_SHOT = 'lumi_v18_original_home.png' if IS_LIVE else 'lumi_v18_local_home.png'
 
     # ───────── A) 정적 검사 ─────────
     try:
