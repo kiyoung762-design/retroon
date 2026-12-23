@@ -1,5 +1,19 @@
 # 🤍 루미 (LUMI) — 미니멀 화이트 매거진 카메라
 
+> v17 — 「사진을 찍거나 불러온 뒤 아트·필름·보정을 바꿔도 사진이 안 바뀜」 버그를 고치고, **카메라 버튼을 누르면 앱 뷰파인더 안에서 실시간 카메라 화면(getUserMedia)** 이 흐르며 필터가 실시간으로 먹는 **인앱 카메라**를 넣었습니다. 셔터 = 찰칵 촬영 → 그 사진을 편집 프리뷰로 올리고 스트림을 끔 → 아트·필름·보정을 자유롭게 바꾼 뒤 다시 셔터(저장). getUserMedia 를 못 쓰는 기기·권한 거부·비보안 환경에서는 안내 토스트와 함께 기기 기본 카메라(`<input type="file" capture="environment">`)로 안전하게 폴백합니다.
+
+## v17 — 촬영 후 필터 변경 버그 수정 + 인앱 실시간 카메라
+
+- **근본 원인 ①「원본 비교(compare)」 상태 고착** — 뷰파인더를 길게 누르거나 `원본` 칩을 누를 때 `pointerup` 이 버튼/뷰파인더 밖에서 떨어지면(모바일 터치에서 흔함) 비교 상태가 `true` 로 남았고, 그 뒤로는 `renderScene` 이 원본 경로로만 그려서 아트·필름·보정을 눌러도 **아무 변화가 없었습니다**. → `window` 포인터 해제 + 짧은 탭=토글 / 길게 누르기(누르는 동안만)로 재작성, 아트·필름·보정을 바꾸면 비교 자동 해제, 촬영·앨범·샘플 전환 시 임시 상태 초기화(`resetTransientViewState`).
+- **근본 원인 ② 숨긴 `<video>`** — `<video hidden>`(display:none)은 일부 안드로이드 WebView 에서 프레임을 캔버스로 넘기지 못해 라이브 화면/촬영본이 검거나 멈춘 채가 될 수 있었습니다. → `<video class="vf-video">` 를 뷰파인더 안 레이어로 옮기고 캔버스가 덮는 구조로 변경. `await video.play()` 가 늦게 풀려도 바로 라이브로 들어가고 첫 프레임을 최대 2.5초 기다립니다.
+- **근본 원인 ③ 라이브 루프·예약 렌더** — 라이브 중 `renderScene` 오류가 한 번 나면 rAF 루프가 죽고 `state.live` 가 남아 필터 변경이 막혔습니다 → try/catch + 선예약, 라이브 중에도 `schedulePreview` 동작, `previewDirty` 로 최신 상태 재렌더.
+- **인앱 카메라** — `카메라` 버튼 → `getUserMedia` 실시간 뷰파인더(현재 아트·필름·보정 실시간 반영) · 전/후면 전환 `↻`(`#vfLiveFlip` / 카메라 버튼) · 라이브 닫기 `×` · 전면 셔터는 좌우 거울 반전(저장본도 동일) · 셔터=촬영 · 비밀저장소 ON 이면 저장은 암호화 비밀 폴더로만 · `visibilitychange`/`pagehide`/촬영/닫기/앨범 전환 시 `track.stop()`.
+- **폴백** — getUserMedia 실패(권한 거부·미지원·장치 없음·첫 프레임 없음) → 토스트 `앱 카메라를 바로 열 수 없어 기기 기본 카메라로 엽니다.` + `#cameraInput`(`capture="environment"`) 기본 카메라.
+- **고해상도 로더** — `createImageBitmap({imageOrientation:'from-image'})` 1순위, 긴 변 2400px 초과 시 축소, 실패 시 `<img>` 폴백 (EXIF 회전·대용량 사진 안전).
+- **i18n** — `toast.cameraFallback` KO/EN/JA 추가, 라이브 버튼·전환 라벨 번역.
+- 검증: `tools/verify_v17.py` (Playwright · 390×844 · 59항목 — 가짜 카메라 스트림으로 라이브 촬영 → 아트/필름/보정 픽셀 해시, compare 고착, 비밀저장소 저장, 폴백, EN/JA 한글 0, 에러 0, 넘침 0)
+- 캐시: `sw.js` `retroon-shell-v17`, 자산 `?v=17`.
+
 > v16 — 앱 표시명을 **루미 (LUMI)** 로 바꾸고, 이전의 90년대 다크·주황 테마를 완전히 걷어낸 **미니멀 화이트 매거진 톤**으로 전면 리디자인했습니다. 기존 URL·저장소(`kiyoung762-design/retroon`), IndexedDB DB 이름(`retroon-roll`), `localStorage` 키는 데이터 보존을 위해 그대로입니다. 다운로드 파일명 접두사는 `lumi_`, 오프닝 음성은 새 음성으로 교체할 때까지 기본 재생 OFF(`INTRO_ENABLED = false`).
 
 ## v16 화이트 매거진 리디자인
@@ -50,11 +64,12 @@ assets/splash_cover.jpg  앱 실행 표지 사진
 assets/samples/*.jpg   샘플 실사 사진 4장
 icons/*                앱 아이콘
 tools/verify_v16.py    Playwright 검증 스크립트 — v16 (화이트 매거진 · 전체 기능 회귀 · KO/EN/JA · 390×844)
+tools/verify_v17.py    Playwright 검증 스크립트 — v17 (인앱 카메라 · 촬영 후 필터 변경 · compare 고착 · 폴백 · KO/EN/JA)
 ```
 
 ## 검증
 
 ```
 LD_LIBRARY_PATH=/workspace/.sysroot/root/usr/lib/x86_64-linux-gnu \
-  python3 tools/verify_v16.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
+  python3 tools/verify_v17.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 ```

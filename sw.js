@@ -1,15 +1,15 @@
 /* 루미(LUMI) 서비스 워커 — 앱 껍데기와 샘플 사진을 캐시해 오프라인에서도 열린다.
    사진은 이 기기의 브라우저 안에서만 처리되고 서버로 보내지 않는다. */
-const CACHE = 'retroon-shell-v16';
+const CACHE = 'retroon-shell-v17';
 const FILES = [
   './',
   './index.html',
   './privacy.html',
-  './css/app.css?v=16',
-  './vendor/qrcode.js?v=16',
-  './js/app.js?v=16',
-  './js/pro-gate.js?v=16',
-  './js/ai-studio.js?v=16',
+  './css/app.css?v=17',
+  './vendor/qrcode.js?v=17',
+  './js/app.js?v=17',
+  './js/pro-gate.js?v=17',
+  './js/ai-studio.js?v=17',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -18,10 +18,10 @@ const FILES = [
   './icons/apple-touch-icon.png',
   './icons/icon-32.png',
   './icons/icon-16.png',
-  './assets/splash_cover.jpg?v=16',
-  './assets/audio/intro_ko.mp3?v=16',
-  './assets/audio/intro_en.mp3?v=16',
-  './assets/audio/intro_ja.mp3?v=16',
+  './assets/splash_cover.jpg?v=17',
+  './assets/audio/intro_ko.mp3?v=17',
+  './assets/audio/intro_en.mp3?v=17',
+  './assets/audio/intro_ja.mp3?v=17',
   './assets/samples/cafe-latte.jpg',
   './assets/samples/seoul-night.jpg',
   './assets/samples/sunset-beach.jpg',

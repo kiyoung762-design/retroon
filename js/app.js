@@ -259,6 +259,7 @@
       'toast.cameraNotReady': '카메라 화면이 아직 준비되지 않았어요.',
       'toast.captured': '찍었어요! 마음에 들면 저장을 눌러 남겨요.',
       'toast.cameraOff': '카메라를 껐어요.',
+      'toast.cameraFallback': '앱 카메라를 바로 열 수 없어 기기 기본 카메라로 엽니다.',
       'toast.savedAgain': '기기에 다시 저장했어요 · 안 열리면 사진을 길게 눌러 저장해 주세요.',
       'toast.shareTitle': '루미 사진',
       'toast.shareOpened': '공유 창을 열었어요. 갤러리·메신저로 저장할 수 있어요.',
@@ -574,6 +575,7 @@
       'toast.cameraNotReady': 'The camera view isn’t ready yet.',
       'toast.captured': 'Captured! Tap Save to keep it if you like it.',
       'toast.cameraOff': 'Camera turned off.',
+      'toast.cameraFallback': 'The in-app camera couldn’t open — opening your device camera instead.',
       'toast.savedAgain': 'Saved to your device again · if it won’t open, press and hold the photo to save.',
       'toast.shareTitle': 'LUMI photo',
       'toast.shareOpened': 'Share sheet opened — you can save to Gallery or Messenger.',
@@ -889,6 +891,7 @@
       'toast.cameraNotReady': 'カメラの画面がまだ準備できていません。',
       'toast.captured': '撮れました！気に入ったら保存を押して残しましょう。',
       'toast.cameraOff': 'カメラをオフにしました。',
+      'toast.cameraFallback': 'アプリ内カメラを開けないため、端末のカメラで開きます。',
       'toast.savedAgain': '端末にもう一度保存しました · 開かないときは写真を長押しして保存してください。',
       'toast.shareTitle': 'LUMIの写真',
       'toast.shareOpened': '共有シートを開きました。ギャラリーやメッセンジャーに保存できます。',
@@ -1306,6 +1309,7 @@
   const sampleDots = $('sampleDots');
   const liveBadge = $('liveBadge');
   const liveClose = $('liveClose');
+  const vfLiveFlip = $('vfLiveFlip');
   const compareBtn = $('compareBtn');
   const compareLabel = $('compareLabel');
   const flashEl = $('flash');
@@ -1322,6 +1326,7 @@
   const rollCount = $('rollCount');
   const albumBtn = $('albumBtn');
   const fileInput = $('fileInput');
+  const cameraInput = $('cameraInput');
   const shutterBtn = $('shutterBtn');
   const shutterInner = $('shutterInner');
   const shutterLabel = $('shutterLabel');
@@ -1904,8 +1909,10 @@
       return null;
     }
     if (s.kind === 'album') {
-      const img = s.img;
-      if (img && img.naturalWidth) return { el: img, w: img.naturalWidth, h: img.naturalHeight, mirror: false };
+      const img = s.el || s.img;
+      const w = s.w || (img && (img.naturalWidth || img.width)) || 0;
+      const h = s.h || (img && (img.naturalHeight || img.height)) || 0;
+      if (img && w > 0 && h > 0) return { el: img, w, h, mirror: false };
       return null;
     }
     if (s.kind === 'captured' && s.canvas) {
@@ -5293,12 +5300,15 @@
   }
 
   let previewRaf = 0;
+  let previewDirty = false;
+  /* v17 — 예약 중에 또 바뀌면(previewDirty) 최신 상태로 한 번 더 그린다. 라이브 중에도 호출 가능. */
   function schedulePreview() {
-    if (state.live) return;
-    if (previewRaf) return;
+    if (previewRaf) { previewDirty = true; return; }
     previewRaf = requestAnimationFrame(() => {
       previewRaf = 0;
-      drawPreview();
+      previewDirty = false;
+      try { drawPreview(); } catch (e) { /* 한 프레임 오류로 앱 전체가 멈추지 않게 */ }
+      if (previewDirty) schedulePreview();
     });
   }
   function computePreviewScale() {
@@ -5311,7 +5321,7 @@
   function drawPreview() {
     buildPipeline();
     if (state.live) {
-      renderScene(preview, LIVE_SCALE, null);
+      renderScene(preview, LIVE_SCALE, { compare: false });
       fitViewfinder();
       return;
     }
@@ -5339,7 +5349,7 @@
   }
   function applyVfClean() {
     if (!vf) return;
-    const clean = vfCleanEligible() && vfClean && !cmpActive && !state.compare;
+    const clean = vfCleanEligible() && vfClean && !cmpDownAt && !state.compare;
     vf.classList.toggle('is-clean', clean);
   }
   function peekVfOverlays(ms) {
@@ -5356,6 +5366,7 @@
 
   function updateLiveUI() {
     liveBadge.hidden = !state.live;
+    if (vfLiveFlip) vfLiveFlip.hidden = !state.live;
     sourceBtn.hidden = state.live;
     sampleDots.hidden = state.live || state.source.kind !== 'sample';
     cameraBtnLabel.textContent = state.live ? t('camera.flip') : t('camera.label');
@@ -5379,7 +5390,7 @@
       sourceLabel.textContent = t('source.sample', s.index + 1, SAMPLES.length, sampleName(smp));
       sourceBtn.setAttribute('aria-label', t('source.nextAria'));
     } else if (s.kind === 'album') {
-      sourceLabel.textContent = t('source.album');
+      sourceLabel.textContent = s.fromCamera ? t('source.captured') : t('source.album');
       sourceBtn.setAttribute('aria-label', t('source.backAria'));
     } else {
       sourceLabel.textContent = t('source.captured');
@@ -6218,38 +6229,66 @@
     }
   });
 
-  /* ════════════════════════════ 비교(원본 ↔ 보정) ════════════════════════════ */
-  let cmpActive = false, cmpDownAt = 0, cmpPrev = false;
+  /* ════════════════════════════ 비교(원본 ↔ 보정) ════════════════════════════
+     v17 — 모바일에서 손가락이 버튼 밖에서 떨어져도(pointerup 유실) 비교 상태가 고착되지 않게
+     window 포인터 해제 + 짧은 탭=토글 / 길게 누르기(누르는 동안만)로 다시 썼다.
+     (고착되면 renderScene 이 원본 경로로만 그려 아트·필름·보정 변경이 전혀 안 보였다.) */
+  let cmpDownAt = 0, cmpPrev = false, cmpHeld = false, cmpTimer = 0;
+  function cancelCmp() { if (cmpTimer) { clearTimeout(cmpTimer); cmpTimer = 0; } }
+  function setCompare(on) {
+    const v = !!on;
+    state.compare = v;
+    updateCompareUI();
+    schedulePreview();
+  }
+  function clearCompare() {
+    if (!state.compare) return;
+    state.compare = false;
+    updateCompareUI();
+  }
   compareBtn.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0) return;
     e.preventDefault();
-    cmpActive = true;
     cmpDownAt = performance.now();
     cmpPrev = state.compare;
-    state.compare = !state.compare;
-    updateCompareUI();
-    schedulePreview();
+    cmpHeld = false;
+    cancelCmp();
+    cmpTimer = setTimeout(() => {
+      cmpTimer = 0;
+      if (!cmpDownAt) return;
+      cmpHeld = true;
+      state.compare = !cmpPrev;   // 길게 누르는 동안만 반대쪽 보기
+      updateCompareUI();
+      schedulePreview();
+    }, 320);
   });
   const endCompare = () => {
-    if (!cmpActive) return;
-    cmpActive = false;
+    cancelCmp();
+    if (!cmpDownAt) return;
     const dt = performance.now() - cmpDownAt;
-    if (dt >= 320) { state.compare = cmpPrev; }   // 꾹 누르기 = 누르는 동안만 반대쪽 보기
+    cmpDownAt = 0;
+    if (cmpHeld) { state.compare = cmpPrev; cmpHeld = false; }
+    else if (dt < 700) { state.compare = !cmpPrev; }   // 짧은 탭 = 원본 비교 켜기/끄기
     updateCompareUI();
     schedulePreview();
   };
-  compareBtn.addEventListener('pointerup', endCompare);
-  compareBtn.addEventListener('pointercancel', endCompare);
+  window.addEventListener('pointerup', endCompare, true);
+  window.addEventListener('pointercancel', endCompare, true);
+  compareBtn.addEventListener('lostpointercapture', endCompare);
   compareBtn.addEventListener('contextmenu', (e) => e.preventDefault());
   compareBtn.addEventListener('click', (e) => {
-    if (e.detail === 0) {  // 키보드(Enter/Space)로 눌렀을 때
-      toggleCompare();
-    }
+    if (e.detail === 0) toggleCompare();   // 키보드(Enter/Space)
   });
-  function toggleCompare() {
-    state.compare = !state.compare;
-    updateCompareUI();
-    schedulePreview();
+  function toggleCompare() { setCompare(!state.compare); }
+  /* v17 — 아트·필름·보정을 바꾸면 원본 비교는 자동 해제 — 변경이 가려지지 않는다 */
+  const deckRoot = document.querySelector('.deck');
+  if (deckRoot) {
+    deckRoot.addEventListener('click', (e) => {
+      const t2 = e.target;
+      if (t2 && t2.closest && t2.closest('#compareBtn')) return;
+      clearCompare();
+    }, true);
+    deckRoot.addEventListener('input', () => clearCompare(), true);
   }
 
   /* ════════════════════════════ 소스 전환 ════════════════════════════ */
@@ -6261,6 +6300,7 @@
       state.source = { kind: 'sample', index: 0 };
     }
     if (state.live) stopCamera(false);
+    resetTransientViewState();
     state.collage.custom = {};
     updateSourceUI();
     updateLiveUI();
@@ -6311,7 +6351,7 @@
       cancelVfHold();
     }
   });
-  preview.addEventListener('pointerup', (e) => {
+  function endVfPointer(e) {
     if (!vfG.active || e.pointerId !== vfG.id) return;
     vfG.active = false;
     if (vfG.holding) { endVfHold(); return; }
@@ -6323,28 +6363,56 @@
     } else if (!vfG.moved && dt < 420) {
       peekVfOverlays(2200);
     }
-  });
-  preview.addEventListener('pointercancel', (e) => {
+  }
+  /* v17 — 손가락이 뷰파인더 밖에서 떨어져도(pointerup 유실) 꾹 누르기·스와이프 상태가 남지 않게 window 에서 받는다 */
+  window.addEventListener('pointerup', endVfPointer, true);
+  window.addEventListener('pointercancel', (e) => {
     if (!vfG.active || e.pointerId !== vfG.id) return;
     vfG.active = false;
     endVfHold();
-  });
+  }, true);
   preview.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* v17 — 촬영·불러오기 직전에 부르는 임시 상태 초기화.
+     원본 비교·꾹 누르기·스와이프가 남아 있으면 새 사진에서 아트·필름·보정 변경이 안 보이던 버그의 뿌리. */
+  function resetTransientViewState() {
+    cancelVfHold();
+    vfG.active = false; vfG.holding = false; vfG.moved = false;
+    cancelCmp(); cmpDownAt = 0; cmpHeld = false;
+    if (state.compare) { state.compare = false; updateCompareUI(); }
+  }
 
   albumBtn.addEventListener('click', () => {
     if (state.live) stopCamera(false);
     fileInput.click();
   });
-  fileInput.addEventListener('change', async () => {
-    const file = fileInput.files && fileInput.files[0];
-    fileInput.value = '';
-    if (!file) return;
-    if (file.type && !file.type.startsWith('image/')) {
-      toast(t('toast.onlyImages'));
-      return;
-    }
+
+  /* v17 — 고해상도 카메라 사진(예: 4000×3000 · EXIF 회전) 도 무리 없이 불러온다.
+     1순위 createImageBitmap(imageOrientation:'from-image') → 긴 변이 2400px 를 넘으면 줄여서 캔버스에
+     2순위 <img> (브라우저가 EXIF 회전을 자동 반영) */
+  const SOURCE_MAX_EDGE = 2400;
+  async function loadUserImage(file) {
+    const url = URL.createObjectURL(file);
     try {
-      const url = URL.createObjectURL(file);
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          const w = bmp.width, h = bmp.height;
+          const m = Math.max(w, h);
+          if (m > SOURCE_MAX_EDGE) {
+            const k = SOURCE_MAX_EDGE / m;
+            const c = makeCanvas();
+            c.width = Math.max(1, Math.round(w * k));
+            c.height = Math.max(1, Math.round(h * k));
+            const x = c.getContext('2d');
+            x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+            x.drawImage(bmp, 0, 0, c.width, c.height);
+            try { if (bmp.close) bmp.close(); } catch (e) { /* 무시 */ }
+            return { el: c, w: c.width, h: c.height };
+          }
+          return { el: bmp, w, h };
+        } catch (e) { /* 아래 <img> 경로로 */ }
+      }
       const img = new Image();
       img.decoding = 'async';
       await new Promise((res, rej) => {
@@ -6352,54 +6420,113 @@
         img.onerror = () => rej(new Error('load'));
         img.src = url;
       });
-      state.source = { kind: 'album', img, name: file.name || t('source.album') };
-      state.collage.custom = {};
-      updateSourceUI();
-      drawPreview();
-      toast(t('toast.albumLoaded'));
-    } catch (e) {
-      toast(t('toast.openFailed'));
+      return { el: img, w: img.naturalWidth, h: img.naturalHeight };
+    } finally {
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) { /* 무시 */ } }, 4000);
     }
-  });
+  }
 
-  /* ════════════════════════════ 카메라 ════════════════════════════ */
-  let stream = null;
-  let liveRaf = 0, liveLast = 0;
-
-  async function startCamera() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      toast(t('toast.cameraUnsupported'));
+  /* v17 — 앨범 선택 · 기기 기본 카메라 폴백(cameraInput) 공통 로더.
+     불러온 뒤 반드시 resetTransientViewState() 로 원본 비교·꾹 누르기 상태를 끈다. */
+  async function loadChosenPhoto(file, fromCamera) {
+    if (!file) return;
+    if (file.type && !file.type.startsWith('image/')) {
+      toast(t('toast.onlyImages'));
       return;
     }
     try {
-      if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+      const got = await loadUserImage(file);
+      if (!got || !got.el || !(got.w > 0) || !(got.h > 0)) throw new Error('empty');
+      resetTransientViewState();
+      state.collage.custom = {};
+      state.source = { kind: 'album', img: got.el, el: got.el, w: got.w, h: got.h, fromCamera: !!fromCamera, name: file.name || t(fromCamera ? 'source.captured' : 'source.album') };
+      updateSourceUI();
+      drawPreview();
+      toast(t(fromCamera ? 'toast.captured' : 'toast.albumLoaded'));
+    } catch (e) {
+      toast(t('toast.openFailed'));
+    }
+  }
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    fileInput.value = '';
+    await loadChosenPhoto(file, false);
+  });
+  if (cameraInput) cameraInput.addEventListener('change', async () => {
+    const file = cameraInput.files && cameraInput.files[0];
+    cameraInput.value = '';
+    await loadChosenPhoto(file, true);
+  });
+
+  /* ════════════════════════════ 카메라 (v17 — 앱 안 실시간 뷰파인더) ════════════════════════════
+     · 카메라 버튼 → getUserMedia 로 뷰파인더 안에 실시간 스트림을 띄우고, 지금 고른 아트·필름·보정을
+       실시간으로 입혀 보여 준다.
+     · 셔터 = 실제 촬영(찰칵) → 그 프레임을 편집 프리뷰로 올리고 스트림을 끈다 → 이제 아트·필름·보정을
+       바꾼 뒤 다시 셔터(저장)를 누른다. 비밀저장소 ON 이면 저장은 암호화 비밀 폴더로만 간다.
+     · getUserMedia 를 못 쓰면(미지원·권한 거부·비보안·첫 프레임 없음) 조용히 안내하고
+       기기 기본 카메라 입력(<input type=file capture="environment">)으로 폴백한다. */
+  let stream = null;
+  let liveRaf = 0, liveLast = 0;
+  let camStarting = false;
+
+  function stopStreamTracks() {
+    if (stream) {
+      try { stream.getTracks().forEach((tk) => { try { tk.stop(); } catch (e) { /* 무시 */ } }); } catch (e) { /* 무시 */ }
+      stream = null;
+    }
+    try { video.pause(); } catch (e) { /* 무시 */ }
+    try { video.srcObject = null; } catch (e) { /* 무시 */ }
+    try { video.removeAttribute('src'); } catch (e) { /* 무시 */ }
+  }
+
+  function cameraFallback() {
+    stopCamera(false);
+    toast(t('toast.cameraFallback'), 3600);
+    try { if (cameraInput) cameraInput.click(); } catch (e) { /* 무시 */ }
+  }
+
+  async function startCamera() {
+    if (camStarting) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      toast(t('toast.cameraUnsupported'), 3000);
+      try { if (cameraInput) cameraInput.click(); } catch (e) { /* 무시 */ }
+      return;
+    }
+    camStarting = true;
+    stopStreamTracks();
+    cancelAnimationFrame(liveRaf); liveRaf = 0;
+    try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: state.facing === 'user' ? 'user' : { ideal: 'environment' }, width: { ideal: 1440 }, height: { ideal: 1440 } },
         audio: false,
       });
+      if (!stream || !stream.getVideoTracks || !stream.getVideoTracks().length) throw new Error('no-video');
       video.srcObject = stream;
-      try { await video.play(); } catch (e) { /* 자동 재생이 막혀도 다음 단계에서 처리 */ }
+      /* v17 — state.live 를 먼저 켜고 UI 를 바로 바꿔야 한다. 일부 WebView 는 play() 약속이 늦게(또는 안) 풀려서
+         await video.play() 뒤에만 live 로 두면 카메라 화면이 영영 안 뜼다. */
       state.live = true;
       state.compare = false;
       updateCompareUI();
       updateLiveUI();
       fitViewfinder();
       liveLast = 0;
-      cancelAnimationFrame(liveRaf);
+      try { const p = video.play(); if (p && p.catch) p.catch(() => { /* 자동 재생이 막혀도 프레임이 오면 그림 */ }); } catch (e) { /* 무시 */ }
       liveRaf = requestAnimationFrame(liveTick);
+      /* 첫 프레임이 준비될 때까지 최대 2.5초 — 그래도 없으면 기본 카메라로 폴백 */
+      const t0 = performance.now();
+      while (state.live && !(video.videoWidth > 0 && video.readyState >= 2)) {
+        if (performance.now() - t0 > 2500) { cameraFallback(); return; }
+        await new Promise((res) => setTimeout(res, 60));
+      }
     } catch (err) {
-      if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
-      state.live = false;
-      updateLiveUI();
-      const denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
-      toast(denied ? t('toast.cameraDenied') : t('toast.cameraFailed'), 3400);
+      cameraFallback();
+    } finally {
+      camStarting = false;
     }
   }
 
   function stopCamera(restore) {
-    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
-    try { video.pause(); } catch (e) { /* 무시 */ }
-    video.srcObject = null;
+    stopStreamTracks();
     state.live = false;
     cancelAnimationFrame(liveRaf);
     liveRaf = 0;
@@ -6410,46 +6537,60 @@
 
   function liveTick(t) {
     if (!state.live) return;
-    if (t - liveLast >= 44) {
+    liveRaf = requestAnimationFrame(liveTick);   // v17 — 한 프레임 오류가 나도 루프가 죽지 않게 먼저 예약
+    if (t - liveLast >= 40) {
       liveLast = t;
-      if (video.readyState >= 2) {
-        buildPipeline();
-        renderScene(preview, LIVE_SCALE, null);
+      if (video.readyState >= 2 && video.videoWidth) {
+        try {
+          buildPipeline();
+          renderScene(preview, LIVE_SCALE, { compare: false });   // 라이브 화면은 항상 필터를 입힌 실제 화면
+        } catch (e) { /* 다음 프레임에서 회복 */ }
       }
     }
-    liveRaf = requestAnimationFrame(liveTick);
   }
 
   function captureFrame() {
     if (!state.live || !video.videoWidth) { toast(t('toast.cameraNotReady')); return; }
-    const L = layoutFor(state.ratio, 1);
-    const c = makeCanvas();
-    c.width = L.pw;
-    c.height = L.ph;
-    const cx = c.getContext('2d');
-    drawCover(cx, { el: video, w: video.videoWidth, h: video.videoHeight }, 0, 0, c.width, c.height, state.facing === 'user');
-    stopCamera(false);
-    state.source = { kind: 'captured', canvas: c };
-    state.collage.custom = {};
-    playShutterSound();
-    updateSourceUI();
-    flash();
-    drawPreview();
-    toast(t('toast.captured'));
+    try {
+      const L = layoutFor(state.ratio, 1);
+      const c = makeCanvas();
+      c.width = L.pw;
+      c.height = L.ph;
+      const cx = c.getContext('2d');
+      drawCover(cx, { el: video, w: video.videoWidth, h: video.videoHeight }, 0, 0, c.width, c.height, state.facing === 'user');
+      stopCamera(false);
+      state.source = { kind: 'captured', canvas: c };
+      state.collage.custom = {};
+      resetTransientViewState();   // ★ 촬영 뒤 원본 비교·꾹 누르기 상태를 반드시 초기화
+      playShutterSound();
+      updateSourceUI();
+      updateCompareUI();
+      flash();
+      drawPreview();               // ★ rAF 예약이 아니라 즉시 그린다 (촬영 직후 첫 프레임 보장)
+      toast(t('toast.captured'));
+    } catch (e) {
+      stopCamera(false);
+      toast(t('toast.cameraFailed'), 3000);
+    }
   }
 
+  function flipCamera() {
+    state.facing = state.facing === 'user' ? 'environment' : 'user';
+    startCamera();
+  }
   cameraBtn.addEventListener('click', () => {
-    if (state.live) {
-      state.facing = state.facing === 'user' ? 'environment' : 'user';
-      startCamera();
-    } else {
-      startCamera();
-    }
+    if (state.live) flipCamera(); else startCamera();
   });
+  if (vfLiveFlip) vfLiveFlip.addEventListener('click', () => { if (state.live) flipCamera(); });
   liveClose.addEventListener('click', () => {
     stopCamera(true);
     toast(t('toast.cameraOff'));
   });
+  /* v17 — 탭이 백그라운드로 가면 카메라 스트림을 반드시 해제 (배터리·카메라 점유 누수 0) */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && (state.live || stream)) stopCamera(true);
+  });
+  window.addEventListener('pagehide', () => { if (state.live || stream) stopCamera(false); });
 
   /* ════════════════════════════ 저장 (v14 — 전 기능 100% 무료) ════════════════════════════ */
   /* 매직 넘버 검증: JPG = FF D8 FF, PNG = 89 50 4E 47 0D 0A 1A 0A */
@@ -8371,6 +8512,7 @@
     window.__RETROON__ = {
       geo: () => ({ region: geo.region, src: geo.src, mode: geo.mode, locating: geo.locating, lastErr: geo.lastErr, lang }),
       geoRegionFromCoords,
+      state: () => ({ live: state.live, facing: state.facing, compare: state.compare, source: state.source.kind, filter: state.filterId, art: state.art, ratio: state.ratio, previewW: preview.width, previewH: preview.height }),
       secret: () => ({ enabled: secret.enabled, unlocked: secret.unlocked, hasPin: !!secretLoadMeta(), count: secret.items.length }),
       pro: () => (window.RetroPro ? { ready: window.RetroPro.ready, freeLimit: window.RetroPro.secretFreeLimit, secretCount: window.RetroPro.state.secretCount, canSaveSecret: window.RetroPro.canSaveSecret(), isPro: window.RetroPro.isPro(), checkout: window.RetroPro.requestCheckout('monthly') } : null),
       ai: () => (window.RetroAIStudio ? { ready: window.RetroAIStudio.ready, apiConnected: window.RetroAIStudio.apiConnected, items: window.RetroAIStudio.items.map((x) => x.id) } : null),

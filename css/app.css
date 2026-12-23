@@ -1,4 +1,4 @@
-/* 루미(LUMI) v16 — 미니멀 화이트 매거진 카메라
+/* 루미(LUMI) v17 — 미니멀 화이트 매거진 카메라 · 인앱 카메라
    순백/소프트 아이보리 서피스 + 딥 차콜 잉크 + 헤어라인 + 부드러운 그림자.
    비밀저장소 ON 모드만 딥 슬레이트/인디고(#312E81 · #4338CA) 포인트. */
 :root{
@@ -118,7 +118,11 @@ html[lang="en"] .brand-sub,html[lang="ja"] .brand-sub{letter-spacing:.12em;font-
 }
 .vf.is-polaroid{border-radius:10px}
 .vf.is-paper{border-radius:6px}
-#preview{display:block;width:100%;height:100%}
+/* v17 — 인앱 카메라 실시간 프리뷰: video 는 화면 밖으로 숨기지 않고 뷰파인더 안 레이어로 둔 채 캔버스가 덮는다 */
+.vf-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:transparent}
+#preview{position:relative;z-index:1;display:block;width:100%;height:100%}
+.vf-live-flip{gap:4px;font-weight:800}
+.vf-live-flip span:first-child{font-size:14px;line-height:1}
 .vf-top{
   position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;
   align-items:flex-start;gap:8px;pointer-events:none;z-index:2;
