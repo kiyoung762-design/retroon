@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>개인정보처리방침 — 베일필름</title>
-  <meta name="description" content="베일필름 개인정보처리방침 — 사진·영상·카메라 프레임은 100% 기기 안에서만 처리되고 외부 서버로 전송·저장되지 않습니다. (KO / EN / JA)" />
-  <meta name="theme-color" content="#101012" />
-  <meta name="color-scheme" content="dark" />
+  <title>개인정보처리방침 — 루미</title>
+  <meta name="description" content="루미 개인정보처리방침 — 사진·영상·카메라 프레임은 100% 기기 안에서만 처리되고 외부 서버로 전송·저장되지 않습니다. (KO / EN / JA)" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="color-scheme" content="light" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" href="icons/icon-32.png" sizes="32x32" />
   <link rel="icon" href="icons/icon-16.png" sizes="16x16" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <style>
     :root{
-      --bg:#101012; --bg-deep:#0b0b0d; --panel:#18181c; --panel2:#1f1f24; --line:#2a2a31; --line2:#3b3b44;
-      --cream:#F4EFE6; --cream-dim:#cfc8bb; --muted:#989186;
-      --amber:#FF7A2F; --amber-hi:#ffac6c; --amber-soft:rgba(255,122,47,.12);
+      --bg:#FFFFFF; --bg-soft:#F6F6F8; --line:#E6E6EC; --line2:#D6D6DE;
+      --ink:#111113; --ink-2:#3A3A44; --muted:#6B6B76; --faint:#9A9AA5;
+      --accent:#111113; --accent-soft:#F0F0F4;
+      --danger-soft:#FBF1EF; --danger-line:#EBC6C0;
     }
     *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html{-webkit-text-size-adjust:100%}
     body{
-      font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans JP','Malgun Gothic','Hiragino Sans',sans-serif;
-      background:
-        radial-gradient(900px 460px at 50% -160px, rgba(255,122,47,.14), transparent 70%),
-        linear-gradient(180deg,#141416 0%,#101012 36%,#0b0b0d 100%);
-      background-attachment:fixed;
-      color:var(--cream);
+      font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans JP','Malgun Gothic','Hiragino Sans',sans-serif;
+      background:#FFFFFF;
+      color:var(--ink);
       min-height:100dvh;
       line-height:1.78;
       font-size:14.5px;
@@ -35,75 +33,69 @@
     }
     .wrap{max-width:760px;margin:0 auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom))}
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
-    .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream)}
-    .brand-mark{position:relative;width:28px;height:28px;border-radius:9px;flex:none;
-      background:linear-gradient(150deg,#ffa15a,var(--amber) 55%,#e55f12);
-      box-shadow:0 4px 12px -2px rgba(255,122,47,.45), inset 0 1px 0 rgba(255,255,255,.35);
-      display:grid;place-items:center}
-    .brand-mark::before{content:"";width:15px;height:15px;border-radius:50%;
-      background:radial-gradient(circle at 34% 31%, #F4EFE6 0 16%, #141416 17% 100%);
-      box-shadow:0 0 0 2px #141416}
-    .brand-mark::after{content:"";position:absolute;top:3px;right:4px;width:4px;height:4px;border-radius:50%;background:#141416;opacity:.85}
-    .brand-name{font-size:18px;font-weight:800;letter-spacing:-.035em;line-height:1}
-    .brand-name em{font-style:normal;color:var(--amber);margin-left:1px}
+    .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+    .brand-mark{position:relative;width:28px;height:28px;border-radius:50%;flex:none;border:1.5px solid var(--ink);display:grid;place-items:center}
+    .brand-mark::before{content:"";width:15px;height:15px;border-radius:50%;border:1.5px solid var(--ink)}
+    .brand-mark::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+    .brand-name{font-family:'Playfair Display','Nanum Myeongjo',Georgia,serif;font-size:18px;font-weight:700;letter-spacing:.07em;line-height:1}
+    .brand-name em{font-style:normal;font-weight:500;color:var(--ink);margin-left:1px}
     .back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;
-      border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--cream-dim);
+      border:1px solid var(--line);background:#fff;color:var(--ink-2);
       font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
     .back:active{transform:scale(.96)}
     .langs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
     .langs button{
-      flex:1 1 0;min-width:92px;min-height:40px;border-radius:12px;border:1px solid var(--line2);
-      background:var(--panel);color:var(--cream-dim);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+      flex:1 1 0;min-width:92px;min-height:40px;border-radius:12px;border:1px solid var(--line);
+      background:#fff;color:var(--ink-2);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
       letter-spacing:.01em
     }
-    .langs button[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-soft);color:var(--amber-hi)}
-    .langs button:focus-visible,.back:focus-visible,a:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+    .langs button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+    .langs button:focus-visible,.back:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     .doc{display:none}
     .doc.on{display:block}
     .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;
-      text-transform:uppercase;color:var(--amber-hi);background:var(--amber-soft);border:1px solid rgba(255,122,47,.28);
+      text-transform:uppercase;color:var(--ink);background:var(--bg-soft);border:1px solid var(--line);
       border-radius:999px;padding:4px 10px;margin-bottom:12px}
-    h1{font-size:25px;line-height:1.28;letter-spacing:-.035em;font-weight:900;color:#FBF7F0}
+    h1{font-size:25px;line-height:1.28;letter-spacing:-.035em;font-weight:900;color:var(--ink)}
     .effective{margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:600}
-    .lead{margin-top:12px;color:var(--cream-dim);font-size:14px}
+    .lead{margin-top:12px;color:var(--ink-2);font-size:14px}
     .summary{
       margin:18px 0 4px;padding:15px 15px 13px;border-radius:16px;
-      background:linear-gradient(180deg, rgba(255,122,47,.13), rgba(255,122,47,.05));
-      border:1px solid rgba(255,122,47,.32);
+      background:var(--bg-soft);border:1px solid var(--line);
     }
-    .summary h2{margin:0 0 8px;padding:0;border:0;font-size:13.5px;color:var(--amber-hi);letter-spacing:-.01em}
+    .summary h2{margin:0 0 8px;padding:0;border:0;font-size:13.5px;color:var(--ink);letter-spacing:-.01em}
+    .summary h2::before{display:none}
     .summary ul{list-style:none;display:grid;gap:7px}
-    .summary li{position:relative;padding-left:19px;font-size:13.5px;color:#F7F2E9;line-height:1.6}
-    .summary li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;
-      background:linear-gradient(150deg,#ffa15a,var(--amber))}
-    .summary strong{color:#fff;font-weight:800}
-    h2{font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:#FBF7F0;
+    .summary li{position:relative;padding-left:19px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+    .summary li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;
+      background:var(--ink)}
+    .summary strong{color:var(--ink);font-weight:800}
+    h2{font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
       margin:28px 0 9px;padding-left:11px;position:relative;line-height:1.35}
-    h2::before{content:"";position:absolute;left:0;top:.32em;bottom:.22em;width:3px;border-radius:2px;
-      background:linear-gradient(180deg,#ffa15a,var(--amber))}
-    h3{font-size:14px;font-weight:800;color:#F7F2E9;margin:14px 0 4px}
-    p{margin:6px 0;color:var(--cream-dim)}
-    p strong, li strong{color:#FBF7F0;font-weight:800}
+    h2::before{content:"";position:absolute;left:0;top:.32em;bottom:.22em;width:3px;border-radius:2px;background:var(--ink)}
+    h3{font-size:14px;font-weight:800;color:var(--ink);margin:14px 0 4px}
+    p{margin:6px 0;color:var(--ink-2)}
+    p strong, li strong{color:var(--ink);font-weight:800}
     ul.list{list-style:none;margin:7px 0 0;display:grid;gap:6px}
-    ul.list li{position:relative;padding-left:15px;color:var(--cream-dim)}
-    ul.list li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--amber);opacity:.85}
-    .note{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
-      font-size:13px;color:var(--cream-dim)}
-    .note b{color:#F7F2E9}
-    .kv{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+    ul.list li{position:relative;padding-left:15px;color:var(--ink-2)}
+    ul.list li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.8}
+    .note{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line);
+      font-size:13px;color:var(--ink-2)}
+    .note b{color:var(--ink)}
+    .kv{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
     .kv .row{display:grid;grid-template-columns:minmax(96px,32%) 1fr;gap:0;border-top:1px solid var(--line)}
     .kv .row:first-child{border-top:0}
-    .kv .k{padding:10px 12px;font-size:12.5px;font-weight:800;color:var(--cream-dim);background:rgba(255,255,255,.025)}
-    .kv .v{padding:10px 12px;font-size:13px;color:#F7F2E9;word-break:keep-all;overflow-wrap:anywhere}
-    .kv .v code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--amber-hi)}
-    a{color:var(--amber-hi);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
-    .biz{margin-top:12px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line2)}
+    .kv .k{padding:10px 12px;font-size:12.5px;font-weight:800;color:var(--ink-2);background:var(--bg-soft)}
+    .kv .v{padding:10px 12px;font-size:13px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+    .kv .v code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink)}
+    a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+    .biz{margin-top:12px;padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--line)}
     .biz dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
     .biz dt{color:var(--muted);font-weight:700;white-space:nowrap}
-    .biz dd{color:#F7F2E9;min-width:0;overflow-wrap:anywhere}
+    .biz dd{color:var(--ink);min-width:0;overflow-wrap:anywhere}
     footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
       font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-    footer a{color:var(--cream-dim)}
+    footer a{color:var(--ink-2)}
     @media (max-width:420px){
       .wrap{padding:18px 16px calc(36px + env(safe-area-inset-bottom))}
       h1{font-size:22px}
@@ -120,9 +112,9 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <a class="brand" href="./" aria-label="베일필름">
+      <a class="brand" href="./" aria-label="루미">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">레트로<em>ON</em></span>
+        <span class="brand-name">LU<em>MI</em></span>
       </a>
       <a class="back" id="backLink" href="./">← 앱으로</a>
     </div>
@@ -135,10 +127,10 @@
 
     <!-- ═══════════════════ 한국어 ═══════════════════ -->
     <article class="doc on" data-doc="ko" lang="ko">
-      <span class="eyebrow">베일필름 · 다온소프트</span>
+      <span class="eyebrow">루미 · 다온소프트</span>
       <h1>개인정보처리방침</h1>
       <p class="effective">시행일: 2026년 12월 24일</p>
-      <p class="lead">「베일필름」(이하 “앱”)은 <strong>다온소프트(DAONSOFT)</strong>가 운영합니다. 앱은 이용자의 개인정보를 소중히 여기며, 관계 법령을 준수합니다. 이 방침은 앱이 어떤 정보를 어떤 방식으로 다루는지 알려 드립니다.</p>
+      <p class="lead">「루미」(이하 “앱”)은 <strong>다온소프트(DAONSOFT)</strong>가 운영합니다. 앱은 이용자의 개인정보를 소중히 여기며, 관계 법령을 준수합니다. 이 방침은 앱이 어떤 정보를 어떤 방식으로 다루는지 알려 드립니다.</p>
 
       <div class="summary">
         <h2>핵심만 먼저</h2>
@@ -195,7 +187,7 @@
       <h2>8. 사업자 정보 및 문의</h2>
       <div class="biz">
         <dl>
-          <dt>앱</dt><dd>베일필름 (VEIL FILM)</dd>
+          <dt>앱</dt><dd>루미 (LUMI)</dd>
           <dt>사업자</dt><dd>다온소프트 (DAONSOFT)</dd>
           <dt>대표</dt><dd>김기영</dd>
           <dt>사업자등록번호</dt><dd>428-17-02859</dd>
@@ -206,17 +198,17 @@
       </div>
       <p class="note">개인정보 관련 문의는 위 이메일로 보내 주세요. 이 페이지는 앱과 같은 도메인에서 제공되며, 앱의 ‘개인정보처리방침’ 링크로 언제든 다시 열 수 있습니다.</p>
       <footer>
-        <span>© 2026 다온소프트 (DAONSOFT) · 베일필름</span>
+        <span>© 2026 다온소프트 (DAONSOFT) · 루미</span>
         <a href="./">앱으로 돌아가기</a>
       </footer>
     </article>
 
     <!-- ═══════════════════ English ═══════════════════ -->
     <article class="doc" data-doc="en" lang="en">
-      <span class="eyebrow">VEIL FILM · DAONSOFT</span>
+      <span class="eyebrow">LUMI · DAONSOFT</span>
       <h1>Privacy Policy</h1>
       <p class="effective">Effective date: December 24, 2026</p>
-      <p class="lead">VEIL FILM (the “App”) is operated by <strong>DAONSOFT</strong>. We take your privacy seriously and comply with applicable laws. This policy explains what information the App handles and how.</p>
+      <p class="lead">LUMI (the “App”) is operated by <strong>DAONSOFT</strong>. We take your privacy seriously and comply with applicable laws. This policy explains what information the App handles and how.</p>
 
       <div class="summary">
         <h2>In short</h2>
@@ -273,7 +265,7 @@
       <h2>8. Business Information and Contact</h2>
       <div class="biz">
         <dl>
-          <dt>App</dt><dd>VEIL FILM (베일필름)</dd>
+          <dt>App</dt><dd>LUMI (루미)</dd>
           <dt>Business</dt><dd>DAONSOFT</dd>
           <dt>Representative</dt><dd>Kim Giyeong</dd>
           <dt>Business registration No.</dt><dd>428-17-02859</dd>
@@ -284,17 +276,17 @@
       </div>
       <p class="note">For privacy-related questions, please email the address above. This page is hosted on the same domain as the App and can be reopened anytime via the “Privacy Policy” link in the App.</p>
       <footer>
-        <span>© 2026 DAONSOFT · VEIL FILM</span>
+        <span>© 2026 DAONSOFT · LUMI</span>
         <a href="./">Back to the app</a>
       </footer>
     </article>
 
     <!-- ═══════════════════ 日本語 ═══════════════════ -->
     <article class="doc" data-doc="ja" lang="ja">
-      <span class="eyebrow">VEIL FILM · DAONSOFT</span>
+      <span class="eyebrow">LUMI · DAONSOFT</span>
       <h1>プライバシーポリシー</h1>
       <p class="effective">施行日: 2026年12月24日</p>
-      <p class="lead">「VEIL FILM」（以下「本アプリ」）は <strong>DAONSOFT（ダオンソフト）</strong>が運営しています。本アプリは利用者のプライバシーを大切にし、関係法令を遵守します。本ポリシーは、本アプリがどのような情報をどのように扱うかをご説明します。</p>
+      <p class="lead">「LUMI」（以下「本アプリ」）は <strong>DAONSOFT（ダオンソフト）</strong>が運営しています。本アプリは利用者のプライバシーを大切にし、関係法令を遵守します。本ポリシーは、本アプリがどのような情報をどのように扱うかをご説明します。</p>
 
       <div class="summary">
         <h2>まず要点だけ</h2>
@@ -351,7 +343,7 @@
       <h2>8. 事業者情報・お問い合わせ</h2>
       <div class="biz">
         <dl>
-          <dt>アプリ</dt><dd>VEIL FILM（ベイルフィルム）</dd>
+          <dt>アプリ</dt><dd>LUMI（ルミ）</dd>
           <dt>事業者</dt><dd>DAONSOFT（ダオンソフト）</dd>
           <dt>代表者</dt><dd>キム・ギヨン（김기영）</dd>
           <dt>事業者登録番号</dt><dd>428-17-02859</dd>
@@ -362,7 +354,7 @@
       </div>
       <p class="note">プライバシーに関するお問い合わせは上記メールまでお送りください。このページは本アプリと同じドメインで配信されており、アプリ内の「プライバシーポリシー」リンクからいつでも開けます。</p>
       <footer>
-        <span>© 2026 DAONSOFT · VEIL FILM</span>
+        <span>© 2026 DAONSOFT · LUMI</span>
         <a href="./">アプリに戻る</a>
       </footer>
     </article>
@@ -371,9 +363,9 @@
   <script>
   (function () {
     var TITLES = {
-      ko: '개인정보처리방침 — 베일필름',
-      en: 'Privacy Policy — VEIL FILM',
-      ja: 'プライバシーポリシー — VEIL FILM'
+      ko: '개인정보처리방침 — 루미',
+      en: 'Privacy Policy — LUMI',
+      ja: 'プライバシーポリシー — LUMI'
     };
     var BACK = { ko: '← 앱으로', en: '← Back to app', ja: '← アプリへ' };
     var docs = document.querySelectorAll('.doc[data-doc]');

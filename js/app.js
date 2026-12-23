@@ -1,4 +1,4 @@
-/* 베일필름 — 90년대 올드폰·필름 감성 카메라
+/* 루미 — 90년대 올드폰·필름 감성 카메라
    모든 사진 처리는 이 브라우저 안(Canvas)에서만 이루어지고 서버로 보내지 않는다. */
 (() => {
   'use strict';
@@ -126,15 +126,19 @@
 
   const I18N = {
     ko: {
-      'meta.title': '베일필름 — 감성 필름 카메라',
+      'meta.title': '루미 — 감성 필름 카메라',
       'meta.desc': '90년대 올드폰·필름 감성 사진 필터 10종. 그레인·빛샘·날짜 스탬프·폴라로이드 프레임까지 — 사진은 브라우저에서만 보정되고 서버로 전송되지 않아요.',
       'meta.ogDesc': '90년대 올드폰·필름 감성 필터 10종과 날짜 스탬프·폴라로이드 프레임',
       'lang.aria': '언어 바꾸기 (한국어 → English → 日本語)',
       'lang.title': '언어',
-      'splash.aria': '베일필름 표지 — 탭하면 닫기',
+      'splash.aria': '루미 표지 — 탭하면 닫기',
       'splash.alt': '골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습',
       'splash.tag': '90년대 필름 감성 카메라',
       'brand.title': '표지 다시 보기',
+      'brand.sub': '루미',
+      'mtab.aria': '편집 도구 탭',
+      'mtab.art': '아트', 'mtab.film': '필름', 'mtab.grade': '보정',
+      'util.format': '저장 형식', 'util.sound': '셔터음',
       'format.aria': '저장 형식 바꾸기 (JPG / PNG)',
       'format.title': '저장 형식',
       'rollBtn.aria': '내 필름롤 열기',
@@ -152,7 +156,7 @@
       'album.aria': '앨범에서 사진 불러오기', 'album': '앨범',
       'shutter.aria': '사진 저장', 'shutter.captureAria': '사진 찍기', 'shutter.label': '저장',
       'camera.aria': '카메라로 찍기', 'camera.label': '카메라', 'camera.flip': '전환', 'camera.flipAria': '전면·후면 카메라 바꾸기',
-      'localNote': '100% 무료 · 광고 없음 · 가입 없음 · 기기 내 처리(사진 서버 전송 0)',
+      'localNote': '기본 기능 무료 · 기기 내 처리(서버 전송 0)',
       'privacy.link': '개인정보처리방침',
       'sheet.close': '닫기',
       'sheet.tabs.aria': '조정 종류',
@@ -160,7 +164,7 @@
       'sheet.fx': '효과', 'sheet.grade': '보정', 'sheet.stamp': '날짜 스탬프', 'sheet.frame': '프레임', 'sheet.default': '조정',
       'fx.grain': '그레인', 'fx.leak': '빛샘', 'fx.leak.none': '없음', 'fx.leak.left': '왼쪽', 'fx.leak.right': '오른쪽', 'fx.leak.top': '상단', 'fx.leak.diag': '대각선', 'fx.leak.random': '랜덤', 'fx.halation': '할레이션', 'fx.vignette': '비네트', 'fx.bloom': '번짐',
       'grade.youth': '동안 보정',
-      'grade.youthHint': '피부결 정돈 · 화사한 톤업 · 생기 글로우 · 미세 윤곽 선명도 (로컬 처리)',
+      'grade.youthHint': '피부결 정돈 · 화사한 톤업 · 생기 광택 · 미세 윤곽 선명도 (로컬 처리)',
       'grade.exposure': '노출', 'grade.contrast': '대비', 'grade.saturation': '채도', 'grade.temperature': '색온도', 'grade.reset': '보정 초기화',
       'zoom.aria': '편집 화면 확대 (핀치 줌 1×~3×)', 'zoom.to': (n) => n + '배로 확대', 'zoom.reset': '1×로 되돌리기',
       'stamp.hint': '사진 오른쪽 아래에 오렌지 LCD 도트로 날짜가 새겨져요.',
@@ -173,9 +177,9 @@
       'wm.sig.pos': '위치', 'wm.pos.bl': '좌하', 'wm.pos.br': '우하', 'wm.pos.tl': '좌상', 'wm.pos.tr': '우상',
       'wm.sig.size': '크기', 'wm.sig.opacity': '투명도',
       'wm.sig.hint': '비워 두면 사진에 새겨지지 않아요. 입력한 서명은 이 기기에만 저장돼요.',
-      'wm.logo.title': '앱 로고 각인', 'wm.logo.off': '로고 각인 끄기', 'wm.logo.toggleAria': '로고 각인 끄기',
-      'wm.logo.desc': "'98 필름 카메라 각인처럼 작고 세련되게 모서리에 새겨져요.",
-      'wm.logo.free': '끄고 싶으면 언제든 끌 수 있어요 · 무료',
+      'wm.logo.title': '앱 로고 각인', 'wm.logo.off': '로고 각인', 'wm.logo.toggleAria': '로고 각인 켜기·끄기',
+      'wm.logo.desc': '미니멀한 LUMI 로고 각인 — 사진 본연의 느낌을 살리고 싶으면 꺼 두세요.',
+      'wm.logo.free': '기본은 꺼져 있어요 · 언제든 무료로 켜고 끌 수 있어요',
       'wm.qr.title': '위치 QR 워터마크', 'wm.qr.toggleAria': '위치 QR 워터마크 켜기·끄기',
       'wm.qr.notice': '기본은 꺼져 있어요. 카페·여행지에서만 켜 주세요.',
       'wm.qr.place': '장소명', 'wm.qr.placePh': '예: 연남동 카페', 'wm.qr.coord': '좌표 (선택)',
@@ -256,7 +260,7 @@
       'toast.captured': '찍었어요! 마음에 들면 저장을 눌러 남겨요.',
       'toast.cameraOff': '카메라를 껐어요.',
       'toast.savedAgain': '기기에 다시 저장했어요 · 안 열리면 사진을 길게 눌러 저장해 주세요.',
-      'toast.shareTitle': '베일필름 사진',
+      'toast.shareTitle': '루미 사진',
       'toast.shareOpened': '공유 창을 열었어요. 갤러리·메신저로 저장할 수 있어요.',
       'toast.shareUnsupported': '이 브라우저는 공유하기를 지원하지 않아요. 사진을 길게 눌러 “이미지 저장”을 눌러 주세요.',
       'toast.shareFailed': '공유 창을 열지 못했어요. 사진을 길게 눌러 저장해 주세요.',
@@ -403,7 +407,7 @@
       'ai.emptyFile': '사진 파일만 고를 수 있어요.',
       'ai.proOnlyTitle': '✨ AI 스튜디오는 PRO 전용 (준비 중)',
       'ai.proDesc': 'AI 스튜디오 4종은 PRO 출시와 함께 열려요. 지금은 메뉴와 예상 크레딧만 미리 보여 드려요.',
-      'pro.brandTitle': '베일필름 PRO',
+      'pro.brandTitle': '루미 PRO',
       'pro.unlockTitle': '🔒 PRO로 무제한 잠금 해제 (준비 중)',
       'pro.soonBadge': '출시 예정 · 현재 실제 결제되지 않음',
       'pro.secretLimitDesc': (n) => `비밀 폴더 무료 체험 ${n}장을 모두 채웠어요. PRO가 출시되면 비밀 사진을 무제한으로 저장할 수 있어요. 이미 저장한 사진의 열람·PIN 해제·갤러리 내보내기·삭제는 지금도 항상 무료예요.`,
@@ -430,21 +434,26 @@
       'art.wrapAria': '환경별 아트 모드',
       'art.aria': '환경별 아트 모드 10종 — 환경만 탭하면 어울리는 예술 톤이 바로 적용돼요',
       'art.label': '🎨 아트 모드',
+      'art.original': '원본 · 내추럴',
       'art.moodSnow': '눈송이',
       'art.moodRain': '비 감성',
       'toast.artOn': (name) => `🎨 ${name} 아트 모드 — 환경에 맞는 예술 톤을 입혔어요`,
       'toast.artOff': '아트 모드를 해제했어요.',
     },
     en: {
-      'meta.title': 'VEIL FILM — Retro Film Camera',
+      'meta.title': 'LUMI — Retro Film Camera',
       'meta.desc': '10 retro film filters with a 90s digicam vibe. Grain, light leaks, date stamp, and Polaroid frames — photos are edited only in your browser and never sent to a server.',
       'meta.ogDesc': '10 retro film filters with date stamps and Polaroid frames',
       'lang.aria': 'Change language: English → Japanese → Korean',
       'lang.title': 'Language',
-      'splash.aria': 'VEIL FILM cover — tap to close',
+      'splash.aria': 'LUMI cover — tap to close',
       'splash.alt': 'A photographer holding a silver film camera shoots a passing woman in a golden-hour Seoul alley',
       'splash.tag': '90s Film Camera',
       'brand.title': 'Replay cover',
+      'brand.sub': 'MAGAZINE CAMERA',
+      'mtab.aria': 'Edit tool tabs',
+      'mtab.art': 'Art', 'mtab.film': 'Film', 'mtab.grade': 'Adjust',
+      'util.format': 'File format', 'util.sound': 'Shutter sound',
       'format.aria': 'Change save format (JPG / PNG)',
       'format.title': 'Save format',
       'rollBtn.aria': 'Open my film roll',
@@ -462,7 +471,7 @@
       'album.aria': 'Load a photo from your album', 'album': 'Album',
       'shutter.aria': 'Save photo', 'shutter.captureAria': 'Capture photo', 'shutter.label': 'Save',
       'camera.aria': 'Take a photo with the camera', 'camera.label': 'Camera', 'camera.flip': 'Flip', 'camera.flipAria': 'Switch between front and back camera',
-      'localNote': '100% Free · No Ads · No Sign-up · On-device Processing (Zero Photo Uploads)',
+      'localNote': 'Core features free · On-device processing (zero uploads)',
       'privacy.link': 'Privacy Policy',
       'sheet.close': 'Close',
       'sheet.tabs.aria': 'Adjustment type',
@@ -483,9 +492,9 @@
       'wm.sig.pos': 'Position', 'wm.pos.bl': 'Bottom Left', 'wm.pos.br': 'Bottom Right', 'wm.pos.tl': 'Top Left', 'wm.pos.tr': 'Top Right',
       'wm.sig.size': 'Size', 'wm.sig.opacity': 'Opacity',
       'wm.sig.hint': 'Leave it blank and nothing is added. Your signature is saved only on this device.',
-      'wm.logo.title': 'Logo Engraving', 'wm.logo.off': 'Turn Off Logo', 'wm.logo.toggleAria': 'Turn off logo engraving',
-      'wm.logo.desc': 'A tiny, classy ’98 film-camera style engraving sits in the corner.',
-      'wm.logo.free': 'Turn it off anytime · Free',
+      'wm.logo.title': 'Logo Engraving', 'wm.logo.off': 'Logo mark', 'wm.logo.toggleAria': 'Turn logo mark on or off',
+      'wm.logo.desc': 'A minimal LUMI logo mark — keep it off to preserve the photo’s natural look.',
+      'wm.logo.free': 'Off by default · turn it on or off anytime, free',
       'wm.qr.title': 'Location QR Watermark', 'wm.qr.toggleAria': 'Toggle location QR watermark',
       'wm.qr.notice': 'Off by default. Turn it on only at a café or travel spot.',
       'wm.qr.place': 'Place name', 'wm.qr.placePh': 'e.g. Yeonnam-dong cafe', 'wm.qr.coord': 'Coordinates (optional)',
@@ -566,7 +575,7 @@
       'toast.captured': 'Captured! Tap Save to keep it if you like it.',
       'toast.cameraOff': 'Camera turned off.',
       'toast.savedAgain': 'Saved to your device again · if it won’t open, press and hold the photo to save.',
-      'toast.shareTitle': 'VEIL FILM photo',
+      'toast.shareTitle': 'LUMI photo',
       'toast.shareOpened': 'Share sheet opened — you can save to Gallery or Messenger.',
       'toast.shareUnsupported': 'This browser doesn’t support sharing. Press and hold the photo and choose “Save Image”.',
       'toast.shareFailed': 'Couldn’t open the share sheet. Press and hold the photo to save.',
@@ -713,7 +722,7 @@
       'ai.emptyFile': 'Please choose an image file.',
       'ai.proOnlyTitle': '✨ AI Studio is PRO (coming soon)',
       'ai.proDesc': 'All 4 AI Studio tools open with PRO at launch. For now you can preview the menu and estimated credits.',
-      'pro.brandTitle': 'VEIL FILM PRO',
+      'pro.brandTitle': 'LUMI PRO',
       'pro.unlockTitle': '🔒 Unlock unlimited with PRO (coming soon)',
       'pro.soonBadge': 'Coming soon · No real payment is taken now',
       'pro.secretLimitDesc': (n) => `You’ve used all ${n} free Secret Folder trials. With PRO at launch you can save unlimited secret photos. Viewing, PIN unlock, exporting to gallery and deleting your saved photos stay free forever.`,
@@ -740,21 +749,26 @@
       'art.wrapAria': 'Scene Art Modes',
       'art.aria': '10 Scene Art Modes — tap an environment to apply its artistic tone',
       'art.label': '🎨 Art Modes',
+      'art.original': 'Original',
       'art.moodSnow': 'Snowfall',
       'art.moodRain': 'Rain Mood',
       'toast.artOn': (name) => `🎨 ${name} Art Mode — an artistic tone for that scene`,
       'toast.artOff': 'Art Mode turned off.',
     },
     ja: {
-      'meta.title': 'VEIL FILM — エモいフィルムカメラ',
+      'meta.title': 'LUMI — エモいフィルムカメラ',
       'meta.desc': '90年代のガラケー・フィルム感を楽しめる写真フィルター10種。グレイン・光漏れ・日付スタンプ・ポラロイドフレームまで — 写真はこのブラウザ内だけで処理され、サーバーには送信されません。',
       'meta.ogDesc': '90年代のガラケー・フィルム感フィルター10種と日付スタンプ・ポラロイドフレーム',
       'lang.aria': '言語を切り替える：日本語 → 英語 → 韓国語',
       'lang.title': '言語',
-      'splash.aria': 'VEIL FILM カバー — タップで閉じる',
+      'splash.aria': 'LUMI カバー — タップで閉じる',
       'splash.alt': 'ゴールデンアワーのソウルの路地で、シルバーのフィルムカメラを構える写真家と通りすがりの女性',
       'splash.tag': '90年代フィルムカメラ',
       'brand.title': 'カバーをもう一度見る',
+      'brand.sub': 'マガジンカメラ',
+      'mtab.aria': '編集ツールタブ',
+      'mtab.art': 'アート', 'mtab.film': 'フィルム', 'mtab.grade': '補正',
+      'util.format': '保存形式', 'util.sound': 'シャッター音',
       'format.aria': '保存形式を切り替える (JPG / PNG)',
       'format.title': '保存形式',
       'rollBtn.aria': 'マイフィルムロールを開く',
@@ -772,7 +786,7 @@
       'album.aria': 'アルバムから写真を読み込む', 'album': 'アルバム',
       'shutter.aria': '写真を保存', 'shutter.captureAria': '写真を撮る', 'shutter.label': '保存',
       'camera.aria': 'カメラで撮影', 'camera.label': 'カメラ', 'camera.flip': '切替', 'camera.flipAria': '前面・背面カメラを切り替える',
-      'localNote': '100%無料 · 広告なし · 登録不要 · 端末内で処理(写真サーバー送信 0)',
+      'localNote': '基本機能は無料 · 端末内で処理(サーバー送信 0)',
       'privacy.link': 'プライバシーポリシー',
       'sheet.close': '閉じる',
       'sheet.tabs.aria': '調整の種類',
@@ -793,9 +807,9 @@
       'wm.sig.pos': '位置', 'wm.pos.bl': '左下', 'wm.pos.br': '右下', 'wm.pos.tl': '左上', 'wm.pos.tr': '右上',
       'wm.sig.size': 'サイズ', 'wm.sig.opacity': '不透明度',
       'wm.sig.hint': '空欄なら写真に入りません。入力したサインはこの端末にのみ保存されます。',
-      'wm.logo.title': 'ロゴ刻印', 'wm.logo.off': 'ロゴ刻印オフ', 'wm.logo.toggleAria': 'ロゴ刻印をオフにする',
-      'wm.logo.desc': '’98フィルムカメラの刻印のように、小さく上品に隅へ入ります。',
-      'wm.logo.free': 'いつでもオフにできます · 無料',
+      'wm.logo.title': 'ロゴ刻印', 'wm.logo.off': 'ロゴ刻印', 'wm.logo.toggleAria': 'ロゴ刻印のオン・オフ',
+      'wm.logo.desc': 'ミニマルなLUMIロゴ刻印 — 写真本来の雰囲気を残したいときはオフに。',
+      'wm.logo.free': '既定はオフ · いつでも無料でオン・オフできます',
       'wm.qr.title': '位置QRウォーターマーク', 'wm.qr.toggleAria': '位置QRウォーターマークのオン・オフ',
       'wm.qr.notice': '初期設定はオフです。カフェや旅先でだけオンにしてください。',
       'wm.qr.place': '場所名', 'wm.qr.placePh': '例：代官山カフェ', 'wm.qr.coord': '座標（任意）',
@@ -876,7 +890,7 @@
       'toast.captured': '撮れました！気に入ったら保存を押して残しましょう。',
       'toast.cameraOff': 'カメラをオフにしました。',
       'toast.savedAgain': '端末にもう一度保存しました · 開かないときは写真を長押しして保存してください。',
-      'toast.shareTitle': 'VEIL FILMの写真',
+      'toast.shareTitle': 'LUMIの写真',
       'toast.shareOpened': '共有シートを開きました。ギャラリーやメッセンジャーに保存できます。',
       'toast.shareUnsupported': 'このブラウザは共有に対応していません。写真を長押しして「画像を保存」を押してください。',
       'toast.shareFailed': '共有シートを開けませんでした。写真を長押しして保存してください。',
@@ -1023,7 +1037,7 @@
       'ai.emptyFile': '画像ファイルだけ選べます。',
       'ai.proOnlyTitle': '✨ AIスタジオはPRO専用（準備中）',
       'ai.proDesc': 'AIスタジオ4種はPROのリリースとともに開きます。今はメニューと予想クレジットだけを先にお見せしています。',
-      'pro.brandTitle': 'VEIL FILM PRO',
+      'pro.brandTitle': 'LUMI PRO',
       'pro.unlockTitle': '🔒 PROで無制限にロック解除（準備中）',
       'pro.soonBadge': 'リリース予定 · 現在は実際の決済は行われません',
       'pro.secretLimitDesc': (n) => `シークレットフォルダの無料体験${n}枚を使い切りました。PROのリリース後は無制限に保存できます。すでに保存した写真の閲覧・PIN解除・ギャラリーへの書き出し・削除は今もずっと無料です。`,
@@ -1050,6 +1064,7 @@
       'art.wrapAria': 'シーン別アートモード',
       'art.aria': 'シーン別アートモード10種 — シーンをタップするだけで似合うアートトーンがすぐに',
       'art.label': '🎨 アートモード',
+      'art.original': 'オリジナル',
       'art.moodSnow': '雪量',
       'art.moodRain': '雨の質感',
       'toast.artOn': (name) => `🎨 ${name} アートモード — シーンに合うエモいトーンを適用しました`,
@@ -1248,7 +1263,7 @@
     fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 0 },
     leakSide: 'none',
     grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 },
-    stamp: '98',
+    stamp: 'off',
     ratio: '3:4',
     memo: '',
     format: 'jpg',
@@ -1268,7 +1283,7 @@
     /* v7 워터마크 3종 — 서명(기본 OFF · 입력값만 localStorage 저장) · 로고 각인(기본 ON) · 위치 QR(기본 OFF · 비저장) */
     wm: {
       sig: { on: false, text: '', style: 'typewriter', pos: 'bl', size: 100, opacity: 85 },
-      logoOn: true,
+      logoOn: false,
       qr: { on: false, label: '', coordText: '', lat: null, lng: null, map: 'google' },
     },
   };
@@ -1734,7 +1749,7 @@
     }
   }
 
-  /* 0% = 원본 그대로 · 값이 올라갈수록 피부결 스무딩(에지 보존) → 화사한 톤업 → 생기 글로우 → 미세 윤곽 */
+  /* 0% = 원본 그대로 · 값이 올라갈수록 피부결 스무딩(에지 보존) → 화사한 톤업 → 생기 광택 → 미세 윤곽 */
   function applyYouth(ctx2d, w, h) {
     const t = clamp((state.grade.youth || 0) / 100, 0, 1);
     if (t <= 0.001) return;
@@ -1800,7 +1815,7 @@
       let r = lutR[wR[j] < 0 ? 0 : wR[j] > 255 ? 255 : Math.round(wR[j])];
       let g = lutG[wG[j] < 0 ? 0 : wG[j] > 255 ? 255 : Math.round(wG[j])];
       let b = lutB[wB[j] < 0 ? 0 : wB[j] > 255 ? 255 : Math.round(wB[j])];
-      // 4) 은은한 생기 글로우 (밝은 부분이 부드럽게 번지는 스크린 블렌드)
+      // 4) 은은한 생기 광택 (밝은 부분이 부드럽게 번지는 스크린 블렌드)
       const br = sR[j] / 255, bg = sG[j] / 255, bb = sB[j] / 255;
       const ar = glow * br * br, ag = glow * bg * bg * 0.9, ab = glow * bb * bb * 0.72;
       r = 255 - (255 - r) * (1 - ar);
@@ -4955,10 +4970,10 @@
     return { x: x0 + mx, y: y0 + ph - my - h };
   }
 
-  /* ② 앱 기본 감성 로고 각인 — 작은 카메라 글리프 + 베일필름 '98 (반투명 크림 각인) */
+  /* ② 앱 기본 감성 로고 각인 — 작은 카메라 글리프 + 루미 '98 (반투명 크림 각인) */
   function drawWmLogo(ctx2d, L, layout, k) {
     const corner = layout.logo.corner;
-    const brand = lang === 'ja' ? 'VEIL FILM' : lang === 'en' ? 'VEIL FILM' : '베일필름';
+    const brand = 'LUMI';
     const year = "'98";
     const iconW = 28 * k, iconH = 22 * k;
     const fs = Math.max(9, 21 * k);
@@ -5426,7 +5441,7 @@
     syncRadioSeg(wmSigPosSeg, 'pos', wm.sig.pos);
     if (wmSigSizeRange) { wmSigSizeRange.value = wm.sig.size; wmSigSizeVal.textContent = wm.sig.size + '%'; setRangeFill(wmSigSizeRange); }
     if (wmSigOpacityRange) { wmSigOpacityRange.value = wm.sig.opacity; wmSigOpacityVal.textContent = wm.sig.opacity + '%'; setRangeFill(wmSigOpacityRange); }
-    if (wmLogoOffToggle) wmLogoOffToggle.setAttribute('aria-checked', wm.logoOn ? 'false' : 'true');
+    if (wmLogoOffToggle) wmLogoOffToggle.setAttribute('aria-checked', wm.logoOn ? 'true' : 'false');
     if (wmQrToggle) wmQrToggle.setAttribute('aria-checked', wm.qr.on ? 'true' : 'false');
     syncRadioSeg(wmQrMapSeg, 'map', wm.qr.map || 'google');
     if (wmQrLabelInput && wmQrLabelInput.value !== wm.qr.label) wmQrLabelInput.value = wm.qr.label;
@@ -5655,6 +5670,19 @@
     lab.setAttribute('aria-hidden', 'true');
     lab.textContent = t('art.label');
     artStrip.appendChild(lab);
+    /* v16 — 첫 칩 ‘원본 · 내추럴’ — 아트 프리셋 없이 필름 기본값으로 되돌린다 */
+    const orig = document.createElement('button');
+    orig.type = 'button';
+    orig.className = 'achip achip-orig' + (state.art ? '' : ' is-active');
+    orig.dataset.art = '';
+    orig.setAttribute('role', 'radio');
+    orig.setAttribute('aria-checked', state.art ? 'false' : 'true');
+    orig.setAttribute('aria-label', t('art.original'));
+    const oic = document.createElement('span'); oic.className = 'achip-ic'; oic.setAttribute('aria-hidden', 'true'); oic.textContent = '◯';
+    const onm = document.createElement('span'); onm.className = 'achip-name'; onm.textContent = t('art.original');
+    orig.appendChild(oic); orig.appendChild(onm);
+    orig.addEventListener('click', selectOriginalArt);
+    artStrip.appendChild(orig);
     ART_MODES.forEach((m) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -5673,7 +5701,8 @@
   function updateArtUI() {
     if (artStrip) {
       Array.from(artStrip.querySelectorAll('.achip')).forEach((b) => {
-        const on = b.dataset.art === state.art;
+        const id = b.dataset.art || '';
+        const on = state.art ? id === state.art : id === '';
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-checked', on ? 'true' : 'false');
       });
@@ -5694,6 +5723,17 @@
     if (!state.art) return;
     state.art = '';
     updateArtUI();
+  }
+  /* v16 — ‘원본 · 내추럴’ 칩: 아트 프리셋을 걷어내고 필름 기본값으로 */
+  function selectOriginalArt() {
+    if (!state.art) { updateArtUI(); return; }
+    state.art = '';
+    const f = FILTERS.find((x) => x.id === state.filterId) || FILTERS[0];
+    applyFilterDefaults(f);
+    syncUI();
+    updateArtUI();
+    toast(t('toast.artOff'), 2200);
+    schedulePreview();
   }
   function applyArtMode(id) {
     const m = artModeById(id);
@@ -5752,47 +5792,72 @@
   /* ════════════════════════════ 바텀시트 ════════════════════════════ */
   let sheetOpen = false;
   let activeTab = 'fx';
+  let mainTab = 'art';
+
+  /* v16 — 메인 도구 탭: 아트(기본) · 필름 · 보정(효과/보정/날짜/프레임 인라인 시트) · AI(모달) */
+  const mainTabs = Array.from(document.querySelectorAll('.mtab[data-mtab]'));
+  const mainPanels = Array.from(document.querySelectorAll('.mpanel[data-mpanel]'));
 
   function switchTab(tab) {
     const tb = tab || 'fx';
     activeTab = tb;
-    sheetTitle.textContent = t('sheet.' + tb) === ('sheet.' + tb) ? t('sheet.default') : t('sheet.' + tb);
+    if (sheetTitle) sheetTitle.textContent = t('sheet.' + tb) === ('sheet.' + tb) ? t('sheet.default') : t('sheet.' + tb);
     stabButtons.forEach((b) => {
-      const on = b.dataset.tab === tab;
+      const on = b.dataset.tab === tb;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    panelEls.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tab));
-    if (sheet) sheet.classList.toggle('stamp-tab', tab === 'stamp');
-    if (app) app.classList.toggle('stamp-tab', tab === 'stamp');
+    panelEls.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tb));
+    if (sheet) sheet.classList.toggle('stamp-tab', tb === 'stamp');
+    if (app) app.classList.toggle('stamp-tab', tb === 'stamp');
     if (sheetBody) sheetBody.scrollTop = 0;
-    // 보정(편집·핀치 줌) 탭에서는 스테이지를 직접 만질 수 있게 배경 레이어가 포인터를 통과시킨다
-    if (sheetBackdrop) sheetBackdrop.classList.toggle('pass-stage', tab === 'grade');
+    applyZoomTransform();
+  }
+
+  function setMainTab(id) {
+    if (id === 'ai') { openAiStudio(); return; }
+    if (id !== 'art' && id !== 'film' && id !== 'grade') id = 'art';
+    mainTab = id;
+    mainTabs.forEach((b) => {
+      const on = b.dataset.mtab === id;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    mainPanels.forEach((p) => {
+      const on = p.dataset.mpanel === id;
+      p.classList.toggle('is-active', on);
+      p.hidden = !on;
+    });
+    sheetOpen = id === 'grade';
+    app.classList.toggle('sheet-open', sheetOpen);
+    if (sheetOpen) switchTab(activeTab || 'fx');
+    else {
+      if (sheet) sheet.classList.remove('stamp-tab');
+      app.classList.remove('stamp-tab');
+    }
+    requestAnimationFrame(() => fitViewfinder());
     applyZoomTransform();
   }
 
   function openSheet(tab) {
     closeRoll();
-    switchTab(tab || 'fx');
-    app.classList.add('sheet-open');
-    sheet.hidden = false;
-    sheetBackdrop.hidden = false;
-    sheetOpen = true;
-    requestAnimationFrame(() => fitViewfinder());
-    applyZoomTransform();
+    activeTab = tab || 'fx';
+    setMainTab('grade');
   }
   function closeSheet() {
     if (!sheetOpen) return;
-    sheet.hidden = true;
-    sheetBackdrop.hidden = true;
+    if (mainTab === 'grade') { setMainTab('art'); return; }
     sheetOpen = false;
     app.classList.remove('sheet-open');
-    sheet.classList.remove('stamp-tab');
+    if (sheet) sheet.classList.remove('stamp-tab');
     app.classList.remove('stamp-tab');
-    requestAnimationFrame(() => fitViewfinder());
     applyZoomTransform();
   }
 
+  mainTabs.forEach((b) => b.addEventListener('click', () => {
+    if (b.id === 'aiToolBtn') return;   /* AI 탭은 openAiStudio 전용 리스너가 모달을 연다 */
+    setMainTab(b.dataset.mtab);
+  }));
   toolButtons.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.sheet === 'frame') {
       state.frameTab = SPECIAL_FRAMES[state.ratio] ? 'edition' : (collageOn() ? 'collage' : 'basic');
@@ -5801,8 +5866,9 @@
     openSheet(b.dataset.sheet);
   }));
   stabButtons.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-  sheetClose.addEventListener('click', closeSheet);
-  sheetBackdrop.addEventListener('click', closeSheet);
+  if (sheetClose) sheetClose.addEventListener('click', closeSheet);
+  if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeSheet);
+  setMainTab('art');
 
   /* ════════════════════════════ 효과·보정 컨트롤 ════════════════════════════ */
   grainRange.addEventListener('input', () => { state.fx.grain = Number(grainRange.value); grainVal.textContent = state.fx.grain + '%'; setRangeFill(grainRange); updateToolDots(); schedulePreview(); });
@@ -6558,7 +6624,7 @@
     const blob = enc.blob;
 
     const now = new Date();
-    const filename = `veilfilm_${stampForFile(now)}.${enc.ext}`;   // 특수문자·한글·공백 없는 고정 파일명
+    const filename = `lumi_${stampForFile(now)}.${enc.ext}`;   // 특수문자·한글·공백 없는 고정 파일명
     triggerDownload(blob, filename);
 
     // 필름롤 썸네일
@@ -6634,8 +6700,8 @@
      · 표지를 탭해서 닫으면 사용자 제스처 안에서 바로 재생.
      · 1.4초 자동 닫힘 때 브라우저가 자동재생을 막으면(NotAllowedError) 조용히 넘기고,
        직후 첫 터치·클릭·키 입력에서 한 번 자연스럽게 재생한다(콘솔 오류 0). */
-  /* v15 베일필름 — 기존 intro_ko.mp3 가 변경 전 앱 이름을 말하고 있어 기본 재생을 잠시 꺼 둔다.
-     새 베일필름 안내 음성 MP3로 교체할 준비가 되면 INTRO_ENABLED = true 로 바꿔 준다. */
+  /* v15 루미 — 기존 intro_ko.mp3 가 변경 전 앱 이름을 말하고 있어 기본 재생을 잠시 꺼 둔다.
+     새 루미 안내 음성 MP3로 교체할 준비가 되면 INTRO_ENABLED = true 로 바꿔 준다. */
   const INTRO_ENABLED = false;
   const INTRO_SRC = {
     ko: 'assets/audio/intro_ko.mp3?v=15',
@@ -6647,7 +6713,7 @@
   let introFallbackHandler = null;
 
   function ensureIntroAudio(code) {
-    if (!INTRO_ENABLED) return null;   // v15 — 새 베일필름 MP3 교체 전까지 오프닝 음성 사용 안 함
+    if (!INTRO_ENABLED) return null;   // v15 — 새 루미 MP3 교체 전까지 오프닝 음성 사용 안 함
     const key = (code === 'en' || code === 'ja') ? code : 'ko';
     let a = introAudios[key];
     if (!a) {
@@ -6893,7 +6959,7 @@
     if (!viewerItem) return;
     if (viewerItem.blob) {
       const ext = (viewerItem.blob.type || 'image/jpeg').includes('png') ? 'png' : 'jpg';
-      triggerDownload(viewerItem.blob, `veilfilm_${stampForFile(new Date(viewerItem.createdAt))}.${ext}`);
+      triggerDownload(viewerItem.blob, `lumi_${stampForFile(new Date(viewerItem.createdAt))}.${ext}`);
       toast(t('toast.photoSavedDevice'));
     } else {
       toast(t('toast.cannotResave'));
@@ -7456,7 +7522,7 @@
   function secretDownloadName(meta, suffix) {
     const stamp = stampForFile(new Date((meta && meta.createdAt) || Date.now()));
     const ext = meta && meta.ext === 'png' ? 'png' : 'jpg';
-    return `veilfilm_${stamp}${suffix || ''}.${ext}`;
+    return `lumi_${stamp}${suffix || ''}.${ext}`;
   }
 
   let secretExporting = false;
@@ -7839,7 +7905,7 @@
   /* ════════════════════════════ 📍 GPS 국가 자동 전환 (v15) ════════════════════════════
      · 외부 API 요청 0 — 좌표 → 국가 판별은 기기 안의 오프라인 좌표 경계 박스로만 한다.
      · 1단계(즉시): 타임존(서울→ko, 도쿄→ja, 그 외 navigator.languages) → 언어
-     · 2단계(GPS): 현재 좌표 → 국가(한국·일본·미국·글로벌) → 언어 자동 전환 (베일필름은 KO/EN/JA 3개국어 — 기타 지역은 en/Global)
+     · 2단계(GPS): 현재 좌표 → 국가(한국·일본·미국·글로벌) → 언어 자동 전환 (루미는 KO/EN/JA 3개국어 — 기타 지역은 en/Global)
      · 사용자가 언어 버튼을 직접 누르면 수동(langMode=manual)으로 기억해 새로고침·GPS가 덮어쓰지 않는다.
      · 📍 배지를 누르면 수동을 풀고 다시 GPS 자동 모드로 돌아간다. */
   const LS_LANGMODE = 'retroon_langmode_v1';
@@ -8087,10 +8153,10 @@
     setMetaAttr('name', 'description', t('meta.desc'));
     setMetaAttr('property', 'og:title', t('meta.title'));
     setMetaAttr('property', 'og:description', t('meta.ogDesc'));
-    setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '베일필름' : lang === 'ja' ? 'VEIL FILM' : 'VEIL FILM');
-    if (brandNameEl) brandNameEl.innerHTML = lang === 'ko' ? '베일<em>필름</em>' : lang === 'ja' ? 'VEIL <em>FILM</em>' : 'VEIL <em>FILM</em>';
-    if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? '베일필름' : lang === 'ja' ? 'VEIL FILM' : 'VEIL FILM');
-    if (splashWordEl) splashWordEl.innerHTML = lang === 'ko' ? '베일<em>필름</em>' : lang === 'ja' ? 'VEIL <em>FILM</em>' : 'VEIL <em>FILM</em>';
+    setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '루미' : lang === 'ja' ? 'LUMI' : 'LUMI');
+    if (brandNameEl) brandNameEl.innerHTML = 'LU<em>MI</em>';
+    if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? 'LUMI 루미' : 'LUMI');
+    if (splashWordEl) splashWordEl.innerHTML = lang === 'ko' ? '루<em>미</em>' : 'LU<em>MI</em>';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
@@ -8157,7 +8223,7 @@
   });
 
   /* ════════════════════════════ v11 앱 실행 표지 (스플래시) — v9 타이포 표지 복원 ════════════════════════════
-     앱을 열면 1.4초 동안 타이포 표지(베일필름 + 90년대 필름 감성 카메라 + 진행선)를 보여 주고 부드럽게 사라진다.
+     앱을 열면 1.4초 동안 타이포 표지(루미 + 90년대 필름 감성 카메라 + 진행선)를 보여 주고 부드럽게 사라진다.
      화면을 탭하면 즉시 닫히고, 헤더의 로고를 누르면 다시 볼 수 있다. */
   const SPLASH_MS = 1400;
   const SPLASH_FADE_MS = 540;
