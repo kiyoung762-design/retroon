@@ -1,5 +1,18 @@
 # 🤍 루미 (LUMI) — 미니멀 화이트 매거진 카메라
 
+> v18 — 앱을 열었을 때 첫 화면 기본값을 **‘원본 · 내추럴’(무보정 원본 사진)** 으로 초기화했습니다. 아트·필름·효과·보정을 아무리 쓰고 새로고침해도 첫 화면은 다시 깨끗한 원본으로 시작하고, 사용자가 아트·필름 탭에서 직접 고를 때만 즉시 적용됩니다. ‘원본 · 내추럴’ 칩을 누르면 아트·필름·효과·보정을 모두 걷어낸 무보정 원본으로 돌아옵니다. 비밀저장소 PIN/암호문·언어·GPS·필름롤은 그대로 보존됩니다.
+
+## v18 — 첫 화면 ‘원본 · 내추럴’ 기본값
+
+- **기본 상태** — `state.filterId = 'none'`(필름 없음) · `state.art = ''` · 효과 4종(그레인·비네트·번짐·할레이션) 0 · 빛샘 없음 · 보정 5종(노출·대비·채도·색온도·동안) 0 · 날짜 스탬프 OFF · 로고 각인 OFF.
+- **무보정 원본** — `ORIGINAL_FILTER`(내부 id `none`) 추가. `buildPipeline()` 이 아트·필름 없음 + 효과·보정 0 을 `pipe.raw` 로 판정하면 색보정·동안·디테일 샤픈을 건너뛰고 소스 픽셀을 그대로 그립니다(원본 비교 `compare` 와 픽셀 동일).
+- **아트 ‘원본 · 내추럴’ 칩** — 누르면 아트·필름·보정을 모두 걷어낸 깨끗한 원본으로(`applyOriginalDefaults` / `resetToOriginal`). 아트 칩을 다시 눌러 해제할 때도 동일. 토스트 `toast.original` KO/EN/JA.
+- **새로고침·첫 실행** — `init()` 에서 `loadPrefs()` 뒤 `applyOriginalDefaults()` + `state.stamp = 'off'` + `state.wm.logoOn = false`. 이전에 고른 아트·필름·스탬프가 첫 화면을 덮지 않음.
+- **보존** — `localStorage` 의 비밀저장소 PIN 메타(`retroon_secret_v1`)·언어(`retroon_langmode_v1`/`retroon_lang`)·GPS(`retroon_geo_v1`/`retroon_geosrc_v1`)·`retroon_prefs_v1`(형식/소리 등) 와 IndexedDB `retroon-roll`(필름롤·`secret_photos`)은 지우지 않음.
+- **v17 회귀 0** — 인앱 카메라·원본 비교 고착 수정·비밀저장소·아트 10종·필름 10종·보정·프레임 그대로(verify_v17 기능 항목 전부 통과, 버전 문자열 2항목만 v18로 갱신).
+- 검증: `tools/verify_v18.py` (Playwright · 390×844 · 40항목)
+- 캐시: `sw.js` `retroon-shell-v18`, 자산 `?v=18`.
+
 > v17 — 「사진을 찍거나 불러온 뒤 아트·필름·보정을 바꿔도 사진이 안 바뀜」 버그를 고치고, **카메라 버튼을 누르면 앱 뷰파인더 안에서 실시간 카메라 화면(getUserMedia)** 이 흐르며 필터가 실시간으로 먹는 **인앱 카메라**를 넣었습니다. 셔터 = 찰칵 촬영 → 그 사진을 편집 프리뷰로 올리고 스트림을 끔 → 아트·필름·보정을 자유롭게 바꾼 뒤 다시 셔터(저장). getUserMedia 를 못 쓰는 기기·권한 거부·비보안 환경에서는 안내 토스트와 함께 기기 기본 카메라(`<input type="file" capture="environment">`)로 안전하게 폴백합니다.
 
 ## v17 — 촬영 후 필터 변경 버그 수정 + 인앱 실시간 카메라
@@ -12,7 +25,7 @@
 - **고해상도 로더** — `createImageBitmap({imageOrientation:'from-image'})` 1순위, 긴 변 2400px 초과 시 축소, 실패 시 `<img>` 폴백 (EXIF 회전·대용량 사진 안전).
 - **i18n** — `toast.cameraFallback` KO/EN/JA 추가, 라이브 버튼·전환 라벨 번역.
 - 검증: `tools/verify_v17.py` (Playwright · 390×844 · 59항목 — 가짜 카메라 스트림으로 라이브 촬영 → 아트/필름/보정 픽셀 해시, compare 고착, 비밀저장소 저장, 폴백, EN/JA 한글 0, 에러 0, 넘침 0)
-- 캐시: `sw.js` `retroon-shell-v17`, 자산 `?v=17`.
+- 캐시: `sw.js` `retroon-shell-v18`, 자산 `?v=18`.
 
 > v16 — 앱 표시명을 **루미 (LUMI)** 로 바꾸고, 이전의 90년대 다크·주황 테마를 완전히 걷어낸 **미니멀 화이트 매거진 톤**으로 전면 리디자인했습니다. 기존 URL·저장소(`kiyoung762-design/retroon`), IndexedDB DB 이름(`retroon-roll`), `localStorage` 키는 데이터 보존을 위해 그대로입니다. 다운로드 파일명 접두사는 `lumi_`, 오프닝 음성은 새 음성으로 교체할 때까지 기본 재생 OFF(`INTRO_ENABLED = false`).
 
@@ -49,7 +62,7 @@
 - **날짜 스탬프**: `'98 12 19` / `'26 12 19` / 오늘 날짜 / 끄기(기본) — 오렌지 7세그먼트 LCD
 - **프레임**: 3:4 · 1:1 · 9:16 · 폴라로이드 · 에디션 6종 × 스타일 5종 = 30종 · 분할(콜라주) 15종
 - **워터마크 3종**: 나만의 서명 · 앱 로고 각인(기본 OFF · 무료 토글) · 위치 QR(기본 OFF · 로컬 `vendor/qrcode.js`)
-- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v16`)
+- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v18`)
 
 ## 구조
 
@@ -65,11 +78,12 @@ assets/samples/*.jpg   샘플 실사 사진 4장
 icons/*                앱 아이콘
 tools/verify_v16.py    Playwright 검증 스크립트 — v16 (화이트 매거진 · 전체 기능 회귀 · KO/EN/JA · 390×844)
 tools/verify_v17.py    Playwright 검증 스크립트 — v17 (인앱 카메라 · 촬영 후 필터 변경 · compare 고착 · 폴백 · KO/EN/JA)
+tools/verify_v18.py    Playwright 검증 스크립트 — v18 (첫 화면 ‘원본 · 내추럴’ 기본값 · 무보정 원본 픽셀 · 새로고침 초기화 · 저장값 보존)
 ```
 
 ## 검증
 
 ```
 LD_LIBRARY_PATH=/workspace/.sysroot/root/usr/lib/x86_64-linux-gnu \
-  python3 tools/verify_v17.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
+  python3 tools/verify_v18.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 ```

@@ -75,6 +75,14 @@
     },
   ];
 
+  /* v18 — ‘원본 · 내추럴’ = 필름·효과·보정 전부 없는 무보정 원본 (필름 칩 10종에는 넣지 않는다) */
+  const ORIGINAL_FILTER = {
+    id: 'none', name: '원본 · 내추럴', nameEn: 'Original · Natural', nameJa: 'オリジナル · ナチュラル',
+    sw: ['#ffffff', '#d9d9d9', '#8c8c8c'],
+    g: null,
+    fx: { grain: 0, leak: 'none', vignette: 0, bloom: 0, halation: 0 },
+  };
+
   const SPECIAL_FRAMES = { newspaper: true, bromide: true, magazine: true, cassette: true, cinema: true, cd: true };
   const BASE_DIMS = { '3:4': [1080, 1440], '1:1': [1080, 1080], '9:16': [1080, 1920], 'polaroid': [1200, 1400], 'newspaper': [1080, 1440], 'bromide': [1080, 1440], 'magazine': [1080, 1440], 'cassette': [1080, 1440], 'cinema': [1080, 1440], 'cd': [1080, 1080] };
   const POL_MARGIN = 60;   // 폴라로이드 여백(1080 기준)
@@ -440,6 +448,7 @@
       'art.moodRain': '비 감성',
       'toast.artOn': (name) => `🎨 ${name} 아트 모드 — 환경에 맞는 예술 톤을 입혔어요`,
       'toast.artOff': '아트 모드를 해제했어요.',
+      'toast.original': '원본 · 내추럴 사진으로 되돌렸어요.',
     },
     en: {
       'meta.title': 'LUMI — Retro Film Camera',
@@ -756,6 +765,7 @@
       'art.moodRain': 'Rain Mood',
       'toast.artOn': (name) => `🎨 ${name} Art Mode — an artistic tone for that scene`,
       'toast.artOff': 'Art Mode turned off.',
+      'toast.original': 'Back to the original photo.',
     },
     ja: {
       'meta.title': 'LUMI — エモいフィルムカメラ',
@@ -1072,6 +1082,7 @@
       'art.moodRain': '雨の質感',
       'toast.artOn': (name) => `🎨 ${name} アートモード — シーンに合うエモいトーンを適用しました`,
       'toast.artOff': 'アートモードを解除しました。',
+      'toast.original': 'オリジナル写真に戻しました。',
     },
   };
 
@@ -1260,10 +1271,11 @@
 
   /* ════════════════════════════ 상태 ════════════════════════════ */
   const state = {
-    filterId: 'd98',
+    /* v18 — 첫 화면은 언제나 ‘원본 · 내추럴’ (필름·아트·효과·보정 없음) */
+    filterId: 'none',
     art: '',
     artMoods: { snow: ART_MOOD_DEFAULT, rain: ART_MOOD_DEFAULT },
-    fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 0 },
+    fx: { grain: 0, leak: 'none', vignette: 0, bloom: 0, halation: 0 },
     leakSide: 'none',
     grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 },
     stamp: 'off',
@@ -1511,12 +1523,17 @@
   /* ════════════════════════════ 작은 유틸 ════════════════════════════ */
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const pad2 = (n) => String(n).padStart(2, '0');
-  function currentFilter() { return FILTERS.find((f) => f.id === state.filterId) || FILTERS[0]; }
+  function currentFilter() {
+    if (state.filterId === 'none') return ORIGINAL_FILTER;
+    return FILTERS.find((f) => f.id === state.filterId) || ORIGINAL_FILTER;
+  }
   function filterName(f) { return L3(f.name, f.nameEn || f.name, f.nameJa || f.name); }
   function sampleName(s) { return L3(s.name, s.nameEn || s.name, s.nameJa || s.name); }
   function filterNameOfItem(it) {
-    const f = it ? FILTERS.find((x) => x.id === it.filterId) : null;
-    return f ? filterName(f) : ((it && it.filterName) || '');
+    if (!it) return '';
+    if (it.filterId === 'none') return filterName(ORIGINAL_FILTER);
+    const f = FILTERS.find((x) => x.id === it.filterId);
+    return f ? filterName(f) : (it.filterName || '');
   }
   function collageLayoutName(lay) { return t('layout.' + lay.id); }
   const BORDER_VAL_KEY = { '#FFFFFF': 'white', '#141416': 'black', '#F4EFE6': 'cream', '#E8D59B': 'gold.val' };
@@ -1669,14 +1686,24 @@
       }
     }
 
+    const grainV = clamp(fx.grain, 0, 100);
+    const vignetteV = clamp(fx.vignette, 0, 100);
+    const bloomV = clamp(fx.bloom, 0, 100);
+    const halationV = clamp(fx.halation == null ? 0 : fx.halation, 0, 100);
+    /* v18 — 무보정 원본: 아트·필름 없음 + 효과·보정 모두 0 이면 픽셀 가공(디테일 샤픈 포함)을 건너뛴다 */
+    const raw = f.id === 'none' && !state.art && sat === 1 && exp === 0 && conRaw === 0 && temp === 0 && tint === 0 && fade === 0
+      && !(adj.youth || 0) && grainV <= 0 && vignetteV <= 0 && bloomV <= 0 && halationV <= 0
+      && (!state.leakSide || state.leakSide === 'none');
+
     pipe = {
       m: M, luts,
-      grain: clamp(fx.grain, 0, 100),
-      vignette: clamp(fx.vignette, 0, 100),
-      bloom: clamp(fx.bloom, 0, 100),
-      halation: clamp(fx.halation == null ? 0 : fx.halation, 0, 100),
+      grain: grainV,
+      vignette: vignetteV,
+      bloom: bloomV,
+      halation: halationV,
       leakSide: state.leakSide,
       mono: sat < 0.06,
+      raw,
     };
   }
 
@@ -5259,7 +5286,10 @@
     if (src) {
       if (collageOn() && !compare) drawCollageWork(wctx, L.pw, L.ph);
       else drawCover(wctx, src, 0, 0, L.pw, L.ph, src.mirror);
-      if (!compare) { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); applyDetail(wctx, L.pw, L.ph); }
+      if (!compare) {
+        if (pipe && pipe.raw) { /* v18 — 무보정 원본은 소스 픽셀 그대로 (색보정·동안·디테일 샤픈 0) */ }
+        else { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); applyDetail(wctx, L.pw, L.ph); }
+      }
     } else {
       // 사진을 아직 못 불러온 순간의 안내
       wctx.fillStyle = '#18181c';
@@ -5735,29 +5765,30 @@
     state.art = '';
     updateArtUI();
   }
-  /* v16 — ‘원본 · 내추럴’ 칩: 아트 프리셋을 걷어내고 필름 기본값으로 */
-  function selectOriginalArt() {
-    if (!state.art) { updateArtUI(); return; }
+  /* v18 — ‘원본 · 내추럴’: 아트·필름·효과·보정을 모두 걷어낸 깨끗한 무보정 원본으로 되돌린다 */
+  function applyOriginalDefaults() {
     state.art = '';
-    const f = FILTERS.find((x) => x.id === state.filterId) || FILTERS[0];
-    applyFilterDefaults(f);
+    state.filterId = 'none';
+    applyFilterDefaults(ORIGINAL_FILTER);
+  }
+  function resetToOriginal() {
+    applyOriginalDefaults();
+    noiseIdx = (noiseIdx + 1) % noiseTiles.length;
     syncUI();
     updateArtUI();
-    toast(t('toast.artOff'), 2200);
     schedulePreview();
+  }
+  function selectOriginalArt() {
+    resetToOriginal();
+    toast(t('toast.original'), 2200);
   }
   function applyArtMode(id) {
     const m = artModeById(id);
     if (!m) return;
     if (state.art === id) {
-      // 같은 칩을 다시 누르면 해제 — 지금 필름의 기본값으로 되돌린다
-      state.art = '';
-      const f = FILTERS.find((x) => x.id === state.filterId) || FILTERS[0];
-      applyFilterDefaults(f);
-      syncUI();
-      updateArtUI();
+      // v18 — 같은 칩을 다시 누르면 해제 — ‘원본 · 내추럴’(무보정 원본)로 되돌린다
+      resetToOriginal();
       toast(t('toast.artOff'), 2200);
-      schedulePreview();
       return;
     }
     state.art = id;
@@ -6726,6 +6757,7 @@
 
     const out = makeCanvas();
     noiseIdx = (noiseIdx + 1) % noiseTiles.length;
+    buildPipeline();   // v18 — 저장 직전 최신 상태로 파이프라인(무보정 원본 판정 포함)을 다시 만든다
     renderScene(out, 1, { compare: false });
 
     const isPng = state.format === 'png';
@@ -8472,6 +8504,11 @@
     state.collage.custom = {};
     state.compare = false;
     state.source = { kind: 'sample', index: 0 };
+    /* v18 — 첫 화면은 언제나 깨끗한 ‘원본 · 내추럴’: 아트·필름 없음 + 효과·보정 0 + 날짜 스탬프 OFF + 로고 각인 OFF.
+       (localStorage 의 비밀저장소 PIN/암호문·언어·GPS·필름롤은 건드리지 않는다) */
+    applyOriginalDefaults();
+    state.stamp = 'off';
+    state.wm.logoOn = false;
     applyPresetLanguage(lang);
     applyFilterDefaults(currentFilter());
     applyStaticLanguage();
@@ -8512,7 +8549,8 @@
     window.__RETROON__ = {
       geo: () => ({ region: geo.region, src: geo.src, mode: geo.mode, locating: geo.locating, lastErr: geo.lastErr, lang }),
       geoRegionFromCoords,
-      state: () => ({ live: state.live, facing: state.facing, compare: state.compare, source: state.source.kind, filter: state.filterId, art: state.art, ratio: state.ratio, previewW: preview.width, previewH: preview.height }),
+      state: () => ({ live: state.live, facing: state.facing, compare: state.compare, source: state.source.kind, filter: state.filterId, art: state.art, ratio: state.ratio, previewW: preview.width, previewH: preview.height,
+        raw: !!(pipe && pipe.raw), fx: Object.assign({}, state.fx), grade: Object.assign({}, state.grade), stamp: state.stamp, logo: state.wm.logoOn }),
       secret: () => ({ enabled: secret.enabled, unlocked: secret.unlocked, hasPin: !!secretLoadMeta(), count: secret.items.length }),
       pro: () => (window.RetroPro ? { ready: window.RetroPro.ready, freeLimit: window.RetroPro.secretFreeLimit, secretCount: window.RetroPro.state.secretCount, canSaveSecret: window.RetroPro.canSaveSecret(), isPro: window.RetroPro.isPro(), checkout: window.RetroPro.requestCheckout('monthly') } : null),
       ai: () => (window.RetroAIStudio ? { ready: window.RetroAIStudio.ready, apiConnected: window.RetroAIStudio.apiConnected, items: window.RetroAIStudio.items.map((x) => x.id) } : null),
