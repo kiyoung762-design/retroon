@@ -14,7 +14,7 @@
   <meta property="og:description" content="미니멀 화이트 매거진 카메라 루미(LUMI) — 아트 모드 10종 · 필름 10종 · 비밀저장소 · AI 스튜디오" />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=18" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=19" fetchpriority="high" />
   <link rel="icon" href="icons/icon-32.png" sizes="32x32" />
   <link rel="icon" href="icons/icon-16.png" sizes="16x16" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -23,13 +23,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=18" />
+  <link rel="stylesheet" href="css/app.css?v=19" />
 </head>
 <body>
   <!-- v16 앱 실행 표지 — 화이트 매거진 커버: 사진 한 장 · 여백 · 루미(LUMI) 워드마크 · 얇은 진행선 -->
   <div id="splash" class="splash" role="button" tabindex="0" data-i18n-aria="splash.aria" aria-label="루미 표지 — 탭하면 닫기">
     <div class="splash-frame">
-      <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=18" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
+      <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=19" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
     </div>
     <div class="splash-shade" aria-hidden="true"></div>
     <div class="splash-inner">
@@ -771,12 +771,56 @@
     </div>
   </div>
 
+  <!-- v19 — 유라이크(ULike) 스타일 전체화면 라이브 카메라 플로팅 UI — LIVE 중에만 표시 -->
+  <div id="liveUI" class="live-ui" hidden>
+    <div class="lfs-top">
+      <button type="button" id="liveFsClose" class="lfs-round" data-i18n-aria="liveClose.aria" aria-label="카메라 끄기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lfs-secret-wrap">
+        <div class="lfs-secret" id="liveSecretSeg" role="radiogroup" data-i18n-aria="live.secretAria" aria-label="일반 · 비밀 모드 전환">
+          <button type="button" id="liveNormalBtn" class="is-active" role="radio" aria-checked="true"><span aria-hidden="true">🔓</span><span data-i18n="live.normal">일반</span></button>
+          <button type="button" id="liveSecretBtn" role="radio" aria-checked="false"><span aria-hidden="true">🔒</span><span data-i18n="live.secret">비밀</span></button>
+        </div>
+        <span class="lfs-secret-note" id="liveSecretNote" hidden><span aria-hidden="true">🔒</span> <span data-i18n="live.secretNote">갤러리 미저장</span></span>
+      </div>
+      <button type="button" id="liveFsFlip" class="lfs-round" data-i18n-aria="camera.flipAria" aria-label="전면·후면 카메라 바꾸기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4.5v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 19.5v-4h-4"/></svg>
+      </button>
+    </div>
+    <div class="lfs-bottom">
+      <div class="lfs-mood" id="liveMoodWrap" hidden>
+        <span class="lfs-mood-ic" id="liveMoodIcon" aria-hidden="true">❄️</span>
+        <input type="range" id="liveMoodRange" min="0" max="100" step="1" value="45" data-i18n-aria="live.moodAria" aria-label="눈·비 세기" />
+        <output id="liveMoodVal" for="liveMoodRange">45%</output>
+      </div>
+      <div class="lfs-filters" id="liveFilters">
+        <div class="lfs-chips" id="liveChipRow" role="radiogroup" data-i18n-aria="live.chipsAria" aria-label="라이브 아트·필름 필터"></div>
+      </div>
+      <div class="lfs-controls">
+        <button type="button" id="liveAlbumBtn" class="lfs-side" data-i18n-aria="album.aria" aria-label="앨범에서 사진 불러오기">
+          <span class="lfs-side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="m21 15.5-4.6-4.6L7 20"/></svg></span>
+          <span class="lfs-side-lbl" data-i18n="album">앨범</span>
+        </button>
+        <button type="button" id="liveFsShutter" class="lfs-shutter" data-i18n-aria="shutter.captureAria" aria-label="사진 찍기">
+          <span class="lfs-shutter-core" id="liveShutterCore" aria-hidden="true"></span>
+          <span class="lfs-shutter-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button type="button" id="liveEditBtn" class="lfs-side" data-i18n-aria="live.editAria" aria-label="촬영해서 편집 화면으로">
+          <span class="lfs-side-ic lfs-side-spark" aria-hidden="true">✨</span>
+          <span class="lfs-side-lbl" data-i18n="live.edit">편집</span>
+        </button>
+      </div>
+    </div>
+    <div class="lfs-flash" id="liveFsFlash" aria-hidden="true"></div>
+  </div>
+
   <div id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">루미는 자바스크립트가 필요해요.</p></noscript>
-  <script src="vendor/qrcode.js?v=18"></script>
-  <script src="js/pro-gate.js?v=18"></script>
-  <script src="js/ai-studio.js?v=18"></script>
-  <script src="js/app.js?v=18"></script>
+  <script src="vendor/qrcode.js?v=19"></script>
+  <script src="js/pro-gate.js?v=19"></script>
+  <script src="js/ai-studio.js?v=19"></script>
+  <script src="js/app.js?v=19"></script>
 </body>
 </html>

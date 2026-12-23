@@ -91,6 +91,7 @@
   const PREVIEW_SCALE_MAX = 1;
   let previewScaleNow = 0.5;   // 화면 DPR 에 맞춰 drawPreview 가 갱신
   const LIVE_SCALE = 0.34;
+  const LIVE_SCALE_FS = 0.6;   // v19 — 전체화면 라이브 뷰파인더는 화면을 꽉 채우므로 더 선명하게
   const MAX_ROLL = 24;
   const LS_PREFS = 'retroon_prefs_v1';
   const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', top: '상단', diag: '대각선', random: '랜덤' };
@@ -156,6 +157,10 @@
       'compare.aria': '원본 비교 (누르거나 꾹 누르기)',
       'compare.label': '원본',
       'liveClose.aria': '카메라 끄기',
+      'live.secretAria': '일반 · 비밀 모드 전환',
+      'live.normal': '일반', 'live.secret': '비밀', 'live.secretNote': '갤러리 미저장',
+      'live.film': '필름', 'live.art': '아트', 'live.edit': '편집', 'live.editAria': '촬영해서 편집 화면으로',
+      'live.chipsAria': '라이브 아트·필름 필터', 'live.moodAria': '눈·비 세기',
       'stripWrap.aria': '필름 필터 고르기',
       'strip.aria': '필름 필터',
       'tools.aria': '세부 조정',
@@ -473,6 +478,10 @@
       'compare.aria': 'Compare with original (tap or press and hold)',
       'compare.label': 'Original',
       'liveClose.aria': 'Turn off camera',
+      'live.secretAria': 'Switch between normal and secret mode',
+      'live.normal': 'Normal', 'live.secret': 'Secret', 'live.secretNote': 'Not saved to gallery',
+      'live.film': 'Film', 'live.art': 'Art', 'live.edit': 'Edit', 'live.editAria': 'Capture and open the editor',
+      'live.chipsAria': 'Live art and film filters', 'live.moodAria': 'Snow and rain intensity',
       'stripWrap.aria': 'Choose a film filter',
       'strip.aria': 'Film filters',
       'tools.aria': 'Fine adjustments',
@@ -790,6 +799,10 @@
       'compare.aria': '元の写真と比較（タップまたは長押し）',
       'compare.label': 'オリジナル',
       'liveClose.aria': 'カメラをオフ',
+      'live.secretAria': '通常・シークレットモード切替',
+      'live.normal': '通常', 'live.secret': 'シークレット', 'live.secretNote': 'ギャラリーに保存しない',
+      'live.film': 'フィルム', 'live.art': 'アート', 'live.edit': '編集', 'live.editAria': '撮影して編集画面へ',
+      'live.chipsAria': 'ライブ アート・フィルム フィルター', 'live.moodAria': '雪・雨の強さ',
       'stripWrap.aria': 'フィルムフィルターを選ぶ',
       'strip.aria': 'フィルムフィルター',
       'tools.aria': '詳細調整',
@@ -1322,6 +1335,23 @@
   const liveBadge = $('liveBadge');
   const liveClose = $('liveClose');
   const vfLiveFlip = $('vfLiveFlip');
+  /* v19 — 유라이크 전체화면 라이브 카메라 플로팅 UI */
+  const liveUI = $('liveUI');
+  const liveFsClose = $('liveFsClose');
+  const liveFsFlip = $('liveFsFlip');
+  const liveSecretSeg = $('liveSecretSeg');
+  const liveNormalBtn = $('liveNormalBtn');
+  const liveSecretBtn = $('liveSecretBtn');
+  const liveSecretNote = $('liveSecretNote');
+  const liveMoodWrap = $('liveMoodWrap');
+  const liveMoodIcon = $('liveMoodIcon');
+  const liveMoodRange = $('liveMoodRange');
+  const liveMoodVal = $('liveMoodVal');
+  const liveChipRow = $('liveChipRow');
+  const liveAlbumBtn = $('liveAlbumBtn');
+  const liveFsShutter = $('liveFsShutter');
+  const liveEditBtn = $('liveEditBtn');
+  const liveFsFlash = $('liveFsFlash');
   const compareBtn = $('compareBtn');
   const compareLabel = $('compareLabel');
   const flashEl = $('flash');
@@ -5317,6 +5347,13 @@
   }
 
   function fitViewfinder() {
+    /* v19 — 전체화면 라이브 중에는 CSS(100vw×100dvh · object-fit:cover)가 뷰파인더를 꽉 채운다 */
+    if (state.live && document.body.classList.contains('is-live-fullscreen')) {
+      vf.classList.remove('is-polaroid', 'is-paper');
+      vf.style.width = '';
+      vf.style.height = '';
+      return;
+    }
     const L = layoutFor(state.ratio, 1);
     const ratio = L.W / L.H;
     const stageW = stage.clientWidth || 358;
@@ -5348,10 +5385,13 @@
     const want = Math.round(cssW * dpr);
     return clamp(want / BASE_DIMS['3:4'][0], PREVIEW_SCALE_MIN, PREVIEW_SCALE_MAX);
   }
+  function liveScale() {
+    return (state.live && document.body.classList.contains('is-live-fullscreen')) ? LIVE_SCALE_FS : LIVE_SCALE;
+  }
   function drawPreview() {
     buildPipeline();
     if (state.live) {
-      renderScene(preview, LIVE_SCALE, { compare: false });
+      renderScene(preview, liveScale(), { compare: false });
       fitViewfinder();
       return;
     }
@@ -5410,6 +5450,8 @@
       shutterInner.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>';
       shutterLabel.textContent = t('shutter.label');
     }
+    /* v19 — 전체화면 라이브 플로팅 필터칩·감성 슬라이더 동기화 */
+    if (liveUI && !liveUI.hidden) buildLiveChips();
     applyVfClean();
   }
 
@@ -5782,13 +5824,13 @@
     resetToOriginal();
     toast(t('toast.original'), 2200);
   }
-  function applyArtMode(id) {
+  function applyArtMode(id, silent) {
     const m = artModeById(id);
     if (!m) return;
     if (state.art === id) {
       // v18 — 같은 칩을 다시 누르면 해제 — ‘원본 · 내추럴’(무보정 원본)로 되돌린다
       resetToOriginal();
-      toast(t('toast.artOff'), 2200);
+      if (!silent) toast(t('toast.artOff'), 2200);
       return;
     }
     state.art = id;
@@ -5805,7 +5847,7 @@
     if (chip && chip.scrollIntoView) {
       try { chip.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) { /* 무시 */ }
     }
-    toast(t('toast.artOn', artName(m)), 2200);
+    if (!silent) toast(t('toast.artOn', artName(m)), 2200);
     schedulePreview();
   }
   if (artMoodRange) artMoodRange.addEventListener('input', () => {
@@ -6468,6 +6510,7 @@
     try {
       const got = await loadUserImage(file);
       if (!got || !got.el || !(got.w > 0) || !(got.h > 0)) throw new Error('empty');
+      if (state.live) stopCamera(false);   // v19 — 전체화면 라이브 중 앨범 선택 시 스트림 정지·전체화면 종료
       resetTransientViewState();
       state.collage.custom = {};
       state.source = { kind: 'album', img: got.el, el: got.el, w: got.w, h: got.h, fromCamera: !!fromCamera, name: file.name || t(fromCamera ? 'source.captured' : 'source.album') };
@@ -6499,6 +6542,152 @@
   let stream = null;
   let liveRaf = 0, liveLast = 0;
   let camStarting = false;
+  let capturePending = false;
+
+  /* ════════════════════════════ v19 — 유라이크 전체화면 라이브 카메라 ════════════════════════════
+     · LIVE 가 켜지면 body.is-live-fullscreen + #liveUI 로 100vw×100dvh 전체화면 뷰파인더를 띄운다.
+     · 상단 미니 알약(일반/비밀) · ↻ · × / 하단 필터칩(아트·필름) · 눈·비 세기 슬라이더 · 앨범 · 셔터 · 편집. */
+  let liveFilterMode = 'art';
+
+  function isFullscreenLive() {
+    return state.live && document.body.classList.contains('is-live-fullscreen');
+  }
+  function enterFullscreenLive() {
+    if (!state.live) return;
+    document.body.classList.add('is-live-fullscreen');
+    if (liveUI) liveUI.hidden = false;
+    liveFilterMode = state.art ? 'art' : ((state.filterId && state.filterId !== 'none') ? 'film' : 'art');
+    fitViewfinder();
+    updateSecretUI();
+  }
+  function exitFullscreenLive() {
+    if (liveFsFlash) liveFsFlash.classList.remove('go');
+    document.body.classList.remove('is-live-fullscreen');
+    if (liveUI) liveUI.hidden = true;
+  }
+
+  function buildLiveChips() {
+    if (!liveChipRow) return;
+    liveChipRow.innerHTML = '';
+    const mkChip = () => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'lfs-chip';
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+      return b;
+    };
+    const mkPart = (cls, text) => {
+      const s = document.createElement('span');
+      if (cls) s.className = cls;
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = text;
+      return s;
+    };
+    if (liveFilterMode === 'film') {
+      FILTERS.forEach((f) => {
+        const b = mkChip();
+        b.dataset.liveFilm = f.id;
+        b.style.setProperty('--s1', f.sw[0]); b.style.setProperty('--s2', f.sw[1]); b.style.setProperty('--s3', f.sw[2]);
+        const sw = document.createElement('span'); sw.className = 'lfs-sw'; sw.setAttribute('aria-hidden', 'true');
+        const nm = document.createElement('span'); nm.textContent = filterName(f);
+        b.appendChild(sw); b.appendChild(nm);
+        b.addEventListener('click', () => liveSelectFilm(f.id));
+        liveChipRow.appendChild(b);
+      });
+      const back = document.createElement('button');
+      back.type = 'button'; back.className = 'lfs-chip is-mode'; back.dataset.liveMode = 'art';
+      back.setAttribute('aria-checked', 'false');
+      back.appendChild(mkPart('lfs-chip-ic', '✦'));
+      back.appendChild(mkPart('', t('live.art')));
+      back.addEventListener('click', () => { liveFilterMode = 'art'; buildLiveChips(); });
+      liveChipRow.appendChild(back);
+    } else {
+      const orig = mkChip(); orig.dataset.liveArt = '';
+      orig.appendChild(mkPart('lfs-chip-ic', '◯'));
+      orig.appendChild(mkPart('', t('art.original')));
+      orig.addEventListener('click', () => liveSelectArt(''));
+      liveChipRow.appendChild(orig);
+      ART_MODES.forEach((m) => {
+        const b = mkChip(); b.dataset.liveArt = m.id;
+        b.appendChild(mkPart('lfs-chip-ic', m.icon));
+        b.appendChild(mkPart('', artName(m)));
+        b.addEventListener('click', () => liveSelectArt(m.id));
+        liveChipRow.appendChild(b);
+      });
+      const film = document.createElement('button');
+      film.type = 'button'; film.className = 'lfs-chip is-mode'; film.dataset.liveMode = 'film';
+      film.setAttribute('aria-checked', 'false');
+      film.appendChild(mkPart('lfs-chip-ic', '◎'));
+      film.appendChild(mkPart('', t('live.film')));
+      film.addEventListener('click', () => { liveFilterMode = 'film'; buildLiveChips(); });
+      liveChipRow.appendChild(film);
+    }
+    updateLiveFilterUI(true);
+  }
+
+  function updateLiveFilterUI(center) {
+    if (liveMoodWrap) {
+      const m = currentArt();
+      const showMood = liveFilterMode !== 'film' && artHasMood(m);
+      liveMoodWrap.hidden = !showMood;
+      if (showMood) {
+        const v = artMoodValue();
+        if (liveMoodIcon) liveMoodIcon.textContent = m.icon;
+        if (liveMoodVal) liveMoodVal.textContent = v + '%';
+        if (liveMoodRange) { liveMoodRange.value = String(v); setRangeFill(liveMoodRange); }
+      }
+    }
+    if (!liveChipRow) return;
+    Array.from(liveChipRow.querySelectorAll('.lfs-chip')).forEach((b) => {
+      let on = false;
+      if (b.dataset.liveArt !== undefined) on = state.art ? b.dataset.liveArt === state.art : b.dataset.liveArt === '';
+      else if (b.dataset.liveFilm !== undefined) on = !state.art && state.filterId === b.dataset.liveFilm;
+      else return;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (center) {
+      const act = liveChipRow.querySelector('.lfs-chip.is-active');
+      if (act && act.scrollIntoView) {
+        try { act.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* 무시 */ }
+      }
+    }
+  }
+
+  function liveRenderNow() {
+    if (!state.live) return;
+    try { buildPipeline(); renderScene(preview, liveScale(), { compare: false }); } catch (e) { /* 다음 프레임에서 회복 */ }
+  }
+
+  function liveSelectArt(id) {
+    if (!id || state.art === id) {
+      applyOriginalDefaults();
+      noiseIdx = (noiseIdx + 1) % noiseTiles.length;
+      syncUI();
+      updateArtUI();
+    } else {
+      applyArtMode(id, true);   // 전체화면 라이브에서는 토스트 없이 조용히 교체
+    }
+    updateLiveFilterUI();
+    liveRenderNow();
+  }
+
+  function liveSelectFilm(id) {
+    selectFilter(id, false);
+    updateLiveFilterUI();
+    liveRenderNow();
+  }
+
+  if (liveMoodRange) liveMoodRange.addEventListener('input', () => {
+    const m = currentArt();
+    if (!artHasMood(m)) return;
+    const v = clamp(Math.round(Number(liveMoodRange.value) || 0), 0, 100);
+    state.artMoods[m.id] = v;
+    if (liveMoodVal) liveMoodVal.textContent = v + '%';
+    if (artMoodRange) { artMoodRange.value = String(v); setRangeFill(artMoodRange); }
+    if (artMoodVal) artMoodVal.textContent = v + '%';
+    setRangeFill(liveMoodRange);
+    liveRenderNow();
+  });
 
   function stopStreamTracks() {
     if (stream) {
@@ -6538,6 +6727,7 @@
       state.live = true;
       state.compare = false;
       updateCompareUI();
+      enterFullscreenLive();
       updateLiveUI();
       fitViewfinder();
       liveLast = 0;
@@ -6561,6 +6751,7 @@
     state.live = false;
     cancelAnimationFrame(liveRaf);
     liveRaf = 0;
+    exitFullscreenLive();
     updateLiveUI();
     updateSourceUI();
     if (restore !== false) { fitViewfinder(); schedulePreview(); }
@@ -6574,14 +6765,16 @@
       if (video.readyState >= 2 && video.videoWidth) {
         try {
           buildPipeline();
-          renderScene(preview, LIVE_SCALE, { compare: false });   // 라이브 화면은 항상 필터를 입힌 실제 화면
+          renderScene(preview, liveScale(), { compare: false });   // 라이브 화면은 항상 필터를 입힌 실제 화면
         } catch (e) { /* 다음 프레임에서 회복 */ }
       }
     }
   }
 
   function captureFrame() {
+    if (capturePending) return;
     if (!state.live || !video.videoWidth) { toast(t('toast.cameraNotReady')); return; }
+    const wasFs = isFullscreenLive();
     try {
       const L = layoutFor(state.ratio, 1);
       const c = makeCanvas();
@@ -6589,17 +6782,33 @@
       c.height = L.ph;
       const cx = c.getContext('2d');
       drawCover(cx, { el: video, w: video.videoWidth, h: video.videoHeight }, 0, 0, c.width, c.height, state.facing === 'user');
-      stopCamera(false);
-      state.source = { kind: 'captured', canvas: c };
-      state.collage.custom = {};
-      resetTransientViewState();   // ★ 촬영 뒤 원본 비교·꾹 누르기 상태를 반드시 초기화
       playShutterSound();
-      updateSourceUI();
-      updateCompareUI();
-      flash();
-      drawPreview();               // ★ rAF 예약이 아니라 즉시 그린다 (촬영 직후 첫 프레임 보장)
-      toast(t('toast.captured'));
+      /* v19 — 전체화면에서는 짧은 화이트 플래시를 먼저 터뜨리고 150ms 뒤 전체화면을 닫아 화이트 매거진 편집 화면으로 매끄럽게 복귀 */
+      if (wasFs && liveFsFlash) {
+        liveFsFlash.classList.remove('go');
+        void liveFsFlash.offsetWidth;
+        liveFsFlash.classList.add('go');
+      }
+      const finalize = () => {
+        capturePending = false;
+        stopCamera(false);
+        state.source = { kind: 'captured', canvas: c };
+        state.collage.custom = {};
+        resetTransientViewState();   // ★ 촬영 뒤 원본 비교·꾹 누르기 상태를 반드시 초기화
+        updateSourceUI();
+        updateCompareUI();
+        flash();
+        drawPreview();               // ★ rAF 예약이 아니라 즉시 그린다 (촬영 직후 첫 프레임 보장)
+        toast(t('toast.captured'));
+      };
+      if (wasFs) {
+        capturePending = true;
+        setTimeout(finalize, 150);
+      } else {
+        finalize();
+      }
     } catch (e) {
+      capturePending = false;
       stopCamera(false);
       toast(t('toast.cameraFailed'), 3000);
     }
@@ -6617,6 +6826,17 @@
     stopCamera(true);
     toast(t('toast.cameraOff'));
   });
+  /* v19 — 전체화면 라이브 플로팅 컨트롤 */
+  if (liveFsClose) liveFsClose.addEventListener('click', () => {
+    stopCamera(true);
+    toast(t('toast.cameraOff'));
+  });
+  if (liveFsFlip) liveFsFlip.addEventListener('click', () => { if (state.live) flipCamera(); });
+  if (liveAlbumBtn) liveAlbumBtn.addEventListener('click', () => { fileInput.click(); });
+  if (liveFsShutter) liveFsShutter.addEventListener('click', () => { if (state.live) captureFrame(); });
+  if (liveEditBtn) liveEditBtn.addEventListener('click', () => { if (state.live) captureFrame(); });
+  if (liveNormalBtn) liveNormalBtn.addEventListener('click', () => secretSetNormal());
+  if (liveSecretBtn) liveSecretBtn.addEventListener('click', () => secretRequestOn());
   /* v17 — 탭이 백그라운드로 가면 카메라 스트림을 반드시 해제 (배터리·카메라 점유 누수 0) */
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && (state.live || stream)) stopCamera(true);
@@ -7376,6 +7596,17 @@
       modeSecretBtn.setAttribute('aria-checked', on ? 'true' : 'false');
     }
     if (vfSecretBadge) vfSecretBadge.hidden = !on;
+    /* v19 — 전체화면 라이브 상단 미니 알약(일반/비밀)도 같은 상태로 */
+    if (liveUI) liveUI.classList.toggle('is-secret', on);
+    if (liveNormalBtn) {
+      liveNormalBtn.classList.toggle('is-active', !on);
+      liveNormalBtn.setAttribute('aria-checked', !on ? 'true' : 'false');
+    }
+    if (liveSecretBtn) {
+      liveSecretBtn.classList.toggle('is-active', on);
+      liveSecretBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    if (liveSecretNote) liveSecretNote.hidden = !on;
     // 저장된 개수는 잠금 해제 전에는 숨긴다(프라이버시)
     const cnt = (secret.unlocked && secret.key) ? secret.items.length : 0;
     if (window.RetroPro) window.RetroPro.setSecretCount(cnt);
@@ -7741,13 +7972,14 @@
   }
 
   /* ── 이벤트 연결 ── */
-  if (modeNormalBtn) modeNormalBtn.addEventListener('click', () => {
+  /* v19 — 메인 세그먼트와 전체화면 라이브 미니 알약이 같은 함수를 쓴다 */
+  function secretSetNormal() {
     if (!secret.enabled) return;
     secret.enabled = false;
     updateSecretUI();
     toast(t('toast.secretOff'), 2600);
-  });
-  if (modeSecretBtn) modeSecretBtn.addEventListener('click', () => {
+  }
+  function secretRequestOn() {
     if (secret.enabled) return;
     if (!secretCryptoOk()) { toast(t('secret.noCrypto'), 3200); return; }
     if (secret.unlocked && secret.key) {
@@ -7759,7 +7991,9 @@
     }
     const meta = secretLoadMeta();
     openPinModal(meta ? 'unlock' : 'set', 'enableMode');
-  });
+  }
+  if (modeNormalBtn) modeNormalBtn.addEventListener('click', () => secretSetNormal());
+  if (modeSecretBtn) modeSecretBtn.addEventListener('click', () => secretRequestOn());
   if (vaultBtn) vaultBtn.addEventListener('click', async () => {
     if (!secretCryptoOk()) { toast(t('secret.noCrypto'), 3200); return; }
     if (secret.unlocked && secret.key) { await openSecretVault(); return; }
@@ -8550,6 +8784,8 @@
       geo: () => ({ region: geo.region, src: geo.src, mode: geo.mode, locating: geo.locating, lastErr: geo.lastErr, lang }),
       geoRegionFromCoords,
       state: () => ({ live: state.live, facing: state.facing, compare: state.compare, source: state.source.kind, filter: state.filterId, art: state.art, ratio: state.ratio, previewW: preview.width, previewH: preview.height,
+        fullscreen: document.body.classList.contains('is-live-fullscreen'),
+        sourceDims: state.source.kind === 'captured' ? [state.source.canvas.width, state.source.canvas.height] : (state.source.kind === 'album' ? [state.source.w, state.source.h] : null),
         raw: !!(pipe && pipe.raw), fx: Object.assign({}, state.fx), grade: Object.assign({}, state.grade), stamp: state.stamp, logo: state.wm.logoOn }),
       secret: () => ({ enabled: secret.enabled, unlocked: secret.unlocked, hasPin: !!secretLoadMeta(), count: secret.items.length }),
       pro: () => (window.RetroPro ? { ready: window.RetroPro.ready, freeLimit: window.RetroPro.secretFreeLimit, secretCount: window.RetroPro.state.secretCount, canSaveSecret: window.RetroPro.canSaveSecret(), isPro: window.RetroPro.isPro(), checkout: window.RetroPro.requestCheckout('monthly') } : null),

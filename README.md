@@ -1,5 +1,21 @@
 # 🤍 루미 (LUMI) — 미니멀 화이트 매거진 카메라
 
+> v19 — **유라이크(ULike) 스타일 전체화면 라이브 카메라**를 넣었습니다. 카메라 버튼을 누르면 화이트 매거진 화면이 사라지고 **100vw×100dvh 전체화면 뷰파인더(`body.is-live-fullscreen` · `#liveUI`)** 가 화면을 꽉 채웁니다. 실시간 아트·필름 필터와 눈·비 회화풍 오버레이가 전체화면 캔버스에 그대로 보이고, 상단에는 `×` · `🔓 일반 | 🔒 비밀` 미니 알약 · `↻` 전환, 하단에는 미니 필터칩 캐러셀(원본·내추럴 + 아트 10종 + `필름` 전환 → 필름 10종) · 눈·비 0~100% 슬라이더 · `앨범` · 대형 원형 셔터 · `✨ 편집` 만 반투명 유리로 떠 있습니다. 셔터를 누르면 짧은 화이트 플래시 + 셔터음 → 1080×1440 캡처 → `track.stop()` → 전체화면 자동 종료 → 화이트 매거진 편집 화면(`방금 찍은 사진`)으로 매끄럽게 복귀합니다.
+
+## v19 — 유라이크 전체화면 라이브 카메라
+
+- **전체화면 진입** — `startCamera()` 성공 직후 `enterFullscreenLive()` → `body.is-live-fullscreen` + `#liveUI` 표시. `.stage`·`.vf`·`#preview` 가 `position:fixed; inset:0; width:100vw; height:100dvh; background:#000` 로 화면을 꽉 채우고 `#preview` 는 `object-fit:cover`. 화이트 매거진 `.topbar`·`.secret-bar`·`.deck`·`.dock`·`.foot` 은 `display:none`.
+- **라이브 해상도** — 전체화면에서는 `LIVE_SCALE_FS = 0.6`(648×864)으로 렌더해 화면 크기에 맞춰 더 선명하게. 일반(인앱 뷰파인더) 라이브는 기존 `LIVE_SCALE 0.34` 그대로.
+- **상단 플로팅**(`safe-area-inset-top` 존중) — 좌 `×`(`#liveFsClose`, 스트림 정지 → 편집 복귀) · 중앙 슬림 `🔓 일반 | 🔒 비밀` 미니 알약(`#liveSecretSeg` — 비밀 ON 이면 인디고 글로우 + `🔒 갤러리 미저장` 노트) · 우 `↻`(`#liveFsFlip`, 전/후면 전환 · 전면 거울 반전 유지).
+- **하단 플로팅**(`safe-area-inset-bottom` 존중 · 어두운 하단 그라데이션) — 미니 필터칩 캐러셀 `#liveChipRow`(원본·내추럴 + 아트 10종 + `필름` 전환 칩 → 필름 10종 · `✦ 아트` 복귀 칩, 탭 한 번으로 실시간 교체) · 눈/비 감성 선택 시 슬림 반투명 `0~100%` 슬라이더(`#liveMoodRange`, 메인 아트 슬라이더와 값 공유) · `앨범`(`#liveAlbumBtn`) · 중앙 대형 원형 셔터(`#liveFsShutter` 78px, 일반 흰 링/코어 · 비밀 인디고 링/자물쇠) · `✨ 편집`(`#liveEditBtn`).
+- **촬영 동작** — 셔터 → 셔터음 + 전체화면 화이트 플래시(`#liveFsFlash.go`) → `drawCover` 로 1080×1440 캡처 → 150ms 뒤 `stopCamera(false)`(`track.stop()` · `exitFullscreenLive()`) → `state.source={kind:'captured'}` → 화이트 매거진 편집 화면 복귀(`방금 찍은 사진` · 선택한 아트/필름이 그대로 적용 · 아트·필름·보정·AI·저장 바로 가능).
+- **필터 로직** — `liveSelectArt()`(원본/아트 교체, 전체화면에서는 토스트 없이) · `liveSelectFilm()`(`selectFilter`) · `updateLiveFilterUI()`(활성 칩·눈/비 슬라이더·필름 목록 중 슬라이더 숨김). 비밀 모드는 기존 `updateSecretUI()` 가 라이브 미니 알약·인디고 글로우·셔터 자물쇠를 함께 갱신 — 메인 세그먼트와 같은 `secretSetNormal()`/`secretRequestOn()` 사용.
+- **정리** — `stopCamera()` 가 항상 `exitFullscreenLive()` · `visibilitychange` · `pagehide` · `×` · 촬영 완료 · 앨범 선택 시 `track.stop()`. `getUserMedia` 실패 시 기존처럼 안내 토스트 + `<input capture>` 기본 카메라 폴백(전체화면 진입 안 함).
+- **v18 회귀 0** — 첫 화면 ‘원본 · 내추럴’(`raw`) · 새로고침 초기화 · 원본 비교 고착 방지 · 비밀저장소 AES-GCM 저장(다운로드 0) · EN/JA 번역 그대로.
+- 검증: `tools/verify_v19.py` (Playwright · 390×844 · 고정 장면 가짜 카메라 스트림 · 58항목)
+- 캐시: `sw.js` `retroon-shell-v19`, 자산 `?v=19`.
+- 스크린샷: `downloads/lumi_v19_fullscreen_live.png` · `downloads/lumi_v19_fullscreen_snow.png` · `downloads/lumi_v19_after_capture.png`
+
 > v18 — 앱을 열었을 때 첫 화면 기본값을 **‘원본 · 내추럴’(무보정 원본 사진)** 으로 초기화했습니다. 아트·필름·효과·보정을 아무리 쓰고 새로고침해도 첫 화면은 다시 깨끗한 원본으로 시작하고, 사용자가 아트·필름 탭에서 직접 고를 때만 즉시 적용됩니다. ‘원본 · 내추럴’ 칩을 누르면 아트·필름·효과·보정을 모두 걷어낸 무보정 원본으로 돌아옵니다. 비밀저장소 PIN/암호문·언어·GPS·필름롤은 그대로 보존됩니다.
 
 ## v18 — 첫 화면 ‘원본 · 내추럴’ 기본값
@@ -62,7 +78,7 @@
 - **날짜 스탬프**: `'98 12 19` / `'26 12 19` / 오늘 날짜 / 끄기(기본) — 오렌지 7세그먼트 LCD
 - **프레임**: 3:4 · 1:1 · 9:16 · 폴라로이드 · 에디션 6종 × 스타일 5종 = 30종 · 분할(콜라주) 15종
 - **워터마크 3종**: 나만의 서명 · 앱 로고 각인(기본 OFF · 무료 토글) · 위치 QR(기본 OFF · 로컬 `vendor/qrcode.js`)
-- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v18`)
+- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v19`)
 
 ## 구조
 
@@ -79,11 +95,12 @@ icons/*                앱 아이콘
 tools/verify_v16.py    Playwright 검증 스크립트 — v16 (화이트 매거진 · 전체 기능 회귀 · KO/EN/JA · 390×844)
 tools/verify_v17.py    Playwright 검증 스크립트 — v17 (인앱 카메라 · 촬영 후 필터 변경 · compare 고착 · 폴백 · KO/EN/JA)
 tools/verify_v18.py    Playwright 검증 스크립트 — v18 (첫 화면 ‘원본 · 내추럴’ 기본값 · 무보정 원본 픽셀 · 새로고침 초기화 · 저장값 보존)
+tools/verify_v19.py    Playwright 검증 스크립트 — v19 (유라이크 전체화면 라이브 카메라 · 플로팅 UI · 실시간 아트/필름/눈·비 슬라이더 · 촬영 복귀 · 비밀저장소 · 폴백 · KO/EN/JA)
 ```
 
 ## 검증
 
 ```
 LD_LIBRARY_PATH=/workspace/.sysroot/root/usr/lib/x86_64-linux-gnu \
-  python3 tools/verify_v18.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
+  python3 tools/verify_v19.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 ```
