@@ -1,4 +1,4 @@
-/* 레트로ON — 90년대 올드폰·필름 감성 카메라
+/* 베일필름 — 90년대 올드폰·필름 감성 카메라
    모든 사진 처리는 이 브라우저 안(Canvas)에서만 이루어지고 서버로 보내지 않는다. */
 (() => {
   'use strict';
@@ -93,6 +93,32 @@
   }
   const STAMP_LABEL = { '98': "'98 12 19", '26': "'26 12 19", today: '오늘 날짜', off: '끄기' };
 
+  /* 🎨 환경별 아트 모드 (Scene Art Presets) 10종 — 환경만 탭하면 필름·효과·보정이 한 번에 예술적으로 적용된다.
+     overlay: 'snow' | 'rain' | 'sunny' | 'glow' — renderScene 에서 회화풍 소프트 오버레이를 그린다. */
+  const ART_MOOD_DEFAULT = 45;
+  const ART_MODES = [
+    { id: 'portrait', icon: '👤', name: '인물', nameEn: 'Portrait', nameJa: 'ポートレート', filter: 'cream',
+      fx: { grain: 24, leak: 'none', vignette: 12, bloom: 36, halation: 42 }, grade: { exposure: 15, contrast: -10, saturation: -4, temperature: 8, youth: 30 } },
+    { id: 'night', icon: '🌙', name: '야경', nameEn: 'Night', nameJa: '夜景', filter: 'seoul',
+      fx: { grain: 50, leak: 'none', vignette: 46, bloom: 38, halation: 20 }, grade: { exposure: -15, contrast: 26, saturation: 4, temperature: -8, youth: 0 } },
+    { id: 'cafe', icon: '☕', name: '카페', nameEn: 'Cafe', nameJa: 'カフェ', filter: 'cafe400',
+      fx: { grain: 30, leak: 'none', vignette: 16, bloom: 30, halation: 10 }, grade: { exposure: 12, contrast: -6, saturation: 4, temperature: 16, youth: 0 } },
+    { id: 'food', icon: '🍽', name: '음식', nameEn: 'Food', nameJa: 'フード', filter: 'dispo800',
+      fx: { grain: 24, leak: 'none', vignette: 20, bloom: 16, halation: 0 }, grade: { exposure: 10, contrast: 20, saturation: 10, temperature: 12, youth: 0 } },
+    { id: 'sunset', icon: '🌅', name: '노을', nameEn: 'Sunset', nameJa: '夕焼け', filter: 'sunset160', overlay: 'glow',
+      fx: { grain: 36, leak: 'right', vignette: 26, bloom: 50, halation: 38 }, grade: { exposure: 6, contrast: 6, saturation: 12, temperature: 20, youth: 0 } },
+    { id: 'rainy', icon: '🌧', name: '비 감성', nameEn: 'Rainy', nameJa: '雨エモ', filter: 'seoul', overlay: 'rain',
+      fx: { grain: 36, leak: 'none', vignette: 30, bloom: 26, halation: 12 }, grade: { exposure: -8, contrast: 14, saturation: -16, temperature: -20, youth: 0 } },
+    { id: 'travel', icon: '🌊', name: '여행', nameEn: 'Travel', nameJa: '旅', filter: 'summer',
+      fx: { grain: 22, leak: 'none', vignette: 10, bloom: 28, halation: 6 }, grade: { exposure: 14, contrast: 4, saturation: 8, temperature: -4, youth: 0 } },
+    { id: 'neon', icon: '🏙', name: '네온', nameEn: 'Neon Noir', nameJa: 'ネオン', filter: 'hongdae',
+      fx: { grain: 40, leak: 'top', vignette: 38, bloom: 46, halation: 30 }, grade: { exposure: -10, contrast: 32, saturation: 20, temperature: -22, youth: 0 } },
+    { id: 'snow', icon: '❄️', name: '눈 감성', nameEn: 'Snow', nameJa: '雪エモ', filter: 'europe', overlay: 'snow',
+      fx: { grain: 18, leak: 'none', vignette: 10, bloom: 32, halation: 24 }, grade: { exposure: 10, contrast: -10, saturation: -14, temperature: -14, youth: 0 } },
+    { id: 'sunny', icon: '☀️', name: '맑은 날', nameEn: 'Sunny', nameJa: '晴れの日', filter: 'summer', overlay: 'sunny',
+      fx: { grain: 20, leak: 'none', vignette: 8, bloom: 30, halation: 16 }, grade: { exposure: 15, contrast: 2, saturation: 4, temperature: 4, youth: 0 } },
+  ];
+
   /* ════════════════════════════ 다국어 (KO / EN / JA) ════════════════════════════ */
   const LANGS = ['ko', 'en', 'ja'];
   const LS_LANG = 'retroon_lang';
@@ -100,12 +126,12 @@
 
   const I18N = {
     ko: {
-      'meta.title': '레트로ON — 감성 필름 카메라',
+      'meta.title': '베일필름 — 감성 필름 카메라',
       'meta.desc': '90년대 올드폰·필름 감성 사진 필터 10종. 그레인·빛샘·날짜 스탬프·폴라로이드 프레임까지 — 사진은 브라우저에서만 보정되고 서버로 전송되지 않아요.',
       'meta.ogDesc': '90년대 올드폰·필름 감성 필터 10종과 날짜 스탬프·폴라로이드 프레임',
       'lang.aria': '언어 바꾸기 (한국어 → English → 日本語)',
       'lang.title': '언어',
-      'splash.aria': '레트로ON 표지 — 탭하면 닫기',
+      'splash.aria': '베일필름 표지 — 탭하면 닫기',
       'splash.alt': '골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습',
       'splash.tag': '90년대 필름 감성 카메라',
       'brand.title': '표지 다시 보기',
@@ -230,7 +256,7 @@
       'toast.captured': '찍었어요! 마음에 들면 저장을 눌러 남겨요.',
       'toast.cameraOff': '카메라를 껐어요.',
       'toast.savedAgain': '기기에 다시 저장했어요 · 안 열리면 사진을 길게 눌러 저장해 주세요.',
-      'toast.shareTitle': '레트로ON 사진',
+      'toast.shareTitle': '베일필름 사진',
       'toast.shareOpened': '공유 창을 열었어요. 갤러리·메신저로 저장할 수 있어요.',
       'toast.shareUnsupported': '이 브라우저는 공유하기를 지원하지 않아요. 사진을 길게 눌러 “이미지 저장”을 눌러 주세요.',
       'toast.shareFailed': '공유 창을 열지 못했어요. 사진을 길게 눌러 저장해 주세요.',
@@ -252,14 +278,170 @@
       'toast.qrGpsDenied': '위치 권한이 없어 GPS를 쓸 수 없어요. 장소명이나 좌표를 직접 입력해 주세요.',
       'toast.qrGpsFail': '현재 위치를 가져오지 못했어요. 잠시 후 다시 시도해 주세요.',
       'toast.qrGpsUnsupported': '이 브라우저에서는 GPS를 쓸 수 없어요.',
+      /* v15 — 🔒 비밀저장소 (PIN 잠금 · AES-GCM 암호화 · 갤러리 미저장) */
+      'secret.barAria': '비밀저장소 모드',
+      'secret.modeAria': '일반 · 비밀저장소 모드 전환',
+      'secret.normal': '일반',
+      'secret.mode': '비밀저장소',
+      'secret.vaultBtn': '비밀 폴더',
+      'secret.vaultAria': '비밀 폴더 열기 (PIN 잠금)',
+      'secret.badgeOn': '비밀저장소 ON (갤러리 미저장)',
+      'secret.vaultTitle': '비밀 폴더',
+      'secret.total': (n) => n + '장',
+      'secret.lock': '잠그기',
+      'secret.changePin': 'PIN 변경',
+      'secret.wipe': '전체 비우기',
+      'secret.wipeArmed': '한 번 더 누르면 비움',
+      'secret.notice': '이 폴더의 사진은 휴대폰 내부 앱 전용 저장소(IndexedDB)에 AES-256으로 암호화해 보관해요. 기본 갤러리·파일 앱에는 보이지 않고 서버로도 전송되지 않아요.',
+      'secret.empty': '아직 비밀 사진이 없어요.<br>비밀저장소 모드에서 셔터를 누르면 여기에 담겨요.',
+      'secret.itemAria': '비밀 사진 보기',
+      'secret.viewerAria': '비밀 사진',
+      'secret.viewerAlt': '비밀 폴더에 저장한 사진',
+      'secret.export': '갤러리로 내보내기',
+      'secret.moveRoll': '필름롤로 이동',
+      'secret.delete': '영구 삭제',
+      'secret.deleteArmed': '한 번 더 누르면 삭제',
+      'secret.close': '닫기',
+      'secret.pinTitleSet': '비밀저장소 PIN 만들기',
+      'secret.pinTitleUnlock': '비밀저장소 잠금 해제',
+      'secret.pinTitleVerify': '지금 쓰는 PIN 입력',
+      'secret.pinTitleNew': '새 PIN 만들기',
+      'secret.pinSubSet': '비밀 사진을 잠글 4자리 숫자를 정해 주세요.',
+      'secret.pinSubConfirm': '확인을 위해 같은 4자리 숫자를 한 번 더 눌러 주세요.',
+      'secret.pinSubUnlock': '4자리 PIN을 눌러 비밀 폴더를 열어요.',
+      'secret.pinSubVerify': '지금 쓰는 4자리 PIN을 눌러 주세요.',
+      'secret.pinSubNew': '새로 쓸 4자리 숫자를 정해 주세요.',
+      'secret.pinWrong': 'PIN이 맞지 않아요. 다시 눌러 주세요.',
+      'secret.pinMismatch': '두 번 입력한 PIN이 달라요. 처음부터 다시 정해 주세요.',
+      'secret.pinOkSet': '비밀저장소 PIN을 만들었어요 — 지우기 전에 먼저 갤러리로 내보내세요.',
+      'secret.pinOkUnlock': '잠금을 풀었어요',
+      'secret.pinOkChange': 'PIN을 바꿨어요',
+      'secret.pinForgot': 'PIN이 기억나지 않아요 · 초기화',
+      'secret.warnNoRecover': 'PIN을 잊으면 복구할 수 없어요 — 초기화만 가능합니다.',
+      'secret.forgotTitle': 'PIN을 잃어버렸나요?',
+      'secret.forgotDesc': 'PIN은 사진을 잠그는 열쇠라서, 잊으면 사진을 되살릴 수 없어요. 한 번 더 누르면 비밀 폴더의 사진과 PIN이 모두 지워지고 처음부터 다시 쓸 수 있어요.',
+      'secret.forgotArmed': '한 번 더 누르면 비밀 폴더 전체 삭제',
+      'secret.wipeDesc': '비밀 폴더의 사진이 모두 지워져요. 되돌릴 수 없어요. 지우기 전에 먼저 갤러리로 내보내세요.',
+      'secret.needUnlock': '비밀저장소가 잠겨 있어요. 먼저 PIN을 풀어 주세요.',
+      'secret.noCrypto': '이 브라우저에서는 비밀저장소를 쓸 수 없어요.',
+      'secret.pinDelAria': '한 자리 지우기',
+      'secret.pinNeed4': '4자리 숫자를 모두 눌러 주세요.',
+      'secret.resetDone': '비밀 폴더를 초기화했어요.',
+      'toast.secretOn': '비밀저장소 모드 — 저장하면 갤러리가 아닌 비밀 폴더에 암호화 저장돼요.',
+      'toast.secretOff': '일반 모드 — 저장하면 기기 갤러리와 필름롤에 저장돼요.',
+      'toast.secretSaved': (fmt, dims) => `비밀 폴더에 저장했어요 · ${fmt} ${dims} · 갤러리 미저장`,
+      'toast.secretExported': '갤러리로 내보냈어요.',
+      'toast.secretMoved': '필름롤로 옮겼어요.',
+      'toast.secretDeleted': '비밀 사진을 지웠어요.',
+      'toast.secretWiped': '비밀 폴더를 모두 비웠어요.',
+      'toast.secretLocked': '비밀저장소를 잠갔어요.',
+      'toast.secretIdle': '2분 동안 조작이 없어 비밀저장소를 자동으로 잠갔어요.',
+      'toast.secretReset': '비밀 폴더를 초기화했어요.',
+      'secret.exportAll': '전체 갤러리로 내보내기',
+      'secret.exportAllAria': '비밀 사진 전체를 갤러리로 내보내기',
+      'secret.exportProgress': (d, n) => `갤러리로 내보내는 중… ${d}/${n}`,
+      'secret.exportDone': (d, n) => `${d}/${n}장을 갤러리로 내보냈어요`,
+      'secret.exportAsk': '갤러리로 내보냈어요. 비밀 폴더 원본은 어떻게 할까요?',
+      'secret.exportKeep': '복사만 (원본 두기)',
+      'secret.exportDrop': '비밀 폴더에서 삭제',
+      'secret.exportAllAsk': '비밀 사진을 모두 갤러리로 내보냈어요. 비밀 폴더 원본도 지울까요?',
+      'secret.wipeHint': '앱이나 데이터를 지우기 전에 먼저 PIN을 풀고 갤러리로 내보내세요. 비밀 폴더에서 지운 사진은 되살릴 수 없어요.',
+      'secret.firstTip': '앱이나 데이터를 지우기 전에 먼저 PIN을 풀고 갤러리로 내보내세요.',
+      'toast.secretExportedAll': (n) => `${n}장을 갤러리로 내보냈어요.`,
+      'toast.secretKept': '비밀 폴더에 원본을 그대로 두었어요.',
+      'toast.secretMovedOut': '갤러리로 옮기고 비밀 폴더에서 삭제했어요.',
+      'toast.secretEmptyList': '내보낼 비밀 사진이 없어요.',
+      'toast.secretMovedOutAll': '갤러리로 모두 옮기고 비밀 폴더를 비웠어요.',
+      /* v15 — ✨ AI 스튜디오 · PRO(준비 중) */
+      'ai.tab': 'AI',
+      'ai.toolAria': 'AI 스튜디오 열기 (PRO 준비 중)',
+      'ai.title': 'AI 스튜디오',
+      'ai.sub': '필름 사진을 한 단계 더 — 실제 AI는 출시 준비 중이에요',
+      'ai.proBadge': 'PRO · 준비 중',
+      'ai.soon': '준비 중',
+      'ai.credits': (n) => `예상 ${n} 크레딧 · AI 크레딧 (준비 중)`,
+      'ai.before': 'BEFORE',
+      'ai.after': 'AFTER',
+      'ai.upscale.title': 'AI 초고화질 복원',
+      'ai.upscale.tag': '4K 업스케일',
+      'ai.upscale.desc': '흐릿한 옛날 사진, 부모님 사진, 밤에 흔들린 사진을 선명하게 되살려요.',
+      'ai.upscale.before': '흐릿하고 노이즈 많던 90년대 사진',
+      'ai.upscale.after': '4K 초고화질 — 윤곽·눈매·질감까지 또렷하게',
+      'ai.eraser.title': 'AI 행인·전선 마법 지우개',
+      'ai.eraser.tag': '마법 지우개',
+      'ai.eraser.desc': '사진 뒤에 들어온 모르는 사람, 차, 전봇대를 감쪽같이 지워요.',
+      'ai.eraser.before': '관광지 사진 뒤 모르는 행인과 전선',
+      'ai.eraser.after': '배경은 그대로, 방해물만 깨끗하게 사라짐',
+      'ai.relight.title': 'AI 조명 다시 비추기',
+      'ai.relight.tag': '리라이팅',
+      'ai.relight.desc': '역광·어두운 사진을 홍콩 야경, 황금 노을, 스튜디오 플래시 톤으로 다시 비춰요.',
+      'ai.relight.before': '역광에 얼굴이 어두운 한 장',
+      'ai.relight.after': '홍콩 야경 · 황금 노을 · 스튜디오 플래시 톤',
+      'ai.stillcut.title': 'AI 영화 스틸컷 재탄생',
+      'ai.stillcut.tag': '무비 스틸',
+      'ai.stillcut.desc': '조명·의상·배경·피부톤까지 통째로 다시 그려 영화 화보로 만들어요.',
+      'ai.stillcut.before': '평범한 스냅 사진 한 장',
+      'ai.stillcut.after': '홍콩 느와르 · 90년대 잡지 표지 화보',
+      'ai.stillcut.p.hknoir': '90년대 홍콩 느와르',
+      'ai.stillcut.p.anime': '감성 애니·만화',
+      'ai.stillcut.p.magazine': '빈티지 잡지 표지',
+      'ai.stillcut.p.figure3d': '3D 피규어',
+      'ai.stillcut.p.noirbw': '클래식 흑백 시네마',
+      'ai.presetTitle': '인기 변환 스타일',
+      'ai.presetNote': '스타일을 고르면 출시 후 그 톤으로 변환해요 · PRO · API 연결 준비 중',
+      'ai.presetAria': '인기 변환 스타일 5종',
+      'ai.detailPick': '사진 선택해서 미리보기',
+      'ai.detailPickHint': '고른 사진은 이 기기 안에서 미리보기로만 보여요 · 서버 전송 0',
+      'ai.previewAlt': 'AI 스튜디오 미리보기용으로 고른 사진',
+      'ai.detailNoFake': '실제 AI 처리는 아직 연결되지 않았어요. 출시되면 선택한 사진으로 이 효과를 만들 수 있어요.',
+      'ai.notify': '🔔 알림 받기 (준비 중)',
+      'ai.notified': '🔔 알림 받을게요 ✓',
+      'ai.notifyOnToast': '출시되면 알려 드릴게요 (이 기기에만 기억해요)',
+      'ai.notifyOffToast': '알림 신청을 해제했어요',
+      'ai.viewPro': 'PRO 요금제 보기',
+      'ai.cardMore': '자세히 보기 ›',
+      'ai.emptyFile': '사진 파일만 고를 수 있어요.',
+      'ai.proOnlyTitle': '✨ AI 스튜디오는 PRO 전용 (준비 중)',
+      'ai.proDesc': 'AI 스튜디오 4종은 PRO 출시와 함께 열려요. 지금은 메뉴와 예상 크레딧만 미리 보여 드려요.',
+      'pro.brandTitle': '베일필름 PRO',
+      'pro.unlockTitle': '🔒 PRO로 무제한 잠금 해제 (준비 중)',
+      'pro.soonBadge': '출시 예정 · 현재 실제 결제되지 않음',
+      'pro.secretLimitDesc': (n) => `비밀 폴더 무료 체험 ${n}장을 모두 채웠어요. PRO가 출시되면 비밀 사진을 무제한으로 저장할 수 있어요. 이미 저장한 사진의 열람·PIN 해제·갤러리 내보내기·삭제는 지금도 항상 무료예요.`,
+      'pro.monthlyName': '월간 이용권',
+      'pro.monthlyPrice': '월 2,900원',
+      'pro.yearlyName': '연간 이용권',
+      'pro.yearlyPrice': '연 29,000원',
+      'pro.yearlySave': '월 약 2,417원 · 2개월 할인',
+      'pro.soonTag': '준비 중',
+      'pro.benefit1': '🔒 비밀 폴더 무제한 저장',
+      'pro.benefit2': '✨ AI 스튜디오 월 기본 크레딧',
+      'pro.benefit3': '➕ 추가 크레딧 팩 (선택)',
+      'pro.creditNote': 'AI 크레딧 (준비 중) — 월 기본 크레딧과 추가 크레딧 팩은 출시 시점에 안내해요.',
+      'pro.noCharge': '지금은 준비 중이라 결제가 진행되지 않아요. 버튼을 눌러도 돈이 나가지 않습니다.',
+      'pro.notify': '🔔 출시 알림 받기 (준비 중)',
+      'pro.notified': '🔔 출시 알림 받을게요 ✓',
+      'pro.notifyOnToast': 'PRO 출시 알림을 이 기기에 기억해 둘게요',
+      'pro.notifyOffToast': 'PRO 출시 알림 신청을 해제했어요',
+      'pro.close': '닫기',
+      'secret.quota': (n, max) => `무료 체험 ${n}/${max}장`,
+      'secret.quotaFull': '무료 체험 3/3장 · PRO 무제한 (준비 중)',
+      'toast.secretLimit': '비밀 폴더 무료 체험 3장을 다 썼어요 — PRO 무제한은 준비 중이에요.',
+      /* v15 — 🎨 환경별 아트 모드 (Scene Art Presets) */
+      'art.wrapAria': '환경별 아트 모드',
+      'art.aria': '환경별 아트 모드 10종 — 환경만 탭하면 어울리는 예술 톤이 바로 적용돼요',
+      'art.label': '🎨 아트 모드',
+      'art.moodSnow': '눈송이',
+      'art.moodRain': '비 감성',
+      'toast.artOn': (name) => `🎨 ${name} 아트 모드 — 환경에 맞는 예술 톤을 입혔어요`,
+      'toast.artOff': '아트 모드를 해제했어요.',
     },
     en: {
-      'meta.title': 'RetroON — Retro Film Camera',
+      'meta.title': 'VEIL FILM — Retro Film Camera',
       'meta.desc': '10 retro film filters with a 90s digicam vibe. Grain, light leaks, date stamp, and Polaroid frames — photos are edited only in your browser and never sent to a server.',
       'meta.ogDesc': '10 retro film filters with date stamps and Polaroid frames',
       'lang.aria': 'Change language: English → Japanese → Korean',
       'lang.title': 'Language',
-      'splash.aria': 'RetroON cover — tap to close',
+      'splash.aria': 'VEIL FILM cover — tap to close',
       'splash.alt': 'A photographer holding a silver film camera shoots a passing woman in a golden-hour Seoul alley',
       'splash.tag': '90s Film Camera',
       'brand.title': 'Replay cover',
@@ -384,7 +566,7 @@
       'toast.captured': 'Captured! Tap Save to keep it if you like it.',
       'toast.cameraOff': 'Camera turned off.',
       'toast.savedAgain': 'Saved to your device again · if it won’t open, press and hold the photo to save.',
-      'toast.shareTitle': 'RetroON photo',
+      'toast.shareTitle': 'VEIL FILM photo',
       'toast.shareOpened': 'Share sheet opened — you can save to Gallery or Messenger.',
       'toast.shareUnsupported': 'This browser doesn’t support sharing. Press and hold the photo and choose “Save Image”.',
       'toast.shareFailed': 'Couldn’t open the share sheet. Press and hold the photo to save.',
@@ -406,14 +588,170 @@
       'toast.qrGpsDenied': 'Location permission is blocked. Enter a place name or coordinates instead.',
       'toast.qrGpsFail': 'Couldn’t get your current location. Please try again.',
       'toast.qrGpsUnsupported': 'GPS is not available in this browser.',
+      /* v15 — 🔒 Secret Vault (PIN lock · AES-GCM encryption · never saved to gallery) */
+      'secret.barAria': 'Secret Vault mode',
+      'secret.modeAria': 'Switch between Normal and Secret Vault mode',
+      'secret.normal': 'Normal',
+      'secret.mode': 'Secret Vault',
+      'secret.vaultBtn': 'Secret Folder',
+      'secret.vaultAria': 'Open Secret Folder (PIN locked)',
+      'secret.badgeOn': 'Secret Vault ON (not saved to gallery)',
+      'secret.vaultTitle': 'Secret Folder',
+      'secret.total': (n) => n + (n === 1 ? ' photo' : ' photos'),
+      'secret.lock': 'Lock',
+      'secret.changePin': 'Change PIN',
+      'secret.wipe': 'Clear all',
+      'secret.wipeArmed': 'Tap again to clear',
+      'secret.notice': 'Photos in this folder are encrypted with AES-256 in an app-only store (IndexedDB) inside your phone. They never appear in your gallery or file apps and are never sent to a server.',
+      'secret.empty': 'No secret photos yet.<br>Press the shutter in Secret Vault mode and they will land here.',
+      'secret.itemAria': 'View secret photo',
+      'secret.viewerAria': 'Secret photo',
+      'secret.viewerAlt': 'Photo saved in the Secret Folder',
+      'secret.export': 'Export to gallery',
+      'secret.moveRoll': 'Move to Film Roll',
+      'secret.delete': 'Delete forever',
+      'secret.deleteArmed': 'Tap again to delete',
+      'secret.close': 'Close',
+      'secret.pinTitleSet': 'Create a Secret Vault PIN',
+      'secret.pinTitleUnlock': 'Unlock Secret Vault',
+      'secret.pinTitleVerify': 'Enter your current PIN',
+      'secret.pinTitleNew': 'Set a new PIN',
+      'secret.pinSubSet': 'Choose 4 digits to lock your secret photos.',
+      'secret.pinSubConfirm': 'Tap the same 4 digits once more to confirm.',
+      'secret.pinSubUnlock': 'Tap your 4-digit PIN to open the Secret Folder.',
+      'secret.pinSubVerify': 'Tap your current 4-digit PIN.',
+      'secret.pinSubNew': 'Choose the new 4 digits you want to use.',
+      'secret.pinWrong': 'That PIN is not right. Please try again.',
+      'secret.pinMismatch': 'The two PINs did not match. Please start over and set it again.',
+      'secret.pinOkSet': 'Your Secret Vault PIN is set — export to your gallery before deleting the app.',
+      'secret.pinOkUnlock': 'Unlocked',
+      'secret.pinOkChange': 'PIN changed',
+      'secret.pinForgot': 'Forgot your PIN? Reset',
+      'secret.warnNoRecover': 'If you forget your PIN it cannot be recovered — only reset.',
+      'secret.forgotTitle': 'Forgot your PIN?',
+      'secret.forgotDesc': 'Your PIN is the key that locks the photos, so if you lose it the photos cannot be recovered. Tap again to erase every photo and the PIN, and start fresh.',
+      'secret.forgotArmed': 'Tap again to erase the whole Secret Folder',
+      'secret.wipeDesc': 'All photos in the Secret Folder will be erased. This cannot be undone. Export to your gallery first.',
+      'secret.needUnlock': 'The Secret Vault is locked. Please unlock it with your PIN first.',
+      'secret.noCrypto': 'This browser cannot use the Secret Vault.',
+      'secret.pinDelAria': 'Delete one digit',
+      'secret.pinNeed4': 'Please tap all 4 digits.',
+      'secret.resetDone': 'Secret Folder reset.',
+      'toast.secretOn': 'Secret Vault mode — saves go to the encrypted Secret Folder, not your gallery.',
+      'toast.secretOff': 'Normal mode — saves go to your gallery and Film Roll.',
+      'toast.secretSaved': (fmt, dims) => `Saved to Secret Folder · ${fmt} ${dims} · not in gallery`,
+      'toast.secretExported': 'Exported to your gallery.',
+      'toast.secretMoved': 'Moved to Film Roll.',
+      'toast.secretDeleted': 'Secret photo deleted.',
+      'toast.secretWiped': 'Secret Folder cleared.',
+      'toast.secretLocked': 'Secret Vault locked.',
+      'toast.secretIdle': 'No activity for 2 minutes — Secret Vault locked automatically.',
+      'toast.secretReset': 'Secret Folder reset.',
+      'secret.exportAll': 'Export all to gallery',
+      'secret.exportAllAria': 'Export all secret photos to your gallery',
+      'secret.exportProgress': (d, n) => `Exporting to gallery… ${d}/${n}`,
+      'secret.exportDone': (d, n) => `Exported ${d}/${n} to gallery`,
+      'secret.exportAsk': 'Exported to your gallery. What about the original in the Secret Folder?',
+      'secret.exportKeep': 'Keep copy (stay)',
+      'secret.exportDrop': 'Delete from Secret Folder',
+      'secret.exportAllAsk': 'All secret photos were exported to your gallery. Delete the originals from the Secret Folder too?',
+      'secret.wipeHint': 'Before deleting the app or its data, unlock with your PIN and export to your gallery first. Photos deleted from the Secret Folder cannot be recovered.',
+      'secret.firstTip': 'Before deleting the app or its data, unlock with your PIN and export to your gallery first.',
+      'toast.secretExportedAll': (n) => `Exported ${n} photo(s) to your gallery.`,
+      'toast.secretKept': 'Original kept in the Secret Folder.',
+      'toast.secretMovedOut': 'Exported to gallery and removed from the Secret Folder.',
+      'toast.secretEmptyList': 'No secret photos to export.',
+      'toast.secretMovedOutAll': 'Exported everything to your gallery and cleared the Secret Folder.',
+      /* v15 — ✨ AI Studio · PRO (coming soon) */
+      'ai.tab': 'AI',
+      'ai.toolAria': 'Open AI Studio (PRO coming soon)',
+      'ai.title': 'AI Studio',
+      'ai.sub': 'Take your film photos one step further — the real AI is coming soon',
+      'ai.proBadge': 'PRO · Coming soon',
+      'ai.soon': 'Coming soon',
+      'ai.credits': (n) => `Est. ${n} credits · AI credits (coming soon)`,
+      'ai.before': 'BEFORE',
+      'ai.after': 'AFTER',
+      'ai.upscale.title': 'AI Ultra HD Restore',
+      'ai.upscale.tag': '4K Upscale',
+      'ai.upscale.desc': 'Bring blurry old photos, your parents’ photos, and shaky night shots back to life.',
+      'ai.upscale.before': 'A blurry, noisy 90s photo',
+      'ai.upscale.after': '4K ultra HD — crisp edges, eyes and texture',
+      'ai.eraser.title': 'AI Magic Eraser for Passersby & Wires',
+      'ai.eraser.tag': 'Magic Eraser',
+      'ai.eraser.desc': 'Erase strangers, cars and utility poles that wandered into your photo.',
+      'ai.eraser.before': 'A landmark shot with strangers and wires behind',
+      'ai.eraser.after': 'Same background, only the clutter gone',
+      'ai.relight.title': 'AI Relight',
+      'ai.relight.tag': 'Relight',
+      'ai.relight.desc': 'Relight backlit or dark photos in Hong Kong night, golden sunset, or studio flash tones.',
+      'ai.relight.before': 'A backlit shot with a dark face',
+      'ai.relight.after': 'Hong Kong night · golden sunset · studio flash',
+      'ai.stillcut.title': 'AI Movie Still Rebirth',
+      'ai.stillcut.tag': 'Movie Still',
+      'ai.stillcut.desc': 'Redraws lighting, outfit, background and skin tone into a cinema-style shoot.',
+      'ai.stillcut.before': 'One ordinary snapshot',
+      'ai.stillcut.after': 'Hong Kong noir · 90s magazine cover',
+      'ai.stillcut.p.hknoir': '90s Hong Kong Noir',
+      'ai.stillcut.p.anime': 'Anime / Manga',
+      'ai.stillcut.p.magazine': 'Vintage Magazine Cover',
+      'ai.stillcut.p.figure3d': '3D Figure',
+      'ai.stillcut.p.noirbw': 'Classic B&W Cinema',
+      'ai.presetTitle': 'Popular style presets',
+      'ai.presetNote': 'Pick a style and it will be converted in that tone at launch · PRO · API connection coming soon',
+      'ai.presetAria': '5 popular style presets',
+      'ai.detailPick': 'Choose a photo to preview',
+      'ai.detailPickHint': 'Your chosen photo is shown only as a preview on this device · zero uploads',
+      'ai.previewAlt': 'Photo chosen for the AI Studio preview',
+      'ai.detailNoFake': 'The real AI processing isn’t connected yet. At launch, your chosen photo will get this effect.',
+      'ai.notify': '🔔 Notify me (coming soon)',
+      'ai.notified': '🔔 Notify me ✓',
+      'ai.notifyOnToast': 'We’ll remember on this device to let you know at launch',
+      'ai.notifyOffToast': 'Notification request removed',
+      'ai.viewPro': 'See PRO plans',
+      'ai.cardMore': 'Details ›',
+      'ai.emptyFile': 'Please choose an image file.',
+      'ai.proOnlyTitle': '✨ AI Studio is PRO (coming soon)',
+      'ai.proDesc': 'All 4 AI Studio tools open with PRO at launch. For now you can preview the menu and estimated credits.',
+      'pro.brandTitle': 'VEIL FILM PRO',
+      'pro.unlockTitle': '🔒 Unlock unlimited with PRO (coming soon)',
+      'pro.soonBadge': 'Coming soon · No real payment is taken now',
+      'pro.secretLimitDesc': (n) => `You’ve used all ${n} free Secret Folder trials. With PRO at launch you can save unlimited secret photos. Viewing, PIN unlock, exporting to gallery and deleting your saved photos stay free forever.`,
+      'pro.monthlyName': 'Monthly',
+      'pro.monthlyPrice': '₩2,900 / mo',
+      'pro.yearlyName': 'Yearly',
+      'pro.yearlyPrice': '₩29,000 / yr',
+      'pro.yearlySave': 'about ₩2,417/mo · 2 months off',
+      'pro.soonTag': 'Coming soon',
+      'pro.benefit1': '🔒 Unlimited Secret Folder storage',
+      'pro.benefit2': '✨ Monthly base credits for AI Studio',
+      'pro.benefit3': '➕ Extra credit packs (optional)',
+      'pro.creditNote': 'AI credits (coming soon) — monthly base credits and extra packs will be announced at launch.',
+      'pro.noCharge': 'It’s still in preparation, so no payment happens. Tapping the button won’t charge you anything.',
+      'pro.notify': '🔔 Notify me at launch (coming soon)',
+      'pro.notified': '🔔 Notify me at launch ✓',
+      'pro.notifyOnToast': 'We’ll remember on this device to tell you when PRO launches',
+      'pro.notifyOffToast': 'PRO launch notification removed',
+      'pro.close': 'Close',
+      'secret.quota': (n, max) => `Free trial ${n}/${max}`,
+      'secret.quotaFull': 'Free trial 3/3 · PRO unlimited (coming soon)',
+      'toast.secretLimit': 'You’ve used all 3 free Secret Folder trials — PRO unlimited is coming soon.',
+      /* v15 — 🎨 Scene Art Presets */
+      'art.wrapAria': 'Scene Art Modes',
+      'art.aria': '10 Scene Art Modes — tap an environment to apply its artistic tone',
+      'art.label': '🎨 Art Modes',
+      'art.moodSnow': 'Snowfall',
+      'art.moodRain': 'Rain Mood',
+      'toast.artOn': (name) => `🎨 ${name} Art Mode — an artistic tone for that scene`,
+      'toast.artOff': 'Art Mode turned off.',
     },
     ja: {
-      'meta.title': 'レトロON — エモいフィルムカメラ',
+      'meta.title': 'VEIL FILM — エモいフィルムカメラ',
       'meta.desc': '90年代のガラケー・フィルム感を楽しめる写真フィルター10種。グレイン・光漏れ・日付スタンプ・ポラロイドフレームまで — 写真はこのブラウザ内だけで処理され、サーバーには送信されません。',
       'meta.ogDesc': '90年代のガラケー・フィルム感フィルター10種と日付スタンプ・ポラロイドフレーム',
       'lang.aria': '言語を切り替える：日本語 → 英語 → 韓国語',
       'lang.title': '言語',
-      'splash.aria': 'レトロON カバー — タップで閉じる',
+      'splash.aria': 'VEIL FILM カバー — タップで閉じる',
       'splash.alt': 'ゴールデンアワーのソウルの路地で、シルバーのフィルムカメラを構える写真家と通りすがりの女性',
       'splash.tag': '90年代フィルムカメラ',
       'brand.title': 'カバーをもう一度見る',
@@ -538,7 +876,7 @@
       'toast.captured': '撮れました！気に入ったら保存を押して残しましょう。',
       'toast.cameraOff': 'カメラをオフにしました。',
       'toast.savedAgain': '端末にもう一度保存しました · 開かないときは写真を長押しして保存してください。',
-      'toast.shareTitle': 'レトロONの写真',
+      'toast.shareTitle': 'VEIL FILMの写真',
       'toast.shareOpened': '共有シートを開きました。ギャラリーやメッセンジャーに保存できます。',
       'toast.shareUnsupported': 'このブラウザは共有に対応していません。写真を長押しして「画像を保存」を押してください。',
       'toast.shareFailed': '共有シートを開けませんでした。写真を長押しして保存してください。',
@@ -560,6 +898,162 @@
       'toast.qrGpsDenied': '位置情報の権限がありません。場所名や座標を直接入力してください。',
       'toast.qrGpsFail': '現在地を取得できませんでした。もう一度お試しください。',
       'toast.qrGpsUnsupported': 'このブラウザではGPSを使えません。',
+      /* v15 — 🔒 シークレット保管庫 (PINロック · AES-GCM暗号化 · ギャラリーに保存しない) */
+      'secret.barAria': 'シークレット保管庫モード',
+      'secret.modeAria': '通常・シークレット保管庫モードの切替',
+      'secret.normal': '通常',
+      'secret.mode': 'シークレット保管庫',
+      'secret.vaultBtn': 'シークレットフォルダ',
+      'secret.vaultAria': 'シークレットフォルダを開く（PINロック）',
+      'secret.badgeOn': 'シークレット保管庫 ON（ギャラリーに保存しない）',
+      'secret.vaultTitle': 'シークレットフォルダ',
+      'secret.total': (n) => n + '枚',
+      'secret.lock': 'ロック',
+      'secret.changePin': 'PIN変更',
+      'secret.wipe': '全て消去',
+      'secret.wipeArmed': 'もう一度押すと消去',
+      'secret.notice': 'このフォルダの写真は、端末内のアプリ専用ストレージ（IndexedDB）にAES-256で暗号化して保管されます。標準のギャラリーやファイルアプリには表示されず、サーバーにも送信されません。',
+      'secret.empty': 'まだシークレット写真はありません。<br>シークレット保管庫モードでシャッターを押すと、ここに保存されます。',
+      'secret.itemAria': 'シークレット写真を見る',
+      'secret.viewerAria': 'シークレット写真',
+      'secret.viewerAlt': 'シークレットフォルダに保存した写真',
+      'secret.export': 'ギャラリーへ書き出し',
+      'secret.moveRoll': 'フィルムロールへ移動',
+      'secret.delete': '完全に削除',
+      'secret.deleteArmed': 'もう一度押すと削除',
+      'secret.close': '閉じる',
+      'secret.pinTitleSet': 'シークレット保管庫のPIN作成',
+      'secret.pinTitleUnlock': 'シークレット保管庫のロック解除',
+      'secret.pinTitleVerify': '現在のPINを入力',
+      'secret.pinTitleNew': '新しいPINを作成',
+      'secret.pinSubSet': 'シークレット写真を守る4桁の数字を決めてください。',
+      'secret.pinSubConfirm': '確認のため、同じ4桁をもう一度押してください。',
+      'secret.pinSubUnlock': '4桁のPINを押してシークレットフォルダを開きます。',
+      'secret.pinSubVerify': '現在使っている4桁のPINを押してください。',
+      'secret.pinSubNew': '新しく使う4桁の数字を決めてください。',
+      'secret.pinWrong': 'PINが違います。もう一度押してください。',
+      'secret.pinMismatch': '2回のPINが一致しません。最初から決め直してください。',
+      'secret.pinOkSet': 'シークレット保管庫のPINを作成しました — 削除の前にまずギャラリーへ書き出してください。',
+      'secret.pinOkUnlock': 'ロックを解除しました',
+      'secret.pinOkChange': 'PINを変更しました',
+      'secret.pinForgot': 'PINを忘れた · 初期化',
+      'secret.warnNoRecover': 'PINを忘れると復元できません — 初期化のみ可能です。',
+      'secret.forgotTitle': 'PINを忘れましたか？',
+      'secret.forgotDesc': 'PINは写真を守る鍵なので、忘れると写真は復元できません。もう一度押すとシークレットフォルダの写真とPINがすべて消え、最初から使えるようになります。',
+      'secret.forgotArmed': 'もう一度押すとシークレットフォルダを全削除',
+      'secret.wipeDesc': 'シークレットフォルダの写真がすべて消えます。元に戻せません。消す前にまずギャラリーへ書き出してください。',
+      'secret.needUnlock': 'シークレット保管庫はロックされています。先にPINを入力してください。',
+      'secret.noCrypto': 'このブラウザではシークレット保管庫を使えません。',
+      'secret.pinDelAria': '1桁消す',
+      'secret.pinNeed4': '4桁すべて押してください。',
+      'secret.resetDone': 'シークレットフォルダを初期化しました。',
+      'toast.secretOn': 'シークレット保管庫モード — 保存先はギャラリーではなく暗号化フォルダになります。',
+      'toast.secretOff': '通常モード — 保存するとギャラリーとフィルムロールに入ります。',
+      'toast.secretSaved': (fmt, dims) => `シークレットフォルダに保存 · ${fmt} ${dims} · ギャラリーに保存しない`,
+      'toast.secretExported': 'ギャラリーへ書き出しました。',
+      'toast.secretMoved': 'フィルムロールへ移動しました。',
+      'toast.secretDeleted': 'シークレット写真を削除しました。',
+      'toast.secretWiped': 'シークレットフォルダを空にしました。',
+      'toast.secretLocked': 'シークレット保管庫をロックしました。',
+      'toast.secretIdle': '2分間操作がなかったため、シークレット保管庫を自動でロックしました。',
+      'toast.secretReset': 'シークレットフォルダを初期化しました。',
+      'secret.exportAll': 'すべてギャラリーへ書き出し',
+      'secret.exportAllAria': 'シークレット写真をすべてギャラリーへ書き出す',
+      'secret.exportProgress': (d, n) => `ギャラリーへ書き出し中… ${d}/${n}`,
+      'secret.exportDone': (d, n) => `${d}/${n}枚をギャラリーへ書き出しました`,
+      'secret.exportAsk': 'ギャラリーへ書き出しました。シークレットフォルダの元の写真はどうしますか？',
+      'secret.exportKeep': 'コピーだけ（元を残す）',
+      'secret.exportDrop': 'シークレットフォルダから削除',
+      'secret.exportAllAsk': 'シークレット写真をすべてギャラリーへ書き出しました。元の写真も削除しますか？',
+      'secret.wipeHint': 'アプリやデータを削除する前に、まずPINを解除してギャラリーへ書き出してください。シークレットフォルダから削除した写真は元に戻せません。',
+      'secret.firstTip': 'アプリやデータを削除する前に、まずPINを解除してギャラリーへ書き出してください。',
+      'toast.secretExportedAll': (n) => `${n}枚をギャラリーへ書き出しました。`,
+      'toast.secretKept': 'シークレットフォルダに元の写真を残しました。',
+      'toast.secretMovedOut': 'ギャラリーへ書き出してシークレットフォルダから削除しました。',
+      'toast.secretEmptyList': '書き出すシークレット写真がありません。',
+      'toast.secretMovedOutAll': 'すべてギャラリーへ書き出してシークレットフォルダを空にしました。',
+      /* v15 — ✨ AIスタジオ · PRO（準備中） */
+      'ai.tab': 'AI',
+      'ai.toolAria': 'AIスタジオを開く（PRO 準備中）',
+      'ai.title': 'AIスタジオ',
+      'ai.sub': 'フィルム写真をもう一歩先へ — 実際のAIはリリース準備中です',
+      'ai.proBadge': 'PRO · 準備中',
+      'ai.soon': '準備中',
+      'ai.credits': (n) => `予想 ${n} クレジット · AIクレジット（準備中）`,
+      'ai.before': 'BEFORE',
+      'ai.after': 'AFTER',
+      'ai.upscale.title': 'AI 超高画質復元',
+      'ai.upscale.tag': '4Kアップスケール',
+      'ai.upscale.desc': 'ぼやけた昔の写真、両親の写真、夜に手ブレした写真を鮮やかによみがえらせます。',
+      'ai.upscale.before': 'ぼやけてノイズの多い90年代の写真',
+      'ai.upscale.after': '4K超高画質 — 輪郭・目元・質感までくっきり',
+      'ai.eraser.title': 'AI 通行人・電線マジック消しゴム',
+      'ai.eraser.tag': 'マジック消しゴム',
+      'ai.eraser.desc': '写真の後ろに入り込んだ知らない人・車・電柱をきれいに消します。',
+      'ai.eraser.before': '観光地の写真の後ろに通行人と電線',
+      'ai.eraser.after': '背景はそのまま、邪魔なものだけ消える',
+      'ai.relight.title': 'AI ライティング再照明',
+      'ai.relight.tag': 'リライト',
+      'ai.relight.desc': '逆光・暗い写真を香港の夜景、黄金の夕焼け、スタジオフラッシュのトーンで照らし直します。',
+      'ai.relight.before': '逆光で顔が暗い一枚',
+      'ai.relight.after': '香港夜景 · 黄金の夕焼け · スタジオフラッシュ',
+      'ai.stillcut.title': 'AI 映画スチル再生',
+      'ai.stillcut.tag': 'ムービースチル',
+      'ai.stillcut.desc': 'ライティング・衣装・背景・肌の色まで丸ごと描き直して映画のグラビアにします。',
+      'ai.stillcut.before': '普通のスナップ写真一枚',
+      'ai.stillcut.after': '香港ノワール · 90年代雑誌の表紙',
+      'ai.stillcut.p.hknoir': '90年代 香港ノワール',
+      'ai.stillcut.p.anime': 'エモいアニメ・漫画',
+      'ai.stillcut.p.magazine': 'ヴィンテージ雑誌の表紙',
+      'ai.stillcut.p.figure3d': '3Dフィギュア',
+      'ai.stillcut.p.noirbw': 'クラシック白黒シネマ',
+      'ai.presetTitle': '人気の変換スタイル',
+      'ai.presetNote': 'スタイルを選ぶと、リリース後そのトーンで変換します · PRO · API接続準備中',
+      'ai.presetAria': '人気の変換スタイル 5種',
+      'ai.detailPick': '写真を選んでプレビュー',
+      'ai.detailPickHint': '選んだ写真はこの端末内のプレビュー表示だけに使います · サーバー送信 0',
+      'ai.previewAlt': 'AIスタジオのプレビュー用に選んだ写真',
+      'ai.detailNoFake': '実際のAI処理はまだ接続されていません。リリース後は選んだ写真でこの効果を作れます。',
+      'ai.notify': '🔔 通知を受け取る（準備中）',
+      'ai.notified': '🔔 通知を受け取る ✓',
+      'ai.notifyOnToast': 'リリース時にこの端末に覚えておいてお知らせします',
+      'ai.notifyOffToast': '通知の申し込みを解除しました',
+      'ai.viewPro': 'PRO料金を見る',
+      'ai.cardMore': '詳しく見る ›',
+      'ai.emptyFile': '画像ファイルだけ選べます。',
+      'ai.proOnlyTitle': '✨ AIスタジオはPRO専用（準備中）',
+      'ai.proDesc': 'AIスタジオ4種はPROのリリースとともに開きます。今はメニューと予想クレジットだけを先にお見せしています。',
+      'pro.brandTitle': 'VEIL FILM PRO',
+      'pro.unlockTitle': '🔒 PROで無制限にロック解除（準備中）',
+      'pro.soonBadge': 'リリース予定 · 現在は実際の決済は行われません',
+      'pro.secretLimitDesc': (n) => `シークレットフォルダの無料体験${n}枚を使い切りました。PROのリリース後は無制限に保存できます。すでに保存した写真の閲覧・PIN解除・ギャラリーへの書き出し・削除は今もずっと無料です。`,
+      'pro.monthlyName': '月額プラン',
+      'pro.monthlyPrice': '月 2,900ウォン',
+      'pro.yearlyName': '年額プラン',
+      'pro.yearlyPrice': '年 29,000ウォン',
+      'pro.yearlySave': '月あたり約2,417ウォン · 2か月分お得',
+      'pro.soonTag': '準備中',
+      'pro.benefit1': '🔒 シークレットフォルダ無制限保存',
+      'pro.benefit2': '✨ AIスタジオ 月間基本クレジット',
+      'pro.benefit3': '➕ 追加クレジットパック（任意）',
+      'pro.creditNote': 'AIクレジット（準備中）— 月間基本クレジットと追加パックはリリース時に案内します。',
+      'pro.noCharge': '現在は準備中のため決済は行われません。ボタンを押しても料金はかかりません。',
+      'pro.notify': '🔔 リリース通知を受け取る（準備中）',
+      'pro.notified': '🔔 リリース通知を受け取る ✓',
+      'pro.notifyOnToast': 'PROリリース時にこの端末にお知らせします',
+      'pro.notifyOffToast': 'PROリリース通知の申し込みを解除しました',
+      'pro.close': '閉じる',
+      'secret.quota': (n, max) => `無料体験 ${n}/${max}枚`,
+      'secret.quotaFull': '無料体験 3/3枚 · PRO無制限（準備中）',
+      'toast.secretLimit': 'シークレットフォルダの無料体験3枚を使い切りました — PRO無制限は準備中です。',
+      /* v15 — 🎨 シーン別アートモード */
+      'art.wrapAria': 'シーン別アートモード',
+      'art.aria': 'シーン別アートモード10種 — シーンをタップするだけで似合うアートトーンがすぐに',
+      'art.label': '🎨 アートモード',
+      'art.moodSnow': '雪量',
+      'art.moodRain': '雨の質感',
+      'toast.artOn': (name) => `🎨 ${name} アートモード — シーンに合うエモいトーンを適用しました`,
+      'toast.artOff': 'アートモードを解除しました。',
     },
   };
 
@@ -749,6 +1243,8 @@
   /* ════════════════════════════ 상태 ════════════════════════════ */
   const state = {
     filterId: 'd98',
+    art: '',
+    artMoods: { snow: ART_MOOD_DEFAULT, rain: ART_MOOD_DEFAULT },
     fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 0 },
     leakSide: 'none',
     grade: { exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 },
@@ -799,6 +1295,12 @@
   const compareLabel = $('compareLabel');
   const flashEl = $('flash');
   const filterStrip = $('filterStrip');
+  const artStrip = $('artStrip');
+  const artMoodWrap = $('artMoodWrap');
+  const artMoodIcon = $('artMoodIcon');
+  const artMoodLabel = $('artMoodLabel');
+  const artMoodVal = $('artMoodVal');
+  const artMoodRange = $('artMoodRange');
   const formatBtn = $('formatBtn');
   const soundBtn = $('soundBtn');
   const rollBtn = $('rollBtn');
@@ -903,6 +1405,80 @@
   const viewerDownload = $('viewerDownload');
   const viewerDelete = $('viewerDelete');
   const viewerClose = $('viewerClose');
+  /* v15 — 🔒 비밀저장소 DOM */
+  const secretBar = $('secretBar');
+  const modeNormalBtn = $('modeNormalBtn');
+  const modeSecretBtn = $('modeSecretBtn');
+  const vaultBtn = $('vaultBtn');
+  const vaultCount = $('vaultCount');
+  const vfSecretBadge = $('vfSecretBadge');
+  const pinBackdrop = $('pinBackdrop');
+  const pinModal = $('pinModal');
+  const pinClose = $('pinClose');
+  const pinTitle = $('pinTitle');
+  const pinSub = $('pinSub');
+  const pinDots = $('pinDots');
+  const pinMsg = $('pinMsg');
+  const pinPad = $('pinPad');
+  const pinForgot = $('pinForgot');
+  const secretBackdrop = $('secretBackdrop');
+  const secretPanel = $('secretPanel');
+  const secretTotal = $('secretTotal');
+  const secretLockBtn = $('secretLockBtn');
+  const secretCloseBtn = $('secretCloseBtn');
+  const secretChangePinBtn = $('secretChangePin');
+  const secretWipeBtn = $('secretWipeBtn');
+  const secretGrid = $('secretGrid');
+  const secretEmpty = $('secretEmpty');
+  const secretViewerBackdrop = $('secretViewerBackdrop');
+  const secretViewerImg = $('secretViewerImg');
+  const secretViewerMeta = $('secretViewerMeta');
+  const secretExportBtn = $('secretExport');
+  const secretMoveRollBtn = $('secretMoveRoll');
+  const secretDeleteBtn = $('secretDelete');
+  const secretViewerClose = $('secretViewerClose');
+  const pinTip = $('pinTip');
+  const secretExportAllBtn = $('secretExportAll');
+  const secretProgress = $('secretProgress');
+  const secretWarnEl = $('secretWarn');
+  const secretExportBar = $('secretExportBar');
+  const secretExportKeep = $('secretExportKeep');
+  const secretExportDrop = $('secretExportDrop');
+  const vaultExportBar = $('vaultExportBar');
+  const vaultExportKeep = $('vaultExportKeep');
+  const vaultExportDrop = $('vaultExportDrop');
+  const secretQuota = $('secretQuota');
+  /* v15 — ✨ AI 스튜디오 · PRO(준비 중) DOM */
+  const aiToolBtn = $('aiToolBtn');
+  const aiBackdrop = $('aiBackdrop');
+  const aiPanel = $('aiPanel');
+  const aiClose = $('aiClose');
+  const aiList = $('aiList');
+  const aiProBtn = $('aiProBtn');
+  const aiDetailBackdrop = $('aiDetailBackdrop');
+  const aiDetail = $('aiDetail');
+  const aiDetailClose = $('aiDetailClose');
+  const aiDetailIcon = $('aiDetailIcon');
+  const aiDetailTitle = $('aiDetailTitle');
+  const aiDetailDesc = $('aiDetailDesc');
+  const aiDetailBefore = $('aiDetailBefore');
+  const aiDetailAfter = $('aiDetailAfter');
+  const aiPresetsWrap = $('aiPresetsWrap');
+  const aiPresetChips = $('aiPresetChips');
+  const aiDetailCredits = $('aiDetailCredits');
+  const aiPickBtn = $('aiPickBtn');
+  const aiFileInput = $('aiFileInput');
+  const aiPreview = $('aiPreview');
+  const aiPreviewImg = $('aiPreviewImg');
+  const aiNotifyBtn = $('aiNotifyBtn');
+  const aiDetailProBtn = $('aiDetailProBtn');
+  const proBackdrop = $('proBackdrop');
+  const proModal = $('proModal');
+  const proClose = $('proClose');
+  const proTitle = $('proTitle');
+  const proReasonEl = $('proReason');
+  const proNotifyBtn = $('proNotifyBtn');
+  const proCloseBtn = $('proCloseBtn');
   /* v7 워터마크 3종 컨트롤 */
   const wmSigToggle = $('sigToggle'), wmSigInput = $('sigInput'), wmSigCount = $('sigCount');
   const wmSigStyleSeg = $('sigStyleSeg'), wmSigPosSeg = $('sigPosSeg');
@@ -1557,6 +2133,182 @@
     ctx2d.fillStyle = pat;
     ctx2d.fillRect(0, 0, L.pw + 192, L.ph + 192);
     ctx2d.restore();
+  }
+
+  /* ════════════════════════════ 🎨 환경별 아트 모드 오버레이 (회화풍 소프트 레이어) ════════════════════════════
+     · 날카로운 선·스티커 금지 — 전부 반투명 레디얼 그라데이션과 넓은 브러시 번짐(수채화·인상파 느낌)으로만 그린다.
+     · snow/rain 은 조절 슬라이더 값(0~100%)에 밀도·크기·투명도가 연동되고, 저장 캔버스에도 같은 함수가 그려진다. */
+  function artSoftBlob(ctx2d, x, y, r, rgb, a) {
+    if (!(a > 0.001) || !(r > 0.2)) return;
+    const g = ctx2d.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${a.toFixed(3)})`);
+    g.addColorStop(0.45, `rgba(${rgb},${(a * 0.55).toFixed(3)})`);
+    g.addColorStop(0.78, `rgba(${rgb},${(a * 0.16).toFixed(3)})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx2d.fillStyle = g;
+    ctx2d.beginPath();
+    ctx2d.arc(x, y, r, 0, Math.PI * 2);
+    ctx2d.fill();
+  }
+
+  function drawSceneArt(ctx2d, L) {
+    const m = currentArt();
+    if (!m || !m.overlay || state.compare) return;
+    const mood = artMoodValue() / 100;
+    ctx2d.save();
+    ctx2d.beginPath();
+    ctx2d.rect(L.px, L.py, L.pw, L.ph);
+    ctx2d.clip();
+    if (m.overlay === 'snow') drawSnowArt(ctx2d, L, mood);
+    else if (m.overlay === 'rain') drawRainArt(ctx2d, L, mood);
+    else if (m.overlay === 'sunny') drawSunnyArt(ctx2d, L);
+    else if (m.overlay === 'glow') drawGlowArt(ctx2d, L);
+    ctx2d.restore();
+  }
+
+  /* ❄️ 눈 감성 — 수채화 같은 차가운 숨결 + 깊이감 있는 눈송이 보케 (0%=거의 없음 · 45%=은은하게 예쁘게 · 100%=몽환 폭설) */
+  function drawSnowArt(ctx2d, L, mood) {
+    const W = L.W, H = L.H, k = W / 1080;
+    const m = clamp(mood, 0, 1);
+    if (m <= 0.02) return;
+    const rnd = prng(20261224);
+    // 1) 차가운 아이스블루 수채화 번짐 (위→아래 부드러운 글로우)
+    const wash = ctx2d.createLinearGradient(0, 0, 0, H);
+    wash.addColorStop(0, `rgba(186,222,255,${(0.19 * m).toFixed(3)})`);
+    wash.addColorStop(0.42, `rgba(214,234,255,${(0.05 * m).toFixed(3)})`);
+    wash.addColorStop(1, `rgba(244,240,232,${(0.14 * m).toFixed(3)})`);
+    ctx2d.fillStyle = wash;
+    ctx2d.fillRect(0, 0, W, H);
+    // 2) 큰 수채화 얼룩 (물감이 스민 듯 부드러운 원형 워시)
+    for (let i = 0; i < 5; i++) {
+      artSoftBlob(ctx2d, rnd() * W, rnd() * H, (150 + rnd() * 190) * k, i % 2 ? '226,240,255' : '255,247,235', 0.09 * m);
+    }
+    // 3) 뒤쪽 작은 눈송이 — 가늘고 고운 점
+    const farN = Math.round(34 + 84 * m);
+    for (let i = 0; i < farN; i++) {
+      artSoftBlob(ctx2d, rnd() * W, rnd() * H, (2.4 + rnd() * 3.6) * k, '255,255,255', (0.28 + rnd() * 0.32) * (0.5 + 0.5 * m));
+    }
+    // 4) 중간 눈송이 — 보케와 잘은 플레이크 섞임
+    const midN = Math.round(14 + 32 * m);
+    for (let i = 0; i < midN; i++) {
+      artSoftBlob(ctx2d, rnd() * W, rnd() * H, (6.5 + rnd() * 11.5) * k, '252,253,255', (0.34 + rnd() * 0.34) * (0.45 + 0.55 * m));
+    }
+    // 5) 앞쪽 큰 눈송이 — 초점 나간 듯 부드러운 원형 보케 (가장자리가 번지게 두 겹으로)
+    const nearN = Math.round(5 + 12 * m);
+    for (let i = 0; i < nearN; i++) {
+      const x = rnd() * W, y = rnd() * H, r = (22 + rnd() * 42) * k;
+      artSoftBlob(ctx2d, x, y, r * 1.5, '235,245,255', 0.12 * (0.35 + 0.65 * m));
+      artSoftBlob(ctx2d, x, y, r, '255,255,255', (0.26 + rnd() * 0.18) * (0.45 + 0.55 * m));
+    }
+  }
+
+  /* 🌧 비 감성 — 젖은 유리창 같은 청회색 틸 워시 + 사선 빗줄기 + 물방울 하이라이트 + 젖은 빛번짐 (0%=거의 없음) */
+  function drawRainArt(ctx2d, L, mood) {
+    const W = L.W, H = L.H, k = W / 1080;
+    const m = clamp(mood, 0, 1);
+    if (m <= 0.02) return;
+    const rnd = prng(77123);
+    // 1) 청회색 틸 워시 (위 차갑게, 아래는 젖은 아스팔트 어둠)
+    const wash = ctx2d.createLinearGradient(0, 0, 0, H);
+    wash.addColorStop(0, `rgba(116,158,184,${(0.2 * m).toFixed(3)})`);
+    wash.addColorStop(0.5, `rgba(120,160,185,${(0.05 * m).toFixed(3)})`);
+    wash.addColorStop(1, `rgba(56,86,108,${(0.26 * m).toFixed(3)})`);
+    ctx2d.fillStyle = wash;
+    ctx2d.fillRect(0, 0, W, H);
+    // 2) 젖은 네온 빛번짐 — 아래쪽에 흐릿하게 번지는 마젠타·시안 반사 (회화적)
+    const glows = [['255,128,172', 0.2, 0.2], ['116,202,236', 0.62, 0.24], ['255,200,140', 0.42, 0.16]];
+    glows.forEach((gg) => {
+      const cx = (gg[1] + (rnd() - 0.5) * 0.14) * W;
+      const cy = (0.84 + rnd() * 0.12) * H;
+      artSoftBlob(ctx2d, cx, cy, (260 + rnd() * 160) * k, gg[0], gg[2] * m);
+    });
+    // 3) 유리창 물방울 하이라이트 — 작고 둥근 방울 (가장자리 부드럽게, 안쪽에 작은 빛점)
+    const dropN = Math.round(12 + 46 * m);
+    for (let i = 0; i < dropN; i++) {
+      const x = rnd() * W, y = rnd() * H * 0.92;
+      const r = (2.6 + rnd() * 5.4) * k;
+      const dg = ctx2d.createRadialGradient(x - r * 0.25, y - r * 0.3, r * 0.1, x, y, r * 1.5);
+      dg.addColorStop(0, `rgba(240,250,255,${(0.42 * (0.5 + 0.5 * m)).toFixed(3)})`);
+      dg.addColorStop(0.55, `rgba(200,228,244,${(0.18 * (0.5 + 0.5 * m)).toFixed(3)})`);
+      dg.addColorStop(1, 'rgba(200,228,244,0)');
+      ctx2d.fillStyle = dg;
+      ctx2d.beginPath();
+      ctx2d.ellipse(x, y, r * 0.74, r * 1.12, 0, 0, Math.PI * 2);
+      ctx2d.fill();
+      artSoftBlob(ctx2d, x - r * 0.28, y - r * 0.42, r * 0.55, '255,255,255', 0.4 * (0.5 + 0.5 * m));
+      // 살짝 흘러내린 자국 (부드러운 그라데이션 타원)
+      const len = r * (1.4 + rnd() * 2.6);
+      const tg = ctx2d.createLinearGradient(x, y, x, y + len);
+      tg.addColorStop(0, `rgba(230,244,252,${(0.14 * (0.4 + 0.6 * m)).toFixed(3)})`);
+      tg.addColorStop(1, 'rgba(230,244,252,0)');
+      ctx2d.fillStyle = tg;
+      ctx2d.beginPath();
+      ctx2d.ellipse(x, y + len * 0.5, r * 0.34, len * 0.5, 0, 0, Math.PI * 2);
+      ctx2d.fill();
+    }
+    // 4) 사선 빗줄기 — 굵고 투명한 3겹 패스로 부드럽게 번지게 (날카로운 선 금지)
+    const streaks = Math.round(8 + 20 * m);
+    ctx2d.lineCap = 'round';
+    for (let i = 0; i < streaks; i++) {
+      const x = rnd() * W * 1.1, y = rnd() * H * 0.75;
+      const len = (90 + rnd() * 190) * k;
+      const dx = -len * 0.26;
+      [2.4, 1.5, 0.8].forEach((wk, j) => {
+        const sg = ctx2d.createLinearGradient(x, y, x + dx, y + len);
+        const a = (0.09 + 0.08 * m) * (j === 0 ? 0.8 : j === 1 ? 1 : 1.1);
+        sg.addColorStop(0, 'rgba(226,242,252,0)');
+        sg.addColorStop(0.25, `rgba(226,242,252,${a.toFixed(3)})`);
+        sg.addColorStop(1, 'rgba(226,242,252,0)');
+        ctx2d.strokeStyle = sg;
+        ctx2d.lineWidth = wk * (8 + 6 * m) * k;
+        ctx2d.beginPath();
+        ctx2d.moveTo(x, y);
+        ctx2d.lineTo(x + dx, y + len);
+        ctx2d.stroke();
+      });
+    }
+    // 5) 은은한 소프트 비네트 (유리 너머로 본 느낌)
+    const vg = ctx2d.createRadialGradient(W / 2, H * 0.46, Math.min(W, H) * 0.32, W / 2, H * 0.5, Math.hypot(W, H) * 0.62);
+    vg.addColorStop(0, 'rgba(8,16,24,0)');
+    vg.addColorStop(0.7, `rgba(8,16,24,${(0.22 * m).toFixed(3)})`);
+    vg.addColorStop(1, `rgba(8,16,24,${(0.5 * m).toFixed(3)})`);
+    ctx2d.fillStyle = vg;
+    ctx2d.fillRect(0, 0, W, H);
+  }
+
+  /* ☀️ 맑은 날 — 따뜻한 햇살 워시 + 초점 나간 렌즈 플레어 (부드러운 원형 번짐) */
+  function drawSunnyArt(ctx2d, L) {
+    const W = L.W, H = L.H, k = W / 1080;
+    const cx = W * 0.82, cy = H * 0.14;
+    const rg = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, W * 1.05);
+    rg.addColorStop(0, 'rgba(255,246,220,0.42)');
+    rg.addColorStop(0.3, 'rgba(255,228,176,0.19)');
+    rg.addColorStop(0.62, 'rgba(210,236,255,0.07)');
+    rg.addColorStop(1, 'rgba(255,224,170,0)');
+    ctx2d.fillStyle = rg;
+    ctx2d.fillRect(0, 0, W, H);
+    const dx = W * 0.5 - cx, dy = H * 0.5 - cy;
+    const flares = [[0.5, 44, '255,238,200', 0.20], [0.78, 26, '255,214,168', 0.16], [1.06, 58, '196,228,255', 0.12], [1.3, 30, '255,242,214', 0.14]];
+    flares.forEach((f) => {
+      const fx = cx + dx * (0.5 + f[0] * 0.9), fy = cy + dy * (0.5 + f[0] * 0.9);
+      artSoftBlob(ctx2d, fx, fy, f[1] * k * 2.4, f[2], f[3]);
+    });
+    artSoftBlob(ctx2d, W * 0.2, H * 0.1, W * 0.5, '196,232,255', 0.12);
+    artSoftBlob(ctx2d, W * 0.5, H * 0.98, W * 0.6, '255,228,186', 0.10);
+  }
+
+  /* 🌅 노을 — 골든아워 피치·앰버 수채화 워시 + 몽환 글로우 */
+  function drawGlowArt(ctx2d, L) {
+    const W = L.W, H = L.H;
+    const lg = ctx2d.createLinearGradient(0, 0, W, H);
+    lg.addColorStop(0, 'rgba(255,224,170,0.16)');
+    lg.addColorStop(0.5, 'rgba(255,186,150,0.05)');
+    lg.addColorStop(1, 'rgba(255,150,120,0.14)');
+    ctx2d.fillStyle = lg;
+    ctx2d.fillRect(0, 0, W, H);
+    artSoftBlob(ctx2d, W * 0.72, H * 0.24, W * 0.62, '255,206,150', 0.22);
+    artSoftBlob(ctx2d, W * 0.3, H * 0.78, W * 0.55, '255,170,150', 0.14);
+    artSoftBlob(ctx2d, W * 0.5, H * 0.48, W * 0.3, '255,236,200', 0.10);
   }
 
   /* ── 날짜 스탬프 (오렌지 7세그먼트 LCD) ── */
@@ -4203,10 +4955,10 @@
     return { x: x0 + mx, y: y0 + ph - my - h };
   }
 
-  /* ② 앱 기본 감성 로고 각인 — 작은 카메라 글리프 + 레트로ON '98 (반투명 크림 각인) */
+  /* ② 앱 기본 감성 로고 각인 — 작은 카메라 글리프 + 베일필름 '98 (반투명 크림 각인) */
   function drawWmLogo(ctx2d, L, layout, k) {
     const corner = layout.logo.corner;
-    const brand = lang === 'ja' ? 'レトロON' : lang === 'en' ? 'RetroON' : '레트로ON';
+    const brand = lang === 'ja' ? 'VEIL FILM' : lang === 'en' ? 'VEIL FILM' : '베일필름';
     const year = "'98";
     const iconW = 28 * k, iconH = 22 * k;
     const fs = Math.max(9, 21 * k);
@@ -4505,6 +5257,7 @@
       drawLeak(ctx2d, L);
       drawVignette(ctx2d, L);
       drawGrain(ctx2d, L);
+      drawSceneArt(ctx2d, L);
       drawStamp(ctx2d, L);
     }
     if (L.polaroid) drawPolaroidMemo(ctx2d, L);
@@ -4866,6 +5619,7 @@
   function selectFilter(id, scroll) {
     const f = FILTERS.find((x) => x.id === id);
     if (!f) return;
+    clearArt();   // v15 — 필름을 직접 고르면 아트 모드 강조는 해제된다 (필터·효과는 필름 기본값으로)
     state.filterId = id;
     noiseIdx = (noiseIdx + 1) % noiseTiles.length;
     applyFilterDefaults(f);
@@ -4877,6 +5631,122 @@
       }
     }
     schedulePreview();
+  }
+
+  /* ════════════════════════════ 🎨 환경별 아트 모드 (Scene Art Presets) ════════════════════════════
+     환경만 탭하면 필름·효과·보정이 한 번에 적용된다. 같은 칩을 다시 누르면 해제.
+     ❄️ 눈 감성 · 🌧 비 감성 은 0~100% 세기 슬라이더(state.artMoods)가 오버레이·저장 캔버스에 그대로 반영된다. */
+  function artModeById(id) { return ART_MODES.find((x) => x.id === id) || null; }
+  function artName(m) { return L3(m.name, m.nameEn || m.name, m.nameJa || m.name); }
+  function currentArt() { return artModeById(state.art); }
+  function artMoodValue() {
+    const m = currentArt();
+    if (!m) return ART_MOOD_DEFAULT;
+    const v = state.artMoods[m.id];
+    return typeof v === 'number' && isFinite(v) ? clamp(v, 0, 100) : ART_MOOD_DEFAULT;
+  }
+  function artHasMood(m) { return !!m && (m.overlay === 'snow' || m.overlay === 'rain'); }
+
+  function buildArtStrip() {
+    if (!artStrip) return;
+    artStrip.innerHTML = '';
+    const lab = document.createElement('span');
+    lab.className = 'art-label';
+    lab.setAttribute('aria-hidden', 'true');
+    lab.textContent = t('art.label');
+    artStrip.appendChild(lab);
+    ART_MODES.forEach((m) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'achip' + (state.art === m.id ? ' is-active' : '');
+      b.dataset.art = m.id;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', state.art === m.id ? 'true' : 'false');
+      const ic = document.createElement('span'); ic.className = 'achip-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = m.icon;
+      const nm = document.createElement('span'); nm.className = 'achip-name'; nm.textContent = artName(m);
+      b.appendChild(ic); b.appendChild(nm);
+      b.addEventListener('click', () => applyArtMode(m.id));
+      artStrip.appendChild(b);
+    });
+    updateArtUI();
+  }
+  function updateArtUI() {
+    if (artStrip) {
+      Array.from(artStrip.querySelectorAll('.achip')).forEach((b) => {
+        const on = b.dataset.art === state.art;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    const m = currentArt();
+    const showMood = artHasMood(m);
+    if (artMoodWrap) artMoodWrap.hidden = !showMood;
+    app.classList.toggle('has-art-mood', showMood);
+    if (showMood) {
+      const v = artMoodValue();
+      if (artMoodIcon) artMoodIcon.textContent = m.icon;
+      if (artMoodLabel) artMoodLabel.textContent = t(m.overlay === 'snow' ? 'art.moodSnow' : 'art.moodRain');
+      if (artMoodVal) artMoodVal.textContent = v + '%';
+      if (artMoodRange) { artMoodRange.value = String(v); setRangeFill(artMoodRange); }
+    }
+  }
+  function clearArt() {
+    if (!state.art) return;
+    state.art = '';
+    updateArtUI();
+  }
+  function applyArtMode(id) {
+    const m = artModeById(id);
+    if (!m) return;
+    if (state.art === id) {
+      // 같은 칩을 다시 누르면 해제 — 지금 필름의 기본값으로 되돌린다
+      state.art = '';
+      const f = FILTERS.find((x) => x.id === state.filterId) || FILTERS[0];
+      applyFilterDefaults(f);
+      syncUI();
+      updateArtUI();
+      toast(t('toast.artOff'), 2200);
+      schedulePreview();
+      return;
+    }
+    state.art = id;
+    const f = FILTERS.find((x) => x.id === m.filter) || FILTERS[0];
+    state.filterId = f.id;
+    noiseIdx = (noiseIdx + 1) % noiseTiles.length;
+    applyFilterDefaults(f);
+    state.fx = { grain: m.fx.grain, leak: m.fx.leak, vignette: m.fx.vignette, bloom: m.fx.bloom, halation: m.fx.halation };
+    state.leakSide = m.fx.leak === 'random' ? randomLeakSide('') : m.fx.leak;
+    state.grade = Object.assign({ exposure: 0, contrast: 0, saturation: 0, temperature: 0, youth: 0 }, m.grade);
+    syncUI();
+    updateArtUI();
+    const chip = artStrip ? artStrip.querySelector(`.achip[data-art="${id}"]`) : null;
+    if (chip && chip.scrollIntoView) {
+      try { chip.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) { /* 무시 */ }
+    }
+    toast(t('toast.artOn', artName(m)), 2200);
+    schedulePreview();
+  }
+  if (artMoodRange) artMoodRange.addEventListener('input', () => {
+    const m = currentArt();
+    if (!artHasMood(m)) return;
+    const v = clamp(Math.round(Number(artMoodRange.value) || 0), 0, 100);
+    state.artMoods[m.id] = v;
+    if (artMoodVal) artMoodVal.textContent = v + '%';
+    setRangeFill(artMoodRange);
+    schedulePreview();
+  });
+  // 효과·보정 슬라이더나 누끼/탭을 직접 만지면 아트 모드 강조는 해제된다
+  if (sheet) {
+    sheet.addEventListener('input', (e) => {
+      const tg = e.target;
+      if (tg && tg.tagName === 'INPUT' && tg.type === 'range') clearArt();
+    });
+    sheet.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.dataset && (b.dataset.leak !== undefined || b.dataset.tab !== undefined || b.dataset.ftab !== undefined)) clearArt();
+      if (b.id === 'resetGrade') clearArt();
+    });
   }
 
   /* ════════════════════════════ 바텀시트 ════════════════════════════ */
@@ -5655,10 +6525,40 @@
     const mime = isPng ? 'image/png' : 'image/jpeg';
     const enc = await encodeCanvas(out, mime, isPng ? undefined : 0.95);
     if (!enc) { toast(t('toast.saveFailed')); return; }
+    const dims = out.width + '×' + out.height;
+    const fmtTag = isPng ? 'PNG' : 'JPG';
+
+    /* v15 — 🔒 비밀저장소 모드: 갤러리/다운로드(a.download)로 절대 내보내지 않고,
+       기기 내부 앱 전용 IndexedDB(secret_photos)에 AES-GCM 암호문으로만 저장한다. 서버 전송 0. */
+    if (secret.enabled) {
+      if (!secret.unlocked || !secret.key) {
+        toast(t('secret.needUnlock'), 3000);
+        openPinModal(secretLoadMeta() ? 'unlock' : 'set', 'enableMode');
+        return;
+      }
+      /* v15 PRO — 비밀 폴더는 무료 체험 3장까지. 4번째 저장부터 PRO(준비 중) 안내만 띄운다.
+         이미 저장된 사진의 열람·PIN 해제·내보내기·삭제는 항상 무료 — 여기서는 새 저장만 막는다. */
+      if (window.RetroPro && !window.RetroPro.canSaveSecret()) {
+        toast(t('toast.secretLimit'), 3200);
+        openProModal('secret-limit');
+        return;
+      }
+      try {
+        await secretSavePhoto(enc, filter, out, new Date());
+        await reloadSecretGrid();
+        resetSecretIdle();
+        flash();
+        toast(t('toast.secretSaved', fmtTag, dims), 3200);
+      } catch (e) {
+        toast(t('toast.saveFailed'), 2800);
+      }
+      return;
+    }
+
     const blob = enc.blob;
 
     const now = new Date();
-    const filename = `retroon_${stampForFile(now)}.${enc.ext}`;   // 특수문자·한글·공백 없는 고정 파일명
+    const filename = `veilfilm_${stampForFile(now)}.${enc.ext}`;   // 특수문자·한글·공백 없는 고정 파일명
     triggerDownload(blob, filename);
 
     // 필름롤 썸네일
@@ -5690,8 +6590,6 @@
     await refreshRoll();
     flash();
     openSavedModal(enc, filename, out.width, out.height);
-    const dims = out.width + '×' + out.height;
-    const fmtTag = isPng ? 'PNG' : 'JPG';
     toast(t('toast.saved', fmtTag, dims));
   }
 
@@ -5736,16 +6634,20 @@
      · 표지를 탭해서 닫으면 사용자 제스처 안에서 바로 재생.
      · 1.4초 자동 닫힘 때 브라우저가 자동재생을 막으면(NotAllowedError) 조용히 넘기고,
        직후 첫 터치·클릭·키 입력에서 한 번 자연스럽게 재생한다(콘솔 오류 0). */
+  /* v15 베일필름 — 기존 intro_ko.mp3 가 변경 전 앱 이름을 말하고 있어 기본 재생을 잠시 꺼 둔다.
+     새 베일필름 안내 음성 MP3로 교체할 준비가 되면 INTRO_ENABLED = true 로 바꿔 준다. */
+  const INTRO_ENABLED = false;
   const INTRO_SRC = {
-    ko: 'assets/audio/intro_ko.mp3?v=14',
-    en: 'assets/audio/intro_en.mp3?v=14',
-    ja: 'assets/audio/intro_ja.mp3?v=14'
+    ko: 'assets/audio/intro_ko.mp3?v=15',
+    en: 'assets/audio/intro_en.mp3?v=15',
+    ja: 'assets/audio/intro_ja.mp3?v=15'
   };
   const introAudios = {};
   let introFallbackArmed = false;
   let introFallbackHandler = null;
 
   function ensureIntroAudio(code) {
+    if (!INTRO_ENABLED) return null;   // v15 — 새 베일필름 MP3 교체 전까지 오프닝 음성 사용 안 함
     const key = (code === 'en' || code === 'ja') ? code : 'ko';
     let a = introAudios[key];
     if (!a) {
@@ -5784,6 +6686,7 @@
     ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, introFallbackHandler, true));
   }
   function playIntro(allowFallback) {
+    if (!INTRO_ENABLED) { disarmIntroFallback(); return; }   // v15 — 오프닝 음성 기본 재생 OFF (새 MP3 교체 예정)
     if (!state.sound) { disarmIntroFallback(); return; }
     const a = ensureIntroAudio(lang);
     if (!a) return;
@@ -5826,6 +6729,8 @@
 
   /* ════════════════════════════ 필름롤 (IndexedDB) ════════════════════════════ */
   const DB_NAME = 'retroon-roll', DB_STORE = 'photos';
+  const DB_VERSION = 2;                    // v15 — secret_photos 스토어 추가
+  const SECRET_STORE = 'secret_photos';
   let dbPromise = null;
   let memRoll = [];
   let rollItems = [];
@@ -5834,12 +6739,17 @@
     if (!('indexedDB' in window)) return Promise.reject(new Error('no-idb'));
     if (!dbPromise) {
       dbPromise = new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains(DB_STORE)) {
             const os = db.createObjectStore(DB_STORE, { keyPath: 'id' });
             os.createIndex('createdAt', 'createdAt', { unique: false });
+          }
+          // v15 — 🔒 비밀저장소: 암호문만 담는 별도 스토어(일반 필름롤과 완전히 분리)
+          if (!db.objectStoreNames.contains(SECRET_STORE)) {
+            const ss = db.createObjectStore(SECRET_STORE, { keyPath: 'id' });
+            ss.createIndex('createdAt', 'createdAt', { unique: false });
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -5983,7 +6893,7 @@
     if (!viewerItem) return;
     if (viewerItem.blob) {
       const ext = (viewerItem.blob.type || 'image/jpeg').includes('png') ? 'png' : 'jpg';
-      triggerDownload(viewerItem.blob, `retroon_${stampForFile(new Date(viewerItem.createdAt))}.${ext}`);
+      triggerDownload(viewerItem.blob, `veilfilm_${stampForFile(new Date(viewerItem.createdAt))}.${ext}`);
       toast(t('toast.photoSavedDevice'));
     } else {
       toast(t('toast.cannotResave'));
@@ -6006,15 +6916,1136 @@
     toast(t('toast.rollRemoved'));
   });
 
+  /* ════════════════════════════ 🔒 비밀저장소 (v15) ════════════════════════════
+     · 🔒 비밀저장소 모드에서 저장한 사진은 기기 갤러리/다운로드로 내보내지 않고,
+       휴대폰 내부 앱 전용 IndexedDB(secret_photos)에 Web Crypto AES-GCM(256bit)로 암호화해 보관한다.
+       서버 전송 0 · 일반 필름롤(photos)과 완전히 분리되어 필름롤 목록에는 절대 보이지 않는다.
+     · PIN은 평문 저장 없이 PBKDF2-SHA256(210,000회) + 랜덤 salt → AES 키·검증 해시로만 저장한다.
+     · 자동 잠금: visibilitychange(앱 전환·화면 꺼짐) · 2분 비활동 · 새로고침(세션 키를 메모리에서 파기). */
+  const SECRET_META_KEY = 'retroon_secret_v1';
+  const SECRET_PBKDF2_ITER = 210000;
+  const SECRET_IDLE_MS = 120000;
+  const secret = {
+    enabled: false, unlocked: false, key: null,
+    items: [], itemUrls: [], viewerItem: null, viewerBlob: null, viewerUrl: null, viewerThumbUrl: '',
+  };
+  const pin = { mode: 'set', step: 1, buf: '', first: '', after: null, busy: false, forgotArmed: false, forgotTimer: 0, shakeTimer: 0 };
+  let secretWipeArmed = false, secretWipeTimer = 0, secretDeleteArmed = false, secretDeleteTimer = 0, secretIdleTimer = 0;
+
+  function secretCryptoOk() {
+    return !!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.importKey === 'function' && typeof window.crypto.getRandomValues === 'function');
+  }
+  function bufToB64(buf) {
+    const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    let s = '';
+    for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function b64ToBytes(b64) {
+    const s = atob(b64);
+    const u8 = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+    return u8;
+  }
+  function secretLoadMeta() {
+    try {
+      const m = JSON.parse(localStorage.getItem(SECRET_META_KEY) || 'null');
+      if (m && m.v === 1 && typeof m.salt === 'string' && typeof m.verifier === 'string' && m.salt && m.verifier) return m;
+    } catch (e) { /* 무시 */ }
+    return null;
+  }
+  function secretSaveMeta(m) {
+    try { localStorage.setItem(SECRET_META_KEY, JSON.stringify(m)); } catch (e) { /* 무시 */ }
+  }
+  function secretClearMeta() {
+    try { localStorage.removeItem(SECRET_META_KEY); } catch (e) { /* 무시 */ }
+  }
+
+  /* PIN(4자리) → PBKDF2-SHA256 → AES-GCM 키 + 검증 해시(SHA-256). PIN 원문은 어디에도 저장하지 않는다. */
+  async function secretDerive(pinCode, saltBytes) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pinCode)), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: saltBytes, iterations: SECRET_PBKDF2_ITER, hash: 'SHA-256' }, base, 256);
+    const raw = new Uint8Array(bits);
+    const vbuf = new Uint8Array(raw.length + 24);
+    vbuf.set(raw, 0);
+    vbuf.set(new TextEncoder().encode('retroon-secret-verify-v1'), raw.length);
+    const vdig = await crypto.subtle.digest('SHA-256', vbuf);
+    const key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+    raw.fill(0); vbuf.fill(0);
+    return { key, verifier: bufToB64(vdig) };
+  }
+  async function secretEncrypt(key, bytes) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+    return { iv, ct };
+  }
+  async function secretDecrypt(key, iv, ct) {
+    const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: (iv instanceof Uint8Array ? iv : new Uint8Array(iv)) }, key, ct);
+    return new Uint8Array(buf);
+  }
+
+  /* ── secret_photos IndexedDB (암호문 전용) ── */
+  function secretIdbAll() {
+    return openDB().then((db) => new Promise((resolve, reject) => {
+      const tx = db.transaction(SECRET_STORE, 'readonly');
+      const req = tx.objectStore(SECRET_STORE).getAll();
+      req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.createdAt - a.createdAt));
+      req.onerror = () => reject(req.error || new Error('secret-read'));
+    }));
+  }
+  function secretIdbGet(id) {
+    return openDB().then((db) => new Promise((resolve, reject) => {
+      const tx = db.transaction(SECRET_STORE, 'readonly');
+      const req = tx.objectStore(SECRET_STORE).get(id);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error || new Error('secret-get'));
+    }));
+  }
+  function secretIdbPut(rec) {
+    return openDB().then((db) => new Promise((resolve, reject) => {
+      const tx = db.transaction(SECRET_STORE, 'readwrite');
+      tx.objectStore(SECRET_STORE).put(rec);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error('secret-write'));
+      tx.onabort = () => reject(tx.error || new Error('secret-abort'));
+    }));
+  }
+  function secretIdbDelete(id) {
+    return openDB().then((db) => new Promise((resolve, reject) => {
+      const tx = db.transaction(SECRET_STORE, 'readwrite');
+      tx.objectStore(SECRET_STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error('secret-del'));
+      tx.onabort = () => reject(tx.error || new Error('secret-abort'));
+    }));
+  }
+  function secretIdbClear() {
+    return openDB().then((db) => new Promise((resolve, reject) => {
+      const tx = db.transaction(SECRET_STORE, 'readwrite');
+      tx.objectStore(SECRET_STORE).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error('secret-clear'));
+      tx.onabort = () => reject(tx.error || new Error('secret-abort'));
+    }));
+  }
+
+  /* 사진 1장 암호화 저장 — 원본 바이트·메타(메모 포함)·썸네일 모두 각각 새 IV로 AES-GCM 암호화. 평문 이미지/DataURL은 저장하지 않는다. */
+  async function secretSavePhoto(enc, filter, out, now) {
+    const key = secret.key;
+    if (!key) throw new Error('locked');
+    const meta = {
+      w: out.width, h: out.height, mime: enc.type, ext: enc.ext,
+      filterId: filter.id, filterName: filterName(filter),
+      ratio: state.ratio, memo: state.ratio === 'polaroid' ? state.memo.trim() : '',
+      stamp: state.stamp, createdAt: now.getTime(),
+    };
+    const tw = 320;
+    const th = makeCanvas();
+    th.width = tw;
+    th.height = Math.max(1, Math.round(tw * out.height / out.width));
+    const tx = th.getContext('2d');
+    tx.imageSmoothingEnabled = true;
+    tx.imageSmoothingQuality = 'high';
+    tx.drawImage(out, 0, 0, th.width, th.height);
+    let thBytes = null;
+    try { thBytes = dataUrlToBytes(th.toDataURL('image/jpeg', 0.8)); } catch (e) { thBytes = null; }
+    if (!thBytes || !thBytes.length) thBytes = enc.bytes;
+    const eData = await secretEncrypt(key, enc.bytes);
+    const eMeta = await secretEncrypt(key, new TextEncoder().encode(JSON.stringify(meta)));
+    const eThumb = await secretEncrypt(key, thBytes);
+    const rec = {
+      id: String(now.getTime()) + '-' + Math.floor(Math.random() * 1e5),
+      createdAt: now.getTime(),
+      iv: eData.iv, data: eData.ct,
+      miv: eMeta.iv, meta: eMeta.ct,
+      tiv: eThumb.iv, thumb: eThumb.ct,
+    };
+    await secretIdbPut(rec);
+    return { id: rec.id, meta };
+  }
+
+  function revokeSecretUrls() {
+    secret.itemUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) { /* 무시 */ } });
+    secret.itemUrls = [];
+    (secret.pendingRevoke || []).forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) { /* 무시 */ } });
+    secret.pendingRevoke = [];
+  }
+  async function secretLoadItems() {
+    /* 이전 썸네일 blob URL은 그리드를 다시 그린 뒤(DOM에서 분리된 뒤) 해지한다 → ERR_FILE_NOT_FOUND 콘솔 오류 방지 */
+    const oldUrls = secret.itemUrls;
+    const key = secret.key;
+    const items = [];
+    const newUrls = [];
+    if (key) {
+      let recs = [];
+      try { recs = await secretIdbAll(); } catch (e) { recs = []; }
+      for (const rec of recs) {
+        try {
+          const meta = JSON.parse(new TextDecoder().decode(await secretDecrypt(key, rec.miv, rec.meta)));
+          const thBytes = await secretDecrypt(key, rec.tiv, rec.thumb);
+          const thumbUrl = URL.createObjectURL(new Blob([thBytes], { type: 'image/jpeg' }));
+          newUrls.push(thumbUrl);
+          items.push({ id: rec.id, createdAt: rec.createdAt, meta, thumbUrl });
+        } catch (e) { /* 복호화 실패 레코드는 건너뜀 */ }
+      }
+    }
+    secret.pendingRevoke = (secret.pendingRevoke || []).concat(oldUrls);
+    secret.itemUrls = newUrls;
+    secret.items = items;
+    return items;
+  }
+
+  function renderSecretGrid() {
+    if (!secretGrid) return;
+    secretGrid.innerHTML = '';
+    (secret.pendingRevoke || []).forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) { /* 무시 */ } });
+    secret.pendingRevoke = [];
+    secret.items.forEach((it) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'roll-item';
+      b.dataset.id = it.id;
+      b.setAttribute('aria-label', t('secret.itemAria'));
+      const im = document.createElement('img');
+      im.src = it.thumbUrl;
+      im.alt = '';
+      im.loading = 'lazy';
+      b.appendChild(im);
+      const sp = document.createElement('span');
+      sp.className = 'rfname';
+      sp.textContent = filterNameOfItem(it.meta);
+      b.appendChild(sp);
+      b.addEventListener('click', () => openSecretViewer(it));
+      secretGrid.appendChild(b);
+    });
+    const n = secret.items.length;
+    if (secretTotal) secretTotal.textContent = t('secret.total', n);
+    if (secretEmpty) secretEmpty.hidden = n > 0;
+    secretGrid.hidden = n === 0;
+    updateSecretQuota();
+  }
+
+  function updateSecretUI() {
+    const on = !!secret.enabled;
+    app.classList.toggle('secret-on', on);
+    if (modeNormalBtn) {
+      modeNormalBtn.classList.toggle('is-active', !on);
+      modeNormalBtn.setAttribute('aria-checked', !on ? 'true' : 'false');
+    }
+    if (modeSecretBtn) {
+      modeSecretBtn.classList.toggle('is-active', on);
+      modeSecretBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    if (vfSecretBadge) vfSecretBadge.hidden = !on;
+    // 저장된 개수는 잠금 해제 전에는 숨긴다(프라이버시)
+    const cnt = (secret.unlocked && secret.key) ? secret.items.length : 0;
+    if (window.RetroPro) window.RetroPro.setSecretCount(cnt);
+    if (vaultCount) {
+      vaultCount.textContent = cnt > 0 ? String(cnt) : '';
+      vaultCount.hidden = cnt <= 0;
+    }
+    updateSecretQuota();
+  }
+
+  /* 무료 체험 잔여 표시 (비밀 폴더 상단) — PRO 무제한은 준비 중 */
+  function updateSecretQuota() {
+    if (!secretQuota) return;
+    if (!secret.unlocked || !secret.key) { secretQuota.hidden = true; return; }
+    const n = secret.items.length;
+    const max = (window.RetroPro && window.RetroPro.secretFreeLimit) || 3;
+    secretQuota.hidden = false;
+    secretQuota.textContent = n >= max ? t('secret.quotaFull') : t('secret.quota', n, max);
+    secretQuota.classList.toggle('is-full', n >= max);
+  }
+
+  /* ── PIN 모달 ── */
+  function resetPinForgot() {
+    pin.forgotArmed = false;
+    clearTimeout(pin.forgotTimer);
+    if (pinForgot) pinForgot.textContent = t('secret.pinForgot');
+  }
+  function renderPinUI(msg, ok) {
+    const tkey = { set: 'secret.pinTitleSet', unlock: 'secret.pinTitleUnlock', verify: 'secret.pinTitleVerify', 'new': 'secret.pinTitleNew' }[pin.mode] || 'secret.pinTitleSet';
+    let skey = 'secret.pinSubSet';
+    if (pin.mode === 'unlock') skey = 'secret.pinSubUnlock';
+    else if (pin.mode === 'verify') skey = 'secret.pinSubVerify';
+    else if (pin.mode === 'new') skey = pin.step === 2 ? 'secret.pinSubConfirm' : 'secret.pinSubNew';
+    else skey = pin.step === 2 ? 'secret.pinSubConfirm' : 'secret.pinSubSet';
+    if (pinTitle) pinTitle.textContent = t(tkey);
+    if (pinSub) pinSub.textContent = t(skey);
+    if (pinDots) Array.from(pinDots.children).forEach((d, i) => d.classList.toggle('on', i < pin.buf.length));
+    if (pinMsg) {
+      pinMsg.textContent = msg || '';
+      pinMsg.classList.toggle('ok', !!ok);
+    }
+    if (pinForgot) pinForgot.hidden = pin.mode !== 'unlock';
+    // 처음 PIN을 만들 때: 앱·데이터를 지우기 전에 먼저 PIN을 풀고 갤러리로 내보내라는 안내 한 줄
+    if (pinTip) pinTip.hidden = pin.mode !== 'set';
+  }
+  function shakePin() {
+    if (!pinModal) return;
+    pinModal.classList.remove('shake');
+    void pinModal.offsetWidth;
+    pinModal.classList.add('shake');
+    clearTimeout(pin.shakeTimer);
+    pin.shakeTimer = setTimeout(() => { try { pinModal.classList.remove('shake'); } catch (e) { /* 무시 */ } }, 420);
+  }
+  function openPinModal(mode, after) {
+    if (!secretCryptoOk()) { toast(t('secret.noCrypto'), 3200); return; }
+    pin.mode = mode;
+    pin.step = 1;
+    pin.buf = '';
+    pin.first = '';
+    pin.after = after || null;
+    pin.busy = false;
+    resetPinForgot();
+    renderPinUI();
+    if (pinBackdrop) pinBackdrop.hidden = false;
+  }
+  function closePinModal() {
+    if (pinBackdrop) pinBackdrop.hidden = true;
+    pin.buf = '';
+    pin.first = '';
+    pin.after = null;
+    pin.busy = false;
+    resetPinForgot();
+  }
+
+  async function pinPress(k) {
+    if (pin.busy || !pinBackdrop || pinBackdrop.hidden) return;
+    if (k === 'del') { pin.buf = pin.buf.slice(0, -1); renderPinUI(); return; }
+    if (!/^[0-9]$/.test(k) || pin.buf.length >= 4) return;
+    pin.buf += k;
+    renderPinUI();
+    if (pin.buf.length === 4) await pinSubmit();
+  }
+
+  async function pinSubmit() {
+    const code = pin.buf;
+    pin.busy = true;
+    try {
+      if (pin.mode === 'set') {
+        if (pin.step === 1) { pin.first = code; pin.buf = ''; pin.step = 2; pin.busy = false; renderPinUI(); return; }
+        if (code !== pin.first) {
+          pin.first = ''; pin.step = 1; pin.buf = '';
+          shakePin(); renderPinUI(t('secret.pinMismatch')); pin.busy = false; return;
+        }
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const d = await secretDerive(code, salt);
+        secretSaveMeta({ v: 1, salt: bufToB64(salt), verifier: d.verifier, iter: SECRET_PBKDF2_ITER });
+        secret.key = d.key; secret.unlocked = true;
+        const after = pin.after;
+        closePinModal();
+        toast(t('secret.pinOkSet'), 2800);
+        await afterPinAuth(after);
+        return;
+      }
+      if (pin.mode === 'unlock' || pin.mode === 'verify') {
+        const m = secretLoadMeta();
+        if (!m) { closePinModal(); toast(t('secret.noCrypto'), 2800); return; }
+        const d = await secretDerive(code, b64ToBytes(m.salt));
+        if (d.verifier !== m.verifier) {
+          pin.buf = ''; shakePin(); renderPinUI(t('secret.pinWrong')); pin.busy = false; return;
+        }
+        if (pin.mode === 'unlock') {
+          secret.key = d.key; secret.unlocked = true;
+          const after = pin.after;
+          closePinModal();
+          toast(t('secret.pinOkUnlock'), 2200);
+          await afterPinAuth(after);
+          return;
+        }
+        // verify — PIN 변경 1단계: 지금 PIN 확인 → 새 PIN 설정으로
+        pin.mode = 'new'; pin.step = 1; pin.buf = ''; pin.first = ''; pin.busy = false;
+        renderPinUI();
+        return;
+      }
+      if (pin.mode === 'new') {
+        if (pin.step === 1) { pin.first = code; pin.buf = ''; pin.step = 2; pin.busy = false; renderPinUI(); return; }
+        if (code !== pin.first) {
+          pin.first = ''; pin.step = 1; pin.buf = '';
+          shakePin(); renderPinUI(t('secret.pinMismatch')); pin.busy = false; return;
+        }
+        await secretChangePin(code);
+        closePinModal();
+        toast(t('secret.pinOkChange'), 2400);
+        return;
+      }
+    } catch (e) {
+      pin.buf = ''; pin.busy = false;
+      renderPinUI(t('secret.noCrypto'));
+    }
+  }
+
+  async function afterPinAuth(after) {
+    resetSecretIdle();
+    // 잠금 해제 직후에는 항상 저장소를 다시 읽어 개수·무료 체험 잔여(RetroPro)를 정확히 맞춘다
+    try { await secretLoadItems(); renderSecretGrid(); } catch (e) { /* 무시 */ }
+    updateSecretUI();
+    if (after === 'enableMode') {
+      secret.enabled = true;
+      updateSecretUI();
+      toast(t('toast.secretOn'), 3000);
+      return;
+    }
+    if (after === 'openVault' || after === 'enableAndOpenVault') {
+      if (after === 'enableAndOpenVault') secret.enabled = true;
+      updateSecretUI();
+      await openSecretVault();
+    }
+  }
+
+  /* PIN 변경 — 기존 사진을 새 키로 모두 다시 암호화한다. */
+  async function secretChangePin(newPin) {
+    const oldKey = secret.key;
+    if (!oldKey) throw new Error('locked');
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const d = await secretDerive(newPin, salt);
+    const recs = await secretIdbAll();
+    for (const rec of recs) {
+      try {
+        const metaB = await secretDecrypt(oldKey, rec.miv, rec.meta);
+        const dataB = await secretDecrypt(oldKey, rec.iv, rec.data);
+        const thB = await secretDecrypt(oldKey, rec.tiv, rec.thumb);
+        const e1 = await secretEncrypt(d.key, dataB);
+        const e2 = await secretEncrypt(d.key, metaB);
+        const e3 = await secretEncrypt(d.key, thB);
+        await secretIdbPut({ id: rec.id, createdAt: rec.createdAt, iv: e1.iv, data: e1.ct, miv: e2.iv, meta: e2.ct, tiv: e3.iv, thumb: e3.ct });
+      } catch (e) { /* 깨진 레코드는 건너뜀 */ }
+    }
+    secretSaveMeta({ v: 1, salt: bufToB64(salt), verifier: d.verifier, iter: SECRET_PBKDF2_ITER });
+    secret.key = d.key;
+    await secretLoadItems();
+    renderSecretGrid();
+    updateSecretUI();
+  }
+
+  async function secretWipeAll(resetPinToo) {
+    try { await secretIdbClear(); } catch (e) { /* 무시 */ }
+    revokeSecretUrls();
+    secret.items = [];
+    if (resetPinToo) {
+      secretClearMeta();
+      secret.key = null; secret.unlocked = false; secret.enabled = false;
+    }
+    closeSecretViewer();
+    renderSecretGrid();
+    updateSecretUI();
+  }
+
+  function resetSecretIdle() {
+    clearTimeout(secretIdleTimer);
+    secretIdleTimer = 0;
+    if (!secret.unlocked || !secret.key) return;
+    secretIdleTimer = setTimeout(() => {
+      if (secret.unlocked) lockSecret(false, t('toast.secretIdle'));
+    }, SECRET_IDLE_MS);
+  }
+
+  function lockSecret(silent, msg) {
+    const wasOpen = secret.unlocked || !!secret.key || secret.enabled;
+    secret.key = null;
+    secret.unlocked = false;
+    secret.enabled = false;
+    closeSecretViewer();
+    if (secretBackdrop) secretBackdrop.hidden = true;
+    disarmSecretWipe();
+    hideSecretExportAsk();
+    if (secretGrid) secretGrid.innerHTML = '';
+    revokeSecretUrls();
+    secret.items = [];
+    clearTimeout(secretIdleTimer);
+    secretIdleTimer = 0;
+    updateSecretUI();
+    if (wasOpen && !silent) toast(msg || t('toast.secretLocked'), 3000);
+  }
+
+  /* ── 비밀 폴더 ── */
+  async function openSecretVault() {
+    if (!secret.key || !secret.unlocked) {
+      openPinModal(secretLoadMeta() ? 'unlock' : 'set', 'openVault');
+      return;
+    }
+    hideSecretExportAsk();
+    if (secretProgress) secretProgress.hidden = true;
+    if (secretBackdrop) secretBackdrop.hidden = false;
+    await secretLoadItems();
+    renderSecretGrid();
+    updateSecretUI();
+    resetSecretIdle();
+  }
+  function closeSecretVault() {
+    if (secretBackdrop) secretBackdrop.hidden = true;
+    disarmSecretWipe();
+    hideSecretExportAsk();
+  }
+  async function reloadSecretGrid() {
+    await secretLoadItems();
+    renderSecretGrid();
+    updateSecretUI();
+  }
+
+  function disarmSecretDelete() {
+    secretDeleteArmed = false;
+    clearTimeout(secretDeleteTimer);
+    if (secretDeleteBtn) {
+      secretDeleteBtn.classList.remove('armed');
+      secretDeleteBtn.textContent = t('secret.delete');
+    }
+  }
+  function disarmSecretWipe() {
+    secretWipeArmed = false;
+    clearTimeout(secretWipeTimer);
+    if (secretWipeBtn) {
+      secretWipeBtn.classList.remove('armed');
+      secretWipeBtn.textContent = t('secret.wipe');
+    }
+  }
+
+  function closeSecretViewer() {
+    if (secretViewerBackdrop) secretViewerBackdrop.hidden = true;
+    if (secretViewerImg) secretViewerImg.removeAttribute('src');
+    if (secret.viewerUrl) { try { URL.revokeObjectURL(secret.viewerUrl); } catch (e) { /* 무시 */ } }
+    secret.viewerUrl = null;
+    secret.viewerBlob = null;
+    secret.viewerItem = null;
+    secret.viewerThumbUrl = '';
+    disarmSecretDelete();
+    hideSecretExportAsk();
+  }
+
+  async function openSecretViewer(it) {
+    const key = secret.key;
+    if (!key) { lockSecret(false); return; }
+    try {
+      const rec = await secretIdbGet(it.id);
+      if (!rec) return;
+      const bytes = await secretDecrypt(key, rec.iv, rec.data);
+      const thBytes = await secretDecrypt(key, rec.tiv, rec.thumb);
+      if (secret.viewerUrl) { try { URL.revokeObjectURL(secret.viewerUrl); } catch (e) { /* 무시 */ } }
+      const blob = new Blob([bytes], { type: (it.meta && it.meta.mime) || 'image/jpeg' });
+      secret.viewerUrl = URL.createObjectURL(blob);
+      secret.viewerBlob = blob;
+      secret.viewerItem = it;
+      secret.viewerThumbUrl = bytesToDataUrl(thBytes, 'image/jpeg');
+      if (secretViewerImg) secretViewerImg.src = secret.viewerUrl;
+      if (secretViewerMeta) secretViewerMeta.textContent = secretMetaText(it);
+      disarmSecretDelete();
+      hideSecretExportAsk();
+      if (secretViewerBackdrop) secretViewerBackdrop.hidden = false;
+      resetSecretIdle();
+    } catch (e) {
+      toast(t('toast.openFailed'), 2800);
+    }
+  }
+  function secretMetaText(it) {
+    const meta = Object.assign({}, it.meta, { createdAt: it.createdAt });
+    return viewerMetaText(meta);
+  }
+
+  /* ── 갤러리로 안전 내보내기 (수동) — 내보낸 뒤 “복사만 / 비밀 폴더에서 삭제” 선택 ── */
+  function hideSecretExportAsk() {
+    if (secretExportBar) secretExportBar.hidden = true;
+    if (vaultExportBar) vaultExportBar.hidden = true;
+  }
+  function showSecretExportAsk(where) {
+    hideSecretExportAsk();
+    if (where === 'viewer' && secretExportBar) secretExportBar.hidden = false;
+    if (where === 'vault' && vaultExportBar) vaultExportBar.hidden = false;
+  }
+  function secretDownloadName(meta, suffix) {
+    const stamp = stampForFile(new Date((meta && meta.createdAt) || Date.now()));
+    const ext = meta && meta.ext === 'png' ? 'png' : 'jpg';
+    return `veilfilm_${stamp}${suffix || ''}.${ext}`;
+  }
+
+  let secretExporting = false;
+  async function secretExportAllPhotos() {
+    if (secretExporting) return;
+    if (!secret.key || !secret.unlocked) { toast(t('secret.needUnlock'), 2800); return; }
+    const key = secret.key;
+    let recs = [];
+    try { recs = await secretIdbAll(); } catch (e) { recs = []; }
+    if (!recs.length) { toast(t('toast.secretEmptyList'), 2400); return; }
+    secretExporting = true;
+    hideSecretExportAsk();
+    const total = recs.length;
+    let done = 0;
+    if (secretExportAllBtn) secretExportAllBtn.disabled = true;
+    if (secretProgress) {
+      secretProgress.hidden = false;
+      secretProgress.textContent = t('secret.exportProgress', 0, total);
+    }
+    try {
+      for (let i = 0; i < recs.length; i++) {
+        const k = secret.key;
+        if (!k) break;   // 중간에 잠기면 중단
+        const rec = recs[i];
+        try {
+          const meta = JSON.parse(new TextDecoder().decode(await secretDecrypt(k, rec.miv, rec.meta)));
+          const bytes = await secretDecrypt(k, rec.iv, rec.data);
+          const blob = new Blob([bytes], { type: meta.mime || 'image/jpeg' });
+          triggerDownload(blob, secretDownloadName(meta, '_' + pad2(done + 1)));
+          done++;
+        } catch (e) { /* 깨진 항목은 건너뜀 */ }
+        if (secretProgress) secretProgress.textContent = t('secret.exportProgress', done, total);
+        await new Promise((r) => setTimeout(r, 240));
+      }
+    } finally {
+      secretExporting = false;
+      if (secretExportAllBtn) secretExportAllBtn.disabled = false;
+    }
+    if (secretProgress) secretProgress.textContent = t('secret.exportDone', done, total);
+    toast(t('toast.secretExportedAll', done), 3200);
+    resetSecretIdle();
+    if (done > 0) showSecretExportAsk('vault');
+  }
+
+  /* ── 이벤트 연결 ── */
+  if (modeNormalBtn) modeNormalBtn.addEventListener('click', () => {
+    if (!secret.enabled) return;
+    secret.enabled = false;
+    updateSecretUI();
+    toast(t('toast.secretOff'), 2600);
+  });
+  if (modeSecretBtn) modeSecretBtn.addEventListener('click', () => {
+    if (secret.enabled) return;
+    if (!secretCryptoOk()) { toast(t('secret.noCrypto'), 3200); return; }
+    if (secret.unlocked && secret.key) {
+      secret.enabled = true;
+      updateSecretUI();
+      toast(t('toast.secretOn'), 3000);
+      resetSecretIdle();
+      return;
+    }
+    const meta = secretLoadMeta();
+    openPinModal(meta ? 'unlock' : 'set', 'enableMode');
+  });
+  if (vaultBtn) vaultBtn.addEventListener('click', async () => {
+    if (!secretCryptoOk()) { toast(t('secret.noCrypto'), 3200); return; }
+    if (secret.unlocked && secret.key) { await openSecretVault(); return; }
+    const meta = secretLoadMeta();
+    openPinModal(meta ? 'unlock' : 'set', 'openVault');
+  });
+  if (pinPad) pinPad.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('button[data-pin]') : null;
+    if (!b) return;
+    pinPress(b.getAttribute('data-pin'));
+  });
+  if (pinClose) pinClose.addEventListener('click', closePinModal);
+  if (pinBackdrop) pinBackdrop.addEventListener('click', (e) => { if (e.target === pinBackdrop) closePinModal(); });
+  if (pinForgot) pinForgot.addEventListener('click', async () => {
+    if (!pin.forgotArmed) {
+      pin.forgotArmed = true;
+      pinForgot.textContent = t('secret.forgotArmed');
+      if (pinSub) pinSub.textContent = t('secret.forgotDesc');
+      if (pinMsg) { pinMsg.textContent = ''; pinMsg.classList.remove('ok'); }
+      clearTimeout(pin.forgotTimer);
+      pin.forgotTimer = setTimeout(() => { resetPinForgot(); renderPinUI(); }, 4500);
+      return;
+    }
+    resetPinForgot();
+    await secretWipeAll(true);
+    closePinModal();
+    toast(t('toast.secretReset'), 2800);
+  });
+  if (secretCloseBtn) secretCloseBtn.addEventListener('click', closeSecretVault);
+  if (secretLockBtn) secretLockBtn.addEventListener('click', () => lockSecret(false));
+  if (secretBackdrop) secretBackdrop.addEventListener('click', (e) => { if (e.target === secretBackdrop) closeSecretVault(); });
+  if (secretChangePinBtn) secretChangePinBtn.addEventListener('click', () => {
+    if (!secret.key) return;
+    openPinModal('verify', 'changePin');
+  });
+  if (secretWipeBtn) secretWipeBtn.addEventListener('click', async () => {
+    if (!secretWipeArmed) {
+      secretWipeArmed = true;
+      secretWipeBtn.classList.add('armed');
+      secretWipeBtn.textContent = t('secret.wipeArmed');
+      toast(t('secret.wipeDesc'), 3200);
+      clearTimeout(secretWipeTimer);
+      secretWipeTimer = setTimeout(disarmSecretWipe, 3200);
+      return;
+    }
+    disarmSecretWipe();
+    await secretWipeAll(false);
+    toast(t('toast.secretWiped'), 2600);
+  });
+  if (secretViewerClose) secretViewerClose.addEventListener('click', closeSecretViewer);
+  if (secretViewerBackdrop) secretViewerBackdrop.addEventListener('click', (e) => { if (e.target === secretViewerBackdrop) closeSecretViewer(); });
+  if (secretExportBtn) secretExportBtn.addEventListener('click', () => {
+    if (!secret.viewerItem || !secret.viewerBlob) return;
+    const meta = secret.viewerItem.meta || {};
+    // 수동 내보내기 — 이용자가 이 버튼을 눌렀을 때만 기기 갤러리(다운로드)로 내보낸다
+    triggerDownload(secret.viewerBlob, secretDownloadName(meta));
+    toast(t('toast.secretExported'), 2400);
+    showSecretExportAsk('viewer');
+  });
+  if (secretExportKeep) secretExportKeep.addEventListener('click', () => {
+    hideSecretExportAsk();
+    toast(t('toast.secretKept'), 2200);
+  });
+  if (secretExportDrop) secretExportDrop.addEventListener('click', async () => {
+    if (!secret.viewerItem) return;
+    const id = secret.viewerItem.id;
+    try { await secretIdbDelete(id); } catch (e) { /* 무시 */ }
+    hideSecretExportAsk();
+    closeSecretViewer();
+    await reloadSecretGrid();
+    toast(t('toast.secretMovedOut'), 2600);
+  });
+  if (secretExportAllBtn) secretExportAllBtn.addEventListener('click', () => { secretExportAllPhotos(); });
+  if (vaultExportKeep) vaultExportKeep.addEventListener('click', () => {
+    hideSecretExportAsk();
+    toast(t('toast.secretKept'), 2200);
+  });
+  if (vaultExportDrop) vaultExportDrop.addEventListener('click', async () => {
+    hideSecretExportAsk();
+    await secretWipeAll(false);
+    if (secretProgress) secretProgress.hidden = true;
+    toast(t('toast.secretMovedOutAll'), 2800);
+  });
+  if (secretMoveRollBtn) secretMoveRollBtn.addEventListener('click', async () => {
+    if (!secret.viewerItem || !secret.viewerBlob) return;
+    const it = secret.viewerItem;
+    const meta = it.meta || {};
+    const rollItem = {
+      id: String(Date.now()) + '-' + Math.floor(Math.random() * 1e5),
+      blob: secret.viewerBlob,
+      thumb: secret.viewerThumbUrl || '',
+      w: meta.w || 0, h: meta.h || 0,
+      filterId: meta.filterId, filterName: meta.filterName || '',
+      ratio: meta.ratio || '3:4', memo: meta.memo || '', stamp: meta.stamp,
+      createdAt: meta.createdAt || Date.now(),
+    };
+    try { await rollAdd(rollItem); } catch (e) { memRoll.unshift(rollItem); if (memRoll.length > MAX_ROLL) memRoll.length = MAX_ROLL; }
+    try { await secretIdbDelete(it.id); } catch (e) { /* 무시 */ }
+    closeSecretViewer();
+    await reloadSecretGrid();
+    try { await refreshRoll(); } catch (e) { /* 무시 */ }
+    toast(t('toast.secretMoved'), 2600);
+  });
+  if (secretDeleteBtn) secretDeleteBtn.addEventListener('click', async () => {
+    if (!secret.viewerItem) return;
+    if (!secretDeleteArmed) {
+      secretDeleteArmed = true;
+      secretDeleteBtn.classList.add('armed');
+      secretDeleteBtn.textContent = t('secret.deleteArmed');
+      clearTimeout(secretDeleteTimer);
+      secretDeleteTimer = setTimeout(disarmSecretDelete, 2800);
+      return;
+    }
+    const id = secret.viewerItem.id;
+    try { await secretIdbDelete(id); } catch (e) { /* 무시 */ }
+    closeSecretViewer();
+    await reloadSecretGrid();
+    toast(t('toast.secretDeleted'), 2400);
+  });
+
+  /* 자동 잠금 — 앱 전환·화면 끔(visibilitychange) + 2분 비활동 */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && secret.unlocked) lockSecret(true);
+  });
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach((ev) => {
+    document.addEventListener(ev, () => { if (secret.unlocked) resetSecretIdle(); }, true);
+  });
+
+  /* ════════════════════════════ ✨ AI 스튜디오 · PRO (v15 · 준비 중) ════════════════════════════
+     · 실제 AI API·결제는 아직 연결하지 않았다 → 모든 카드는 “PRO · 준비 중” 안내만 띄우고
+       가짜 변환 결과나 가짜 결제는 절대 만들지 않는다. (js/ai-studio.js · js/pro-gate.js 스텁)
+     · 비밀 폴더는 무료 체험 3장까지 저장 → 4번째 저장부터 “PRO로 무제한 잠금 해제 (준비 중)” 모달.
+       이미 저장된 사진의 열람·PIN 해제·갤러리 내보내기·삭제는 항상 무료. */
+  const AI_STUDIO = window.RetroAIStudio || null;
+  let aiDetailItem = null, aiPresetId = null, aiPreviewUrl = '', proReasonKey = null;
+
+  function aiT(item, field) { return t(item.i18n + '.' + field); }
+
+  function buildAiList() {
+    if (!aiList || !AI_STUDIO) return;
+    aiList.innerHTML = '';
+    AI_STUDIO.items.forEach((it) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ai-card';
+      card.dataset.ai = it.id;
+      const ic = document.createElement('span');
+      ic.className = 'ai-card-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = it.icon || '✨';
+      const body = document.createElement('span'); body.className = 'ai-card-body';
+      const top = document.createElement('span'); top.className = 'ai-card-top';
+      const title = document.createElement('strong'); title.className = 'ai-card-title'; title.textContent = aiT(it, 'title');
+      const pill = document.createElement('span'); pill.className = 'pro-pill'; pill.textContent = t('ai.proBadge');
+      top.appendChild(title); top.appendChild(pill);
+      const tag = document.createElement('span'); tag.className = 'ai-card-tag'; tag.textContent = aiT(it, 'tag');
+      const desc = document.createElement('span'); desc.className = 'ai-card-desc'; desc.textContent = aiT(it, 'desc');
+      const foot = document.createElement('span'); foot.className = 'ai-card-foot';
+      const cr = document.createElement('span'); cr.className = 'ai-card-credits'; cr.textContent = t('ai.credits', it.credits);
+      const more = document.createElement('span'); more.className = 'ai-card-more'; more.textContent = t('ai.cardMore');
+      foot.appendChild(cr); foot.appendChild(more);
+      body.appendChild(top); body.appendChild(tag); body.appendChild(desc); body.appendChild(foot);
+      card.appendChild(ic); card.appendChild(body);
+      card.addEventListener('click', () => openAiDetail(it.id));
+      aiList.appendChild(card);
+    });
+  }
+  function openAiStudio() {
+    buildAiList();
+    if (aiBackdrop) aiBackdrop.hidden = false;
+  }
+  function closeAiStudio() { if (aiBackdrop) aiBackdrop.hidden = true; }
+
+  function resetAiPreview() {
+    if (aiPreviewUrl) { try { URL.revokeObjectURL(aiPreviewUrl); } catch (e) { /* 무시 */ } aiPreviewUrl = ''; }
+    if (aiPreview) aiPreview.hidden = true;
+    if (aiPreviewImg) aiPreviewImg.removeAttribute('src');
+  }
+  function renderAiDetail() {
+    const it = aiDetailItem;
+    if (!it) return;
+    if (aiDetailIcon) aiDetailIcon.textContent = it.icon || '✨';
+    if (aiDetailTitle) aiDetailTitle.textContent = aiT(it, 'title');
+    if (aiDetailDesc) aiDetailDesc.textContent = aiT(it, 'desc');
+    if (aiDetailBefore) aiDetailBefore.textContent = aiT(it, 'before');
+    if (aiDetailAfter) aiDetailAfter.textContent = aiT(it, 'after');
+    if (aiDetailCredits) aiDetailCredits.textContent = t('ai.credits', it.credits);
+    const presets = it.presets || [];
+    if (aiPresetsWrap) aiPresetsWrap.hidden = presets.length === 0;
+    if (aiPresetChips) {
+      aiPresetChips.innerHTML = '';
+      presets.forEach((pr) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ai-preset-chip' + (pr.id === aiPresetId ? ' is-active' : '');
+        b.dataset.preset = pr.id;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', pr.id === aiPresetId ? 'true' : 'false');
+        b.textContent = t(pr.i18n);
+        b.addEventListener('click', () => {
+          aiPresetId = pr.id;
+          Array.from(aiPresetChips.children).forEach((x) => {
+            const on = x.dataset.preset === pr.id;
+            x.classList.toggle('is-active', on);
+            x.setAttribute('aria-checked', on ? 'true' : 'false');
+          });
+        });
+        aiPresetChips.appendChild(b);
+      });
+    }
+  }
+  function openAiDetail(id) {
+    const it = AI_STUDIO ? AI_STUDIO.get(id) : null;
+    if (!it) return;
+    aiDetailItem = it;
+    aiPresetId = (it.presets && it.presets.length) ? it.presets[0].id : null;
+    resetAiPreview();
+    renderAiDetail();
+    updateAiNotifyBtn();
+    if (aiDetailBackdrop) aiDetailBackdrop.hidden = false;
+  }
+  function closeAiDetail() {
+    if (aiDetailBackdrop) aiDetailBackdrop.hidden = true;
+    aiDetailItem = null;
+    resetAiPreview();
+  }
+  function updateAiNotifyBtn() {
+    if (!aiNotifyBtn || !window.RetroPro) return;
+    const on = window.RetroPro.isNotified('ai:' + (aiDetailItem ? aiDetailItem.id : 'all'));
+    aiNotifyBtn.textContent = on ? t('ai.notified') : t('ai.notify');
+    aiNotifyBtn.classList.toggle('is-on', on);
+    aiNotifyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  /* ── PRO 요금제 안내 모달 (준비 중 · 실제 결제 없음) ── */
+  function applyProModalText() {
+    const max = (window.RetroPro && window.RetroPro.secretFreeLimit) || 3;
+    if (proTitle) proTitle.textContent = proReasonKey === 'secret-limit' ? t('pro.unlockTitle') : proReasonKey === 'ai' ? t('ai.proOnlyTitle') : t('pro.brandTitle');
+    if (proReasonEl) {
+      if (proReasonKey === 'secret-limit') { proReasonEl.hidden = false; proReasonEl.textContent = t('pro.secretLimitDesc', max); }
+      else if (proReasonKey === 'ai') { proReasonEl.hidden = false; proReasonEl.textContent = t('ai.proDesc'); }
+      else { proReasonEl.hidden = true; proReasonEl.textContent = ''; }
+    }
+    updateProNotifyBtn();
+  }
+  function openProModal(reason) {
+    proReasonKey = reason || null;
+    applyProModalText();
+    if (proBackdrop) proBackdrop.hidden = false;
+  }
+  function closeProModal() { if (proBackdrop) proBackdrop.hidden = true; }
+  function updateProNotifyBtn() {
+    if (!proNotifyBtn || !window.RetroPro) return;
+    const on = window.RetroPro.isNotified('pro');
+    proNotifyBtn.textContent = on ? t('pro.notified') : t('pro.notify');
+    proNotifyBtn.classList.toggle('is-on', on);
+    proNotifyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  if (aiToolBtn) aiToolBtn.addEventListener('click', openAiStudio);
+  if (aiClose) aiClose.addEventListener('click', closeAiStudio);
+  if (aiBackdrop) aiBackdrop.addEventListener('click', (e) => { if (e.target === aiBackdrop) closeAiStudio(); });
+  if (aiProBtn) aiProBtn.addEventListener('click', () => openProModal('ai'));
+  if (aiDetailClose) aiDetailClose.addEventListener('click', closeAiDetail);
+  if (aiDetailBackdrop) aiDetailBackdrop.addEventListener('click', (e) => { if (e.target === aiDetailBackdrop) closeAiDetail(); });
+  if (aiDetailProBtn) aiDetailProBtn.addEventListener('click', () => openProModal('ai'));
+  if (aiPickBtn && aiFileInput) aiPickBtn.addEventListener('click', () => aiFileInput.click());
+  if (aiFileInput) aiFileInput.addEventListener('change', () => {
+    const f = aiFileInput.files && aiFileInput.files[0];
+    aiFileInput.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type || '')) { toast(t('ai.emptyFile'), 2400); return; }
+    resetAiPreview();
+    aiPreviewUrl = URL.createObjectURL(f);
+    if (aiPreviewImg) aiPreviewImg.src = aiPreviewUrl;
+    if (aiPreview) aiPreview.hidden = false;
+  });
+  if (aiNotifyBtn) aiNotifyBtn.addEventListener('click', () => {
+    if (!window.RetroPro || !aiDetailItem) return;
+    const key = 'ai:' + aiDetailItem.id;
+    const on = !window.RetroPro.isNotified(key);
+    window.RetroPro.setNotify(key, on);
+    updateAiNotifyBtn();
+    toast(on ? t('ai.notifyOnToast') : t('ai.notifyOffToast'), 2600);
+  });
+  if (proNotifyBtn) proNotifyBtn.addEventListener('click', () => {
+    if (!window.RetroPro) return;
+    const on = !window.RetroPro.isNotified('pro');
+    window.RetroPro.setNotify('pro', on);
+    updateProNotifyBtn();
+    toast(on ? t('pro.notifyOnToast') : t('pro.notifyOffToast'), 2600);
+  });
+  if (proClose) proClose.addEventListener('click', closeProModal);
+  if (proCloseBtn) proCloseBtn.addEventListener('click', closeProModal);
+  if (proBackdrop) proBackdrop.addEventListener('click', (e) => { if (e.target === proBackdrop) closeProModal(); });
+
   /* ════════════════════════════ 키보드 ════════════════════════════ */
   document.addEventListener('keydown', (e) => {
+    // v15 — PIN 모달이 열려 있으면 숫자·백스페이스로도 입력
+    if (pinBackdrop && !pinBackdrop.hidden) {
+      if (/^[0-9]$/.test(e.key)) { pinPress(e.key); return; }
+      if (e.key === 'Backspace') { pinPress('del'); return; }
+    }
     if (e.key === 'Escape') {
+      if (proBackdrop && !proBackdrop.hidden) { closeProModal(); return; }
+      if (aiDetailBackdrop && !aiDetailBackdrop.hidden) { closeAiDetail(); return; }
+      if (aiBackdrop && !aiBackdrop.hidden) { closeAiStudio(); return; }
+      if (secretViewerBackdrop && !secretViewerBackdrop.hidden) { closeSecretViewer(); return; }
+      if (pinBackdrop && !pinBackdrop.hidden) { closePinModal(); return; }
+      if (secretBackdrop && !secretBackdrop.hidden) { closeSecretVault(); return; }
       if (savedBackdrop && !savedBackdrop.hidden) { closeSaved(); return; }
       if (!viewerBackdrop.hidden) { closeViewer(); return; }
       if (rollOpen) { closeRoll(); return; }
       if (sheetOpen) closeSheet();
     }
   });
+
+  /* ════════════════════════════ 📍 GPS 국가 자동 전환 (v15) ════════════════════════════
+     · 외부 API 요청 0 — 좌표 → 국가 판별은 기기 안의 오프라인 좌표 경계 박스로만 한다.
+     · 1단계(즉시): 타임존(서울→ko, 도쿄→ja, 그 외 navigator.languages) → 언어
+     · 2단계(GPS): 현재 좌표 → 국가(한국·일본·미국·글로벌) → 언어 자동 전환 (베일필름은 KO/EN/JA 3개국어 — 기타 지역은 en/Global)
+     · 사용자가 언어 버튼을 직접 누르면 수동(langMode=manual)으로 기억해 새로고침·GPS가 덮어쓰지 않는다.
+     · 📍 배지를 누르면 수동을 풀고 다시 GPS 자동 모드로 돌아간다. */
+  const LS_LANGMODE = 'retroon_langmode_v1';
+  const LS_GEO = 'retroon_geo_v1';
+  const LS_GEOSRC = 'retroon_geosrc_v1';
+  const GEO_REGIONS = ['ko', 'ja', 'us', 'global'];
+  const GEO_LANG = { ko: 'ko', ja: 'ja', us: 'en', global: 'en' };
+  const GEO_TXT = {
+    ko: {
+      countries: { ko: '한국', ja: '일본', us: '미국', global: '글로벌' },
+      prefix: '📍 현위치 ', locating: '📍 위치 확인 중…',
+      tipAuto: 'GPS 현위치 기준 · {c} — 누르면 다시 감지',
+      tipTz: '시간대 기준 · {c} — 누르면 GPS로 정밀 감지',
+      tipLang: '언어 설정 기준 · {c} — 누르면 GPS로 정밀 감지',
+      tipManual: '수동 선택: {m} · 감지된 현위치: {c} — 누르면 현위치 기준 자동으로',
+      tipLocating: '현위치를 확인하는 중…',
+      tipNoPerm: '위치 권한 없음 · 시간대 기준 {c} — 눌러 다시 시도',
+      tipFail: '위치 확인 실패 · 시간대 기준 {c} — 눌러 다시 시도',
+      tipUnsupported: '이 기기는 위치 감지를 지원하지 않음 · 시간대 기준 {c}'
+    },
+    en: {
+      countries: { ko: 'Korea', ja: 'Japan', us: 'US', global: 'Global' },
+      prefix: '📍 Location ', locating: '📍 Locating…',
+      tipAuto: 'GPS location · {c} — tap to detect again',
+      tipTz: 'Time zone · {c} — tap to refine with GPS',
+      tipLang: 'Language setting · {c} — tap to refine with GPS',
+      tipManual: 'Manual: {m} · Detected location: {c} — tap to follow location again',
+      tipLocating: 'Checking your location…',
+      tipNoPerm: 'Location permission off · time zone · {c} — tap to retry',
+      tipFail: 'Location check failed · time zone · {c} — tap to retry',
+      tipUnsupported: 'Location is not supported on this device · time zone · {c}'
+    },
+    ja: {
+      countries: { ko: '韓国', ja: '日本', us: 'アメリカ', global: 'グローバル' },
+      prefix: '📍 現在地 ', locating: '📍 位置を確認中…',
+      tipAuto: 'GPS 現在地 · {c} — タップで再検出',
+      tipTz: 'タイムゾーン基準 · {c} — タップで GPS 検出',
+      tipLang: '言語設定基準 · {c} — タップで GPS 検出',
+      tipManual: '手動選択: {m} · 検出した現在地: {c} — タップで位置基準の自動に戻す',
+      tipLocating: '現在地を確認中…',
+      tipNoPerm: '位置情報の権限なし · タイムゾーン基準 · {c} — タップで再試行',
+      tipFail: '位置確認に失敗 · タイムゾーン基準 · {c} — タップで再試行',
+      tipUnsupported: 'この端末は位置情報に対応していません · タイムゾーン基準 · {c}'
+    }
+  };
+  const geo = { region: 'global', src: 'tz', mode: 'auto', locating: false, lastErr: null, savedRegion: null, savedSrc: null };
+  const geoBtn = $('geoBtn');
+
+  function geoText() { return GEO_TXT[lang] || GEO_TXT.en; }
+  function geoFill(s, c, m) { return String(s).replace(/\{c\}/g, c).replace(/\{m\}/g, m); }
+  function geoLs(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val);
+    } catch (e) { /* 무시 */ }
+    return null;
+  }
+
+  /* 오프라인 국가 경계 판별 — 좌표만으로, 서버 요청 없음 */
+  function geoRegionFromCoords(lat, lon) {
+    if (typeof lat !== 'number' || typeof lon !== 'number' || !isFinite(lat) || !isFinite(lon)) return null;
+    /* 한국 박스 안에 들어오는 대마도·이키섬(일본 서남단)은 일본 우선 예외 */
+    if (lat >= 33.0 && lat <= 34.8 && lon >= 128.6 && lon <= 130.0) return 'ja';
+    if (lat >= 33.0 && lat <= 38.9 && lon >= 124.5 && lon <= 132.0) return 'ko';
+    if (lat >= 24.0 && lat <= 45.7 && lon >= 122.9 && lon <= 146.0) return 'ja';
+    if (lat >= 24.0 && lat <= 50.0 && lon >= -125.0 && lon <= -66.0) return 'us';
+    return 'global';
+  }
+  function geoLangOf(region) { return GEO_LANG[region] || 'en'; }
+
+  /* 1단계: 타임존으로 즉시 추정 (첫 렌더 전에 적용해 깜박임 없음) */
+  function geoFromTimezone() {
+    let tz = '';
+    try { tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { /* 무시 */ }
+    if (tz === 'Asia/Seoul') return { lang: 'ko', region: 'ko', src: 'tz' };
+    if (tz === 'Asia/Tokyo') return { lang: 'ja', region: 'ja', src: 'tz' };
+    const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    let lg = 'en';
+    for (let i = 0; i < list.length; i++) {
+      const l = String(list[i] || '').toLowerCase();
+      if (l.indexOf('ko') === 0) { lg = 'ko'; break; }
+      if (l.indexOf('ja') === 0) { lg = 'ja'; break; }
+      if (l.indexOf('en') === 0) { lg = 'en'; break; }
+    }
+    return { lang: lg, region: 'global', src: 'lang' };
+  }
+
+  function geoLoad() {
+    geo.mode = geoLs(LS_LANGMODE) === 'manual' ? 'manual' : 'auto';
+    const r = geoLs(LS_GEO) || '';
+    const s = geoLs(LS_GEOSRC) || '';
+    geo.savedRegion = GEO_REGIONS.indexOf(r) >= 0 ? r : null;
+    geo.savedSrc = (s === 'gps' || s === 'tz' || s === 'lang') ? s : null;
+  }
+  function geoSave() {
+    if (geo.mode === 'manual') geoLs(LS_LANGMODE, 'manual'); else geoLs(LS_LANGMODE, null);
+    if (GEO_REGIONS.indexOf(geo.region) >= 0) geoLs(LS_GEO, geo.region);
+    geoLs(LS_GEOSRC, geo.src);
+  }
+
+  function renderGeoUi() {
+    if (!geoBtn) return;
+    const tx = geoText();
+    const cname = (tx.countries && tx.countries[geo.region]) || tx.countries.global;
+    const label = geo.locating ? tx.locating : (tx.prefix + cname);
+    const key = geo.mode === 'manual' ? 'tipManual'
+      : geo.locating ? 'tipLocating'
+      : geo.lastErr === 'denied' ? 'tipNoPerm'
+      : geo.lastErr === 'unsupported' ? 'tipUnsupported'
+      : geo.lastErr === 'fail' ? 'tipFail'
+      : geo.src === 'gps' ? 'tipAuto' : geo.src === 'tz' ? 'tipTz' : 'tipLang';
+    const tip = geoFill(tx[key], cname, String(lang).toUpperCase());
+    geoBtn.textContent = label;
+    geoBtn.title = tip;
+    geoBtn.setAttribute('aria-label', tip);
+    geoBtn.setAttribute('data-geo-region', geo.region);
+    geoBtn.setAttribute('data-geo-mode', geo.mode);
+    geoBtn.setAttribute('data-geo-src', geo.src);
+    geoBtn.classList.toggle('is-manual', geo.mode === 'manual');
+    geoBtn.classList.toggle('is-locating', !!geo.locating);
+  }
+
+  function geoApplyLang(next) {
+    if (geo.mode === 'manual') return;
+    if (next !== 'ko' && next !== 'en' && next !== 'ja') next = 'en';
+    if (next !== lang) setLang(next, false);
+    else renderGeoUi();
+  }
+
+  /* 2단계: GPS 현재 좌표 → 국가 확정. 거부·실패·타임아웃이면 1단계 결과를 조용히 유지 */
+  function geoLocate() {
+    if (!navigator.geolocation) { geo.locating = false; geo.lastErr = 'unsupported'; renderGeoUi(); return; }
+    geo.locating = true;
+    geo.lastErr = null;
+    renderGeoUi();
+    let done = false;
+    const finish = (region, errKind) => {
+      if (done) return;
+      done = true;
+      geo.locating = false;
+      if (region) {
+        geo.lastErr = null;
+        geo.region = region;
+        geo.src = 'gps';
+        geoSave();
+        geoApplyLang(geoLangOf(region));
+      } else {
+        geo.lastErr = errKind || 'fail';
+        if (geo.mode !== 'manual') {
+          const s1 = geoFromTimezone();
+          geo.region = s1.region;
+          geo.src = s1.src;
+          geoSave();
+          geoApplyLang(s1.lang);
+        }
+      }
+      renderGeoUi();
+    };
+    try {
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const c = pos && pos.coords;
+        const reg = c ? geoRegionFromCoords(c.latitude, c.longitude) : null;
+        if (reg) finish(reg); else finish(null, 'fail');
+      }, (err) => {
+        finish(null, (err && err.code === 1) ? 'denied' : 'fail');
+      }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+    } catch (e) { finish(null, 'fail'); }
+  }
+
+  function geoAskAndLocate() {
+    if (geo.mode === 'manual') return;
+    if (!navigator.geolocation) { geo.lastErr = 'unsupported'; renderGeoUi(); return; }
+    const once = () => {
+      let asked = false;
+      try { asked = sessionStorage.getItem(LS_GEO + '_asked') === '1'; } catch (e) { /* 무시 */ }
+      if (asked) { renderGeoUi(); return; }   // prompt 상태에서는 첫 진입 1회만 시도
+      try { sessionStorage.setItem(LS_GEO + '_asked', '1'); } catch (e) { /* 무시 */ }
+      geoLocate();
+    };
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then((p) => {
+        if (geo.mode === 'manual') return;
+        if (p.state === 'granted') geoLocate();
+        else if (p.state === 'denied') { geo.lastErr = 'denied'; renderGeoUi(); }
+        else once();
+      }).catch(() => { once(); });
+    } else { once(); }
+  }
+
+  /* 📍 배지 탭: 수동 선택을 풀고 다시 자동 모드로 — 즉시 1단계, 이어서 GPS 정밀 판별 */
+  function geoOnTap(e) {
+    if (e) { e.stopPropagation(); if (e.preventDefault) e.preventDefault(); }
+    if (geo.locating) return;
+    geo.mode = 'auto';
+    geo.lastErr = null;
+    geo.locating = false;
+    const s1 = geoFromTimezone();
+    geo.region = s1.region;
+    geo.src = s1.src;
+    geoSave();
+    if (lang !== s1.lang) setLang(s1.lang, false);
+    renderGeoUi();
+    if (!navigator.geolocation) { geo.lastErr = 'unsupported'; geoSave(); renderGeoUi(); return; }
+    geoLocate();
+  }
+  if (geoBtn) geoBtn.addEventListener('click', geoOnTap);
 
   /* ════════════════════════════ 언어 전환 (KO → EN → JA) ════════════════════════════ */
   function resolveLang() {
@@ -6056,10 +8087,10 @@
     setMetaAttr('name', 'description', t('meta.desc'));
     setMetaAttr('property', 'og:title', t('meta.title'));
     setMetaAttr('property', 'og:description', t('meta.ogDesc'));
-    setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
-    if (brandNameEl) brandNameEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
-    if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? '레트로ON' : lang === 'ja' ? 'レトロON' : 'RetroON');
-    if (splashWordEl) splashWordEl.innerHTML = lang === 'ko' ? '레트로<em>ON</em>' : lang === 'ja' ? 'レトロ<em>ON</em>' : 'Retro<em>ON</em>';
+    setMetaAttr('name', 'apple-mobile-web-app-title', lang === 'ko' ? '베일필름' : lang === 'ja' ? 'VEIL FILM' : 'VEIL FILM');
+    if (brandNameEl) brandNameEl.innerHTML = lang === 'ko' ? '베일<em>필름</em>' : lang === 'ja' ? 'VEIL <em>FILM</em>' : 'VEIL <em>FILM</em>';
+    if (brandEl) brandEl.setAttribute('aria-label', lang === 'ko' ? '베일필름' : lang === 'ja' ? 'VEIL FILM' : 'VEIL FILM');
+    if (splashWordEl) splashWordEl.innerHTML = lang === 'ko' ? '베일<em>필름</em>' : lang === 'ja' ? 'VEIL <em>FILM</em>' : 'VEIL <em>FILM</em>';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
@@ -6080,6 +8111,7 @@
 
   function applyDynamicLanguage() {
     buildFilters();
+    buildArtStrip();
     buildCollageGrid();
     switchTab(activeTab);
     syncUI();
@@ -6089,10 +8121,19 @@
     updateSoundUI();
     refreshRoll();
     renderViewerMeta();
+    updateSecretUI();
+    if (secret.unlocked && secretBackdrop && !secretBackdrop.hidden) renderSecretGrid();
+    renderGeoUi();
+    buildAiList();
+    if (aiDetailItem) renderAiDetail();
+    updateAiNotifyBtn();
+    applyProModalText();
   }
 
-  function setLang(next) {
+  function setLang(next, manual) {
     if (next !== 'ko' && next !== 'en' && next !== 'ja') return;
+    if (manual) { geo.mode = 'manual'; geoSave(); }
+    if (next === lang) { renderGeoUi(); return; }
     lang = next;
     if (state.sound) ensureIntroAudio(lang);   // v12 — 바뀐 언어의 오프닝 음성을 미리 준비
     try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* 무시 */ }
@@ -6106,15 +8147,17 @@
     applyPresetLanguage(lang);
     applyStaticLanguage();
     applyDynamicLanguage();
+    renderGeoUi();
     if (state.live) updateLiveUI(); else drawPreview();
   }
 
   if (langBtn) langBtn.addEventListener('click', () => {
-    setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
+    // v15 — 언어 버튼을 직접 누르면 수동 선택(langMode=manual)으로 기억해 GPS가 덮어쓰지 않는다
+    setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length], true);
   });
 
   /* ════════════════════════════ v11 앱 실행 표지 (스플래시) — v9 타이포 표지 복원 ════════════════════════════
-     앱을 열면 1.4초 동안 타이포 표지(레트로ON + 90년대 필름 감성 카메라 + 진행선)를 보여 주고 부드럽게 사라진다.
+     앱을 열면 1.4초 동안 타이포 표지(베일필름 + 90년대 필름 감성 카메라 + 진행선)를 보여 주고 부드럽게 사라진다.
      화면을 탭하면 즉시 닫히고, 헤더의 로고를 누르면 다시 볼 수 있다. */
   const SPLASH_MS = 1400;
   const SPLASH_FADE_MS = 540;
@@ -6188,8 +8231,31 @@
 
   function init() {
     const resolved = resolveLang();
-    lang = resolved.lang;
-    if (resolved.fromQuery) { try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* 무시 */ } }
+    geoLoad();
+    const s1 = geoFromTimezone();
+    if (resolved.fromQuery) {
+      // URL로 언어를 지정(?lang=ko|en|ja) — 그 언어를 쓰고 수동 선택으로 기억한다
+      lang = resolved.lang;
+      geo.mode = 'manual';
+      geo.region = geo.savedRegion || s1.region;
+      geo.src = geo.savedSrc || s1.src;
+      try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* 무시 */ }
+      geoSave();
+    } else if (geo.mode === 'manual') {
+      // 사용자가 언어 버튼으로 직접 고른 언어 — 새로고침·GPS가 덮어쓰지 않는다
+      let saved = null;
+      try { saved = localStorage.getItem(LS_LANG); } catch (e) { saved = null; }
+      lang = (saved === 'ko' || saved === 'en' || saved === 'ja') ? saved : s1.lang;
+      geo.region = geo.savedRegion || s1.region;
+      geo.src = geo.savedSrc || (geo.savedRegion ? 'gps' : s1.src);
+    } else {
+      // 자동 — 타임존·언어 설정으로 즉시 렌더하고, 이어서 GPS로 정밀 판별한다
+      geo.mode = 'auto';
+      lang = s1.lang;
+      geo.region = s1.region;
+      geo.src = s1.src;
+      geoSave();
+    }
     loadPrefs();
     /* v11 — 첫 화면은 언제나 프레임 없는 기본 샘플 사진(카페 라떼 · 3:4)으로 시작한다.
        (예전 저장값에 극장 포스터·신문 같은 에디션 프레임이 남아 있어도 무시) */
@@ -6205,8 +8271,13 @@
     applyDynamicLanguage();
     fitViewfinder();
     drawPreview();
+    updateSecretUI();
+    renderGeoUi();
     if (state.sound) ensureIntroAudio(lang);   // v12 — 표지가 닫히기 전에 오프닝 음성을 미리 불러 둔다
     showSplash(true);   // v11 앱 실행 표지 — v9 타이포 복원
+
+    // 2단계: GPS 정밀 판별 (허용돼 있으면 팝업 없이, prompt면 첫 진입 1회만 시도)
+    if (geo.mode === 'auto') geoAskAndLocate();
 
     allSamplesReady().then(() => { if (!state.live) drawPreview(); });
 
@@ -6229,6 +8300,15 @@
         navigator.serviceWorker.register('sw.js').catch(() => {});
       });
     }
+
+    // test/debug surface (read-only)
+    window.__RETROON__ = {
+      geo: () => ({ region: geo.region, src: geo.src, mode: geo.mode, locating: geo.locating, lastErr: geo.lastErr, lang }),
+      geoRegionFromCoords,
+      secret: () => ({ enabled: secret.enabled, unlocked: secret.unlocked, hasPin: !!secretLoadMeta(), count: secret.items.length }),
+      pro: () => (window.RetroPro ? { ready: window.RetroPro.ready, freeLimit: window.RetroPro.secretFreeLimit, secretCount: window.RetroPro.state.secretCount, canSaveSecret: window.RetroPro.canSaveSecret(), isPro: window.RetroPro.isPro(), checkout: window.RetroPro.requestCheckout('monthly') } : null),
+      ai: () => (window.RetroAIStudio ? { ready: window.RetroAIStudio.ready, apiConnected: window.RetroAIStudio.apiConnected, items: window.RetroAIStudio.items.map((x) => x.id) } : null),
+    };
   }
 
   init();

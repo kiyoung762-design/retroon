@@ -1,13 +1,15 @@
-/* 레트로ON 서비스 워커 — 앱 껍데기와 샘플 사진을 캐시해 오프라인에서도 열린다.
+/* 베일필름 서비스 워커 — 앱 껍데기와 샘플 사진을 캐시해 오프라인에서도 열린다.
    사진은 이 기기의 브라우저 안에서만 처리되고 서버로 보내지 않는다. */
-const CACHE = 'retroon-shell-v14';
+const CACHE = 'retroon-shell-v15';
 const FILES = [
   './',
   './index.html',
   './privacy.html',
-  './css/app.css?v=14',
-  './vendor/qrcode.js?v=14',
-  './js/app.js?v=14',
+  './css/app.css?v=15',
+  './vendor/qrcode.js?v=15',
+  './js/app.js?v=15',
+  './js/pro-gate.js?v=15',
+  './js/ai-studio.js?v=15',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -16,10 +18,10 @@ const FILES = [
   './icons/apple-touch-icon.png',
   './icons/icon-32.png',
   './icons/icon-16.png',
-  './assets/splash_cover.jpg?v=14',
-  './assets/audio/intro_ko.mp3?v=14',
-  './assets/audio/intro_en.mp3?v=14',
-  './assets/audio/intro_ja.mp3?v=14',
+  './assets/splash_cover.jpg?v=15',
+  './assets/audio/intro_ko.mp3?v=15',
+  './assets/audio/intro_en.mp3?v=15',
+  './assets/audio/intro_ja.mp3?v=15',
   './assets/samples/cafe-latte.jpg',
   './assets/samples/seoul-night.jpg',
   './assets/samples/sunset-beach.jpg',

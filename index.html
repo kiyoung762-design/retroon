@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
-  <title>레트로ON — 감성 필름 카메라</title>
+  <title>베일필름 — 감성 필름 카메라</title>
   <meta name="description" content="90년대 올드폰·필름 감성 사진 필터 10종. 그레인·빛샘·날짜 스탬프·폴라로이드 프레임까지 — 사진은 브라우저에서만 보정되고 서버로 전송되지 않아요." />
   <meta name="theme-color" content="#101012" />
   <meta name="color-scheme" content="dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="레트로ON" />
-  <meta property="og:title" content="레트로ON — 감성 필름 카메라" />
+  <meta name="apple-mobile-web-app-title" content="베일필름" />
+  <meta property="og:title" content="베일필름 — 감성 필름 카메라" />
   <meta property="og:description" content="90년대 올드폰·필름 감성 필터 10종과 날짜 스탬프·폴라로이드 프레임" />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=14" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=15" fetchpriority="high" />
   <link rel="icon" href="icons/icon-32.png" sizes="32x32" />
   <link rel="icon" href="icons/icon-16.png" sizes="16x16" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -23,20 +23,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=14" />
+  <link rel="stylesheet" href="css/app.css?v=15" />
 </head>
 <body>
   <!-- v11 앱 실행 표지(스플래시) — v9의 타이포 표지 복원 · v12 오프닝 음성.
        골든아워 서울 골목에서 은색 필름 카메라를 든 작가와 지나가는 여성 위로
-       하단 그라데이션 · 앰버 카메라 아이콘 · 레트로ON 워드마크 · 주황 밑줄 · 태그라인 · 3px 진행선이 올라온다.
+       하단 그라데이션 · 앰버 카메라 아이콘 · 베일필름 워드마크 · 주황 밑줄 · 태그라인 · 3px 진행선이 올라온다.
        앱을 열면 1.4초 뒤 부드럽게 사라지고, 화면을 탭하면 즉시 닫힌다. 헤더 로고를 누르면 다시 볼 수 있다.
        v12 — 표지가 닫히며 깨끗한 첫 화면으로 넘어갈 때 지금 언어의 오프닝 음성(intro_ko/en/ja.mp3)이 1회 재생된다(사운드 OFF면 재생 안 함). -->
-  <div id="splash" class="splash" role="button" tabindex="0" data-i18n-aria="splash.aria" aria-label="레트로ON 표지 — 탭하면 닫기">
-    <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=14" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
+  <div id="splash" class="splash" role="button" tabindex="0" data-i18n-aria="splash.aria" aria-label="베일필름 표지 — 탭하면 닫기">
+    <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=15" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
     <div class="splash-shade" aria-hidden="true"></div>
     <div class="splash-inner">
       <span class="splash-mark" aria-hidden="true"><i></i></span>
-      <div class="splash-word" id="splashWord">레트로<em>ON</em></div>
+      <div class="splash-word" id="splashWord">베일<em>필름</em></div>
       <span class="splash-rule" aria-hidden="true"></span>
       <p class="splash-tag" id="splashTag" data-i18n="splash.tag">90년대 필름 감성 카메라</p>
     </div>
@@ -44,9 +44,9 @@
   </div>
   <div id="app" class="app">
     <header class="topbar">
-      <div class="brand" id="brand" role="button" tabindex="0" data-i18n-title="brand.title" title="표지 다시 보기" aria-label="레트로ON">
+      <div class="brand" id="brand" role="button" tabindex="0" data-i18n-title="brand.title" title="표지 다시 보기" aria-label="베일필름">
         <span class="brand-mark" aria-hidden="true"><i></i></span>
-        <span class="brand-name" id="brandName">레트로<em>ON</em></span>
+        <span class="brand-name" id="brandName">베일<em>필름</em></span>
       </div>
       <div class="topbar-actions">
         <button type="button" id="formatBtn" class="fmt-btn" data-i18n-aria="format.aria" data-i18n-title="format.title" aria-label="저장 형식 바꾸기 (JPG / PNG)" title="저장 형식">JPG</button>
@@ -60,6 +60,22 @@
         </button>
       </div>
     </header>
+
+    <!-- v15 — 📍 GPS 국가 자동 전환: 타임존으로 즉시 표시 → GPS로 정밀 판별 → 누르면 수동 해제·자동 복귀. 외부 API 요청 0(오프라인 좌표 경계) -->
+    <div class="geo-row" id="geoRow">
+      <button type="button" class="geo-pill" id="geoBtn" data-geo-btn title="GPS 현위치 기준">📍 현위치 한국</button>
+    </div>
+
+    <!-- v15 — 🔒 비밀저장소 모드: 앱을 열면 바로 보이는 모드 전환(🔓 일반 / 🔒 비밀저장소)과 비밀 폴더 진입 버튼 -->
+    <section class="secret-bar" id="secretBar" data-i18n-aria="secret.barAria" aria-label="비밀저장소 모드">
+      <div class="secret-seg" id="secretSeg" role="radiogroup" data-i18n-aria="secret.modeAria" aria-label="일반 · 비밀저장소 모드 전환">
+        <button type="button" id="modeNormalBtn" class="secret-opt is-active" role="radio" aria-checked="true"><span class="so-ic" aria-hidden="true">🔓</span><span data-i18n="secret.normal">일반</span></button>
+        <button type="button" id="modeSecretBtn" class="secret-opt" role="radio" aria-checked="false"><span class="so-ic" aria-hidden="true">🔒</span><span data-i18n="secret.mode">비밀저장소</span></button>
+      </div>
+      <button type="button" id="vaultBtn" class="secret-vault-btn" data-i18n-aria="secret.vaultAria" aria-label="비밀 폴더 열기 (PIN 잠금)">
+        <span class="sv-ic" aria-hidden="true">🔒</span><span data-i18n="secret.vaultBtn">비밀 폴더</span><span class="vault-count" id="vaultCount" hidden></span>
+      </button>
+    </section>
 
     <main class="camera">
       <section class="stage" id="stage" data-i18n-aria="stage.aria" aria-label="미리보기">
@@ -79,6 +95,7 @@
             <div class="vf-dots" id="sampleDots" aria-hidden="true"></div>
           </div>
           <div id="flash" class="flash" aria-hidden="true"></div>
+          <div class="vf-secret-badge" id="vfSecretBadge" hidden><span aria-hidden="true">🔒</span> <span data-i18n="secret.badgeOn">비밀저장소 ON (갤러리 미저장)</span></div>
           <div class="vf-zoom" id="vfZoom" role="group" data-i18n-aria="zoom.aria" aria-label="편집 화면 확대 (핀치 줌 1×~3×)" hidden>
             <button type="button" data-zoom="1" aria-pressed="true" aria-label="1×로 되돌리기">1×</button>
             <button type="button" data-zoom="2" aria-pressed="false" aria-label="2배로 확대">2×</button>
@@ -86,6 +103,15 @@
           </div>
         </div>
       </section>
+
+      <section class="art-strip-wrap" data-i18n-aria="art.wrapAria" aria-label="환경별 아트 모드">
+        <div class="art-strip" id="artStrip" role="radiogroup" data-i18n-aria="art.aria" aria-label="환경별 아트 모드"></div>
+      </section>
+      <!-- ❄️ 눈 감성 · 🌧 비 감성 전용 세기 조절 (0~100% · 저장 캔버스에도 그대로 적용) -->
+      <div class="art-mood-wrap" id="artMoodWrap" hidden>
+        <div class="art-mood-head"><span class="art-mood-ic" id="artMoodIcon" aria-hidden="true">❄️</span><label for="artMoodRange" id="artMoodLabel">눈송이</label><output id="artMoodVal" for="artMoodRange">45%</output></div>
+        <input type="range" id="artMoodRange" min="0" max="100" step="1" value="45" />
+      </div>
 
       <section class="film-strip-wrap" data-i18n-aria="stripWrap.aria" aria-label="필름 필터 고르기">
         <div class="film-strip" id="filterStrip" role="radiogroup" data-i18n-aria="strip.aria" aria-label="필름 필터"></div>
@@ -96,6 +122,7 @@
         <button type="button" class="tool" data-sheet="grade"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2.1"/><circle cx="15" cy="12" r="2.1"/><circle cx="8" cy="17" r="2.1"/></svg></span><span data-i18n="tool.grade">보정</span><i class="tool-dot" hidden></i></button>
         <button type="button" class="tool" data-sheet="stamp"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><path d="M8 14h2M11 14h2M14 14h2"/></svg></span><span data-i18n="tool.stamp">날짜</span><i class="tool-dot" hidden></i></button>
         <button type="button" class="tool" data-sheet="frame"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v14a2 2 0 0 1-2 2h14M3 7h14a2 2 0 0 1 2 2v12"/></svg></span><span data-i18n="tool.frame">프레임</span><i class="tool-dot" hidden></i></button>
+        <button type="button" class="tool tool-ai" id="aiToolBtn" data-i18n-aria="ai.toolAria" aria-label="AI 스튜디오 열기 (PRO 준비 중)"><span class="tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3.5l1.6 4.1 4.1 1.6-4.1 1.6L11 15l-1.6-4.2L5.3 9.2l4.1-1.6L11 3.5Z"/><path d="M18.5 14.5l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9.9-2.2Z"/></svg></span><span data-i18n="ai.tab">AI</span><i class="tool-pro" aria-hidden="true">PRO</i></button>
       </nav>
 
       <section class="dock" data-i18n-aria="dock.aria" aria-label="촬영과 저장">
@@ -578,10 +605,165 @@
     </div>
   </div>
 
+  <!-- v15 — ✨ AI 스튜디오 (PRO · API 연결 준비 중) -->
+  <div class="modal-backdrop ai-backdrop" id="aiBackdrop" hidden>
+    <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+      <header class="ai-head">
+        <h2 id="aiTitle"><span aria-hidden="true">✨</span> <span data-i18n="ai.title">AI 스튜디오</span> <span class="pro-pill" data-i18n="ai.proBadge">PRO · 준비 중</span></h2>
+        <button type="button" class="sheet-close" id="aiClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
+      </header>
+      <p class="ai-sub" data-i18n="ai.sub">필름 사진을 한 단계 더 — 실제 AI는 출시 준비 중이에요</p>
+      <div class="ai-list" id="aiList"></div>
+      <button type="button" class="ai-pro-btn" id="aiProBtn" data-i18n="ai.viewPro">PRO 요금제 보기</button>
+    </section>
+  </div>
+
+  <!-- ✨ AI 스튜디오 상세 (카드 클릭) -->
+  <div class="modal-backdrop ai-detail-backdrop" id="aiDetailBackdrop" hidden>
+    <section class="ai-detail" id="aiDetail" role="dialog" aria-modal="true" aria-labelledby="aiDetailTitle">
+      <button type="button" class="modal-close" id="aiDetailClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
+      <span class="ai-detail-ic" id="aiDetailIcon" aria-hidden="true">✨</span>
+      <span class="pro-pill" data-i18n="ai.proBadge">PRO · 준비 중</span>
+      <h2 id="aiDetailTitle">AI 초고화질 복원</h2>
+      <p class="ai-detail-desc" id="aiDetailDesc"></p>
+      <div class="ai-ba">
+        <div class="ai-ba-col before"><span class="ai-ba-tag" data-i18n="ai.before">BEFORE</span><p id="aiDetailBefore"></p></div>
+        <div class="ai-ba-col after"><span class="ai-ba-tag" data-i18n="ai.after">AFTER</span><p id="aiDetailAfter"></p></div>
+      </div>
+      <div class="ai-presets" id="aiPresetsWrap" hidden>
+        <div class="ai-presets-head"><span class="ai-presets-title" data-i18n="ai.presetTitle">인기 변환 스타일</span><span class="ai-presets-note" data-i18n="ai.presetNote">스타일을 고르면 출시 후 그 톤으로 변환해요 · PRO · API 연결 준비 중</span></div>
+        <div class="ai-preset-chips" id="aiPresetChips" role="radiogroup" data-i18n-aria="ai.presetAria" aria-label="인기 변환 스타일"></div>
+      </div>
+      <p class="ai-credits" id="aiDetailCredits"></p>
+      <div class="ai-pick">
+        <button type="button" class="ai-pick-btn" id="aiPickBtn"><span data-i18n="ai.detailPick">사진 선택해서 미리보기</span></button>
+        <input type="file" id="aiFileInput" accept="image/*" hidden />
+        <div class="ai-preview" id="aiPreview" hidden>
+          <div class="ai-preview-col"><span class="ai-ba-tag" data-i18n="ai.before">BEFORE</span><img id="aiPreviewImg" data-i18n-alt="ai.previewAlt" alt="고른 사진 미리보기" /></div>
+          <div class="ai-preview-col soon"><span class="ai-ba-tag" data-i18n="ai.after">AFTER</span><div class="ai-preview-soon" data-i18n="ai.soon">준비 중</div></div>
+        </div>
+        <p class="ai-hint" data-i18n="ai.detailPickHint">고른 사진은 이 기기 안에서 미리보기로만 보여요 · 서버 전송 0</p>
+      </div>
+      <p class="ai-nofake" data-i18n="ai.detailNoFake">실제 AI 처리는 아직 연결되지 않았어요. 출시되면 선택한 사진으로 이 효과를 만들 수 있어요.</p>
+      <div class="ai-detail-actions">
+        <button type="button" class="vbtn primary" id="aiNotifyBtn" aria-pressed="false">🔔 알림 받기 (준비 중)</button>
+        <button type="button" class="vbtn" id="aiDetailProBtn" data-i18n="ai.viewPro">PRO 요금제 보기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- v15 — PRO 요금제 안내 (준비 중 · 실제 결제 없음) -->
+  <div class="modal-backdrop pro-backdrop" id="proBackdrop" hidden>
+    <section class="pro-modal" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
+      <button type="button" class="modal-close" id="proClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
+      <span class="pro-pill" id="proSoonBadge" data-i18n="pro.soonBadge">출시 예정 · 현재 실제 결제되지 않음</span>
+      <h2 id="proTitle">베일필름 PRO</h2>
+      <p class="pro-reason" id="proReason" hidden></p>
+      <div class="pro-plans">
+        <div class="pro-plan"><span class="pro-plan-name" data-i18n="pro.monthlyName">월간 이용권</span><strong data-i18n="pro.monthlyPrice">월 2,900원</strong><span class="pro-plan-tag" data-i18n="pro.soonTag">준비 중</span></div>
+        <div class="pro-plan featured"><span class="pro-plan-name" data-i18n="pro.yearlyName">연간 이용권</span><strong data-i18n="pro.yearlyPrice">연 29,000원</strong><span class="pro-plan-sub" data-i18n="pro.yearlySave">월 약 2,417원 · 2개월 할인</span><span class="pro-plan-tag" data-i18n="pro.soonTag">준비 중</span></div>
+      </div>
+      <ul class="pro-benefits">
+        <li data-i18n="pro.benefit1">🔒 비밀 폴더 무제한 저장</li>
+        <li data-i18n="pro.benefit2">✨ AI 스튜디오 월 기본 크레딧</li>
+        <li data-i18n="pro.benefit3">➕ 추가 크레딧 팩 (선택)</li>
+      </ul>
+      <p class="pro-credit-note" data-i18n="pro.creditNote">AI 크레딧 (준비 중) — 월 기본 크레딧과 추가 크레딧 팩은 출시 시점에 안내해요.</p>
+      <p class="pro-nocharge" data-i18n="pro.noCharge">지금은 준비 중이라 결제가 진행되지 않아요. 버튼을 눌러도 돈이 나가지 않습니다.</p>
+      <div class="pro-actions">
+        <button type="button" class="vbtn primary" id="proNotifyBtn" aria-pressed="false">🔔 출시 알림 받기 (준비 중)</button>
+        <button type="button" class="vbtn" id="proCloseBtn" data-i18n="pro.close">닫기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- v15 — 🔒 비밀저장소 PIN 잠금 (설정 · 확인 · 해제 · 변경 · 초기화) -->
+  <div class="modal-backdrop pin-backdrop" id="pinBackdrop" hidden>
+    <section class="pin-modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+      <button type="button" class="modal-close" id="pinClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
+      <span class="pin-lock" aria-hidden="true">🔒</span>
+      <h2 id="pinTitle" data-i18n="secret.pinTitleSet">비밀저장소 PIN 만들기</h2>
+      <p class="pin-sub" id="pinSub" data-i18n="secret.pinSubSet">비밀 사진을 잠글 4자리 숫자를 정해 주세요.</p>
+      <div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="pin-msg" id="pinMsg" role="alert"></p>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" data-pin="1">1</button>
+        <button type="button" data-pin="2">2</button>
+        <button type="button" data-pin="3">3</button>
+        <button type="button" data-pin="4">4</button>
+        <button type="button" data-pin="5">5</button>
+        <button type="button" data-pin="6">6</button>
+        <button type="button" data-pin="7">7</button>
+        <button type="button" data-pin="8">8</button>
+        <button type="button" data-pin="9">9</button>
+        <span class="pin-blank" aria-hidden="true"></span>
+        <button type="button" data-pin="0">0</button>
+        <button type="button" data-pin="del" class="pin-del" data-i18n-aria="secret.pinDelAria" aria-label="한 자리 지우기">⌫</button>
+      </div>
+      <p class="pin-warn" id="pinWarn" data-i18n="secret.warnNoRecover">PIN을 잊으면 복구할 수 없어요 — 초기화만 가능합니다.</p>
+      <p class="pin-tip" id="pinTip" data-i18n="secret.firstTip" hidden>앱이나 데이터를 지우기 전에 먼저 PIN을 풀고 갤러리로 내보내세요.</p>
+      <button type="button" id="pinForgot" class="pin-forgot" data-i18n="secret.pinForgot">PIN이 기억나지 않아요 · 초기화</button>
+    </section>
+  </div>
+
+  <!-- v15 — 🔒 비밀 폴더 (PIN을 풀어야만 암호화 사진이 복호화되어 보인다) -->
+  <div class="modal-backdrop secret-backdrop" id="secretBackdrop" hidden>
+    <section class="secret-panel" id="secretPanel" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+      <header class="secret-head">
+        <h2 id="secretTitle"><span aria-hidden="true">🔒</span> <span data-i18n="secret.vaultTitle">비밀 폴더</span> <span class="secret-total" id="secretTotal"></span></h2>
+        <div class="secret-head-btns">
+          <button type="button" id="secretLockBtn" class="smini" data-i18n="secret.lock">잠그기</button>
+          <button type="button" id="secretCloseBtn" class="sheet-close" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
+        </div>
+      </header>
+      <div class="secret-tools">
+        <button type="button" id="secretChangePin" class="smini" data-i18n="secret.changePin">PIN 변경</button>
+        <button type="button" id="secretWipeBtn" class="smini danger" data-i18n="secret.wipe">전체 비우기</button>
+      </div>
+      <button type="button" id="secretExportAll" class="secret-export-all" data-i18n-aria="secret.exportAllAria" aria-label="비밀 사진 전체를 갤러리로 내보내기"><span aria-hidden="true">⬇</span> <span data-i18n="secret.exportAll">전체 갤러리로 내보내기</span></button>
+      <p class="secret-progress" id="secretProgress" role="status" aria-live="polite" hidden></p>
+      <p class="secret-warn" id="secretWarn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.2 6v5.9c0 4.2-3 7.6-7.2 8.9-4.2-1.3-7.2-4.7-7.2-8.9V6L12 3.2Z"/><path d="M12 8.5v4.2M12 15.8h.01"/></svg><span data-i18n="secret.wipeHint">앱이나 데이터를 지우기 전에 먼저 PIN을 풀고 갤러리로 내보내세요. 비밀 폴더에서 지운 사진은 되살릴 수 없어요.</span></p>
+      <div class="secret-export-bar" id="vaultExportBar" hidden>
+        <p class="secret-export-msg" data-i18n="secret.exportAllAsk">비밀 사진을 모두 갤러리로 내보냈어요. 비밀 폴더 원본도 지울까요?</p>
+        <div class="secret-export-opts">
+          <button type="button" class="vbtn" id="vaultExportKeep" data-i18n="secret.exportKeep">복사만 (원본 두기)</button>
+          <button type="button" class="vbtn danger" id="vaultExportDrop" data-i18n="secret.exportDrop">비밀 폴더에서 삭제</button>
+        </div>
+      </div>
+      <p class="secret-notice" id="secretNotice" data-i18n="secret.notice">이 폴더의 사진은 휴대폰 내부 앱 전용 저장소(IndexedDB)에 AES-256으로 암호화해 보관해요. 기본 갤러리·파일 앱에는 보이지 않고 서버로도 전송되지 않아요.</p>
+      <p class="secret-quota" id="secretQuota"></p>
+      <div class="secret-grid" id="secretGrid"></div>
+      <p class="secret-empty" id="secretEmpty" data-i18n-html="secret.empty">아직 비밀 사진이 없어요.<br>비밀저장소 모드에서 셔터를 누르면 여기에 담겨요.</p>
+    </section>
+  </div>
+
+  <!-- v15 — 🔒 비밀 사진 상세 보기 -->
+  <div class="modal-backdrop" id="secretViewerBackdrop" hidden>
+    <div class="viewer secret-viewer" role="dialog" aria-modal="true" data-i18n-aria="secret.viewerAria" aria-label="비밀 사진">
+      <img id="secretViewerImg" data-i18n-alt="secret.viewerAlt" alt="비밀 폴더에 저장한 사진" />
+      <p id="secretViewerMeta" class="viewer-meta"></p>
+      <div class="secret-viewer-actions">
+        <button type="button" class="vbtn primary" id="secretExport" data-i18n="secret.export">갤러리로 내보내기</button>
+        <button type="button" class="vbtn" id="secretMoveRoll" data-i18n="secret.moveRoll">필름롤로 이동</button>
+        <button type="button" class="vbtn danger" id="secretDelete" data-i18n="secret.delete">영구 삭제</button>
+        <button type="button" class="vbtn" id="secretViewerClose" data-i18n="secret.close">닫기</button>
+      </div>
+      <div class="secret-export-bar" id="secretExportBar" hidden>
+        <p class="secret-export-msg" data-i18n="secret.exportAsk">갤러리로 내보냈어요. 비밀 폴더 원본은 어떻게 할까요?</p>
+        <div class="secret-export-opts">
+          <button type="button" class="vbtn" id="secretExportKeep" data-i18n="secret.exportKeep">복사만 (원본 두기)</button>
+          <button type="button" class="vbtn danger" id="secretExportDrop" data-i18n="secret.exportDrop">비밀 폴더에서 삭제</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">레트로ON은 자바스크립트가 필요해요.</p></noscript>
-  <script src="vendor/qrcode.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">베일필름은 자바스크립트가 필요해요.</p></noscript>
+  <script src="vendor/qrcode.js?v=15"></script>
+  <script src="js/pro-gate.js?v=15"></script>
+  <script src="js/ai-studio.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>
