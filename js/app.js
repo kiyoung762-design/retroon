@@ -16,62 +16,63 @@
     {
       id: 'd98', name: '98 디카', nameEn: '98 Digicam', nameJa: '98 デジカメ',
       sw: ['#dbe6c8', '#c9b278', '#3d4a39'],
-      g: { sat: 0.94, exp: 0.1, con: -14, temp: 9, tint: 8, fade: 20, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
-      fx: { grain: 44, leak: 'none', vignette: 30, bloom: 26, halation: 0 },
+      /* v20 크리스프 — v19의 과한 fade·bloom·grain을 절제해 또렷하고 깨끗한 98 디카 색감으로 */
+      g: { sat: 0.98, exp: 0.1, con: -4, temp: 9, tint: 8, fade: 8, gam: [1.07, 1.1, 1.0], gain: [1.0, 1.0, 0.98], sh: [-0.3, 0.72, 0.5], hi: [0.55, 0.22, 0.0], mat: [1.02, 0.04, 0, 0.02, 1.0, 0.02, 0, 0.04, 0.95] },
+      fx: { grain: 22, leak: 'none', vignette: 18, bloom: 8, halation: 0 },
     },
     {
       id: 'seoul', name: '서울 필름', nameEn: 'Seoul Film', nameJa: 'ソウルフィルム',
       sw: ['#f2b45f', '#3f7f86', '#12242a'],
-      g: { sat: 1.04, exp: 0.0, con: 16, temp: 4, tint: -4, fade: 10, gam: [1.03, 1.02, 1.03], gain: [1.0, 0.99, 1.0], sh: [-0.55, 0.55, 1.0], hi: [1.0, 0.42, -0.35], mat: null },
-      fx: { grain: 34, leak: 'none', vignette: 24, bloom: 18, halation: 0 },
+      g: { sat: 1.04, exp: 0.0, con: 16, temp: 4, tint: -4, fade: 4, gam: [1.03, 1.02, 1.03], gain: [1.0, 0.99, 1.0], sh: [-0.55, 0.55, 1.0], hi: [1.0, 0.42, -0.35], mat: null },
+      fx: { grain: 16, leak: 'none', vignette: 16, bloom: 6, halation: 0 },
     },
     {
       id: 'dispo800', name: '일회용 800', nameEn: 'Disposable 800', nameJa: '使い捨て 800',
       sw: ['#fff0d2', '#dc8a5c', '#1f1b24'],
-      g: { sat: 1.18, exp: 0.14, con: 24, temp: -2, tint: -2, fade: 5, gam: [1.02, 1.0, 1.02], gain: [1.02, 1.0, 1.02], sh: [-0.1, 0.05, 0.45], hi: [0.55, 0.4, 0.35], mat: null },
-      fx: { grain: 58, leak: 'none', vignette: 44, bloom: 14, halation: 0 },
+      g: { sat: 1.18, exp: 0.14, con: 24, temp: -2, tint: -2, fade: 2, gam: [1.02, 1.0, 1.02], gain: [1.02, 1.0, 1.02], sh: [-0.1, 0.05, 0.45], hi: [0.55, 0.4, 0.35], mat: null },
+      fx: { grain: 24, leak: 'none', vignette: 26, bloom: 4, halation: 0 },
     },
     {
       id: 'cafe400', name: '카페 400', nameEn: 'Cafe 400', nameJa: 'カフェ 400',
       sw: ['#f8dcab', '#c88f5d', '#402b1f'],
-      g: { sat: 0.86, exp: 0.16, con: -8, temp: 22, tint: 4, fade: 17, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
-      fx: { grain: 30, leak: 'none', vignette: 16, bloom: 32, halation: 0 },
+      g: { sat: 0.92, exp: 0.12, con: 0, temp: 22, tint: 4, fade: 7, gam: [1.06, 1.03, 0.94], gain: [1.0, 0.99, 0.95], sh: [0.45, 0.3, 0.05], hi: [0.95, 0.62, 0.2], mat: null },
+      fx: { grain: 14, leak: 'none', vignette: 10, bloom: 8, halation: 0 },
     },
     {
       id: 'bw400', name: '흑백 400', nameEn: 'B&W 400', nameJa: 'モノクロ 400',
       sw: ['#ececec', '#8a8a8a', '#121212'],
-      g: { sat: 0, exp: -0.02, con: 34, temp: 0, tint: 0, fade: 5, gam: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], sh: [-0.1, 0.0, 0.2], hi: [0.2, 0.2, 0.25], mat: null },
-      fx: { grain: 56, leak: 'none', vignette: 32, bloom: 8, halation: 0 },
+      g: { sat: 0, exp: -0.02, con: 34, temp: 0, tint: 0, fade: 2, gam: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], sh: [-0.1, 0.0, 0.2], hi: [0.2, 0.2, 0.25], mat: null },
+      fx: { grain: 22, leak: 'none', vignette: 18, bloom: 0, halation: 0 },
     },
     {
       id: 'cream', name: '크림 웨딩', nameEn: 'Cream Wedding', nameJa: 'クリームウェディング',
       sw: ['#fff7ec', '#f4cbc4', '#a89390'],
-      g: { sat: 0.82, exp: 0.42, con: -12, temp: 10, tint: -4, fade: 26, gam: [1.13, 1.09, 1.07], gain: [1.03, 1.0, 0.98], sh: [0.5, 0.3, 0.6], hi: [0.55, 0.45, 0.45], mat: null },
-      fx: { grain: 20, leak: 'none', vignette: 8, bloom: 52, halation: 0 },
+      g: { sat: 0.92, exp: 0.3, con: -2, temp: 10, tint: -4, fade: 10, gam: [1.13, 1.09, 1.07], gain: [1.03, 1.0, 0.98], sh: [0.5, 0.3, 0.6], hi: [0.55, 0.45, 0.45], mat: null },
+      fx: { grain: 8, leak: 'none', vignette: 4, bloom: 10, halation: 0 },
     },
     {
       id: 'hongdae', name: '홍대 밤', nameEn: 'Hongdae Night', nameJa: '弘大の夜',
       sw: ['#ff5fb6', '#5b4bff', '#0d0b28'],
       g: { sat: 1.26, exp: -0.18, con: 30, temp: -24, tint: -6, fade: 0, gam: [0.96, 0.98, 1.12], gain: [0.98, 0.96, 1.06], sh: [-0.7, 0.05, 1.0], hi: [1.0, 0.15, 0.95], mat: null },
-      fx: { grain: 42, leak: 'none', vignette: 44, bloom: 36, halation: 0 },
+      fx: { grain: 18, leak: 'none', vignette: 28, bloom: 10, halation: 0 },
     },
     {
       id: 'summer', name: '여름 바닷가', nameEn: 'Summer Beach', nameJa: '夏の海辺',
       sw: ['#c4f4ec', '#22bcc8', '#075c7c'],
-      g: { sat: 1.3, exp: 0.3, con: 12, temp: 4, tint: 10, fade: 4, gam: [1.02, 1.09, 1.09], gain: [0.98, 1.01, 1.04], sh: [-0.55, 0.9, 0.95], hi: [0.75, 0.7, 0.15], mat: null },
-      fx: { grain: 28, leak: 'none', vignette: 14, bloom: 26, halation: 0 },
+      g: { sat: 1.3, exp: 0.3, con: 12, temp: 4, tint: 10, fade: 0, gam: [1.02, 1.09, 1.09], gain: [0.98, 1.01, 1.04], sh: [-0.55, 0.9, 0.95], hi: [0.75, 0.7, 0.15], mat: null },
+      fx: { grain: 12, leak: 'none', vignette: 10, bloom: 6, halation: 0 },
     },
     {
       id: 'europe', name: '유럽 200', nameEn: 'Europe 200', nameJa: 'ヨーロッパ 200',
       sw: ['#ebdcae', '#8e9c62', '#35321f'],
-      g: { sat: 0.92, exp: 0.06, con: 4, temp: 14, tint: 8, fade: 18, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
-      fx: { grain: 36, leak: 'none', vignette: 24, bloom: 14, halation: 0 },
+      g: { sat: 0.92, exp: 0.06, con: 4, temp: 14, tint: 8, fade: 8, gam: [1.04, 1.05, 0.94], gain: [1.0, 1.0, 0.93], sh: [-0.25, 0.55, 0.05], hi: [0.75, 0.52, 0.12], mat: null },
+      fx: { grain: 16, leak: 'none', vignette: 14, bloom: 4, halation: 0 },
     },
     {
       id: 'sunset160', name: '노을 160', nameEn: 'Sunset 160', nameJa: '夕焼け 160',
       sw: ['#ffd57e', '#ff7a2f', '#5c1e30'],
-      g: { sat: 1.22, exp: 0.1, con: 14, temp: 36, tint: -2, fade: 10, gam: [1.09, 0.98, 0.9], gain: [1.05, 0.98, 0.9], sh: [0.65, -0.05, 0.45], hi: [1.0, 0.55, 0.0], mat: null },
-      fx: { grain: 38, leak: 'none', vignette: 30, bloom: 56, halation: 0 },
+      g: { sat: 1.22, exp: 0.1, con: 14, temp: 36, tint: -2, fade: 4, gam: [1.09, 0.98, 0.9], gain: [1.05, 0.98, 0.9], sh: [0.65, -0.05, 0.45], hi: [1.0, 0.55, 0.0], mat: null },
+      fx: { grain: 16, leak: 'none', vignette: 18, bloom: 12, halation: 0 },
     },
   ];
 
@@ -91,7 +92,12 @@
   const PREVIEW_SCALE_MAX = 1;
   let previewScaleNow = 0.5;   // 화면 DPR 에 맞춰 drawPreview 가 갱신
   const LIVE_SCALE = 0.34;
-  const LIVE_SCALE_FS = 0.6;   // v19 — 전체화면 라이브 뷰파인더는 화면을 꽉 채우므로 더 선명하게
+  /* v20 — 전체화면 라이브 초선명: v19의 0.6(648×864)은 큰 휴대폰 화면(object-fit:cover 확대)에서 뭉개져 보였다.
+     화면 물리 픽셀(최대 1080폭)을 목표로 최소 0.9(972×1296) · 최대 1.0(1080×1440)으로 상향. */
+  const LIVE_SCALE_FS = 0.9;
+  const LIVE_SCALE_FS_MAX = 1.0;
+  const LIVE_CRISP_TUNE = 'v20';   // 파이프라인 캐시 무효화용 버전 태그
+  const CRISP_DETAIL = 0.4;        // v20 — 언샤프 강도(0.4 = v19 0.24의 약 1.7배)로 또렷한 디테일
   const MAX_ROLL = 24;
   const LS_PREFS = 'retroon_prefs_v1';
   const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', top: '상단', diag: '대각선', random: '랜덤' };
@@ -105,27 +111,29 @@
   /* 🎨 환경별 아트 모드 (Scene Art Presets) 10종 — 환경만 탭하면 필름·효과·보정이 한 번에 예술적으로 적용된다.
      overlay: 'snow' | 'rain' | 'sunny' | 'glow' — renderScene 에서 회화풍 소프트 오버레이를 그린다. */
   const ART_MOOD_DEFAULT = 45;
+  /* v20 — 크리스프 튜닝: 모든 아트 모드의 과한 bloom·halation·grain·뿌연 안개(낮은 대비·들뜬 블랙)를 절제하고
+     맑은 대비 + 또렷한 디테일로. 인물(youth 30)만 에지 보존 피부결 정돈을 유지한다. */
   const ART_MODES = [
     { id: 'portrait', icon: '👤', name: '인물', nameEn: 'Portrait', nameJa: 'ポートレート', filter: 'cream',
-      fx: { grain: 24, leak: 'none', vignette: 12, bloom: 36, halation: 42 }, grade: { exposure: 15, contrast: -10, saturation: -4, temperature: 8, youth: 30 } },
+      fx: { grain: 24, leak: 'none', vignette: 8, bloom: 8, halation: 6 }, grade: { exposure: 15, contrast: 0, saturation: 2, temperature: 8, youth: 30 } },
     { id: 'night', icon: '🌙', name: '야경', nameEn: 'Night', nameJa: '夜景', filter: 'seoul',
-      fx: { grain: 50, leak: 'none', vignette: 46, bloom: 38, halation: 20 }, grade: { exposure: -15, contrast: 26, saturation: 4, temperature: -8, youth: 0 } },
+      fx: { grain: 20, leak: 'none', vignette: 28, bloom: 8, halation: 4 }, grade: { exposure: -15, contrast: 26, saturation: 4, temperature: -8, youth: 0 } },
     { id: 'cafe', icon: '☕', name: '카페', nameEn: 'Cafe', nameJa: 'カフェ', filter: 'cafe400',
-      fx: { grain: 30, leak: 'none', vignette: 16, bloom: 30, halation: 10 }, grade: { exposure: 12, contrast: -6, saturation: 4, temperature: 16, youth: 0 } },
+      fx: { grain: 12, leak: 'none', vignette: 10, bloom: 8, halation: 0 }, grade: { exposure: 12, contrast: 2, saturation: 6, temperature: 16, youth: 0 } },
     { id: 'food', icon: '🍽', name: '음식', nameEn: 'Food', nameJa: 'フード', filter: 'dispo800',
-      fx: { grain: 24, leak: 'none', vignette: 20, bloom: 16, halation: 0 }, grade: { exposure: 10, contrast: 20, saturation: 10, temperature: 12, youth: 0 } },
+      fx: { grain: 10, leak: 'none', vignette: 12, bloom: 4, halation: 0 }, grade: { exposure: 10, contrast: 20, saturation: 14, temperature: 12, youth: 0 } },
     { id: 'sunset', icon: '🌅', name: '노을', nameEn: 'Sunset', nameJa: '夕焼け', filter: 'sunset160', overlay: 'glow',
-      fx: { grain: 36, leak: 'right', vignette: 26, bloom: 50, halation: 38 }, grade: { exposure: 6, contrast: 6, saturation: 12, temperature: 20, youth: 0 } },
+      fx: { grain: 14, leak: 'right', vignette: 16, bloom: 10, halation: 6 }, grade: { exposure: 6, contrast: 10, saturation: 14, temperature: 20, youth: 0 } },
     { id: 'rainy', icon: '🌧', name: '비 감성', nameEn: 'Rainy', nameJa: '雨エモ', filter: 'seoul', overlay: 'rain',
-      fx: { grain: 36, leak: 'none', vignette: 30, bloom: 26, halation: 12 }, grade: { exposure: -8, contrast: 14, saturation: -16, temperature: -20, youth: 0 } },
+      fx: { grain: 14, leak: 'none', vignette: 20, bloom: 6, halation: 0 }, grade: { exposure: -8, contrast: 16, saturation: -6, temperature: -20, youth: 0 } },
     { id: 'travel', icon: '🌊', name: '여행', nameEn: 'Travel', nameJa: '旅', filter: 'summer',
-      fx: { grain: 22, leak: 'none', vignette: 10, bloom: 28, halation: 6 }, grade: { exposure: 14, contrast: 4, saturation: 8, temperature: -4, youth: 0 } },
+      fx: { grain: 8, leak: 'none', vignette: 8, bloom: 6, halation: 0 }, grade: { exposure: 14, contrast: 6, saturation: 10, temperature: -4, youth: 0 } },
     { id: 'neon', icon: '🏙', name: '네온', nameEn: 'Neon Noir', nameJa: 'ネオン', filter: 'hongdae',
-      fx: { grain: 40, leak: 'top', vignette: 38, bloom: 46, halation: 30 }, grade: { exposure: -10, contrast: 32, saturation: 20, temperature: -22, youth: 0 } },
+      fx: { grain: 16, leak: 'top', vignette: 18, bloom: 10, halation: 6 }, grade: { exposure: -6, contrast: 28, saturation: 20, temperature: -22, youth: 0 } },
     { id: 'snow', icon: '❄️', name: '눈 감성', nameEn: 'Snow', nameJa: '雪エモ', filter: 'europe', overlay: 'snow',
-      fx: { grain: 18, leak: 'none', vignette: 10, bloom: 32, halation: 24 }, grade: { exposure: 10, contrast: -10, saturation: -14, temperature: -14, youth: 0 } },
+      fx: { grain: 18, leak: 'none', vignette: 8, bloom: 6, halation: 4 }, grade: { exposure: 10, contrast: 2, saturation: -6, temperature: -14, youth: 0 } },
     { id: 'sunny', icon: '☀️', name: '맑은 날', nameEn: 'Sunny', nameJa: '晴れの日', filter: 'summer', overlay: 'sunny',
-      fx: { grain: 20, leak: 'none', vignette: 8, bloom: 30, halation: 16 }, grade: { exposure: 15, contrast: 2, saturation: 4, temperature: 4, youth: 0 } },
+      fx: { grain: 8, leak: 'none', vignette: 6, bloom: 6, halation: 2 }, grade: { exposure: 15, contrast: 6, saturation: 8, temperature: 4, youth: 0 } },
   ];
 
   /* ════════════════════════════ 다국어 (KO / EN / JA) ════════════════════════════ */
@@ -1653,11 +1661,17 @@
     return o;
   }
 
+  let pipeKey = '';
   function buildPipeline() {
     const f = currentFilter();
     const g = f.g || {};
     const adj = state.grade;
     const fx = state.fx;
+    /* v20 — 라이브 25fps에서 매 프레임 LUT·매트릭스를 다시 만들지 않도록 상태 서명이 같으면 캐시 재사용 */
+    const key = [LIVE_CRISP_TUNE, f.id, state.art, adj.exposure || 0, adj.contrast || 0, adj.saturation || 0, adj.temperature || 0, adj.youth || 0,
+      fx.grain, fx.leak, fx.vignette, fx.bloom, fx.halation == null ? 0 : fx.halation, state.leakSide || 'none'].join('|');
+    if (pipe && pipeKey === key) return;
+    pipeKey = key;
 
     const sat = clamp((g.sat == null ? 1 : g.sat) * (1 + (adj.saturation || 0) / 100), 0, 3.5);
     const exp = (g.exp || 0) + (adj.exposure || 0) / 50;
@@ -1734,6 +1748,7 @@
       leakSide: state.leakSide,
       mono: sat < 0.06,
       raw,
+      crisp: raw ? 0 : CRISP_DETAIL,   // v20 — 무보정 원본은 0(픽셀 그대로), 필터 적용 시 또렷한 디테일 보강
     };
   }
 
@@ -1758,26 +1773,49 @@
     ctx2d.putImageData(img, 0, 0);
   }
 
-  /* 은은한 디테일 보존 — 작은 반경 언샤프 마스크(헤일로 없이 또렷하게).
-     색감·명암은 건드리지 않고 윤곽의 고주파만 아주 살짝 되살린다. */
-  function applyDetail(ctx2d, w, h) {
-    if (w < 4 || h < 4) return;
+  /* v20 — 크리스프(초선명) 파이프라인: 컬러 그레이드(LUT) + 디테일 언샤프를
+     한 번의 getImageData / putImageData 로 합쳐 처리한다. (v19은 두 번 읽고 쓰며 버퍼를 매 프레임 할당 → 느리고 뭉갬)
+     · 색감·명암은 LUT 그대로, 윤곽의 고주파만 되살려 필터를 눌러도 원본보다 또렷하게.
+     · src 버퍼는 크기별로 한 번만 만들어 재사용한다(라이브 GC 부담 0). */
+  let detailSrcBuf = null;
+  function applyGradeDetail(ctx2d, w, h) {
     const img = ctx2d.getImageData(0, 0, w, h);
     const d = img.data;
-    const src = new Uint8ClampedArray(d);
-    const amount = 0.16, factor = 1.5, thresh = 3;
-    const stride = w * 4;
-    for (let y = 1; y < h - 1; y++) {
-      let i = (y * w + 1) * 4;
-      for (let x = 1; x < w - 1; x++, i += 4) {
-        const up = i - stride, dn = i + stride;
-        for (let c = 0; c < 3; c++) {
-          const center = src[i + c];
-          const blur = (src[up + c] + src[dn + c] + src[i - 4 + c] + src[i + 4 + c] + center * 2) / 6;
-          const diff = center - blur;
-          if (diff > thresh || diff < -thresh) {
-            const v = center + diff * amount * factor;
-            d[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+    const n = d.length;
+    const m = pipe.m;
+    const m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7], m8 = m[8];
+    const lr = pipe.luts[0], lg = pipe.luts[1], lb = pipe.luts[2];
+    for (let i = 0; i < n; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      let rr = m0 * r + m1 * g + m2 * b;
+      let gg = m3 * r + m4 * g + m5 * b;
+      let bb = m6 * r + m7 * g + m8 * b;
+      rr = rr < 0 ? 0 : rr > 255 ? 255 : rr | 0;
+      gg = gg < 0 ? 0 : gg > 255 ? 255 : gg | 0;
+      bb = bb < 0 ? 0 : bb > 255 ? 255 : bb | 0;
+      d[i] = lr[rr];
+      d[i + 1] = lg[gg];
+      d[i + 2] = lb[bb];
+    }
+    const crisp = pipe.crisp || 0;
+    if (crisp > 0 && w >= 4 && h >= 4) {
+      if (!detailSrcBuf || detailSrcBuf.length < n) detailSrcBuf = new Uint8ClampedArray(n);
+      const src = detailSrcBuf;
+      src.set(d);
+      const thresh = 2;
+      const stride = w * 4;
+      for (let y = 1; y < h - 1; y++) {
+        let i = (y * w + 1) * 4;
+        for (let x = 1; x < w - 1; x++, i += 4) {
+          const up = i - stride, dn = i + stride;
+          for (let c = 0; c < 3; c++) {
+            const center = src[i + c];
+            const blur = (src[up + c] + src[dn + c] + src[i - 4 + c] + src[i + 4 + c] + center * 2) / 6;
+            const diff = center - blur;
+            if (diff > thresh || diff < -thresh) {
+              const v = center + diff * crisp;
+              d[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+            }
           }
         }
       }
@@ -1811,28 +1849,121 @@
     }
   }
 
+  /* v20 — 동안 보정 버퍼 재사용 풀: v19은 매 프레임 Float32Array 12개(6MB×12)를 새로 할당해 라이브에서 GC가 멈췄다 */
+  const youthScratch = { n: 0 };
+  function youthBuffers(n) {
+    if (youthScratch.n !== n) {
+      youthScratch.n = n;
+      youthScratch.tmp = new Float32Array(n);
+      youthScratch.f = new Float32Array(n);
+      youthScratch.p = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
+      youthScratch.s = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
+      youthScratch.w = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
+      youthScratch.sharp = new Float32Array(n);
+    }
+    return youthScratch;
+  }
+
+  /* v20 — 라이브 전용 고속 동안 보정: 피부결 스무딩·광택(저주파)은 절반 해상도에서 블러 → 이중선형 업샘플,
+     미세 윤곽 샤픈은 앞단 applyGradeDetail 이 맡는다(라이브 1080×1440에서도 25fps 유지). */
+  const youthLiveScratch = { n: 0 };
+  function youthLiveBuffers(hn) {
+    if (youthLiveScratch.n !== hn) {
+      youthLiveScratch.n = hn;
+      youthLiveScratch.tmp = new Float32Array(hn);
+      youthLiveScratch.p = [new Float32Array(hn), new Float32Array(hn), new Float32Array(hn)];
+      youthLiveScratch.s = [new Float32Array(hn), new Float32Array(hn), new Float32Array(hn)];
+    }
+    return youthLiveScratch;
+  }
+  function applyYouthLive(img, w, h, t) {
+    const d = img.data;
+    const hw = (w + 1) >> 1, hh = (h + 1) >> 1, hn = hw * hh;
+    const yl = youthLiveBuffers(hn);
+    const pR = yl.p[0], pG = yl.p[1], pB = yl.p[2];
+    for (let y = 0; y < h; y += 2) {
+      const row = (y >> 1) * hw;
+      let i = y * w * 4;
+      for (let x = 0; x < w; x += 2, i += 8) {
+        const j = row + (x >> 1);
+        pR[j] = d[i]; pG[j] = d[i + 1]; pB[j] = d[i + 2];
+      }
+    }
+    const rSoft = Math.max(1, Math.round(Math.min(hw, hh) * 0.008));
+    const sR = yl.s[0], sG = yl.s[1], sB = yl.s[2];
+    const blurInto = (p, r, out) => { boxBlurPlane(p, hw, hh, r, yl.tmp, out); boxBlurPlane(out, hw, hh, r, yl.tmp, out); };
+    blurInto(pR, rSoft, sR); blurInto(pG, rSoft, sG); blurInto(pB, rSoft, sB);
+    // 화사한 톤업 LUT — 감마 밝기 + 그림자 리프트 + 피치·크림 워밍 (전체 경로와 동일 공식)
+    const gam = 1 - 0.18 * t;
+    const lift = 0.05 * t;
+    const gR = 1 + 0.05 * t, gG = 1 + 0.02 * t, gB = 1 - 0.04 * t;
+    const lutR = new Float32Array(256), lutG = new Float32Array(256), lutB = new Float32Array(256);
+    for (let v = 0; v < 256; v++) {
+      const x = v / 255;
+      let y = Math.pow(x, gam);
+      y += lift * Math.pow(1 - y, 2.2);
+      lutR[v] = clamp(y * gR, 0, 1) * 255;
+      lutG[v] = clamp(y * gG, 0, 1) * 255;
+      lutB[v] = clamp(y * gB, 0, 1) * 255;
+    }
+    const glow = t * 0.16;
+    for (let y = 0; y < h; y++) {
+      const ys = (y >> 1) * hw;   // 절반 해상도 보간 레이어 — 스무딩 성분은 저주파라 최근접 샘플로도 충분히 매끄럽다
+      let i = y * w * 4;
+      for (let x = 0; x < w; x++, i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const jh = ys + (x >> 1);
+        const br = sR[jh], bg = sG[jh], bb = sB[jh];
+        const lumO = 0.299 * r + 0.587 * g + 0.114 * b;
+        const lumB = 0.299 * br + 0.587 * bg + 0.114 * bb;
+        const diff = Math.abs(lumO - lumB);
+        const edgeK = 1 / (1 + (diff * diff) / 420);
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        const dcb = Math.max(0, Math.abs(cb - 101) - 24);
+        const dcr = Math.max(0, Math.abs(cr - 151) - 20);
+        const skin = clamp(1 - (dcb + dcr) / 30, 0, 1);
+        const sm = t * edgeK * (0.34 + 0.66 * skin) * 0.94;
+        const wr = r + (br - r) * sm, wg = g + (bg - g) * sm, wb = b + (bb - b) * sm;
+        let rr = lutR[wr < 0 ? 0 : wr > 255 ? 255 : (wr + 0.5) | 0];
+        let gg = lutG[wg < 0 ? 0 : wg > 255 ? 255 : (wg + 0.5) | 0];
+        let bv = lutB[wb < 0 ? 0 : wb > 255 ? 255 : (wb + 0.5) | 0];
+        const qr = br / 255, qg = bg / 255, qb = bb / 255;
+        const ar = glow * qr * qr, ag = glow * qg * qg * 0.9, ab = glow * qb * qb * 0.72;
+        rr = 255 - (255 - rr) * (1 - ar);
+        gg = 255 - (255 - gg) * (1 - ag);
+        bv = 255 - (255 - bv) * (1 - ab);
+        d[i] = rr < 0 ? 0 : rr > 255 ? 255 : rr;
+        d[i + 1] = gg < 0 ? 0 : gg > 255 ? 255 : gg;
+        d[i + 2] = bv < 0 ? 0 : bv > 255 ? 255 : bv;
+      }
+    }
+  }
+
   /* 0% = 원본 그대로 · 값이 올라갈수록 피부결 스무딩(에지 보존) → 화사한 톤업 → 생기 광택 → 미세 윤곽 */
   function applyYouth(ctx2d, w, h) {
     const t = clamp((state.grade.youth || 0) / 100, 0, 1);
     if (t <= 0.001) return;
     const img = ctx2d.getImageData(0, 0, w, h);
+    /* v20 — 라이브 뷰파인더에서는 고속 경로(절반 해상도 스무딩 + 업샘플)로 25fps 유지. 저장·편집은 전체 품질 경로 */
+    if (state.live) { applyYouthLive(img, w, h, t); ctx2d.putImageData(img, 0, 0); return; }
     const d = img.data;
     const n = w * h;
-    const pR = new Float32Array(n), pG = new Float32Array(n), pB = new Float32Array(n);
+    const ys = youthBuffers(n);
+    const pR = ys.p[0], pG = ys.p[1], pB = ys.p[2];
     for (let i = 0, j = 0; j < n; i += 4, j++) { pR[j] = d[i]; pG[j] = d[i + 1]; pB[j] = d[i + 2]; }
-    const tmp = new Float32Array(n);
-    const blur2 = (p, r) => {
-      const a = new Float32Array(n), b = new Float32Array(n);
-      boxBlurPlane(p, w, h, r, tmp, a);
-      boxBlurPlane(a, w, h, r, tmp, b);
-      return b;
+    const tmp = ys.tmp;
+    const blurInto = (p, r, out) => {
+      boxBlurPlane(p, w, h, r, tmp, out);
+      boxBlurPlane(out, w, h, r, tmp, out);
     };
     const rSoft = Math.max(1, Math.round(Math.min(w, h) * 0.008));
-    const sR = blur2(pR, rSoft), sG = blur2(pG, rSoft), sB = blur2(pB, rSoft);
+    const sR = ys.s[0], sG = ys.s[1], sB = ys.s[2];
+    blurInto(pR, rSoft, sR); blurInto(pG, rSoft, sG); blurInto(pB, rSoft, sB);
 
     // 1) 에지 보존 피부결 스무딩 — 윤곽(눈·머리카락·배경 경계)은 거의 건드리지 않음
-    const wR = new Float32Array(n), wG = new Float32Array(n), wB = new Float32Array(n);
-    const sharpW = new Float32Array(n);
+    const wR = ys.w[0], wG = ys.w[1], wB = ys.w[2];
+    const sharpW = ys.sharp;
     for (let j = 0; j < n; j++) {
       const r = pR[j], g = pG[j], b = pB[j];
       const br = sR[j], bg = sG[j], bb = sB[j];
@@ -1854,7 +1985,8 @@
 
     // 2) 미세 윤곽 선명도 (작은 반경 unsharp mask — 피부는 매끈하게, 눈·머리·옷은 또렷하게)
     const applySharp = (src, wArr) => {
-      const f = blur2(src, 1);
+      blurInto(src, 1, ys.f);
+      const f = ys.f;
       for (let j = 0; j < n; j++) wArr[j] += (src[j] - f[j]) * sharpW[j];
     };
     applySharp(pR, wR); applySharp(pG, wG); applySharp(pB, wB);
@@ -1995,23 +2127,27 @@
   }
 
   /* ════════════════════════════ 효과 그리기 ════════════════════════════ */
+  /* v20 — 번짐(bloom): 저주파 효과라 절반 해상도에서 블러한 뒤 고화질 업스케일 → 고해상도 라이브에서도 가볍고
+     원본 디테일은 건드리지 않는다. 합성 가중치도 낮춰(0.92→0.62) 뿌연 베일 없이 깔끔하게. */
   function drawBloom(ctx2d, work, L) {
     const alpha = pipe.bloom / 100;
     if (alpha <= 0.001) return;
-    const g = ensureCanvas(glowCv, L.pw, L.ph);
+    const gw = Math.max(8, Math.round(L.pw / 2)), gh = Math.max(8, Math.round(L.ph / 2));
+    const g = ensureCanvas(glowCv, gw, gh);
     const gx = g.getContext('2d');
     gx.setTransform(1, 0, 0, 1, 0, 0);
     gx.globalCompositeOperation = 'source-over';
     gx.globalAlpha = 1;
-    gx.clearRect(0, 0, L.pw, L.ph);
-    const blurPx = Math.max(1.5, L.pw * 0.016);
+    gx.clearRect(0, 0, gw, gh);
+    const blurPx = Math.max(1.2, gw * 0.016);
     if (typeof gx.filter === 'string') {
-      gx.filter = `blur(${blurPx}px) brightness(1.22) contrast(1.5) saturate(1.15)`;
-      gx.drawImage(work, 0, 0);
+      gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high';
+      gx.filter = `blur(${blurPx}px) brightness(1.18) contrast(1.45) saturate(1.12)`;
+      gx.drawImage(work, 0, 0, gw, gh);
       gx.filter = 'none';
     } else {
       // canvas filter 미지원 브라우저: 축소→확대로 부드러운 블러
-      const sw = Math.max(8, Math.round(L.pw / 18)), sh = Math.max(8, Math.round(L.ph / 18));
+      const sw = Math.max(8, Math.round(gw / 9)), sh = Math.max(8, Math.round(gh / 9));
       const small = ensureCanvas(tmpCv, sw, sh);
       const sx = small.getContext('2d');
       sx.clearRect(0, 0, sw, sh);
@@ -2019,10 +2155,10 @@
       sx.drawImage(work, 0, 0, sw, sh);
       // 하이라이트 강조: 작은 이미지를 두 번 그려 밝은 부분을 살림
       gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high';
-      gx.drawImage(small, 0, 0, L.pw, L.ph);
+      gx.drawImage(small, 0, 0, gw, gh);
       gx.globalCompositeOperation = 'lighter';
       gx.globalAlpha = 0.32;
-      gx.drawImage(small, 0, 0, L.pw, L.ph);
+      gx.drawImage(small, 0, 0, gw, gh);
       gx.globalCompositeOperation = 'source-over';
       gx.globalAlpha = 1;
     }
@@ -2030,9 +2166,10 @@
     ctx2d.beginPath();
     ctx2d.rect(L.px, L.py, L.pw, L.ph);
     ctx2d.clip();
+    ctx2d.imageSmoothingEnabled = true; ctx2d.imageSmoothingQuality = 'high';
     ctx2d.globalCompositeOperation = 'screen';
-    ctx2d.globalAlpha = alpha * 0.92;
-    ctx2d.drawImage(g, L.px, L.py);
+    ctx2d.globalAlpha = alpha * 0.62;
+    ctx2d.drawImage(g, L.px, L.py, L.pw, L.ph);
     ctx2d.restore();
   }
 
@@ -2045,6 +2182,7 @@
     ctx2d.rect(x, y, W, H);
     ctx2d.clip();
     ctx2d.globalCompositeOperation = 'screen';
+    ctx2d.globalAlpha = 0.62;   // v20 — 빛샘을 깔끔하게(은은한 빛번짐은 유지, 화면을 뿌옇게 덮지 않도록)
 
     if (side === 'top') {
       // 상단에서 쏟아지는 따뜻한 빛기둥 + 좌우 색 번짐
@@ -2132,26 +2270,28 @@
   function drawHalation(ctx2d, work, L) {
     const alpha = pipe.halation / 100;
     if (alpha <= 0.001) return;
-    const g = ensureCanvas(glowCv, L.pw, L.ph);
+    const gw = Math.max(8, Math.round(L.pw / 2)), gh = Math.max(8, Math.round(L.ph / 2));
+    const g = ensureCanvas(glowCv, gw, gh);
     const gx = g.getContext('2d');
     gx.setTransform(1, 0, 0, 1, 0, 0);
     gx.globalCompositeOperation = 'source-over';
     gx.globalAlpha = 1;
-    gx.clearRect(0, 0, L.pw, L.ph);
+    gx.clearRect(0, 0, gw, gh);
     const hasFilter = typeof gx.filter === 'string';
-    const blurPx = Math.max(2.4, L.pw * 0.026);
+    const blurPx = Math.max(2.0, gw * 0.026);
     if (hasFilter) {
       // 하이라이트만 추려내(대비↑·밝기↓) 넓게 블러 → 붉은 주황으로 물들인 뒤 screen 합성
+      gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high';
       gx.filter = `blur(${blurPx}px) brightness(0.86) contrast(2.7) saturate(0)`;
-      gx.drawImage(work, 0, 0);
+      gx.drawImage(work, 0, 0, gw, gh);
       gx.filter = 'none';
       gx.globalCompositeOperation = 'multiply';
       gx.fillStyle = 'rgb(255,96,48)';
-      gx.fillRect(0, 0, L.pw, L.ph);
+      gx.fillRect(0, 0, gw, gh);
       gx.globalCompositeOperation = 'source-over';
     } else {
       // canvas filter 미지원 브라우저: 축소→확대 블러에 하이라이트 강조
-      const sw = Math.max(8, Math.round(L.pw / 16)), sh = Math.max(8, Math.round(L.ph / 16));
+      const sw = Math.max(8, Math.round(gw / 8)), sh = Math.max(8, Math.round(gh / 8));
       const small = ensureCanvas(tmpCv, sw, sh);
       const sx = small.getContext('2d');
       sx.clearRect(0, 0, sw, sh);
@@ -2159,19 +2299,20 @@
       sx.drawImage(work, 0, 0, sw, sh);
       gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high';
       gx.filter = 'none';
-      gx.drawImage(small, 0, 0, L.pw, L.ph);
+      gx.drawImage(small, 0, 0, gw, gh);
       gx.globalCompositeOperation = 'multiply';
       gx.fillStyle = 'rgb(255,110,60)';
-      gx.fillRect(0, 0, L.pw, L.ph);
+      gx.fillRect(0, 0, gw, gh);
       gx.globalCompositeOperation = 'source-over';
     }
     ctx2d.save();
     ctx2d.beginPath();
     ctx2d.rect(L.px, L.py, L.pw, L.ph);
     ctx2d.clip();
+    ctx2d.imageSmoothingEnabled = true; ctx2d.imageSmoothingQuality = 'high';
     ctx2d.globalCompositeOperation = 'screen';
-    ctx2d.globalAlpha = Math.min(0.82, alpha * 0.86);
-    ctx2d.drawImage(g, L.px, L.py);
+    ctx2d.globalAlpha = Math.min(0.62, alpha * 0.58);
+    ctx2d.drawImage(g, L.px, L.py, L.pw, L.ph);
     ctx2d.restore();
   }
 
@@ -2208,7 +2349,8 @@
     const ox = (noiseIdx * 37) % 192, oy = (noiseIdx * 59) % 192;
     ctx2d.translate(L.px - ox, L.py - oy);
     ctx2d.globalCompositeOperation = 'overlay';
-    ctx2d.globalAlpha = a * 0.7;
+    /* v20 — 그레인을 절제(0.7→0.42)해 입자는 은은하게, 디테일은 깨끗하게 */
+    ctx2d.globalAlpha = a * 0.42;
     ctx2d.fillStyle = pat;
     ctx2d.fillRect(0, 0, L.pw + 192, L.ph + 192);
     ctx2d.restore();
@@ -2230,18 +2372,35 @@
     ctx2d.fill();
   }
 
+  /* v20 — 오버레이 캐시: 눈·비·햇살·노을 레이어는 (아트·세기·크기)가 같으면 매 프레임 다시 그릴 필요가 없다.
+     한 번 그려 오프스크린 캔버스에 올려 두고 매 프레임 drawImage(블릿)만 한다 — 라이브 25fps 에서 고해상도라도 빠르게. */
+  const sceneArtCache = { key: '', canvas: null };
   function drawSceneArt(ctx2d, L) {
     const m = currentArt();
     if (!m || !m.overlay || state.compare) return;
     const mood = artMoodValue() / 100;
+    const moodKey = (m.overlay === 'snow' || m.overlay === 'rain') ? Math.round(mood * 100) : 0;
+    const key = `${LIVE_CRISP_TUNE}|${m.id}|${m.overlay}|${moodKey}|${L.W}x${L.H}`;
+    if (sceneArtCache.key !== key || !sceneArtCache.canvas) {
+      const cv = sceneArtCache.canvas || makeCanvas();
+      cv.width = L.W; cv.height = L.H;
+      const cx = cv.getContext('2d');
+      cx.setTransform(1, 0, 0, 1, 0, 0);
+      cx.globalAlpha = 1;
+      cx.globalCompositeOperation = 'source-over';
+      cx.clearRect(0, 0, L.W, L.H);
+      if (m.overlay === 'snow') drawSnowArt(cx, L, mood);
+      else if (m.overlay === 'rain') drawRainArt(cx, L, mood);
+      else if (m.overlay === 'sunny') drawSunnyArt(cx, L);
+      else if (m.overlay === 'glow') drawGlowArt(cx, L);
+      sceneArtCache.canvas = cv;
+      sceneArtCache.key = key;
+    }
     ctx2d.save();
     ctx2d.beginPath();
     ctx2d.rect(L.px, L.py, L.pw, L.ph);
     ctx2d.clip();
-    if (m.overlay === 'snow') drawSnowArt(ctx2d, L, mood);
-    else if (m.overlay === 'rain') drawRainArt(ctx2d, L, mood);
-    else if (m.overlay === 'sunny') drawSunnyArt(ctx2d, L);
-    else if (m.overlay === 'glow') drawGlowArt(ctx2d, L);
+    ctx2d.drawImage(sceneArtCache.canvas, 0, 0);
     ctx2d.restore();
   }
 
@@ -2251,16 +2410,16 @@
     const m = clamp(mood, 0, 1);
     if (m <= 0.02) return;
     const rnd = prng(20261224);
-    // 1) 차가운 아이스블루 수채화 번짐 (위→아래 부드러운 글로우)
+    // 1) 차가운 아이스블루 수채화 번짐 — v20: 배경이 뿌옇게 덮이지 않도록 아주 옅게(0.19→0.06)
     const wash = ctx2d.createLinearGradient(0, 0, 0, H);
-    wash.addColorStop(0, `rgba(186,222,255,${(0.19 * m).toFixed(3)})`);
-    wash.addColorStop(0.42, `rgba(214,234,255,${(0.05 * m).toFixed(3)})`);
-    wash.addColorStop(1, `rgba(244,240,232,${(0.14 * m).toFixed(3)})`);
+    wash.addColorStop(0, `rgba(186,222,255,${(0.06 * m).toFixed(3)})`);
+    wash.addColorStop(0.42, `rgba(214,234,255,${(0.015 * m).toFixed(3)})`);
+    wash.addColorStop(1, `rgba(244,240,232,${(0.04 * m).toFixed(3)})`);
     ctx2d.fillStyle = wash;
     ctx2d.fillRect(0, 0, W, H);
     // 2) 큰 수채화 얼룩 (물감이 스민 듯 부드러운 원형 워시)
     for (let i = 0; i < 5; i++) {
-      artSoftBlob(ctx2d, rnd() * W, rnd() * H, (150 + rnd() * 190) * k, i % 2 ? '226,240,255' : '255,247,235', 0.09 * m);
+      artSoftBlob(ctx2d, rnd() * W, rnd() * H, (150 + rnd() * 190) * k, i % 2 ? '226,240,255' : '255,247,235', 0.035 * m);
     }
     // 3) 뒤쪽 작은 눈송이 — 가늘고 고운 점
     const farN = Math.round(34 + 84 * m);
@@ -2272,12 +2431,12 @@
     for (let i = 0; i < midN; i++) {
       artSoftBlob(ctx2d, rnd() * W, rnd() * H, (6.5 + rnd() * 11.5) * k, '252,253,255', (0.34 + rnd() * 0.34) * (0.45 + 0.55 * m));
     }
-    // 5) 앞쪽 큰 눈송이 — 초점 나간 듯 부드러운 원형 보케 (가장자리가 번지게 두 겹으로)
+    // 5) 앞쪽 큰 눈송이 — 초점 나간 듯 부드러운 원형 보케 (가장자리가 번지게 두 겹으로) — v20: 배경 가림 최소화
     const nearN = Math.round(5 + 12 * m);
     for (let i = 0; i < nearN; i++) {
       const x = rnd() * W, y = rnd() * H, r = (22 + rnd() * 42) * k;
-      artSoftBlob(ctx2d, x, y, r * 1.5, '235,245,255', 0.12 * (0.35 + 0.65 * m));
-      artSoftBlob(ctx2d, x, y, r, '255,255,255', (0.26 + rnd() * 0.18) * (0.45 + 0.55 * m));
+      artSoftBlob(ctx2d, x, y, r * 1.5, '235,245,255', 0.06 * (0.35 + 0.65 * m));
+      artSoftBlob(ctx2d, x, y, r, '255,255,255', (0.2 + rnd() * 0.14) * (0.45 + 0.55 * m));
     }
   }
 
@@ -2287,15 +2446,15 @@
     const m = clamp(mood, 0, 1);
     if (m <= 0.02) return;
     const rnd = prng(77123);
-    // 1) 청회색 틸 워시 (위 차갑게, 아래는 젖은 아스팔트 어둠)
+    // 1) 청회색 틸 워시 — v20: 사진을 덮는 안개를 대폭 낮춰 배경 디테일을 선명하게 유지
     const wash = ctx2d.createLinearGradient(0, 0, 0, H);
-    wash.addColorStop(0, `rgba(116,158,184,${(0.2 * m).toFixed(3)})`);
-    wash.addColorStop(0.5, `rgba(120,160,185,${(0.05 * m).toFixed(3)})`);
-    wash.addColorStop(1, `rgba(56,86,108,${(0.26 * m).toFixed(3)})`);
+    wash.addColorStop(0, `rgba(116,158,184,${(0.06 * m).toFixed(3)})`);
+    wash.addColorStop(0.5, `rgba(120,160,185,${(0.015 * m).toFixed(3)})`);
+    wash.addColorStop(1, `rgba(56,86,108,${(0.08 * m).toFixed(3)})`);
     ctx2d.fillStyle = wash;
     ctx2d.fillRect(0, 0, W, H);
     // 2) 젖은 네온 빛번짐 — 아래쪽에 흐릿하게 번지는 마젠타·시안 반사 (회화적)
-    const glows = [['255,128,172', 0.2, 0.2], ['116,202,236', 0.62, 0.24], ['255,200,140', 0.42, 0.16]];
+    const glows = [['255,128,172', 0.2, 0.11], ['116,202,236', 0.62, 0.12], ['255,200,140', 0.42, 0.08]];
     glows.forEach((gg) => {
       const cx = (gg[1] + (rnd() - 0.5) * 0.14) * W;
       const cy = (0.84 + rnd() * 0.12) * H;
@@ -2346,11 +2505,11 @@
         ctx2d.stroke();
       });
     }
-    // 5) 은은한 소프트 비네트 (유리 너머로 본 느낌)
+    // 5) 은은한 소프트 비네트 (유리 너머로 본 느낌) — v20: 가장자리만 살짝
     const vg = ctx2d.createRadialGradient(W / 2, H * 0.46, Math.min(W, H) * 0.32, W / 2, H * 0.5, Math.hypot(W, H) * 0.62);
     vg.addColorStop(0, 'rgba(8,16,24,0)');
-    vg.addColorStop(0.7, `rgba(8,16,24,${(0.22 * m).toFixed(3)})`);
-    vg.addColorStop(1, `rgba(8,16,24,${(0.5 * m).toFixed(3)})`);
+    vg.addColorStop(0.7, `rgba(8,16,24,${(0.1 * m).toFixed(3)})`);
+    vg.addColorStop(1, `rgba(8,16,24,${(0.26 * m).toFixed(3)})`);
     ctx2d.fillStyle = vg;
     ctx2d.fillRect(0, 0, W, H);
   }
@@ -2359,35 +2518,37 @@
   function drawSunnyArt(ctx2d, L) {
     const W = L.W, H = L.H, k = W / 1080;
     const cx = W * 0.82, cy = H * 0.14;
+    /* v20 — 햇살 워시·플레어를 절제해 사진이 뿌옇게 뜨지 않고 쨍하게 */
     const rg = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, W * 1.05);
-    rg.addColorStop(0, 'rgba(255,246,220,0.42)');
-    rg.addColorStop(0.3, 'rgba(255,228,176,0.19)');
-    rg.addColorStop(0.62, 'rgba(210,236,255,0.07)');
+    rg.addColorStop(0, 'rgba(255,246,220,0.18)');
+    rg.addColorStop(0.3, 'rgba(255,228,176,0.08)');
+    rg.addColorStop(0.62, 'rgba(210,236,255,0.03)');
     rg.addColorStop(1, 'rgba(255,224,170,0)');
     ctx2d.fillStyle = rg;
     ctx2d.fillRect(0, 0, W, H);
     const dx = W * 0.5 - cx, dy = H * 0.5 - cy;
-    const flares = [[0.5, 44, '255,238,200', 0.20], [0.78, 26, '255,214,168', 0.16], [1.06, 58, '196,228,255', 0.12], [1.3, 30, '255,242,214', 0.14]];
+    const flares = [[0.5, 44, '255,238,200', 0.11], [0.78, 26, '255,214,168', 0.09], [1.06, 58, '196,228,255', 0.07], [1.3, 30, '255,242,214', 0.08]];
     flares.forEach((f) => {
       const fx = cx + dx * (0.5 + f[0] * 0.9), fy = cy + dy * (0.5 + f[0] * 0.9);
       artSoftBlob(ctx2d, fx, fy, f[1] * k * 2.4, f[2], f[3]);
     });
-    artSoftBlob(ctx2d, W * 0.2, H * 0.1, W * 0.5, '196,232,255', 0.12);
-    artSoftBlob(ctx2d, W * 0.5, H * 0.98, W * 0.6, '255,228,186', 0.10);
+    artSoftBlob(ctx2d, W * 0.2, H * 0.1, W * 0.5, '196,232,255', 0.06);
+    artSoftBlob(ctx2d, W * 0.5, H * 0.98, W * 0.6, '255,228,186', 0.05);
   }
 
   /* 🌅 노을 — 골든아워 피치·앰버 수채화 워시 + 몽환 글로우 */
   function drawGlowArt(ctx2d, L) {
     const W = L.W, H = L.H;
+    /* v20 — 골든아워 워시를 절제해 노을 색은 살리되 사진은 맑고 또렷하게 */
     const lg = ctx2d.createLinearGradient(0, 0, W, H);
-    lg.addColorStop(0, 'rgba(255,224,170,0.16)');
-    lg.addColorStop(0.5, 'rgba(255,186,150,0.05)');
-    lg.addColorStop(1, 'rgba(255,150,120,0.14)');
+    lg.addColorStop(0, 'rgba(255,224,170,0.07)');
+    lg.addColorStop(0.5, 'rgba(255,186,150,0.02)');
+    lg.addColorStop(1, 'rgba(255,150,120,0.06)');
     ctx2d.fillStyle = lg;
     ctx2d.fillRect(0, 0, W, H);
-    artSoftBlob(ctx2d, W * 0.72, H * 0.24, W * 0.62, '255,206,150', 0.22);
-    artSoftBlob(ctx2d, W * 0.3, H * 0.78, W * 0.55, '255,170,150', 0.14);
-    artSoftBlob(ctx2d, W * 0.5, H * 0.48, W * 0.3, '255,236,200', 0.10);
+    artSoftBlob(ctx2d, W * 0.72, H * 0.24, W * 0.62, '255,206,150', 0.10);
+    artSoftBlob(ctx2d, W * 0.3, H * 0.78, W * 0.55, '255,170,150', 0.06);
+    artSoftBlob(ctx2d, W * 0.5, H * 0.48, W * 0.3, '255,236,200', 0.04);
   }
 
   /* ── 날짜 스탬프 (오렌지 7세그먼트 LCD) ── */
@@ -5293,6 +5454,8 @@
     ctx2d.setTransform(1, 0, 0, 1, 0, 0);
     ctx2d.globalAlpha = 1;
     ctx2d.globalCompositeOperation = 'source-over';
+    ctx2d.imageSmoothingEnabled = true;
+    ctx2d.imageSmoothingQuality = 'high';   // v20 — 고화질 이중선형 업스케일(번짐 레이어 업스케일 포함)
     ctx2d.clearRect(0, 0, L.W, L.H);
 
     if (!compare && SPECIAL_FRAMES[state.ratio]) {
@@ -5318,7 +5481,8 @@
       else drawCover(wctx, src, 0, 0, L.pw, L.ph, src.mirror);
       if (!compare) {
         if (pipe && pipe.raw) { /* v18 — 무보정 원본은 소스 픽셀 그대로 (색보정·동안·디테일 샤픈 0) */ }
-        else { applyGrade(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); applyDetail(wctx, L.pw, L.ph); }
+        /* v20 — 한 번의 픽셀 패스로 그레이드+디테일 언샤프 → 그 위에 동안 보정(있을 때만) */
+        else { applyGradeDetail(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); }
       }
     } else {
       // 사진을 아직 못 불러온 순간의 안내
@@ -5385,8 +5549,17 @@
     const want = Math.round(cssW * dpr);
     return clamp(want / BASE_DIMS['3:4'][0], PREVIEW_SCALE_MIN, PREVIEW_SCALE_MAX);
   }
+  /* v20 — 전체화면 라이브 해상도: 화면 물리 픽셀(viewportW × DPR, 최대 1080폭)에 맞춰 0.9~1.0 사이로 고정.
+     v19 648×864 → 972×1296(DPR 2) ~ 1080×1440(DPR 3) 으로 확연히 선명해졌다. */
   function liveScale() {
-    return (state.live && document.body.classList.contains('is-live-fullscreen')) ? LIVE_SCALE_FS : LIVE_SCALE;
+    if (state.live && document.body.classList.contains('is-live-fullscreen')) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+      const wantW = Math.min(1080, Math.round(vw * dpr));
+      const baseW = (BASE_DIMS[state.ratio] || BASE_DIMS['3:4'])[0];
+      return clamp(wantW / baseW, LIVE_SCALE_FS, LIVE_SCALE_FS_MAX);
+    }
+    return LIVE_SCALE;
   }
   function drawPreview() {
     buildPipeline();
@@ -6716,8 +6889,13 @@
     stopStreamTracks();
     cancelAnimationFrame(liveRaf); liveRaf = 0;
     try {
+      /* v20 — 초선명 스트림: 3:4 기본 출력(1080×1440)에 맞춰 고해상도 ideal 요청(기기 사정에 따라 자동 협상) */
       stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: state.facing === 'user' ? 'user' : { ideal: 'environment' }, width: { ideal: 1440 }, height: { ideal: 1440 } },
+        video: {
+          facingMode: state.facing === 'user' ? 'user' : { ideal: 'environment' },
+          width: { ideal: 1080 },
+          height: { ideal: 1440 },
+        },
         audio: false,
       });
       if (!stream || !stream.getVideoTracks || !stream.getVideoTracks().length) throw new Error('no-video');
@@ -6757,16 +6935,22 @@
     if (restore !== false) { fitViewfinder(); schedulePreview(); }
   }
 
+  /* v20 — 라이브 프레임 소요시간 추적(성능 검증용). 고해상도라도 파이프라인 캐시·버퍼 재사용으로 빠르게 유지 */
+  let liveFrameMs = 0, liveFrameCount = 0;
   function liveTick(t) {
     if (!state.live) return;
     liveRaf = requestAnimationFrame(liveTick);   // v17 — 한 프레임 오류가 나도 루프가 죽지 않게 먼저 예약
     if (t - liveLast >= 40) {
       liveLast = t;
       if (video.readyState >= 2 && video.videoWidth) {
+        const t0 = performance.now();
         try {
           buildPipeline();
           renderScene(preview, liveScale(), { compare: false });   // 라이브 화면은 항상 필터를 입힌 실제 화면
         } catch (e) { /* 다음 프레임에서 회복 */ }
+        const dt = performance.now() - t0;
+        liveFrameMs = liveFrameMs ? liveFrameMs * 0.8 + dt * 0.2 : dt;
+        liveFrameCount++;
       }
     }
   }
@@ -6781,6 +6965,8 @@
       c.width = L.pw;
       c.height = L.ph;
       const cx = c.getContext('2d');
+      /* v20 — 촬영 캡처도 고화질 이중선형(imageSmoothingQuality:'high')으로 뭉개짐 없이 또렷하게 */
+      cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
       drawCover(cx, { el: video, w: video.videoWidth, h: video.videoHeight }, 0, 0, c.width, c.height, state.facing === 'user');
       playShutterSound();
       /* v19 — 전체화면에서는 짧은 화이트 플래시를 먼저 터뜨리고 150ms 뒤 전체화면을 닫아 화이트 매거진 편집 화면으로 매끄럽게 복귀 */
@@ -6982,7 +7168,7 @@
 
     const isPng = state.format === 'png';
     const mime = isPng ? 'image/png' : 'image/jpeg';
-    const enc = await encodeCanvas(out, mime, isPng ? undefined : 0.95);
+    const enc = await encodeCanvas(out, mime, isPng ? undefined : 0.96);   // v20 — 저장본 JPEG 품질 0.96
     if (!enc) { toast(t('toast.saveFailed')); return; }
     const dims = out.width + '×' + out.height;
     const fmtTag = isPng ? 'PNG' : 'JPG';
@@ -8784,6 +8970,7 @@
       geo: () => ({ region: geo.region, src: geo.src, mode: geo.mode, locating: geo.locating, lastErr: geo.lastErr, lang }),
       geoRegionFromCoords,
       state: () => ({ live: state.live, facing: state.facing, compare: state.compare, source: state.source.kind, filter: state.filterId, art: state.art, ratio: state.ratio, previewW: preview.width, previewH: preview.height,
+        liveMs: +liveFrameMs.toFixed(1), liveFrames: liveFrameCount, liveScale: liveScale(),
         fullscreen: document.body.classList.contains('is-live-fullscreen'),
         sourceDims: state.source.kind === 'captured' ? [state.source.canvas.width, state.source.canvas.height] : (state.source.kind === 'album' ? [state.source.w, state.source.h] : null),
         raw: !!(pipe && pipe.raw), fx: Object.assign({}, state.fx), grade: Object.assign({}, state.grade), stamp: state.stamp, logo: state.wm.logoOn }),

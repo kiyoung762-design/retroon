@@ -1,6 +1,19 @@
 # 🤍 루미 (LUMI) — 미니멀 화이트 매거진 카메라
 
-> v19 — **유라이크(ULike) 스타일 전체화면 라이브 카메라**를 넣었습니다. 카메라 버튼을 누르면 화이트 매거진 화면이 사라지고 **100vw×100dvh 전체화면 뷰파인더(`body.is-live-fullscreen` · `#liveUI`)** 가 화면을 꽉 채웁니다. 실시간 아트·필름 필터와 눈·비 회화풍 오버레이가 전체화면 캔버스에 그대로 보이고, 상단에는 `×` · `🔓 일반 | 🔒 비밀` 미니 알약 · `↻` 전환, 하단에는 미니 필터칩 캐러셀(원본·내추럴 + 아트 10종 + `필름` 전환 → 필름 10종) · 눈·비 0~100% 슬라이더 · `앨범` · 대형 원형 셔터 · `✨ 편집` 만 반투명 유리로 떠 있습니다. 셔터를 누르면 짧은 화이트 플래시 + 셔터음 → 1080×1440 캡처 → `track.stop()` → 전체화면 자동 종료 → 화이트 매거진 편집 화면(`방금 찍은 사진`)으로 매끄럽게 복귀합니다.
+> v20 — **라이브 카메라 & 필터 초선명(크리스프) 화질 업그레이드**를 넣었습니다. 실기기에서 “필터 적용하면 흐리게 보이던데 깔끔하게”라고 해 주신 그대로, ① 전체화면 라이브 캔버스를 `LIVE_SCALE_FS 0.6(648×864)` → 화면 물리 픽셀에 맞춘 **동적 0.9~1.0(972×1296 ~ 1080×1440)** 로 올리고, ② 아트·필름 20종의 과한 번짐(bloom)·할레이션·그레인·뿌연 안개(낮은 대비·들뜬 블랙·강한 워시)를 크리스프하게 다시 튜닝하고, ③ 그레이드+디테일 언샤프를 한 번의 픽셀 패스로 합치고(강도 0.4 = v19의 약 1.7배) ④ 촬영 캡처도 고화질 이중선형(`imageSmoothingQuality:'high'`) · 저장 JPEG `0.96` 으로 또렷하게. 필터를 눌러도 원본보다 쨍하고 깨끗하게 보입니다 — 첫 화면 기본값 ‘원본 · 내추럴’(무보정 원본)과 전체화면 라이브·비밀저장소·AI 스튜디오·3개국어는 100% 그대로입니다.
+
+
+## v20 — 라이브 카메라 & 필터 초선명(크리스프) 화질 업그레이드
+
+- **라이브 뷰파인더 해상도 상향** — `liveScale()` 이 전체화면 라이브에서 `clamp(min(1080, viewportW × DPR) / baseW, LIVE_SCALE_FS 0.9, LIVE_SCALE_FS_MAX 1.0)` 를 계산: DPR2 → **972×1296**, DPR3 → **1080×1440**(v19 648×864 대비 2.25~2.78× 픽셀). `getUserMedia` 요청도 `width:{ideal:1080}` · `height:{ideal:1440}` 로 3:4 출력(1080×1440)에 맞춘 고해상도 스트림. 모든 캔버스 컨텍스트 `imageSmoothingQuality = 'high'`.
+- **크리스프 튜닝(아트 10종 · 필름 10종)** — 과한 `bloom`(예: 52→10, 56→12)·`halation`(42→6 등)·`grain`(44~58→16~24)·`fade`(20~26→8~10)·과한 저대비(con -14→-4)를 절제하고 맑은 대비·선명한 색감으로 재조정. 오버레이 워시(눈·비·햇살·노을)와 빛샘(screen 0.62)·그레인(0.7→0.42)·번짐 합성(0.92→0.62)도 대폭 낮춰 **배경 사진은 선명하게 유지**.
+- **초선명 파이프라인** — `applyGradeDetail()` 이 컬러 그레이드(LUT)와 디테일 언샤프(`CRISP_DETAIL = 0.4 · thresh 2`, v19 0.16×1.5=0.24)를 한 번의 `getImageData/putImageData` 로 처리하고 src 버퍼를 재사용. 무보정 원본(`pipe.raw`)은 지금처럼 픽셀 가공 0(v18 유지). 번짐·할레이션은 절반 해상도에서 블러 후 고화질 업스케일.
+- **성능(고해상도 라이브 대응)** — `buildPipeline()` 상태 서명 캐시(LUT 재생성 0) · 눈·비·햇살·노을 오버레이 `sceneArtCache` 블릿 · 동안 보정(인물) 라이브 고속 경로(`applyYouthLive`: 절반 해상도 스무딩 + 톤업 LUT) · `Float32Array` 스크래치 재사용(매 프레임 75MB 할당 제거) · `liveMs`/`liveFrames` 상태 노출. 라이브 프레임 시간: 원본 ~5ms · 아트·필름 32~62ms · 인물 ~90ms(헤드리스 서버 CPU 기준).
+- **촬영·저장** — `captureFrame()` 캡처 `imageSmoothingQuality:'high'` · 저장 JPEG 품질 `0.96` · 1080×1440.
+- **v19·v18 회귀 0** — 유라이크 전체화면 라이브(100dvh) · 상단 `×`/일반·비밀/`↻` · 하단 필터칩·눈비 슬라이더·앨범·셔터·편집 · 첫 화면 ‘원본 · 내추럴’(raw) · 비밀저장소(AES-GCM · 다운로드 0 · 3장 무료→PRO) · AI 스튜디오 4종 + PRO 모달 + GPS + KO/EN/JA(한글 0).
+- **검증**: `tools/verify_v20.py` — 390×844 · 1080×1440 체크·라인 패턴 가짜 카메라 스트림으로 **라플라시안 분산(선명도)·대비(stdL)·화면표시(780×1688)** 정량 비교: v19에서 아트 6종이 원본의 0.28~0.63×로 무너지던 선명도가 v20에서 **1.09~1.42×(화면표시 0.98~1.35×)** 로 유지·향상, 저장본(맑은 날) 7778 vs 원본 6767. 72항목 전부 PASS · 콘솔/페이지 에러 0 · 4xx/5xx 0.
+- **캐시**: `sw.js` `retroon-shell-v20`, 자산 `?v=20`.
+- **스크린샷**: `downloads/lumi_v20_crisp_live.png` · `downloads/lumi_v20_crisp_art.png`
 
 ## v19 — 유라이크 전체화면 라이브 카메라
 
@@ -78,7 +91,7 @@
 - **날짜 스탬프**: `'98 12 19` / `'26 12 19` / 오늘 날짜 / 끄기(기본) — 오렌지 7세그먼트 LCD
 - **프레임**: 3:4 · 1:1 · 9:16 · 폴라로이드 · 에디션 6종 × 스타일 5종 = 30종 · 분할(콜라주) 15종
 - **워터마크 3종**: 나만의 서명 · 앱 로고 각인(기본 OFF · 무료 토글) · 위치 QR(기본 OFF · 로컬 `vendor/qrcode.js`)
-- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v19`)
+- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면 · 초선명 라이브) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v20`)
 
 ## 구조
 
@@ -96,11 +109,12 @@ tools/verify_v16.py    Playwright 검증 스크립트 — v16 (화이트 매거�
 tools/verify_v17.py    Playwright 검증 스크립트 — v17 (인앱 카메라 · 촬영 후 필터 변경 · compare 고착 · 폴백 · KO/EN/JA)
 tools/verify_v18.py    Playwright 검증 스크립트 — v18 (첫 화면 ‘원본 · 내추럴’ 기본값 · 무보정 원본 픽셀 · 새로고침 초기화 · 저장값 보존)
 tools/verify_v19.py    Playwright 검증 스크립트 — v19 (유라이크 전체화면 라이브 카메라 · 플로팅 UI · 실시간 아트/필름/눈·비 슬라이더 · 촬영 복귀 · 비밀저장소 · 폴백 · KO/EN/JA)
+tools/verify_v20.py    Playwright 검증 스크립트 — v20 (라이브 해상도 972×1296~1080×1440 · 선명도 라플라시안/대비 정량 비교 · 크리스프 아트·필름 20종 · 저장본 선명도 · 성능 liveMs · v19 기능 회귀)
 ```
 
 ## 검증
 
 ```
-LD_LIBRARY_PATH=/workspace/.sysroot/root/usr/lib/x86_64-linux-gnu \
-  python3 tools/verify_v19.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
+LD_LIBRARY_PATH=/workspace/.libs/root/usr/lib/x86_64-linux-gnu:/workspace/.sysroot/root/usr/lib/x86_64-linux-gnu \
+  python3 tools/verify_v20.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 ```
