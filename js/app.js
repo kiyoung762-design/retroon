@@ -97,6 +97,24 @@
   const LIVE_SCALE_FS = 0.9;
   const LIVE_SCALE_FS_MAX = 1.0;
   const LIVE_CRISP_TUNE = 'v21';   // 파이프라인 캐시 무효화용 버전 태그
+  /* v22 — GPU 라이브 카메라: 라이브 미리보기는 CPU 렌더 0회. <video> 자체(하드웨어 가속 · 네이티브 60fps)를 화면에
+     직접 띄우고, 아트·필름 색감은 <video> CSS filter 로 0ms 비용으로, 오버레이는 필터 변경 시 한 번만 그리는
+     캐시 캔버스(#liveOverlay)로 합성한다. 촬영 후 편집·저장 화면은 그대로 v21 정밀 LUT 파이프라인 1회 실행. */
+  const LIVE_GPU_TUNE = 'v22';
+  /* 필름 10종 + 원본의 CSS filter 프리셋 — v21 LUT 그레이드(sat·exp·con·temp·페이드)를 네이티브 CSS 필터로 매핑 */
+  const LIVE_FILTER_CSS = {
+    none:      { brightness: 1.000, contrast: 1.00, saturate: 1.00, sepia: 0.00, hue: 0,  grayscale: 0 },
+    d98:       { brightness: 1.06,  contrast: 0.97, saturate: 0.99, sepia: 0.08, hue: -5, grayscale: 0 },
+    seoul:     { brightness: 1.00,  contrast: 1.14, saturate: 1.08, sepia: 0.05, hue: -8, grayscale: 0 },
+    dispo800:  { brightness: 1.10,  contrast: 1.22, saturate: 1.20, sepia: 0.05, hue: -2, grayscale: 0 },
+    cafe400:   { brightness: 1.08,  contrast: 0.99, saturate: 1.00, sepia: 0.18, hue: -6, grayscale: 0 },
+    bw400:     { brightness: 0.99,  contrast: 1.32, saturate: 1.00, sepia: 0.00, hue: 0,  grayscale: 1 },
+    cream:     { brightness: 1.23,  contrast: 0.96, saturate: 1.00, sepia: 0.08, hue: -4, grayscale: 0 },
+    hongdae:   { brightness: 0.87,  contrast: 1.27, saturate: 1.30, sepia: 0.06, hue: 10, grayscale: 0 },
+    summer:    { brightness: 1.23,  contrast: 1.10, saturate: 1.42, sepia: 0.00, hue: -4, grayscale: 0 },
+    europe:    { brightness: 1.04,  contrast: 1.02, saturate: 1.02, sepia: 0.10, hue: -3, grayscale: 0 },
+    sunset160: { brightness: 1.07,  contrast: 1.13, saturate: 1.28, sepia: 0.24, hue: -12, grayscale: 0 },
+  };
   /* v21 — 노이즈 완전 제거(클린 화질): 언샤프는 코어링(임계값)으로 평면 노이즈를 건너뛰고
      뚜렷한 엣지에만 절제된 강도로. 평면 미세 노이즈는 가볍게 눌러 매끈하게. */
   const CRISP_DETAIL = 0.18;       // v21 — 명확한 엣지에만 적용하는 절제된 언샤프 강도(0.4 → 0.18)
@@ -1392,6 +1410,9 @@
   const cameraBtn = $('cameraBtn');
   const cameraBtnLabel = $('cameraBtnLabel');
   const video = $('video');
+  /* v22 — GPU 라이브 캐시 오버레이(아트·비네트) */
+  const liveOverlay = $('liveOverlay');
+  const liveOverlayCtx = liveOverlay ? liveOverlay.getContext('2d') : null;
   const toastEl = $('toast');
 
   const sheet = $('sheet');
@@ -5616,6 +5637,12 @@
   function drawPreview() {
     buildPipeline();
     if (state.live) {
+      /* v22 — 전체화면 라이브는 GPU <video> + CSS filter + 캐시 오버레이가 그린다. CPU renderScene(픽셀 루프) 0회! */
+      if (document.body.classList.contains('is-live-fullscreen')) {
+        updateLiveLook();
+        fitViewfinder();
+        return;
+      }
       renderScene(preview, liveScale(), { compare: false });
       fitViewfinder();
       return;
@@ -6784,6 +6811,8 @@
     liveFilterMode = state.art ? 'art' : ((state.filterId && state.filterId !== 'none') ? 'film' : 'art');
     fitViewfinder();
     updateSecretUI();
+    /* v22 — 전체화면 GPU 라이브 진입: <video> CSS filter + 거울 반전 + 캐시 오버레이 적용 */
+    updateLiveLook(true);
   }
   function exitFullscreenLive() {
     if (liveFsFlash) liveFsFlash.classList.remove('go');
@@ -6878,9 +6907,108 @@
     }
   }
 
+  /* ════════════════════════════ v22 — GPU 60fps 무지연 라이브 룩 ════════════════════════════
+     · 라이브 전체화면에서는 <video> 자체(하드웨어 가속)를 화면에 직접 보여 준다 — CPU getImageData/putImageData 0회.
+     · 색감은 <video> 의 CSS filter(brightness·contrast·saturate·sepia·hue-rotate·grayscale)로 0ms 비용(네이티브 60fps).
+     · 눈·비·노을·햇살 아트 오버레이 + 비네트 + 색온도 틴트는 #liveOverlay 캔버스에 "필터가 바뀔 때만 한 번" 그려
+       깍아 둔다(매 프레임 rAF 재그리기 0).
+     · 전면 카메라 거울 반전은 <video> 에 translateZ(0) scaleX(-1) — GPU 레이어 승격. */
+  let liveLookSeq = 0;
+  let liveOverlayRedraws = 0;
+  let liveOverlayKey = '';
+  let liveLookInfo = { css: 'none', filter: 'none' };
+
+  function liveCssFilter() {
+    const f = currentFilter();
+    const base = LIVE_FILTER_CSS[f.id] || LIVE_FILTER_CSS.none;
+    const adj = state.grade || {};
+    const expMul = Math.pow(2, (adj.exposure || 0) / 50);
+    const conAdj = adj.contrast || 0;
+    const conK = conAdj >= 0 ? 1 + (conAdj / 100) * 0.9 : 1 + (conAdj / 100) * 0.62;
+    const satAdj = 1 + (adj.saturation || 0) / 100;
+    const youth = clamp((adj.youth || 0) / 100, 0, 1);
+    const br = clamp(base.brightness * expMul * (1 + 0.05 * youth), 0.3, 2.6);
+    const ct = clamp(base.contrast * conK * (1 - 0.02 * youth), 0.3, 2.4);
+    const st = clamp(base.saturate * satAdj * (1 - 0.04 * youth), 0, 3.4);
+    let sep = base.sepia;
+    let hue = base.hue;
+    const tempAdj = adj.temperature || 0;
+    if (tempAdj > 0) { sep = clamp(sep + (tempAdj / 100) * 0.26, 0, 0.6); hue -= (tempAdj / 100) * 6; }
+    const gray = base.grayscale;
+    const identity = Math.abs(br - 1) < 0.004 && Math.abs(ct - 1) < 0.004 && Math.abs(st - 1) < 0.004 && sep < 0.004 && gray < 0.004 && Math.abs(hue) < 0.25 && tempAdj === 0;
+    if (identity) return { css: 'none', filter: f.id, brightness: 1, contrast: 1, saturate: 1, sepia: 0, hue: 0, grayscale: 0, temp: tempAdj, youth };
+    const parts = [];
+    if (Math.abs(br - 1) >= 0.004) parts.push(`brightness(${br.toFixed(3)})`);
+    if (Math.abs(ct - 1) >= 0.004) parts.push(`contrast(${ct.toFixed(3)})`);
+    if (Math.abs(st - 1) >= 0.004) parts.push(`saturate(${st.toFixed(3)})`);
+    if (sep >= 0.004) parts.push(`sepia(${sep.toFixed(3)})`);
+    if (Math.abs(hue) >= 0.25) parts.push(`hue-rotate(${hue.toFixed(1)}deg)`);
+    if (gray >= 0.004) parts.push(`grayscale(${gray.toFixed(3)})`);
+    const css = parts.join(' ');
+    return { css: css || 'none', filter: f.id, brightness: br, contrast: ct, saturate: st, sepia: sep, hue: hue, grayscale: gray, temp: tempAdj, youth };
+  }
+
+  function liveOverlayLayout() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    const w = clamp(Math.round(vw * dpr), 240, 900);
+    const h = Math.max(240, Math.round(w * (vh / Math.max(1, vw))));
+    return { W: w, H: h, scale: w / 1080, px: 0, py: 0, pw: w, ph: h };
+  }
+
+  function drawLiveOverlay() {
+    if (!liveOverlay || !liveOverlayCtx) return;
+    const L = liveOverlayLayout();
+    const m = currentArt();
+    const hasArt = !!(m && m.overlay);
+    const mood = artMoodValue();
+    const moodKey = (hasArt && (m.overlay === 'snow' || m.overlay === 'rain')) ? Math.round(mood) : 0;
+    const vig = pipe ? pipe.vignette : 0;
+    const temp = state.grade.temperature || 0;
+    const key = `${LIVE_GPU_TUNE}|${m ? m.id : ''}|${hasArt ? m.overlay : ''}|${moodKey}|${L.W}x${L.H}|${Math.round(vig)}|${Math.round(temp)}`;
+    if (key === liveOverlayKey && liveOverlay.width === L.W && liveOverlay.height === L.H) return;
+    if (liveOverlay.width !== L.W || liveOverlay.height !== L.H) { liveOverlay.width = L.W; liveOverlay.height = L.H; }
+    const cx = liveOverlayCtx;
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.globalAlpha = 1;
+    cx.globalCompositeOperation = 'source-over';
+    cx.clearRect(0, 0, L.W, L.H);
+    if (hasArt) drawSceneArt(cx, L);
+    if (vig > 0.5) drawVignette(cx, L);
+    if (Math.abs(temp) >= 2) {
+      const a = Math.min(0.26, Math.abs(temp) / 100 * 0.26);
+      cx.fillStyle = temp > 0 ? `rgba(255,152,64,${a.toFixed(3)})` : `rgba(70,132,255,${a.toFixed(3)})`;
+      cx.fillRect(0, 0, L.W, L.H);
+    }
+    liveOverlayKey = key;
+    liveOverlayRedraws++;
+    liveOverlay.dataset.overlayKey = key;
+    liveOverlay.dataset.redraws = String(liveOverlayRedraws);
+    liveOverlay.dataset.art = hasArt ? m.overlay : 'none';
+    liveOverlay.dataset.mood = String(moodKey);
+  }
+
+  function updateLiveLook(force) {
+    if (!state.live) return;
+    try { buildPipeline(); } catch (e) { /* 무시 */ }
+    const look = liveCssFilter();
+    if (video) {
+      video.style.filter = look.css === 'none' ? '' : look.css;
+      video.style.transform = state.facing === 'user' ? 'translateZ(0) scaleX(-1)' : 'translateZ(0)';
+      video.style.willChange = 'filter';
+      video.dataset.liveFilter = look.css;
+      video.dataset.liveLook = String(++liveLookSeq);
+      video.dataset.mirror = state.facing === 'user' ? '1' : '0';
+    }
+    if (force) liveOverlayKey = '';
+    try { drawLiveOverlay(); } catch (e) { /* 다음 변경에서 회복 */ }
+    liveLookInfo = look;
+  }
+
   function liveRenderNow() {
     if (!state.live) return;
-    try { buildPipeline(); renderScene(preview, liveScale(), { compare: false }); } catch (e) { /* 다음 프레임에서 회복 */ }
+    updateLiveLook();
   }
 
   function liveSelectArt(id) {
@@ -6981,30 +7109,37 @@
     state.live = false;
     cancelAnimationFrame(liveRaf);
     liveRaf = 0;
+    /* v22 — GPU 라이브 룩(필터·거울·캐시 오버레이) 정리 */
+    if (video) {
+      video.style.filter = '';
+      video.style.transform = '';
+      video.style.willChange = '';
+      video.dataset.liveFilter = 'off';
+      video.dataset.liveLook = '0';
+      video.dataset.mirror = '0';
+    }
+    liveOverlayKey = '';
     exitFullscreenLive();
     updateLiveUI();
     updateSourceUI();
     if (restore !== false) { fitViewfinder(); schedulePreview(); }
   }
 
-  /* v20 — 라이브 프레임 소요시간 추적(성능 검증용). 고해상도라도 파이프라인 캐시·버퍼 재사용으로 빠르게 유지 */
-  let liveFrameMs = 0, liveFrameCount = 0;
+  /* v22 — GPU 라이브 rAF 루프: 캔버스·픽셀 작업 0회(getImageData/putImageData 0).
+     프레임 간격(FPS)과 콜백 비용만 재서 실기기 성능을 진단한다 — 콜백 오버헤드 < 2ms. */
+  let liveFrameMs = 0, liveFrameCount = 0, liveFps = 0;
   function liveTick(t) {
     if (!state.live) return;
     liveRaf = requestAnimationFrame(liveTick);   // v17 — 한 프레임 오류가 나도 루프가 죽지 않게 먼저 예약
-    if (t - liveLast >= 40) {
-      liveLast = t;
-      if (video.readyState >= 2 && video.videoWidth) {
-        const t0 = performance.now();
-        try {
-          buildPipeline();
-          renderScene(preview, liveScale(), { compare: false });   // 라이브 화면은 항상 필터를 입힌 실제 화면
-        } catch (e) { /* 다음 프레임에서 회복 */ }
-        const dt = performance.now() - t0;
-        liveFrameMs = liveFrameMs ? liveFrameMs * 0.8 + dt * 0.2 : dt;
-        liveFrameCount++;
-      }
+    const t0 = performance.now();
+    liveFrameCount++;
+    if (liveLast) {
+      const gap = t - liveLast;
+      if (gap > 0 && gap < 2000) liveFps = liveFps ? liveFps * 0.9 + (1000 / gap) * 0.1 : 1000 / gap;
     }
+    liveLast = t;
+    const dt = performance.now() - t0;
+    liveFrameMs = liveFrameMs ? liveFrameMs * 0.8 + dt * 0.2 : dt;
   }
 
   function captureFrame() {
@@ -9008,8 +9143,8 @@
       } catch (e) { /* 무시 */ }
     }
 
-    window.addEventListener('resize', () => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); if (!state.live) schedulePreview(); });
-    window.addEventListener('orientationchange', () => { setTimeout(() => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); }, 250); });
+    window.addEventListener('resize', () => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); if (state.live) updateLiveLook(true); else schedulePreview(); });
+    window.addEventListener('orientationchange', () => { setTimeout(() => { fitViewfinder(); clampZoomPan(); applyZoomTransform(); if (state.live) updateLiveLook(true); }, 250); });
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
@@ -9022,7 +9157,13 @@
       geo: () => ({ region: geo.region, src: geo.src, mode: geo.mode, locating: geo.locating, lastErr: geo.lastErr, lang }),
       geoRegionFromCoords,
       state: () => ({ live: state.live, facing: state.facing, compare: state.compare, source: state.source.kind, filter: state.filterId, art: state.art, ratio: state.ratio, previewW: preview.width, previewH: preview.height,
-        liveMs: +liveFrameMs.toFixed(1), liveFrames: liveFrameCount, liveScale: liveScale(),
+        liveMs: +liveFrameMs.toFixed(3), liveFrames: liveFrameCount, liveScale: liveScale(), liveFps: +liveFps.toFixed(1),
+        liveFilterCss: liveLookInfo.css || 'none', videoFilter: video ? (video.style.filter || 'none') : 'none',
+        videoComputedFilter: video ? getComputedStyle(video).filter : 'none',
+        videoTransform: video ? (video.style.transform || '') : '', videoMirror: video ? video.dataset.mirror === '1' : false,
+        liveLookSeq: liveLookSeq, liveOverlayKey: liveOverlayKey, liveOverlayRedraws: liveOverlayRedraws,
+        liveOverlayW: liveOverlay ? liveOverlay.width : 0, liveOverlayH: liveOverlay ? liveOverlay.height : 0,
+        liveOverlayArt: liveOverlay ? (liveOverlay.dataset.art || 'none') : 'none',
         crisp: pipe ? +(+pipe.crisp || 0).toFixed(3) : 0, denoise: pipe ? +(+(pipe.denoise || 0)).toFixed(3) : 0, lumaGain: pipe ? +(+(pipe.lumaGain || 0)).toFixed(3) : 0,
         fullscreen: document.body.classList.contains('is-live-fullscreen'),
         sourceDims: state.source.kind === 'captured' ? [state.source.canvas.width, state.source.canvas.height] : (state.source.kind === 'album' ? [state.source.w, state.source.h] : null),

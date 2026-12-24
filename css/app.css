@@ -120,6 +120,8 @@ html[lang="en"] .brand-sub,html[lang="ja"] .brand-sub{letter-spacing:.12em;font-
 .vf.is-paper{border-radius:6px}
 /* v17 — 인앱 카메라 실시간 프리뷰: video 는 화면 밖으로 숨기지 않고 뷰파인더 안 레이어로 둔 채 캔버스가 덮는다 */
 .vf-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:transparent}
+/* v22 — GPU 라이브 오버레이(아트·비네트 캐시 1장). 전체화면 라이브에서만 표시 */
+.live-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none;background:transparent}
 #preview{position:relative;z-index:1;display:block;width:100%;height:100%}
 .vf-live-flip{gap:4px;font-weight:800}
 .vf-live-flip span:first-child{font-size:14px;line-height:1}
@@ -984,11 +986,13 @@ body.is-live-fullscreen .vf{
 }
 body.is-live-fullscreen .vf.is-polaroid,
 body.is-live-fullscreen .vf.is-paper{border-radius:0}
-body.is-live-fullscreen #preview{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:50% 50%;transform:none !important;z-index:1;
+/* v22 — GPU 라이브: CPU 렌더 캔버스(#preview)는 숨기고 <video> 자체(하드웨어 가속) + CSS filter 를 화면에 직접 표시한다. */
+body.is-live-fullscreen #preview{display:none !important}
+body.is-live-fullscreen .live-overlay{display:block}
+body.is-live-fullscreen .vf-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
 }
-body.is-live-fullscreen .vf-video{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 body.is-live-fullscreen .vf-top,
 body.is-live-fullscreen .vf-foot,
 body.is-live-fullscreen .vf-secret-badge,

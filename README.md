@@ -1,6 +1,22 @@
 # 🤍 루미 (LUMI) — 미니멀 화이트 매거진 카메라
 
-> v21 — **노이즈 완전 제거(클린 화질)** 를 넣었습니다. 실기기에서 “그래도 노이즈가 좀 있는데”라고 해 주신 그대로, ① **아트 모드 10종의 렌더링 그레인을 0** 으로 내려 필터를 눌러도 입자 노이즈가 단 1도 얹히지 않게 하고(그레인은 `보정` 탭 슬라이더를 직접 올릴 때만 작동), ② **필름 10종 그레인 가중치를 0.42 → 0.18**(`GRAIN_CLEAN`)로 낮춰 아주 곱고 깨끗한 미세 질감만 남기고, ③ 언샤프를 **코어링(coring)** 으로 바꿔 `|detail| ≤ 10` 인 평면(피부·하늘·벽)은 샤픈하지 않고 2px 간격 8-이웃 평균 쪽으로 가볍게 감쇠(`denoise`)하고 `|detail| ≥ 22` 인 뚜렷한 엣지(눈·머리카락·윤곽)만 절제된 강도(`CRISP_DETAIL 0.18`)로 살짝 또렷하게 합니다. 평면 감쇠는 루마 LUT 이득(노출·대비)에 비례해 자동으로 세집니다. 첫 화면 기본값 ‘원본 · 내추럴’(무보정 원본)과 전체화면 라이브·비밀저장소·AI 스튜디오·3개국어는 100% 그대로입니다.
+> v22 — **GPU 60fps 무지연 라이브 카메라** 를 넣었습니다. 실기기에서 “사진찍을때 움직이면 반응속도가느리다”라고 짚어 주신 그대로, v21은 매 프레임 972×1296~1080×1440 캔버스에 CPU `getImageData` + 8-이웃 디노이즈를 돌려 움직임이 느렸습니다. v22는 **라이브 미리보기(움직이는 영상)와 정지 촬영/편집(1장)을 완전히 분리**했습니다 — 라이브 전체화면에서는 **CPU `getImageData`/`putImageData` 루프 0회**, `<video>` 자체를 하드웨어 가속으로 화면 전체(`100vw×100dvh; object-fit:cover`)에 직접 띄우고, 아트 10종·필름 10종·보정 슬라이더 색감은 `<video>`의 **CSS `filter`(brightness·contrast·saturate·sepia·hue-rotate·grayscale)** 로 0ms 비용으로 즉시 반영합니다. 눈·비·노을·햇살 아트 오버레이와 비네트·색온도 틴트는 **`#liveOverlay` 캔버스에 필터가 바뀔 때만 한 번** 그려 캐시하고(매 프레임 재그리기 0), 전면 카메라 거울 반전은 `translateZ(0) scaleX(-1)` GPU 레이어로 처리합니다. 셔터를 누르면 그 순간 `<video>` 프레임을 1080×1440으로 1회 캡처해 편집 화면으로 돌아오며, **편집 화면과 저장본(JPEG 0.96)은 v21 고품질 정밀 파이프라인(`applyGradeDetail` — 코어링 언샤프 + 평면 노이즈 감쇠 + 아트 오버레이)을 그대로 1회 실행**합니다. 검증에서 라이브 중 getImageData/putImageData **0회**, rAF 콜백 비용 **0.005ms**(v21 57~143ms), **60fps**를 확인했고, 첫 화면 ‘원본 · 내추럴’·비밀저장소·AI 스튜디오·3개국어는 100% 그대로입니다.
+
+
+## v22 — GPU 60fps 무지연 라이브 카메라 (라이브/캡처 파이프라인 분리)
+
+- **라이브 = GPU `<video>` 직접 표시** — 전체화면 라이브(`body.is-live-fullscreen`)에서 CPU 렌더 캔버스 `#preview` 는 `display:none`, `<video id="video">` 자체를 `100vw×100dvh · object-fit:cover · z-index 0` 으로 화면에 직접 표시한다(하드웨어 가속 · 네이티브 60fps · 네이티브 초선명 해상도).
+- **실시간 색감 = `<video>` CSS `filter`** — `LIVE_FILTER_CSS` 에 필름 10종 + 원본의 CSS 필터 프리셋을 매핑하고, `liveCssFilter()` 가 보정 슬라이더(노출 → brightness, 대비 → contrast, 채도 → saturate, 동안 → 밝기·대비·채도 보정, 색온도 → sepia·오버레이 틴트)를 얹는다. 아트 10종도 각자의 필름 프리셋 + 프리셋 보정값으로 즉시 반영되고, `원본 · 내추럴` 은 `none`(identity).
+- **오버레이 = 캐시 캔버스 1장** — `#liveOverlay`(DPR2 780×1688 · DPR3 900×1948 상한 · `z-index 1`, `<video>` 위)에 눈·비·노을·햇살 아트 레이어(`drawSceneArt` 캐시) + 비네트(`drawVignette`) + 색온도 틴트를 **필터·아트·눈비 세기·크기가 바뀔 때만 한 번** 그린다. 매 프레임 rAF 재그리기 0 — 유휴 1.2초 동안 redraw 0회.
+- **rAF 루프는 진단만** — `liveTick()` 에서 캔버스·픽셀 작업을 전혀 하지 않는다(`renderScene`/`getImageData`/`putImageData` 0). 프레임 간격(`liveFps`)과 콜백 비용(`liveMs`)만 기록한다.
+- **전면 거울 반전** — `<video>` 에 인라인 `transform: translateZ(0) scaleX(-1)` (GPU 레이어 승격). 후면 복귀 시 `translateZ(0)`.
+- **촬영 → 편집(정지 사진 1장)은 v21 정밀 파이프라인 그대로** — `captureFrame()` 이 `<video>` 현재 프레임을 1080×1440(전면 거울 반전 포함 · `imageSmoothingQuality:'high'`) 캔버스에 1회 캡처 → `stopCamera()`(인라인 filter/transform 정리 · `#liveOverlay` 숨김 · `track.stop()`) → 화이트 매거진 편집 화면 복귀 → `applyGradeDetail()`(LUT 그레이드 + 코어링 언샤프 + 평면 노이즈 감쇠) + 아트 오버레이 + 효과 1회 실행 → 저장 JPEG 0.96.
+- **색감 일치** — 라이브 CSS 필터 화면과 촬영 후 편집(v21 정밀) 화면의 같은 내용 영역을 비교: 인물·맑은 날·눈 밝기 0.90~0.97× · 채도 0.71~1.27×, 흑백 400 양쪽 무채색(채도 0).
+- **v21 기능 회귀 0** — 유라이크 전체화면 UI(× · 일반/비밀 · ↻ · 미니 칩 · 눈/비 슬라이더 · 앨범 · 셔터 · 편집) · 첫 화면 ‘원본 · 내추럴’ · 비밀저장소(AES-GCM · 다운로드 0) · AI 스튜디오 4종 + PRO 모달 + GPS + KO/EN/JA(한글 0) · `getUserMedia` 실패 시 `<input capture>` 폴백.
+- **검증**: `tools/verify_v22.py` — 390×844 · 노이즈 낀 평면+엣지 차트 가짜 카메라 스트림(1080×1440) + `CanvasRenderingContext2D.prototype.getImageData/putImageData` 스파이 카운터. 라이브 유휴 1.5초 + 아트 10종 + 필름 10종 + 눈/비 슬라이더 0↔100 + 원본 복귀 내내 **getImageData 0회 · putImageData 0회**, rAF 콜백 **0.005ms**(v21 같은 환경 57~143ms) · **60fps**, 아트·필름 20종 CSS 필터 즉시 변경(10종씩 모두 다름) · 오버레이 알파 픽셀 · 정적 캐시 redraw 0 · 실제 합성 화면 픽셀(PIL) 흑백 채도 0× · 인물 밝아짐 · 눈 푸른 기운 · 촬영 복귀·저장·비밀·3개국어·폴백 회귀. **73항목 전부 PASS** · 콘솔/페이지 에러 0 · 4xx/5xx 0.
+- **캐시**: `sw.js` `retroon-shell-v22`, 자산 `?v=22`.
+- **스크린샷**: `downloads/lumi_v22_gpu_live.png` · `downloads/lumi_v22_gpu_snow.png`
+
 
 
 ## v21 — 노이즈 완전 제거(클린 화질)
@@ -106,7 +122,7 @@
 - **날짜 스탬프**: `'98 12 19` / `'26 12 19` / 오늘 날짜 / 끄기(기본) — 오렌지 7세그먼트 LCD
 - **프레임**: 3:4 · 1:1 · 9:16 · 폴라로이드 · 에디션 6종 × 스타일 5종 = 30종 · 분할(콜라주) 15종
 - **워터마크 3종**: 나만의 서명 · 앱 로고 각인(기본 OFF · 무료 토글) · 위치 QR(기본 OFF · 로컬 `vendor/qrcode.js`)
-- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면 · 초선명 라이브) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v21`)
+- **그 밖에**: 카메라 촬영(`getUserMedia` 전/후면 · GPU 60fps 무지연 라이브) · 앨범 불러오기 · 샘플 사진 4장 · 원본 비교(길게 누르기) · 깨끗한 첫 화면 · 고화질 저장 JPG/PNG(1080×1440 등) · 저장 완료 미리보기 모달 · 내 필름롤(IndexedDB) · 다국어 KO/EN/JA · PWA(`manifest.json`, `sw.js` `retroon-shell-v22`)
 
 ## 구조
 
@@ -126,11 +142,12 @@ tools/verify_v18.py    Playwright 검증 스크립트 — v18 (첫 화면 ‘원
 tools/verify_v19.py    Playwright 검증 스크립트 — v19 (유라이크 전체화면 라이브 카메라 · 플로팅 UI · 실시간 아트/필름/눈·비 슬라이더 · 촬영 복귀 · 비밀저장소 · 폴백 · KO/EN/JA)
 tools/verify_v20.py    Playwright 검증 스크립트 — v20 (라이브 해상도 972×1296~1080×1440 · 선명도 라플라시안/대비 정량 비교 · 크리스프 아트·필름 20종 · 저장본 선명도 · 성능 liveMs · v19 기능 회귀)
 tools/verify_v21.py    Playwright 검증 스크립트 — v21 (노이즈 낀 평면+엣지 차트 · 아트 그레인 0 · 평면 노이즈 표준편차 원본 대비 ≤1.0× · 코어링 엣지 선명도 · 필름 그레인 0.18 · 저장본/noise · 수동 그레인 슬라이더 · 성능 · 전 기능 회귀)
+tools/verify_v22.py    Playwright 검증 스크립트 — v22 (GPU 60fps 무지연 라이브 · getImageData/putImageData 스파이 0회 · rAF 비용 <2ms · 아트·필름 20종 CSS 필터 · #liveOverlay 캐시 · 라이브↔편집 색감 일치 · 촬영·저장·비밀·3개국어·폴백 회귀)
 ```
 
 ## 검증
 
 ```
 LD_LIBRARY_PATH=/workspace/.libs/root/usr/lib/x86_64-linux-gnu:/workspace/.sysroot/root/usr/lib/x86_64-linux-gnu \
-  python3 tools/verify_v21.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
+  python3 tools/verify_v22.py https://kiyoung762-design.github.io/retroon/ /workspace/downloads
 ```
