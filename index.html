@@ -14,7 +14,7 @@
   <meta property="og:description" content="미니멀 화이트 매거진 카메라 루미(LUMI) — 아트 모드 10종 · 필름 10종 · 비밀저장소 · AI 스튜디오" />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=22" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/splash_cover.jpg?v=23" fetchpriority="high" />
   <link rel="icon" href="icons/icon-32.png" sizes="32x32" />
   <link rel="icon" href="icons/icon-16.png" sizes="16x16" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -23,13 +23,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" />
-  <link rel="stylesheet" href="css/app.css?v=22" />
+  <link rel="stylesheet" href="css/app.css?v=23" />
 </head>
 <body>
   <!-- v16 앱 실행 표지 — 화이트 매거진 커버: 사진 한 장 · 여백 · 루미(LUMI) 워드마크 · 얇은 진행선 -->
   <div id="splash" class="splash" role="button" tabindex="0" data-i18n-aria="splash.aria" aria-label="루미 표지 — 탭하면 닫기">
     <div class="splash-frame">
-      <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=22" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
+      <img class="splash-photo" id="splashPhoto" src="assets/splash_cover.jpg?v=23" data-i18n-alt="splash.alt" alt="골든아워 서울 골목에서 은색 필름 카메라를 든 작가가 지나가는 여성을 찍는 모습" decoding="async" fetchpriority="high" draggable="false" />
     </div>
     <div class="splash-shade" aria-hidden="true"></div>
     <div class="splash-inner">
@@ -111,7 +111,7 @@
           <button type="button" class="mtab is-active" data-mtab="art" role="tab" aria-selected="true"><span class="mtab-ic" aria-hidden="true">✦</span><span data-i18n="mtab.art">아트</span></button>
           <button type="button" class="mtab" data-mtab="film" role="tab" aria-selected="false"><span class="mtab-ic" aria-hidden="true">◎</span><span data-i18n="mtab.film">필름</span></button>
           <button type="button" class="mtab" data-mtab="grade" role="tab" aria-selected="false"><span class="mtab-ic" aria-hidden="true">◐</span><span data-i18n="mtab.grade">보정</span></button>
-          <button type="button" class="mtab mtab-ai" id="aiToolBtn" data-mtab="ai" role="tab" aria-selected="false" data-i18n-aria="ai.toolAria" aria-label="AI 스튜디오 열기 (PRO 준비 중)"><span class="mtab-ic mtab-spark" aria-hidden="true">✨</span><span data-i18n="ai.tab">AI</span><i class="mtab-pro" aria-hidden="true">PRO</i></button>
+          <button type="button" class="mtab mtab-ai" id="aiToolBtn" data-mtab="ai" role="tab" aria-selected="false" data-i18n-aria="ai.toolAria" aria-label="AI 스튜디오 열기 (온디바이스 체험)"><span class="mtab-ic mtab-spark" aria-hidden="true">✨</span><span data-i18n="ai.tab">AI</span><i class="mtab-pro mtab-free" aria-hidden="true" data-i18n="ai.tabBadge">체험</i></button>
         </nav>
         <div class="mpanels">
           <section class="mpanel is-active" data-mpanel="art" role="tabpanel">
@@ -620,50 +620,88 @@
     </div>
   </div>
 
-  <!-- v15 — ✨ AI 스튜디오 (PRO · API 연결 준비 중) -->
+  <!-- v23 — ✨ AI 스튜디오 (온디바이스 체험 4종 · 키·비용 0) -->
   <div class="modal-backdrop ai-backdrop" id="aiBackdrop" hidden>
     <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
       <header class="ai-head">
-        <h2 id="aiTitle"><span aria-hidden="true">✨</span> <span data-i18n="ai.title">AI 스튜디오</span> <span class="pro-pill" data-i18n="ai.proBadge">PRO · 준비 중</span></h2>
+        <h2 id="aiTitle"><span aria-hidden="true">✨</span> <span data-i18n="ai.title">AI 스튜디오</span> <span class="ondev-badge"><i aria-hidden="true"></i><span data-i18n="ai.onDevice">온디바이스 체험</span></span></h2>
         <button type="button" class="sheet-close" id="aiClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
       </header>
-      <p class="ai-sub" data-i18n="ai.sub">필름 사진을 한 단계 더 — 실제 AI는 출시 준비 중이에요</p>
+      <p class="ai-sub" data-i18n="ai.sub">키·비용 없이 지금 폰에서 바로 도는 온디바이스 체험판 — 서버 전송 0</p>
       <div class="ai-list" id="aiList"></div>
-      <button type="button" class="ai-pro-btn" id="aiProBtn" data-i18n="ai.viewPro">PRO 요금제 보기</button>
+      <p class="ai-foot-note" data-i18n="ai.onDeviceNote">이 기기 안에서 픽셀을 직접 계산해요 · 서버 전송 0</p>
     </section>
   </div>
 
-  <!-- ✨ AI 스튜디오 상세 (카드 클릭) -->
+  <!-- v23 — ✨ AI 스튜디오 상세: 온디바이스 체험 작업 화면 -->
   <div class="modal-backdrop ai-detail-backdrop" id="aiDetailBackdrop" hidden>
-    <section class="ai-detail" id="aiDetail" role="dialog" aria-modal="true" aria-labelledby="aiDetailTitle">
+    <section class="ai-detail ai-work" id="aiDetail" role="dialog" aria-modal="true" aria-labelledby="aiDetailTitle">
       <button type="button" class="modal-close" id="aiDetailClose" data-i18n-aria="sheet.close" aria-label="닫기">✕</button>
-      <span class="ai-detail-ic" id="aiDetailIcon" aria-hidden="true">✨</span>
-      <span class="pro-pill" data-i18n="ai.proBadge">PRO · 준비 중</span>
-      <h2 id="aiDetailTitle">AI 초고화질 복원</h2>
-      <p class="ai-detail-desc" id="aiDetailDesc"></p>
-      <div class="ai-ba">
-        <div class="ai-ba-col before"><span class="ai-ba-tag" data-i18n="ai.before">BEFORE</span><p id="aiDetailBefore"></p></div>
-        <div class="ai-ba-col after"><span class="ai-ba-tag" data-i18n="ai.after">AFTER</span><p id="aiDetailAfter"></p></div>
-      </div>
-      <div class="ai-presets" id="aiPresetsWrap" hidden>
-        <div class="ai-presets-head"><span class="ai-presets-title" data-i18n="ai.presetTitle">인기 변환 스타일</span><span class="ai-presets-note" data-i18n="ai.presetNote">스타일을 고르면 출시 후 그 톤으로 변환해요 · PRO · API 연결 준비 중</span></div>
-        <div class="ai-preset-chips" id="aiPresetChips" role="radiogroup" data-i18n-aria="ai.presetAria" aria-label="인기 변환 스타일"></div>
-      </div>
-      <p class="ai-credits" id="aiDetailCredits"></p>
-      <div class="ai-pick">
-        <button type="button" class="ai-pick-btn" id="aiPickBtn"><span data-i18n="ai.detailPick">사진 선택해서 미리보기</span></button>
-        <input type="file" id="aiFileInput" accept="image/*" hidden />
-        <div class="ai-preview" id="aiPreview" hidden>
-          <div class="ai-preview-col"><span class="ai-ba-tag" data-i18n="ai.before">BEFORE</span><img id="aiPreviewImg" data-i18n-alt="ai.previewAlt" alt="고른 사진 미리보기" /></div>
-          <div class="ai-preview-col soon"><span class="ai-ba-tag" data-i18n="ai.after">AFTER</span><div class="ai-preview-soon" data-i18n="ai.soon">준비 중</div></div>
+      <header class="ai-work-head">
+        <span class="ai-detail-ic" id="aiDetailIcon" aria-hidden="true">✨</span>
+        <div class="ai-work-titles">
+          <span class="ondev-badge" id="aiOnDevBadge"><i aria-hidden="true"></i><span data-i18n="ai.onDevice">온디바이스 체험</span></span>
+          <h2 id="aiDetailTitle">AI 초고화질 복원</h2>
         </div>
-        <p class="ai-hint" data-i18n="ai.detailPickHint">고른 사진은 이 기기 안에서 미리보기로만 보여요 · 서버 전송 0</p>
+      </header>
+      <p class="ai-detail-desc" id="aiDetailDesc"></p>
+
+      <div class="ai-stagewrap">
+        <div class="ai-ondev-bar">
+          <span class="ondev-badge"><i aria-hidden="true"></i><span data-i18n="ai.onDevice">온디바이스 체험</span></span>
+          <span class="ai-result-meta" id="aiResultMeta"></span>
+        </div>
+        <div class="ai-stage" id="aiStage">
+          <canvas id="aiBeforeCanvas" class="ai-layer" data-i18n-aria="ai.beforeAria" aria-label="현재 사진"></canvas>
+          <div class="ai-cmp-wrap" id="aiCmpWrap" hidden>
+            <canvas id="aiAfterCanvas" class="ai-layer"></canvas>
+            <span class="ai-cmp-tag" data-i18n="ai.after">AFTER</span>
+          </div>
+          <canvas id="aiMaskCanvas" class="ai-layer ai-mask" hidden></canvas>
+          <span class="ai-stage-tag" id="aiBeforeTag" data-i18n="ai.before">BEFORE</span>
+          <div class="ai-cmp-line" id="aiCmpLine" hidden>
+            <span class="ai-cmp-knob" id="aiCmpKnob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-i18n-aria="ai.compareAria" aria-label="전/후 비교 슬라이더"></span>
+          </div>
+          <button type="button" class="ai-light-handle" id="aiLightHandle" hidden data-i18n-aria="ai.relightHandleAria" aria-label="빛 위치 옮기기">☀</button>
+        </div>
+        <p class="ai-stage-hint" id="aiStageHint"></p>
       </div>
-      <p class="ai-nofake" data-i18n="ai.detailNoFake">실제 AI 처리는 아직 연결되지 않았어요. 출시되면 선택한 사진으로 이 효과를 만들 수 있어요.</p>
-      <div class="ai-detail-actions">
-        <button type="button" class="vbtn primary" id="aiNotifyBtn" aria-pressed="false">🔔 알림 받기 (준비 중)</button>
-        <button type="button" class="vbtn" id="aiDetailProBtn" data-i18n="ai.viewPro">PRO 요금제 보기</button>
+
+      <!-- 도구별 컨트롤 -->
+      <div class="ai-ctl" id="aiCtlUpscale" hidden>
+        <button type="button" class="ai-run-btn" id="aiUpscaleRun" data-i18n="ai.upscale.run">2× 업스케일 실행</button>
       </div>
+      <div class="ai-ctl" id="aiCtlEraser" hidden>
+        <div class="ai-range-row">
+          <span data-i18n="ai.eraser.brush">브러시 크기</span>
+          <input type="range" id="aiBrushRange" min="2" max="22" step="1" value="7" />
+          <b id="aiBrushVal">7%</b>
+        </div>
+        <div class="ai-ctl-btns">
+          <button type="button" id="aiEraserUndo" data-i18n="ai.eraser.undo">실행 취소</button>
+          <button type="button" id="aiEraserClear" data-i18n="ai.eraser.clear">전체 지우기</button>
+        </div>
+        <button type="button" class="ai-run-btn" id="aiEraserRun" data-i18n="ai.eraser.run">지우기 실행</button>
+      </div>
+      <div class="ai-ctl" id="aiCtlRelight" hidden>
+        <div class="ai-chips" id="aiRelightPresets" role="radiogroup" data-i18n-aria="ai.relightPresetAria" aria-label="조명 프리셋 3종"></div>
+        <div class="ai-range-row">
+          <span data-i18n="ai.relight.intensity">세기</span>
+          <input type="range" id="aiIntensityRange" min="0" max="100" step="1" value="70" />
+          <b id="aiIntensityVal">70%</b>
+        </div>
+        <button type="button" class="ai-run-btn" id="aiRelightRun" data-i18n="ai.relight.run">리라이팅 실행</button>
+      </div>
+      <div class="ai-ctl" id="aiCtlStillcut" hidden>
+        <div class="ai-chips" id="aiStillcutChips" role="radiogroup" data-i18n-aria="ai.presetAria" aria-label="변환 스타일 5종"></div>
+      </div>
+
+      <div class="ai-work-actions">
+        <button type="button" class="vbtn" id="aiReselectBtn" data-i18n="ai.reselect" hidden>다시 선택</button>
+        <button type="button" class="vbtn" id="aiApplyBtn" data-i18n="ai.apply">사진에 적용</button>
+        <button type="button" class="vbtn primary" id="aiSaveBtn" data-i18n="ai.save">저장</button>
+      </div>
+      <p class="ai-ondev-note" data-i18n="ai.onDeviceNote">이 기기 안에서 픽셀을 직접 계산해요 · 서버 전송 0</p>
     </section>
   </div>
 
@@ -820,9 +858,9 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="color:#F4EFE6;text-align:center;padding:24px">루미는 자바스크립트가 필요해요.</p></noscript>
-  <script src="vendor/qrcode.js?v=22"></script>
-  <script src="js/pro-gate.js?v=22"></script>
-  <script src="js/ai-studio.js?v=22"></script>
-  <script src="js/app.js?v=22"></script>
+  <script src="vendor/qrcode.js?v=23"></script>
+  <script src="js/pro-gate.js?v=23"></script>
+  <script src="js/ai-studio.js?v=23"></script>
+  <script src="js/app.js?v=23"></script>
 </body>
 </html>

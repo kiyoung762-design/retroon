@@ -405,57 +405,76 @@
       'toast.secretMovedOut': '갤러리로 옮기고 비밀 폴더에서 삭제했어요.',
       'toast.secretEmptyList': '내보낼 비밀 사진이 없어요.',
       'toast.secretMovedOutAll': '갤러리로 모두 옮기고 비밀 폴더를 비웠어요.',
-      /* v15 — ✨ AI 스튜디오 · PRO(준비 중) */
+      /* v23 — ✨ AI 스튜디오 · 온디바이스 체험 4종 (키·비용 0) */
       'ai.tab': 'AI',
-      'ai.toolAria': 'AI 스튜디오 열기 (PRO 준비 중)',
+      'ai.tabBadge': '체험',
+      'ai.toolAria': 'AI 스튜디오 열기 (온디바이스 체험)',
       'ai.title': 'AI 스튜디오',
-      'ai.sub': '필름 사진을 한 단계 더 — 실제 AI는 출시 준비 중이에요',
-      'ai.proBadge': 'PRO · 준비 중',
-      'ai.soon': '준비 중',
-      'ai.credits': (n) => `예상 ${n} 크레딧 · AI 크레딧 (준비 중)`,
+      'ai.sub': '키·비용 없이 지금 폰에서 바로 도는 온디바이스 체험판 — 서버 전송 0',
+      'ai.onDevice': '온디바이스 체험',
+      'ai.onDeviceNote': '이 기기 안에서 픽셀을 직접 계산해요 · 서버 전송 0',
+      'ai.credits': '무료 체험 · 크레딧 0',
       'ai.before': 'BEFORE',
       'ai.after': 'AFTER',
-      'ai.upscale.title': 'AI 초고화질 복원',
-      'ai.upscale.tag': '4K 업스케일',
-      'ai.upscale.desc': '흐릿한 옛날 사진, 부모님 사진, 밤에 흔들린 사진을 선명하게 되살려요.',
-      'ai.upscale.before': '흐릿하고 노이즈 많던 90년대 사진',
-      'ai.upscale.after': '4K 초고화질 — 윤곽·눈매·질감까지 또렷하게',
-      'ai.eraser.title': 'AI 행인·전선 마법 지우개',
+      'ai.upscale.title': '초정밀 2× 업스케일 복원',
+      'ai.upscale.tag': '2× 업스케일',
+      'ai.upscale.desc': '현재 사진을 실제 2배 해상도(최대 2160×2880)로 올리고, 엣지는 또렷하게·평면 노이즈는 깨끗하게 다듬어요.',
+      'ai.upscale.before': '흐릿하고 노이즈 많던 사진',
+      'ai.upscale.after': '2× 해상도 — 윤곽·질감까지 또렷하게',
+      'ai.upscale.run': '2× 업스케일 실행',
+      'ai.upscale.hint': '실행 후 슬라이더를 좌우로 밀어 전/후를 비교하세요',
+      'ai.upscale.ready': '2배로 복원했어요 — 슬라이더로 전/후 비교',
+      'ai.eraser.title': '터치 마법 지우개',
       'ai.eraser.tag': '마법 지우개',
-      'ai.eraser.desc': '사진 뒤에 들어온 모르는 사람, 차, 전봇대를 감쪽같이 지워요.',
-      'ai.eraser.before': '관광지 사진 뒤 모르는 행인과 전선',
-      'ai.eraser.after': '배경은 그대로, 방해물만 깨끗하게 사라짐',
-      'ai.relight.title': 'AI 조명 다시 비추기',
+      'ai.eraser.desc': '지우고 싶은 곳을 손가락으로 문질러 칠하고 실행하면, 주변 색·결로 매끄럽게 메워요.',
+      'ai.eraser.before': '행인·전선이 들어온 사진',
+      'ai.eraser.after': '배경은 그대로, 방해물만 사라짐',
+      'ai.eraser.brush': '브러시 크기',
+      'ai.eraser.undo': '실행 취소',
+      'ai.eraser.clear': '전체 지우기',
+      'ai.eraser.run': '지우기 실행',
+      'ai.eraser.hint': '지우고 싶은 곳을 손가락으로 문질러 칠하세요',
+      'ai.eraser.needMask': '먼저 지우고 싶은 곳을 칠해 주세요',
+      'ai.eraser.done': '주변 색으로 메웠어요 · 더 칠하고 다시 실행할 수 있어요',
+      'ai.relight.title': '스튜디오 조명 리라이팅',
       'ai.relight.tag': '리라이팅',
-      'ai.relight.desc': '역광·어두운 사진을 홍콩 야경, 황금 노을, 스튜디오 플래시 톤으로 다시 비춰요.',
-      'ai.relight.before': '역광에 얼굴이 어두운 한 장',
-      'ai.relight.after': '홍콩 야경 · 황금 노을 · 스튜디오 플래시 톤',
-      'ai.stillcut.title': 'AI 영화 스틸컷 재탄생',
+      'ai.relight.desc': '사진 위에서 빛 위치를 끌어 옮기면 거리 감쇠 조명과 반대편 음영이 픽셀마다 실제로 반영돼요.',
+      'ai.relight.before': '역광에 어두운 사진',
+      'ai.relight.after': '골든아워 · 달빛 · 스포트라이트',
+      'ai.relight.golden': '따뜻한 골든아워',
+      'ai.relight.moonlight': '시원한 달빛',
+      'ai.relight.spotlight': '드라마틱 스포트',
+      'ai.relight.intensity': '세기',
+      'ai.relight.run': '리라이팅 실행',
+      'ai.relight.hint': '사진 위의 ☀ 를 끌어 빛을 비출 곳을 옮기세요',
+      'ai.relight.ready': '조명을 다시 비췄어요',
+      'ai.relightPresetAria': '조명 프리셋 3종',
+      'ai.relightHandleAria': '빛 위치 옮기기',
+      'ai.stillcut.title': '영화 스틸컷 5종',
       'ai.stillcut.tag': '무비 스틸',
-      'ai.stillcut.desc': '조명·의상·배경·피부톤까지 통째로 다시 그려 영화 화보로 만들어요.',
-      'ai.stillcut.before': '평범한 스냅 사진 한 장',
-      'ai.stillcut.after': '홍콩 느와르 · 90년대 잡지 표지 화보',
+      'ai.stillcut.desc': '스타일을 누르면 그 자리에서 픽셀이 변환돼요 — 홍콩 느와르부터 흑백 시네마까지 5종.',
+      'ai.stillcut.before': '평범한 스냅 사진',
+      'ai.stillcut.after': '홍콩 느와르 · 애니 · 잡지 표지 · 피규어 · 흑백',
       'ai.stillcut.p.hknoir': '90년대 홍콩 느와르',
       'ai.stillcut.p.anime': '감성 애니·만화',
       'ai.stillcut.p.magazine': '빈티지 잡지 표지',
       'ai.stillcut.p.figure3d': '3D 피규어',
       'ai.stillcut.p.noirbw': '클래식 흑백 시네마',
-      'ai.presetTitle': '인기 변환 스타일',
-      'ai.presetNote': '스타일을 고르면 출시 후 그 톤으로 변환해요 · PRO · API 연결 준비 중',
-      'ai.presetAria': '인기 변환 스타일 5종',
-      'ai.detailPick': '사진 선택해서 미리보기',
-      'ai.detailPickHint': '고른 사진은 이 기기 안에서 미리보기로만 보여요 · 서버 전송 0',
-      'ai.previewAlt': 'AI 스튜디오 미리보기용으로 고른 사진',
-      'ai.detailNoFake': '실제 AI 처리는 아직 연결되지 않았어요. 출시되면 선택한 사진으로 이 효과를 만들 수 있어요.',
-      'ai.notify': '🔔 알림 받기 (준비 중)',
-      'ai.notified': '🔔 알림 받을게요 ✓',
-      'ai.notifyOnToast': '출시되면 알려 드릴게요 (이 기기에만 기억해요)',
-      'ai.notifyOffToast': '알림 신청을 해제했어요',
-      'ai.viewPro': 'PRO 요금제 보기',
-      'ai.cardMore': '자세히 보기 ›',
-      'ai.emptyFile': '사진 파일만 고를 수 있어요.',
-      'ai.proOnlyTitle': '✨ AI 스튜디오는 PRO 전용 (준비 중)',
-      'ai.proDesc': 'AI 스튜디오 4종은 PRO 출시와 함께 열려요. 지금은 메뉴와 예상 크레딧만 미리 보여 드려요.',
+      'ai.stillcut.hint': '스타일을 누르면 바로 변환돼요',
+      'ai.stillcut.ready': '스틸컷 변환 완료 — 다른 스타일도 골라 보세요',
+      'ai.presetAria': '변환 스타일 5종',
+      'ai.compareAria': '전/후 비교 슬라이더',
+      'ai.beforeAria': '현재 사진',
+      'ai.working': '온디바이스로 계산 중…',
+      'ai.fail': '처리에 실패했어요. 다시 시도해 주세요.',
+      'ai.needResult': '먼저 위의 실행 버튼을 눌러 주세요',
+      'ai.apply': '사진에 적용',
+      'ai.reselect': '다시 선택',
+      'ai.save': '저장',
+      'ai.applied': '사진에 적용했어요 — 편집 화면에서 이어서 저장할 수 있어요',
+      'ai.appliedSource': 'AI 스튜디오 결과',
+      'ai.preparing': '현재 사진을 준비하는 중…',
+      'ai.cardMore': '체험하기 ›',
       'pro.brandTitle': '루미 PRO',
       'pro.unlockTitle': '🔒 PRO로 무제한 잠금 해제 (준비 중)',
       'pro.soonBadge': '출시 예정 · 현재 실제 결제되지 않음',
@@ -727,56 +746,76 @@
       'toast.secretEmptyList': 'No secret photos to export.',
       'toast.secretMovedOutAll': 'Exported everything to your gallery and cleared the Secret Folder.',
       /* v15 — ✨ AI Studio · PRO (coming soon) */
+      /* v23 — AI Studio · 4 on-device preview tools (zero keys, zero cost) */
       'ai.tab': 'AI',
-      'ai.toolAria': 'Open AI Studio (PRO coming soon)',
+      'ai.tabBadge': 'TRY',
+      'ai.toolAria': 'Open AI Studio (on-device preview)',
       'ai.title': 'AI Studio',
-      'ai.sub': 'Take your film photos one step further — the real AI is coming soon',
-      'ai.proBadge': 'PRO · Coming soon',
-      'ai.soon': 'Coming soon',
-      'ai.credits': (n) => `Est. ${n} credits · AI credits (coming soon)`,
+      'ai.sub': 'An on-device preview that runs right on your phone — zero keys, zero cost, zero uploads',
+      'ai.onDevice': 'On-device preview',
+      'ai.onDeviceNote': 'Pixels are computed right on this device · zero uploads',
+      'ai.credits': 'Free preview · 0 credits',
       'ai.before': 'BEFORE',
       'ai.after': 'AFTER',
-      'ai.upscale.title': 'AI Ultra HD Restore',
-      'ai.upscale.tag': '4K Upscale',
-      'ai.upscale.desc': 'Bring blurry old photos, your parents’ photos, and shaky night shots back to life.',
-      'ai.upscale.before': 'A blurry, noisy 90s photo',
-      'ai.upscale.after': '4K ultra HD — crisp edges, eyes and texture',
-      'ai.eraser.title': 'AI Magic Eraser for Passersby & Wires',
+      'ai.upscale.title': 'Precision 2× Upscale Restore',
+      'ai.upscale.tag': '2× Upscale',
+      'ai.upscale.desc': 'Doubles your photo’s real resolution (up to 2160×2880), sharpening edges while gently cleaning flat-area noise.',
+      'ai.upscale.before': 'A blurry, noisy photo',
+      'ai.upscale.after': '2× resolution — crisp edges and texture',
+      'ai.upscale.run': 'Run 2× upscale',
+      'ai.upscale.hint': 'After running, drag the slider left and right to compare before and after',
+      'ai.upscale.ready': 'Restored at 2× — compare before and after with the slider',
+      'ai.eraser.title': 'Touch Magic Eraser',
       'ai.eraser.tag': 'Magic Eraser',
-      'ai.eraser.desc': 'Erase strangers, cars and utility poles that wandered into your photo.',
-      'ai.eraser.before': 'A landmark shot with strangers and wires behind',
+      'ai.eraser.desc': 'Rub over what you want gone, then run it — the area is smoothly filled with the colors and texture around it.',
+      'ai.eraser.before': 'A photo with passersby or wires in it',
       'ai.eraser.after': 'Same background, only the clutter gone',
-      'ai.relight.title': 'AI Relight',
+      'ai.eraser.brush': 'Brush size',
+      'ai.eraser.undo': 'Undo',
+      'ai.eraser.clear': 'Clear all',
+      'ai.eraser.run': 'Erase',
+      'ai.eraser.hint': 'Rub with your finger over what you want to erase',
+      'ai.eraser.needMask': 'Paint over what you want gone first',
+      'ai.eraser.done': 'Filled with the surrounding colors · paint more and run again',
+      'ai.relight.title': 'Studio Relight',
       'ai.relight.tag': 'Relight',
-      'ai.relight.desc': 'Relight backlit or dark photos in Hong Kong night, golden sunset, or studio flash tones.',
-      'ai.relight.before': 'A backlit shot with a dark face',
-      'ai.relight.after': 'Hong Kong night · golden sunset · studio flash',
-      'ai.stillcut.title': 'AI Movie Still Rebirth',
+      'ai.relight.desc': 'Drag the light anywhere on the photo — per-pixel distance falloff and the shadow on the far side update for real.',
+      'ai.relight.before': 'A backlit, dark photo',
+      'ai.relight.after': 'Golden hour · moonlight · spotlight',
+      'ai.relight.golden': 'Warm Golden Hour',
+      'ai.relight.moonlight': 'Cool Moonlight',
+      'ai.relight.spotlight': 'Dramatic Spotlight',
+      'ai.relight.intensity': 'Intensity',
+      'ai.relight.run': 'Run relight',
+      'ai.relight.hint': 'Drag the ☀ on the photo to move where the light shines',
+      'ai.relight.ready': 'Relit the scene',
+      'ai.relightPresetAria': '3 lighting presets',
+      'ai.relightHandleAria': 'Move light position',
+      'ai.stillcut.title': '5 Movie Still Styles',
       'ai.stillcut.tag': 'Movie Still',
-      'ai.stillcut.desc': 'Redraws lighting, outfit, background and skin tone into a cinema-style shoot.',
-      'ai.stillcut.before': 'One ordinary snapshot',
-      'ai.stillcut.after': 'Hong Kong noir · 90s magazine cover',
+      'ai.stillcut.desc': 'Tap a style and the pixels transform right there — from Hong Kong noir to classic B&W cinema, 5 styles.',
+      'ai.stillcut.before': 'An ordinary snapshot',
+      'ai.stillcut.after': 'Hong Kong noir · anime · magazine · figure · B&W',
       'ai.stillcut.p.hknoir': '90s Hong Kong Noir',
       'ai.stillcut.p.anime': 'Anime / Manga',
       'ai.stillcut.p.magazine': 'Vintage Magazine Cover',
       'ai.stillcut.p.figure3d': '3D Figure',
       'ai.stillcut.p.noirbw': 'Classic B&W Cinema',
-      'ai.presetTitle': 'Popular style presets',
-      'ai.presetNote': 'Pick a style and it will be converted in that tone at launch · PRO · API connection coming soon',
-      'ai.presetAria': '5 popular style presets',
-      'ai.detailPick': 'Choose a photo to preview',
-      'ai.detailPickHint': 'Your chosen photo is shown only as a preview on this device · zero uploads',
-      'ai.previewAlt': 'Photo chosen for the AI Studio preview',
-      'ai.detailNoFake': 'The real AI processing isn’t connected yet. At launch, your chosen photo will get this effect.',
-      'ai.notify': '🔔 Notify me (coming soon)',
-      'ai.notified': '🔔 Notify me ✓',
-      'ai.notifyOnToast': 'We’ll remember on this device to let you know at launch',
-      'ai.notifyOffToast': 'Notification request removed',
-      'ai.viewPro': 'See PRO plans',
-      'ai.cardMore': 'Details ›',
-      'ai.emptyFile': 'Please choose an image file.',
-      'ai.proOnlyTitle': '✨ AI Studio is PRO (coming soon)',
-      'ai.proDesc': 'All 4 AI Studio tools open with PRO at launch. For now you can preview the menu and estimated credits.',
+      'ai.stillcut.hint': 'Tap a style to transform instantly',
+      'ai.stillcut.ready': 'Still cut ready — try another style too',
+      'ai.presetAria': '5 transformation styles',
+      'ai.compareAria': 'Before and after comparison slider',
+      'ai.beforeAria': 'Current photo',
+      'ai.working': 'Computing on device…',
+      'ai.fail': 'Processing failed. Please try again.',
+      'ai.needResult': 'Press the run button above first',
+      'ai.apply': 'Apply to photo',
+      'ai.reselect': 'Choose again',
+      'ai.save': 'Save',
+      'ai.applied': 'Applied to your photo — you can save it from the editor',
+      'ai.appliedSource': 'AI Studio result',
+      'ai.preparing': 'Preparing your current photo…',
+      'ai.cardMore': 'Try ›',
       'pro.brandTitle': 'LUMI PRO',
       'pro.unlockTitle': '🔒 Unlock unlimited with PRO (coming soon)',
       'pro.soonBadge': 'Coming soon · No real payment is taken now',
@@ -1048,56 +1087,76 @@
       'toast.secretEmptyList': '書き出すシークレット写真がありません。',
       'toast.secretMovedOutAll': 'すべてギャラリーへ書き出してシークレットフォルダを空にしました。',
       /* v15 — ✨ AIスタジオ · PRO（準備中） */
+      /* v23 — AIスタジオ · 端末内プレビュー4種（キー・費用0） */
       'ai.tab': 'AI',
-      'ai.toolAria': 'AIスタジオを開く（PRO 準備中）',
+      'ai.tabBadge': '体験',
+      'ai.toolAria': 'AIスタジオを開く（端末内プレビュー）',
       'ai.title': 'AIスタジオ',
-      'ai.sub': 'フィルム写真をもう一歩先へ — 実際のAIはリリース準備中です',
-      'ai.proBadge': 'PRO · 準備中',
-      'ai.soon': '準備中',
-      'ai.credits': (n) => `予想 ${n} クレジット · AIクレジット（準備中）`,
+      'ai.sub': 'キーも費用もなしで、今すぐスマホの中で動く端末内プレビュー版 — サーバー送信 0',
+      'ai.onDevice': '端末内プレビュー',
+      'ai.onDeviceNote': 'この端末内でピクセルを直接計算します · サーバー送信 0',
+      'ai.credits': '無料体験 · クレジット0',
       'ai.before': 'BEFORE',
       'ai.after': 'AFTER',
-      'ai.upscale.title': 'AI 超高画質復元',
-      'ai.upscale.tag': '4Kアップスケール',
-      'ai.upscale.desc': 'ぼやけた昔の写真、両親の写真、夜に手ブレした写真を鮮やかによみがえらせます。',
-      'ai.upscale.before': 'ぼやけてノイズの多い90年代の写真',
-      'ai.upscale.after': '4K超高画質 — 輪郭・目元・質感までくっきり',
-      'ai.eraser.title': 'AI 通行人・電線マジック消しゴム',
+      'ai.upscale.title': '超高精細 2×アップスケール復元',
+      'ai.upscale.tag': '2×アップスケール',
+      'ai.upscale.desc': '今の写真を実際の2倍解像度（最大2160×2880）に上げ、輪郭はくっきり、平面のノイズはきれいに整えます。',
+      'ai.upscale.before': 'ぼやけてノイズの多い写真',
+      'ai.upscale.after': '2×解像度 — 輪郭・質感までくっきり',
+      'ai.upscale.run': '2×アップスケール実行',
+      'ai.upscale.hint': '実行後、スライダーを左右に動かして前後を比較してください',
+      'ai.upscale.ready': '2倍に復元しました — スライダーで前後を比較',
+      'ai.eraser.title': 'タッチマジック消しゴム',
       'ai.eraser.tag': 'マジック消しゴム',
-      'ai.eraser.desc': '写真の後ろに入り込んだ知らない人・車・電柱をきれいに消します。',
-      'ai.eraser.before': '観光地の写真の後ろに通行人と電線',
+      'ai.eraser.desc': '消したい場所を指でなぞって塗り、実行すると周りの色・質感でなめらかに埋めます。',
+      'ai.eraser.before': '通行人・電線が入った写真',
       'ai.eraser.after': '背景はそのまま、邪魔なものだけ消える',
-      'ai.relight.title': 'AI ライティング再照明',
+      'ai.eraser.brush': 'ブラシサイズ',
+      'ai.eraser.undo': '元に戻す',
+      'ai.eraser.clear': '全部消す',
+      'ai.eraser.run': '消去を実行',
+      'ai.eraser.hint': '消したい場所を指でなぞって塗ってください',
+      'ai.eraser.needMask': '先に消したい場所を塗ってください',
+      'ai.eraser.done': '周りの色で埋めました · もっと塗って再実行できます',
+      'ai.relight.title': 'スタジオライティング再照明',
       'ai.relight.tag': 'リライト',
-      'ai.relight.desc': '逆光・暗い写真を香港の夜景、黄金の夕焼け、スタジオフラッシュのトーンで照らし直します。',
-      'ai.relight.before': '逆光で顔が暗い一枚',
-      'ai.relight.after': '香港夜景 · 黄金の夕焼け · スタジオフラッシュ',
-      'ai.stillcut.title': 'AI 映画スチル再生',
+      'ai.relight.desc': '写真の上で光の位置をドラッグすると、距離減衰の光と反対側の陰影がピクセルごとに実際に反映されます。',
+      'ai.relight.before': '逆光で暗い写真',
+      'ai.relight.after': 'ゴールデンアワー · 月明かり · スポットライト',
+      'ai.relight.golden': '暖かなゴールデンアワー',
+      'ai.relight.moonlight': '涼しい月明かり',
+      'ai.relight.spotlight': 'ドラマチックスポット',
+      'ai.relight.intensity': '強さ',
+      'ai.relight.run': 'リライト実行',
+      'ai.relight.hint': '写真の上の☀をドラッグして光を当てる場所を動かします',
+      'ai.relight.ready': '照明を当て直しました',
+      'ai.relightPresetAria': '照明プリセット3種',
+      'ai.relightHandleAria': '光の位置を動かす',
+      'ai.stillcut.title': '映画スチル5種',
       'ai.stillcut.tag': 'ムービースチル',
-      'ai.stillcut.desc': 'ライティング・衣装・背景・肌の色まで丸ごと描き直して映画のグラビアにします。',
-      'ai.stillcut.before': '普通のスナップ写真一枚',
-      'ai.stillcut.after': '香港ノワール · 90年代雑誌の表紙',
+      'ai.stillcut.desc': 'スタイルを押すとその場でピクセルが変換されます — 香港ノワールから白黒シネマまで5種。',
+      'ai.stillcut.before': '普通のスナップ写真',
+      'ai.stillcut.after': '香港ノワール · アニメ · 雑誌表紙 · フィギュア · 白黒',
       'ai.stillcut.p.hknoir': '90年代 香港ノワール',
       'ai.stillcut.p.anime': 'エモいアニメ・漫画',
       'ai.stillcut.p.magazine': 'ヴィンテージ雑誌の表紙',
       'ai.stillcut.p.figure3d': '3Dフィギュア',
       'ai.stillcut.p.noirbw': 'クラシック白黒シネマ',
-      'ai.presetTitle': '人気の変換スタイル',
-      'ai.presetNote': 'スタイルを選ぶと、リリース後そのトーンで変換します · PRO · API接続準備中',
-      'ai.presetAria': '人気の変換スタイル 5種',
-      'ai.detailPick': '写真を選んでプレビュー',
-      'ai.detailPickHint': '選んだ写真はこの端末内のプレビュー表示だけに使います · サーバー送信 0',
-      'ai.previewAlt': 'AIスタジオのプレビュー用に選んだ写真',
-      'ai.detailNoFake': '実際のAI処理はまだ接続されていません。リリース後は選んだ写真でこの効果を作れます。',
-      'ai.notify': '🔔 通知を受け取る（準備中）',
-      'ai.notified': '🔔 通知を受け取る ✓',
-      'ai.notifyOnToast': 'リリース時にこの端末に覚えておいてお知らせします',
-      'ai.notifyOffToast': '通知の申し込みを解除しました',
-      'ai.viewPro': 'PRO料金を見る',
-      'ai.cardMore': '詳しく見る ›',
-      'ai.emptyFile': '画像ファイルだけ選べます。',
-      'ai.proOnlyTitle': '✨ AIスタジオはPRO専用（準備中）',
-      'ai.proDesc': 'AIスタジオ4種はPROのリリースとともに開きます。今はメニューと予想クレジットだけを先にお見せしています。',
+      'ai.stillcut.hint': 'スタイルを押すとすぐ変換します',
+      'ai.stillcut.ready': 'スチル変換完了 — 他のスタイルも選んでみてください',
+      'ai.presetAria': '変換スタイル5種',
+      'ai.compareAria': '前後比較スライダー',
+      'ai.beforeAria': '現在の写真',
+      'ai.working': '端末内で計算中…',
+      'ai.fail': '処理に失敗しました。もう一度お試しください。',
+      'ai.needResult': '先に上の実行ボタンを押してください',
+      'ai.apply': '写真に適用',
+      'ai.reselect': '選び直す',
+      'ai.save': '保存',
+      'ai.applied': '写真に適用しました — 編集画面から保存できます',
+      'ai.appliedSource': 'AIスタジオの結果',
+      'ai.preparing': '今の写真を準備中…',
+      'ai.cardMore': '試す ›',
       'pro.brandTitle': 'LUMI PRO',
       'pro.unlockTitle': '🔒 PROで無制限にロック解除（準備中）',
       'pro.soonBadge': 'リリース予定 · 現在は実際の決済は行われません',
@@ -1548,30 +1607,48 @@
   const vaultExportKeep = $('vaultExportKeep');
   const vaultExportDrop = $('vaultExportDrop');
   const secretQuota = $('secretQuota');
-  /* v15 — ✨ AI 스튜디오 · PRO(준비 중) DOM */
+  /* v23 — ✨ AI 스튜디오 · 온디바이스 체험 4종 DOM */
   const aiToolBtn = $('aiToolBtn');
   const aiBackdrop = $('aiBackdrop');
   const aiPanel = $('aiPanel');
   const aiClose = $('aiClose');
   const aiList = $('aiList');
-  const aiProBtn = $('aiProBtn');
   const aiDetailBackdrop = $('aiDetailBackdrop');
   const aiDetail = $('aiDetail');
   const aiDetailClose = $('aiDetailClose');
   const aiDetailIcon = $('aiDetailIcon');
   const aiDetailTitle = $('aiDetailTitle');
   const aiDetailDesc = $('aiDetailDesc');
-  const aiDetailBefore = $('aiDetailBefore');
-  const aiDetailAfter = $('aiDetailAfter');
-  const aiPresetsWrap = $('aiPresetsWrap');
-  const aiPresetChips = $('aiPresetChips');
-  const aiDetailCredits = $('aiDetailCredits');
-  const aiPickBtn = $('aiPickBtn');
-  const aiFileInput = $('aiFileInput');
-  const aiPreview = $('aiPreview');
-  const aiPreviewImg = $('aiPreviewImg');
-  const aiNotifyBtn = $('aiNotifyBtn');
-  const aiDetailProBtn = $('aiDetailProBtn');
+  const aiStage = $('aiStage');
+  const aiBeforeCanvas = $('aiBeforeCanvas');
+  const aiCmpWrap = $('aiCmpWrap');
+  const aiAfterCanvas = $('aiAfterCanvas');
+  const aiMaskCanvas = $('aiMaskCanvas');
+  const aiCmpLine = $('aiCmpLine');
+  const aiCmpKnob = $('aiCmpKnob');
+  const aiBeforeTag = $('aiBeforeTag');
+  const aiLightHandle = $('aiLightHandle');
+  const aiStageHint = $('aiStageHint');
+  const aiResultMeta = $('aiResultMeta');
+  const aiOnDevBadge = $('aiOnDevBadge');
+  const aiCtlUpscale = $('aiCtlUpscale');
+  const aiCtlEraser = $('aiCtlEraser');
+  const aiCtlRelight = $('aiCtlRelight');
+  const aiCtlStillcut = $('aiCtlStillcut');
+  const aiUpscaleRun = $('aiUpscaleRun');
+  const aiBrushRange = $('aiBrushRange');
+  const aiBrushVal = $('aiBrushVal');
+  const aiEraserUndo = $('aiEraserUndo');
+  const aiEraserClear = $('aiEraserClear');
+  const aiEraserRun = $('aiEraserRun');
+  const aiRelightPresets = $('aiRelightPresets');
+  const aiIntensityRange = $('aiIntensityRange');
+  const aiIntensityVal = $('aiIntensityVal');
+  const aiRelightRun = $('aiRelightRun');
+  const aiStillcutChips = $('aiStillcutChips');
+  const aiApplyBtn = $('aiApplyBtn');
+  const aiReselectBtn = $('aiReselectBtn');
+  const aiSaveBtn = $('aiSaveBtn');
   const proBackdrop = $('proBackdrop');
   const proModal = $('proModal');
   const proClose = $('proClose');
@@ -2178,6 +2255,10 @@
       return null;
     }
     if (s.kind === 'captured' && s.canvas) {
+      return { el: s.canvas, w: s.canvas.width, h: s.canvas.height, mirror: false };
+    }
+    /* v23 — AI 스튜디오 결과를 [사진에 적용]한 캔버스 */
+    if (s.kind === 'ai' && s.canvas) {
       return { el: s.canvas, w: s.canvas.width, h: s.canvas.height, mirror: false };
     }
     return null;
@@ -5716,6 +5797,9 @@
     } else if (s.kind === 'album') {
       sourceLabel.textContent = s.fromCamera ? t('source.captured') : t('source.album');
       sourceBtn.setAttribute('aria-label', t('source.backAria'));
+    } else if (s.kind === 'ai') {
+      sourceLabel.textContent = t('ai.appliedSource');
+      sourceBtn.setAttribute('aria-label', t('source.backAria'));
     } else {
       sourceLabel.textContent = t('source.captured');
       sourceBtn.setAttribute('aria-label', t('source.backAria'));
@@ -8495,15 +8579,47 @@
     document.addEventListener(ev, () => { if (secret.unlocked) resetSecretIdle(); }, true);
   });
 
-  /* ════════════════════════════ ✨ AI 스튜디오 · PRO (v15 · 준비 중) ════════════════════════════
-     · 실제 AI API·결제는 아직 연결하지 않았다 → 모든 카드는 “PRO · 준비 중” 안내만 띄우고
-       가짜 변환 결과나 가짜 결제는 절대 만들지 않는다. (js/ai-studio.js · js/pro-gate.js 스텁)
-     · 비밀 폴더는 무료 체험 3장까지 저장 → 4번째 저장부터 “PRO로 무제한 잠금 해제 (준비 중)” 모달.
-       이미 저장된 사진의 열람·PIN 해제·갤러리 내보내기·삭제는 항상 무료. */
+  /* ════════════════════════════ ✨ AI 스튜디오 — 온디바이스 체험 4종 (v23) ════════════════════════════
+     · 서버 AI가 아니다 — 이 기기 안에서 실제 픽셀을 계산하는 '온디바이스 체험'이다. 결과 상단에 항상 배지를 붙인다.
+     · 픽셀 연산은 전부 js/ai-studio.js(RetroAIStudio) 어댑터 한 곳에 모아 두어, 나중에 클라우드 AI API로 교체하기 쉽다.
+     · 현재 편집 중인 사진(원본 또는 편집 결과)을 작업 캔버스로 쓴다. 결과는 [사진에 적용] 또는 [저장](비밀저장소 연동)으로 이어진다. */
   const AI_STUDIO = window.RetroAIStudio || null;
-  let aiDetailItem = null, aiPresetId = null, aiPreviewUrl = '', proReasonKey = null;
+  let aiDetailItem = null, aiDragId = -1, aiDragMode = null, aiRelightTimer = 0, aiRelightRaf = 0, proReasonKey = null;
+  const aiW = {
+    tool: null, base: null, preview: null, result: null, resultMeta: '', busy: false, job: 0,
+    compare: 0.5, strokes: [], brush: 7, rpreset: 'golden', intensity: 70, lx: 0.32, ly: 0.30,
+    preset: null, ranPreset: null, drawId: -1
+  };
 
   function aiT(item, field) { return t(item.i18n + '.' + field); }
+  function aiNewCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w) || 1);
+    c.height = Math.max(1, Math.round(h) || 1);
+    return c;
+  }
+  /* 현재 편집 중인 사진(원본 또는 편집 결과)을 저장 해상도(배율 1)로 렌더한 작업 캔버스 */
+  function aiBuildBase() {
+    const out = aiNewCanvas(BASE_DIMS['3:4'][0], BASE_DIMS['3:4'][1]);
+    noiseIdx = (noiseIdx + 1) % noiseTiles.length;
+    buildPipeline();
+    renderScene(out, 1, { compare: false });
+    return out;
+  }
+  function aiMakePreview(base) {
+    const mw = 420;
+    if (base.width <= mw) {
+      const c = aiNewCanvas(base.width, base.height);
+      c.getContext('2d').drawImage(base, 0, 0);
+      return c;
+    }
+    const ph = Math.max(1, Math.round(base.height * mw / base.width));
+    const c = aiNewCanvas(mw, ph);
+    const x = c.getContext('2d');
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    x.drawImage(base, 0, 0, mw, ph);
+    return c;
+  }
 
   function buildAiList() {
     if (!aiList || !AI_STUDIO) return;
@@ -8513,17 +8629,19 @@
       card.type = 'button';
       card.className = 'ai-card';
       card.dataset.ai = it.id;
-      const ic = document.createElement('span');
-      ic.className = 'ai-card-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = it.icon || '✨';
+      const ic = document.createElement('span'); ic.className = 'ai-card-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = it.icon || '✨';
       const body = document.createElement('span'); body.className = 'ai-card-body';
       const top = document.createElement('span'); top.className = 'ai-card-top';
       const title = document.createElement('strong'); title.className = 'ai-card-title'; title.textContent = aiT(it, 'title');
-      const pill = document.createElement('span'); pill.className = 'pro-pill'; pill.textContent = t('ai.proBadge');
-      top.appendChild(title); top.appendChild(pill);
+      const badge = document.createElement('span'); badge.className = 'ondev-badge';
+      const dot = document.createElement('i'); dot.setAttribute('aria-hidden', 'true');
+      const bt = document.createElement('span'); bt.textContent = t('ai.onDevice');
+      badge.appendChild(dot); badge.appendChild(bt);
+      top.appendChild(title); top.appendChild(badge);
       const tag = document.createElement('span'); tag.className = 'ai-card-tag'; tag.textContent = aiT(it, 'tag');
       const desc = document.createElement('span'); desc.className = 'ai-card-desc'; desc.textContent = aiT(it, 'desc');
       const foot = document.createElement('span'); foot.className = 'ai-card-foot';
-      const cr = document.createElement('span'); cr.className = 'ai-card-credits'; cr.textContent = t('ai.credits', it.credits);
+      const cr = document.createElement('span'); cr.className = 'ai-card-credits'; cr.textContent = t('ai.credits');
       const more = document.createElement('span'); more.className = 'ai-card-more'; more.textContent = t('ai.cardMore');
       foot.appendChild(cr); foot.appendChild(more);
       body.appendChild(top); body.appendChild(tag); body.appendChild(desc); body.appendChild(foot);
@@ -8538,74 +8656,630 @@
   }
   function closeAiStudio() { if (aiBackdrop) aiBackdrop.hidden = true; }
 
-  function resetAiPreview() {
-    if (aiPreviewUrl) { try { URL.revokeObjectURL(aiPreviewUrl); } catch (e) { /* 무시 */ } aiPreviewUrl = ''; }
-    if (aiPreview) aiPreview.hidden = true;
-    if (aiPreviewImg) aiPreviewImg.removeAttribute('src');
+  /* 도구별 컨트롤 칩(리라이팅 프리셋 3종 · 스틸컷 스타일 5종) */
+  function aiBuildRelightChips() {
+    if (!aiRelightPresets || !AI_STUDIO) return;
+    aiRelightPresets.innerHTML = '';
+    (AI_STUDIO.relightPresets || ['golden', 'moonlight', 'spotlight']).forEach((pid) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ai-chip' + (aiW.rpreset === pid ? ' is-active' : '');
+      b.dataset.rpreset = pid;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', aiW.rpreset === pid ? 'true' : 'false');
+      b.textContent = t('ai.relight.' + pid);
+      b.addEventListener('click', () => {
+        if (aiW.busy) return;
+        aiW.rpreset = pid;
+        aiW.result = null;
+        aiUpdateChips();
+        aiRelightLive(false);
+      });
+      aiRelightPresets.appendChild(b);
+    });
   }
+  function aiBuildStillcutChips() {
+    if (!aiStillcutChips || !aiDetailItem) return;
+    aiStillcutChips.innerHTML = '';
+    (aiDetailItem.presets || []).forEach((pr) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ai-chip' + (aiW.preset === pr.id ? ' is-active' : '');
+      b.dataset.preset = pr.id;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', aiW.preset === pr.id ? 'true' : 'false');
+      b.textContent = t(pr.i18n);
+      b.addEventListener('click', () => { if (!aiW.busy) aiRunStillcut(pr.id); });
+      aiStillcutChips.appendChild(b);
+    });
+  }
+  function aiUpdateChips() {
+    Array.from(aiRelightPresets ? aiRelightPresets.children : []).forEach((x) => {
+      const on = x.dataset.rpreset === aiW.rpreset;
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    Array.from(aiStillcutChips ? aiStillcutChips.children : []).forEach((x) => {
+      const on = x.dataset.preset === aiW.preset;
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function aiSetBusy(on, msg) {
+    aiW.busy = !!on;
+    if (aiDetail) aiDetail.classList.toggle('is-busy', !!on);
+    [aiUpscaleRun, aiEraserRun, aiRelightRun, aiApplyBtn, aiSaveBtn, aiReselectBtn, aiEraserUndo, aiEraserClear, aiBrushRange, aiIntensityRange].forEach((b) => { if (b) b.disabled = !!on; });
+    if (msg && aiStageHint) aiStageHint.textContent = msg;
+  }
+  function aiRefreshMetaAndHint() {
+    if (!aiDetailItem) return;
+    if (aiResultMeta) aiResultMeta.textContent = aiW.resultMeta || '';
+    const id = aiDetailItem.id;
+    let key = 'ai.' + id + '.hint';
+    if (id === 'upscale') key = aiW.result ? 'ai.upscale.ready' : 'ai.upscale.hint';
+    else if (id === 'eraser') key = aiW.result ? 'ai.eraser.done' : 'ai.eraser.hint';
+    else if (id === 'relight') key = aiW.result ? 'ai.relight.ready' : 'ai.relight.hint';
+    else if (id === 'stillcut') key = aiW.result ? 'ai.stillcut.ready' : 'ai.stillcut.hint';
+    if (aiStageHint) aiStageHint.textContent = t(key);
+  }
+  /* 상세 모달의 정적 텍스트·컨트롤 표시 갱신(언어 전환 때도 호출) */
   function renderAiDetail() {
     const it = aiDetailItem;
     if (!it) return;
     if (aiDetailIcon) aiDetailIcon.textContent = it.icon || '✨';
-    if (aiDetailTitle) aiDetailTitle.textContent = aiT(it, 'title');
-    if (aiDetailDesc) aiDetailDesc.textContent = aiT(it, 'desc');
-    if (aiDetailBefore) aiDetailBefore.textContent = aiT(it, 'before');
-    if (aiDetailAfter) aiDetailAfter.textContent = aiT(it, 'after');
-    if (aiDetailCredits) aiDetailCredits.textContent = t('ai.credits', it.credits);
-    const presets = it.presets || [];
-    if (aiPresetsWrap) aiPresetsWrap.hidden = presets.length === 0;
-    if (aiPresetChips) {
-      aiPresetChips.innerHTML = '';
-      presets.forEach((pr) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'ai-preset-chip' + (pr.id === aiPresetId ? ' is-active' : '');
-        b.dataset.preset = pr.id;
-        b.setAttribute('role', 'radio');
-        b.setAttribute('aria-checked', pr.id === aiPresetId ? 'true' : 'false');
-        b.textContent = t(pr.i18n);
-        b.addEventListener('click', () => {
-          aiPresetId = pr.id;
-          Array.from(aiPresetChips.children).forEach((x) => {
-            const on = x.dataset.preset === pr.id;
-            x.classList.toggle('is-active', on);
-            x.setAttribute('aria-checked', on ? 'true' : 'false');
-          });
-        });
-        aiPresetChips.appendChild(b);
-      });
-    }
+    if (aiDetailTitle) aiDetailTitle.textContent = t(it.i18n + '.title');
+    if (aiDetailDesc) aiDetailDesc.textContent = t(it.i18n + '.desc');
+    if (aiCtlUpscale) aiCtlUpscale.hidden = it.id !== 'upscale';
+    if (aiCtlEraser) aiCtlEraser.hidden = it.id !== 'eraser';
+    if (aiCtlRelight) aiCtlRelight.hidden = it.id !== 'relight';
+    if (aiCtlStillcut) aiCtlStillcut.hidden = it.id !== 'stillcut';
+    if (it.id === 'relight') aiBuildRelightChips();
+    if (it.id === 'stillcut') aiBuildStillcutChips();
+    if (aiBrushVal) aiBrushVal.textContent = aiW.brush + '%';
+    if (aiBrushRange) aiBrushRange.value = String(aiW.brush);
+    if (aiIntensityVal) aiIntensityVal.textContent = aiW.intensity + '%';
+    if (aiIntensityRange) aiIntensityRange.value = String(aiW.intensity);
+    if (it.id === 'eraser') aiUpdateChips();
+    if (!aiW.busy) aiRefreshMetaAndHint();
   }
-  function openAiDetail(id) {
+
+  function aiSizeStage() {
+    if (!aiStage || !aiW.base) return;
+    const w = aiW.base.width, h = aiW.base.height;
+    const wrap = aiStage.parentElement;
+    const avail = Math.max(180, (wrap ? wrap.clientWidth : 340));
+    const maxH = Math.max(180, Math.min(window.innerHeight * 0.44, 430));
+    let sw = avail, sh = sw * h / w;
+    if (sh > maxH) { sh = maxH; sw = sh * w / h; }
+    aiStage.style.width = Math.round(sw) + 'px';
+    aiStage.style.height = Math.round(sh) + 'px';
+  }
+  function aiPositionHandle() {
+    if (!aiLightHandle) return;
+    aiLightHandle.style.left = (aiW.lx * 100).toFixed(2) + '%';
+    aiLightHandle.style.top = (aiW.ly * 100).toFixed(2) + '%';
+  }
+  function aiPaintAfter(src, w, h) {
+    if (!aiAfterCanvas) return;
+    if (aiAfterCanvas.width !== w) aiAfterCanvas.width = w;
+    if (aiAfterCanvas.height !== h) aiAfterCanvas.height = h;
+    const x = aiAfterCanvas.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    x.clearRect(0, 0, w, h);
+    x.drawImage(src, 0, 0, w, h);
+  }
+  function aiShowCompare(frac) {
+    const f = clamp(frac, 0, 1);
+    aiW.compare = f;
+    if (aiCmpWrap) aiCmpWrap.hidden = false;
+    if (aiAfterCanvas) aiAfterCanvas.style.clipPath = 'inset(0 ' + ((1 - f) * 100).toFixed(2) + '% 0 0)';
+    if (aiCmpLine) { aiCmpLine.hidden = false; aiCmpLine.style.left = (f * 100).toFixed(2) + '%'; }
+    if (aiCmpKnob) aiCmpKnob.setAttribute('aria-valuenow', String(Math.round(f * 100)));
+    if (aiBeforeTag) aiBeforeTag.hidden = false;
+  }
+  function aiShowResultOnly() {
+    if (aiCmpWrap) aiCmpWrap.hidden = false;
+    if (aiAfterCanvas) aiAfterCanvas.style.clipPath = '';
+    if (aiCmpLine) aiCmpLine.hidden = true;
+    if (aiBeforeTag) aiBeforeTag.hidden = true;
+  }
+  function aiShowBaseOnly() {
+    if (aiCmpWrap) aiCmpWrap.hidden = true;
+    if (aiCmpLine) aiCmpLine.hidden = true;
+    if (aiAfterCanvas) aiAfterCanvas.style.clipPath = '';
+  }
+
+  function aiSyncBeforeFromBase() {
+    if (!aiBeforeCanvas || !aiW.base) return;
+    aiBeforeCanvas.width = aiW.base.width;
+    aiBeforeCanvas.height = aiW.base.height;
+    const bx = aiBeforeCanvas.getContext('2d');
+    bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = 'high';
+    bx.clearRect(0, 0, aiW.base.width, aiW.base.height);
+    bx.drawImage(aiW.base, 0, 0);
+  }
+  function aiClearMask() {
+    if (!aiMaskCanvas) return;
+    const x = aiMaskCanvas.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, aiMaskCanvas.width, aiMaskCanvas.height);
+  }
+  function aiInitToolUi() {
+    const tool = aiW.tool, base = aiW.base;
+    if (!base) return;
+    aiSyncBeforeFromBase();
+    if (aiAfterCanvas) { aiAfterCanvas.width = 1; aiAfterCanvas.height = 1; aiAfterCanvas.style.clipPath = ''; }
+    if (aiCmpWrap) aiCmpWrap.hidden = true;
+    if (aiCmpLine) aiCmpLine.hidden = true;
+    if (aiBeforeTag) aiBeforeTag.hidden = false;
+    if (aiMaskCanvas) { aiMaskCanvas.hidden = true; aiMaskCanvas.width = base.width; aiMaskCanvas.height = base.height; }
+    if (aiStage) aiStage.classList.remove('is-erasing');
+    if (aiLightHandle) aiLightHandle.hidden = true;
+    if (aiReselectBtn) aiReselectBtn.hidden = true;
+    aiW.resultMeta = base.width + '×' + base.height;
+    aiSizeStage();
+    if (tool === 'upscale') {
+      aiW.compare = 0.5;
+    } else if (tool === 'eraser') {
+      if (aiBeforeTag) aiBeforeTag.hidden = true;
+      if (aiMaskCanvas) aiMaskCanvas.hidden = false;
+      if (aiStage) aiStage.classList.add('is-erasing');
+      aiClearMask();
+    } else if (tool === 'relight') {
+      if (aiBeforeTag) aiBeforeTag.hidden = true;
+      if (aiLightHandle) aiLightHandle.hidden = false;
+      aiW.preview = aiMakePreview(base);
+      aiPositionHandle();
+      aiRelightLive(true);
+    } else if (tool === 'stillcut') {
+      if (aiBeforeTag) aiBeforeTag.hidden = false;
+    }
+    aiUpdateChips();
+  }
+
+  async function openAiDetail(id) {
     const it = AI_STUDIO ? AI_STUDIO.get(id) : null;
     if (!it) return;
     aiDetailItem = it;
-    aiPresetId = (it.presets && it.presets.length) ? it.presets[0].id : null;
-    resetAiPreview();
+    aiW.tool = id; aiW.base = null; aiW.preview = null; aiW.result = null; aiW.resultMeta = '';
+    aiW.compare = 0.5; aiW.strokes = []; aiW.preset = null; aiW.ranPreset = null;
+    aiW.rpreset = 'golden'; aiW.intensity = 70; aiW.lx = 0.32; aiW.ly = 0.30;
+    aiW.job++;
+    clearTimeout(aiRelightTimer);
     renderAiDetail();
-    updateAiNotifyBtn();
     if (aiDetailBackdrop) aiDetailBackdrop.hidden = false;
+    /* 모달이 먼저 그려지게 한 프레임 양보한 뒤 현재 사진을 작업 캔버스로 만든다 */
+    aiSetBusy(true, t('ai.preparing'));
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    if (!aiDetailItem || aiDetailItem.id !== id) return;
+    try {
+      if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+    } catch (e) { /* 무시 */ }
+    if (!aiDetailItem || aiDetailItem.id !== id) return;
+    let base = null;
+    try { base = aiBuildBase(); } catch (e) { base = null; }
+    if (!aiDetailItem || aiDetailItem.id !== id) return;
+    if (!base) { aiSetBusy(false); toast(t('ai.fail'), 2600); return; }
+    aiW.base = base;
+    aiInitToolUi();
+    aiSetBusy(false);
+    aiRefreshMetaAndHint();
   }
   function closeAiDetail() {
+    aiW.job++;
+    clearTimeout(aiRelightTimer);
+    if (aiRelightRaf) { cancelAnimationFrame(aiRelightRaf); aiRelightRaf = 0; }
     if (aiDetailBackdrop) aiDetailBackdrop.hidden = true;
-    aiDetailItem = null;
-    resetAiPreview();
+    aiDetailItem = null; aiW.tool = null; aiW.base = null; aiW.result = null; aiW.preview = null; aiW.strokes = [];
+    aiW.busy = false; aiDragMode = null; aiDragId = -1; aiW.drawId = -1;
+    if (aiStage) aiStage.classList.remove('is-erasing');
+    if (aiDetail) aiDetail.classList.remove('is-busy');
   }
-  function updateAiNotifyBtn() {
-    if (!aiNotifyBtn || !window.RetroPro) return;
-    const on = window.RetroPro.isNotified('ai:' + (aiDetailItem ? aiDetailItem.id : 'all'));
-    aiNotifyBtn.textContent = on ? t('ai.notified') : t('ai.notify');
-    aiNotifyBtn.classList.toggle('is-on', on);
-    aiNotifyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+
+  /* ── 1) 업스케일 ── */
+  async function aiRunUpscale() {
+    if (aiW.busy || !aiW.base || !AI_STUDIO) return;
+    aiSetBusy(true, t('ai.working'));
+    const res = await AI_STUDIO.run('upscale', { canvas: aiW.base });
+    aiSetBusy(false);
+    if (!res || !res.ok) { toast(t('ai.fail'), 2600); return; }
+    aiW.result = res.canvas;
+    aiW.resultMeta = res.meta.srcW + '×' + res.meta.srcH + ' → ' + res.meta.w + '×' + res.meta.h;
+    aiPaintAfter(res.canvas, res.canvas.width, res.canvas.height);
+    aiW.compare = 0.5;
+    aiShowCompare(aiW.compare);
+    if (aiReselectBtn) aiReselectBtn.hidden = true;
+    if (aiResultMeta) aiResultMeta.textContent = aiW.resultMeta;
+    if (aiStageHint) aiStageHint.textContent = t('ai.upscale.ready');
   }
+
+  /* ── 2) 지우개 ── */
+  function aiMaskPoint(e) {
+    const r = aiMaskCanvas.getBoundingClientRect();
+    const sx = aiMaskCanvas.width / Math.max(1, r.width);
+    const sy = aiMaskCanvas.height / Math.max(1, r.height);
+    return {
+      x: clamp((e.clientX - r.left) * sx, 0, aiMaskCanvas.width),
+      y: clamp((e.clientY - r.top) * sy, 0, aiMaskCanvas.height)
+    };
+  }
+  function aiMaskWidth() { return Math.max(3, (aiW.base ? aiW.base.width : 1080) * aiW.brush / 100); }
+  function aiPaintStrokeOnMask(stroke) {
+    const x2 = aiMaskCanvas.getContext('2d');
+    const w = stroke.w, pts = stroke.pts;
+    x2.save();
+    x2.fillStyle = 'rgba(255,72,72,0.55)';
+    x2.strokeStyle = 'rgba(255,72,72,0.55)';
+    x2.lineWidth = w; x2.lineCap = 'round'; x2.lineJoin = 'round';
+    if (pts.length === 1) {
+      x2.beginPath(); x2.arc(pts[0].x, pts[0].y, w / 2, 0, Math.PI * 2); x2.fill();
+    } else {
+      x2.beginPath(); x2.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) x2.lineTo(pts[i].x, pts[i].y);
+      x2.stroke();
+      x2.beginPath(); x2.arc(pts[0].x, pts[0].y, w / 2, 0, Math.PI * 2); x2.fill();
+      x2.beginPath(); x2.arc(pts[pts.length - 1].x, pts[pts.length - 1].y, w / 2, 0, Math.PI * 2); x2.fill();
+    }
+    x2.restore();
+  }
+  function aiRedrawMask() {
+    if (!aiMaskCanvas) return;
+    const x2 = aiMaskCanvas.getContext('2d');
+    x2.clearRect(0, 0, aiMaskCanvas.width, aiMaskCanvas.height);
+    aiW.strokes.forEach(aiPaintStrokeOnMask);
+  }
+  function aiMaskDown(e) {
+    if (aiW.tool !== 'eraser' || aiW.busy) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    const stroke = { w: aiMaskWidth(), pts: [aiMaskPoint(e)] };
+    aiW.strokes.push(stroke);
+    aiW.drawId = e.pointerId;
+    try { aiMaskCanvas.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    aiPaintStrokeOnMask(stroke);
+  }
+  function aiMaskMove(e) {
+    if (aiW.drawId !== e.pointerId) return;
+    const stroke = aiW.strokes[aiW.strokes.length - 1];
+    if (!stroke) return;
+    e.preventDefault();
+    const pt = aiMaskPoint(e);
+    const last = stroke.pts[stroke.pts.length - 1];
+    if (Math.hypot(pt.x - last.x, pt.y - last.y) < Math.max(1.5, stroke.w * 0.08)) return;
+    stroke.pts.push(pt);
+    const x2 = aiMaskCanvas.getContext('2d');
+    x2.save();
+    x2.strokeStyle = 'rgba(255,72,72,0.55)';
+    x2.lineWidth = stroke.w; x2.lineCap = 'round'; x2.lineJoin = 'round';
+    x2.beginPath(); x2.moveTo(last.x, last.y); x2.lineTo(pt.x, pt.y); x2.stroke();
+    x2.restore();
+  }
+  function aiMaskUp(e) {
+    if (aiW.drawId !== e.pointerId) return;
+    aiW.drawId = -1;
+  }
+  async function aiRunEraser() {
+    if (aiW.busy || !aiW.base || !AI_STUDIO) return;
+    if (!aiW.strokes.length) { toast(t('ai.eraser.needMask'), 2200); return; }
+    aiSetBusy(true, t('ai.working'));
+    const res = await AI_STUDIO.run('eraser', { canvas: aiW.base, mask: aiMaskCanvas });
+    aiSetBusy(false);
+    if (!res || !res.ok) { toast(t('ai.fail'), 2600); return; }
+    if (!res.meta || !res.meta.masked) { toast(t('ai.eraser.needMask'), 2200); return; }
+    aiW.base = res.canvas;
+    aiW.result = res.canvas;
+    aiW.strokes = [];
+    /* 결과를 작업 캔버스로 되돌리고, 추가 지우기를 다시 칠할 수 있게 마스크를 비운다 */
+    aiSyncBeforeFromBase();
+    aiClearMask();
+    aiW.resultMeta = aiW.base.width + '×' + aiW.base.height + ' · ' + res.meta.masked.toLocaleString('en-US') + ' px';
+    if (aiResultMeta) aiResultMeta.textContent = aiW.resultMeta;
+    if (aiStageHint) aiStageHint.textContent = t('ai.eraser.done');
+  }
+
+  /* ── 3) 리라이팅 ── */
+  function aiRelightPreviewFrame() {
+    if (aiRelightRaf) return;
+    aiRelightRaf = requestAnimationFrame(() => {
+      aiRelightRaf = 0;
+      if (aiW.tool !== 'relight' || !aiW.preview || !AI_STUDIO) return;
+      const pv = AI_STUDIO.relightQuick({ canvas: aiW.preview, preset: aiW.rpreset, intensity: aiW.intensity, lightX: aiW.lx, lightY: aiW.ly });
+      if (!pv) return;
+      aiPaintAfter(pv, pv.width, pv.height);
+      aiShowResultOnly();
+    });
+  }
+  function aiRelightLive(immediate) {
+    if (aiW.tool !== 'relight' || !aiW.base) return;
+    aiRelightPreviewFrame();
+    clearTimeout(aiRelightTimer);
+    const myJob = ++aiW.job;
+    aiRelightTimer = setTimeout(async () => {
+      if (aiW.tool !== 'relight' || !AI_STUDIO || !aiW.base) return;
+      const res = await AI_STUDIO.run('relight', { canvas: aiW.base, preset: aiW.rpreset, intensity: aiW.intensity, lightX: aiW.lx, lightY: aiW.ly });
+      if (myJob !== aiW.job || aiW.tool !== 'relight' || !aiW.base) return;
+      if (!res || !res.ok) { toast(t('ai.fail'), 2600); return; }
+      aiW.result = res.canvas;
+      aiW.resultMeta = aiW.base.width + '×' + aiW.base.height;
+      aiPaintAfter(res.canvas, res.canvas.width, res.canvas.height);
+      aiShowResultOnly();
+      if (aiResultMeta) aiResultMeta.textContent = aiW.resultMeta;
+      if (aiStageHint && !aiW.busy) aiStageHint.textContent = t('ai.relight.ready');
+    }, immediate ? 0 : 90);
+  }
+
+  /* ── 4) 스틸컷 ── */
+  async function aiRunStillcut(preset) {
+    if (aiW.busy || !aiW.base || !AI_STUDIO) return;
+    aiW.preset = preset; aiW.ranPreset = preset;
+    aiUpdateChips();
+    aiSetBusy(true, t('ai.working'));
+    try {
+      if (document.fonts && document.fonts.load) {
+        await Promise.race([
+          document.fonts.load('700 120px "Playfair Display"', 'LUMI'),
+          new Promise((r) => setTimeout(r, 1200))
+        ]);
+      }
+    } catch (e) { /* 무시 */ }
+    const res = await AI_STUDIO.run('stillcut', { canvas: aiW.base, preset });
+    aiSetBusy(false);
+    if (!res || !res.ok) { toast(t('ai.fail'), 2600); return; }
+    aiW.result = res.canvas;
+    aiW.resultMeta = res.meta.w + '×' + res.meta.h;
+    aiPaintAfter(res.canvas, res.canvas.width, res.canvas.height);
+    aiShowResultOnly();
+    if (aiReselectBtn) aiReselectBtn.hidden = false;
+    if (aiResultMeta) aiResultMeta.textContent = aiW.resultMeta;
+    if (aiStageHint) aiStageHint.textContent = t('ai.stillcut.ready');
+  }
+  function aiReselect() {
+    if (aiW.tool !== 'stillcut' || aiW.busy || !aiW.base) return;
+    aiW.job++;
+    aiW.preset = null; aiW.ranPreset = null; aiW.result = null;
+    aiShowBaseOnly();
+    if (aiBeforeTag) aiBeforeTag.hidden = false;
+    if (aiReselectBtn) aiReselectBtn.hidden = true;
+    aiUpdateChips();
+    aiW.resultMeta = aiW.base.width + '×' + aiW.base.height;
+    if (aiResultMeta) aiResultMeta.textContent = aiW.resultMeta;
+    if (aiStageHint) aiStageHint.textContent = t('ai.stillcut.hint');
+  }
+
+  /* ── 결과 확보 · 사진에 적용 · 저장 ── */
+  async function aiEnsureResult() {
+    if (!AI_STUDIO || !aiW.base) return null;
+    if (aiW.tool === 'eraser' && aiW.strokes.length) { await aiRunEraser(); return aiW.result; }
+    if (aiW.result) return aiW.result;
+    if (aiW.tool === 'upscale') { await aiRunUpscale(); return aiW.result; }
+    if (aiW.tool === 'eraser') { toast(t('ai.needResult'), 2400); return null; }
+    if (aiW.tool === 'stillcut') {
+      if (aiW.preset) { await aiRunStillcut(aiW.preset); return aiW.result; }
+      toast(t('ai.needResult'), 2400); return null;
+    }
+    if (aiW.tool === 'relight') {
+      aiSetBusy(true, t('ai.working'));
+      const res = await AI_STUDIO.run('relight', { canvas: aiW.base, preset: aiW.rpreset, intensity: aiW.intensity, lightX: aiW.lx, lightY: aiW.ly });
+      aiSetBusy(false);
+      if (!res || !res.ok) { toast(t('ai.fail'), 2600); return null; }
+      aiW.result = res.canvas;
+      aiW.resultMeta = aiW.base.width + '×' + aiW.base.height;
+      aiPaintAfter(res.canvas, res.canvas.width, res.canvas.height);
+      aiShowResultOnly();
+      if (aiResultMeta) aiResultMeta.textContent = aiW.resultMeta;
+      return aiW.result;
+    }
+    return null;
+  }
+  function aiApplyToEditor(result) {
+    if (!result) return;
+    if (state.live) stopCamera(false);
+    state.source = { kind: 'ai', canvas: result, name: 'AI Studio' };
+    resetTransientViewState();
+    state.collage.custom = {};
+    state.collage.layout = 'full';
+    state.stamp = 'off';
+    state.wm.logoOn = false;
+    state.wm.sig.on = false;
+    state.wm.qr.on = false;
+    applyOriginalDefaults();
+    const ar = result.width / result.height;
+    state.ratio = Math.abs(ar - 1) < 0.02 ? '1:1' : Math.abs(ar - 9 / 16) < 0.02 ? '9:16' : '3:4';
+    noiseIdx = (noiseIdx + 1) % noiseTiles.length;
+    resetZoom();
+    syncUI();
+    updateArtUI();
+    updateSourceUI();
+    updateCompareUI();
+    fitViewfinder();
+    schedulePreview();
+    closeAiDetail();
+    closeAiStudio();
+    toast(t('ai.applied'), 3200);
+  }
+  async function aiApply() {
+    if (aiW.busy) return;
+    const result = await aiEnsureResult();
+    if (!result) return;
+    aiApplyToEditor(result);
+  }
+  function aiWorkFilter() {
+    const label = t('ai.onDevice');
+    return { id: 'ai-' + (aiW.tool || 'studio'), name: label, nameEn: label, nameJa: label };
+  }
+  async function aiSaveResult() {
+    if (aiW.busy) return;
+    /* 비밀저장소 모드 — 저장 전에 잠금·무료 한도를 먼저 확인(일반 저장과 동일한 규칙) */
+    if (secret.enabled) {
+      if (!secret.unlocked || !secret.key) {
+        toast(t('secret.needUnlock'), 3000);
+        openPinModal(secretLoadMeta() ? 'unlock' : 'set', 'enableMode');
+        return;
+      }
+      if (window.RetroPro && !window.RetroPro.canSaveSecret()) {
+        toast(t('toast.secretLimit'), 3200);
+        openProModal('secret-limit');
+        return;
+      }
+    }
+    const result = await aiEnsureResult();
+    if (!result) return;
+    aiSetBusy(true, t('ai.working'));
+    const isPng = state.format === 'png';
+    const mime = isPng ? 'image/png' : 'image/jpeg';
+    const enc = await encodeCanvas(result, mime, isPng ? undefined : 0.96);
+    if (!enc) { aiSetBusy(false); toast(t('toast.saveFailed')); return; }
+    const dims = result.width + '×' + result.height;
+    const fmtTag = isPng ? 'PNG' : 'JPG';
+    const now = new Date();
+    try {
+      if (secret.enabled) {
+        /* 🔒 비밀저장소: 다운로드(a.download) 0 · IndexedDB 에 AES-GCM 암호문으로만 저장 */
+        await secretSavePhoto(enc, aiWorkFilter(), result, now);
+        await reloadSecretGrid();
+        resetSecretIdle();
+        aiSetBusy(false);
+        flash();
+        toast(t('toast.secretSaved', fmtTag, dims), 3200);
+        return;
+      }
+      const filename = `lumi_ai_${stampForFile(now)}.${enc.ext}`;
+      triggerDownload(enc.blob, filename);
+      const tw = 320;
+      const th = makeCanvas();
+      th.width = tw;
+      th.height = Math.max(1, Math.round(tw * result.height / result.width));
+      const tx = th.getContext('2d');
+      tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high';
+      tx.drawImage(result, 0, 0, th.width, th.height);
+      let thumb = '';
+      try { thumb = th.toDataURL('image/jpeg', 0.8); } catch (e) { thumb = ''; }
+      const item = {
+        id: String(now.getTime()) + '-' + Math.floor(Math.random() * 1e5),
+        blob: enc.blob,
+        thumb,
+        w: result.width,
+        h: result.height,
+        filterId: 'ai-' + (aiW.tool || 'studio'),
+        filterName: t('ai.onDevice'),
+        ratio: state.ratio,
+        memo: '',
+        stamp: 'off',
+        createdAt: now.getTime(),
+      };
+      try { await rollAdd(item); } catch (e) { memRoll.unshift(item); if (memRoll.length > MAX_ROLL) memRoll.length = MAX_ROLL; }
+      await refreshRoll();
+      aiSetBusy(false);
+      flash();
+      closeAiDetail();
+      closeAiStudio();
+      openSavedModal(enc, filename, result.width, result.height);
+      toast(t('toast.saved', fmtTag, dims));
+    } catch (e) {
+      aiSetBusy(false);
+      toast(t('toast.saveFailed'), 2800);
+    }
+  }
+
+  /* ── 스테이지 포인터: 리라이팅 빛 옮기기 · 업스케일 전/후 비교 슬라이더 ── */
+  function aiMoveLight(e) {
+    if (!aiStage) return;
+    const r = aiStage.getBoundingClientRect();
+    aiW.lx = clamp((e.clientX - r.left) / Math.max(1, r.width), 0.04, 0.96);
+    aiW.ly = clamp((e.clientY - r.top) / Math.max(1, r.height), 0.04, 0.96);
+    aiPositionHandle();
+    aiRelightPreviewFrame();
+  }
+  function aiMoveCompare(e) {
+    if (!aiStage) return;
+    const r = aiStage.getBoundingClientRect();
+    aiShowCompare(clamp((e.clientX - r.left) / Math.max(1, r.width), 0, 1));
+  }
+  function aiStageDown(e) {
+    if (!aiDetailItem || aiW.busy || !aiW.base) return;
+    const tool = aiW.tool;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (tool === 'relight') {
+      aiDragMode = 'light'; aiDragId = e.pointerId;
+      try { aiStage.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+      aiW.result = null;
+      aiMoveLight(e);
+      e.preventDefault();
+    } else if (tool === 'upscale' && aiW.result) {
+      aiDragMode = 'compare'; aiDragId = e.pointerId;
+      try { aiStage.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+      aiMoveCompare(e);
+      e.preventDefault();
+    }
+  }
+  function aiStageMove(e) {
+    if (e.pointerId !== aiDragId) return;
+    if (aiDragMode === 'light') { aiMoveLight(e); e.preventDefault(); }
+    else if (aiDragMode === 'compare') { aiMoveCompare(e); e.preventDefault(); }
+  }
+  function aiStageUp(e) {
+    if (e.pointerId !== aiDragId) return;
+    const m = aiDragMode;
+    aiDragMode = null; aiDragId = -1;
+    if (m === 'light' && aiW.tool === 'relight') aiRelightLive(true);
+  }
+
+  /* ── 이벤트 연결 ── */
+  if (aiToolBtn) aiToolBtn.addEventListener('click', openAiStudio);
+  if (aiClose) aiClose.addEventListener('click', closeAiStudio);
+  if (aiBackdrop) aiBackdrop.addEventListener('click', (e) => { if (e.target === aiBackdrop) closeAiStudio(); });
+  if (aiDetailClose) aiDetailClose.addEventListener('click', closeAiDetail);
+  if (aiDetailBackdrop) aiDetailBackdrop.addEventListener('click', (e) => { if (e.target === aiDetailBackdrop) closeAiDetail(); });
+  if (aiUpscaleRun) aiUpscaleRun.addEventListener('click', aiRunUpscale);
+  if (aiEraserRun) aiEraserRun.addEventListener('click', aiRunEraser);
+  if (aiRelightRun) aiRelightRun.addEventListener('click', () => { if (!aiW.busy) { aiW.result = null; aiRelightLive(true); } });
+  if (aiApplyBtn) aiApplyBtn.addEventListener('click', aiApply);
+  if (aiSaveBtn) aiSaveBtn.addEventListener('click', aiSaveResult);
+  if (aiReselectBtn) aiReselectBtn.addEventListener('click', aiReselect);
+  if (aiEraserUndo) aiEraserUndo.addEventListener('click', () => {
+    if (aiW.busy || aiW.tool !== 'eraser' || !aiW.strokes.length) return;
+    aiW.strokes.pop(); aiRedrawMask();
+  });
+  if (aiEraserClear) aiEraserClear.addEventListener('click', () => {
+    if (aiW.busy || aiW.tool !== 'eraser') return;
+    aiW.strokes = []; aiRedrawMask();
+  });
+  if (aiBrushRange) aiBrushRange.addEventListener('input', () => {
+    aiW.brush = clamp(Number(aiBrushRange.value) || 7, 2, 22);
+    if (aiBrushVal) aiBrushVal.textContent = aiW.brush + '%';
+  });
+  if (aiIntensityRange) aiIntensityRange.addEventListener('input', () => {
+    aiW.intensity = clamp(Number(aiIntensityRange.value) || 0, 0, 100);
+    if (aiIntensityVal) aiIntensityVal.textContent = aiW.intensity + '%';
+    if (aiW.tool === 'relight' && !aiW.busy) { aiW.result = null; aiRelightLive(false); }
+  });
+  if (aiMaskCanvas) {
+    aiMaskCanvas.addEventListener('pointerdown', aiMaskDown);
+    aiMaskCanvas.addEventListener('pointermove', aiMaskMove);
+    aiMaskCanvas.addEventListener('pointerup', aiMaskUp);
+    aiMaskCanvas.addEventListener('pointercancel', aiMaskUp);
+  }
+  if (aiStage) {
+    aiStage.addEventListener('pointerdown', aiStageDown);
+    aiStage.addEventListener('pointermove', aiStageMove);
+    aiStage.addEventListener('pointerup', aiStageUp);
+    aiStage.addEventListener('pointercancel', aiStageUp);
+  }
+  if (aiCmpKnob) aiCmpKnob.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      aiShowCompare(clamp(aiW.compare + (e.key === 'ArrowLeft' ? -0.05 : 0.05), 0, 1));
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('resize', () => { if (aiDetailItem) aiSizeStage(); });
 
   /* ── PRO 요금제 안내 모달 (준비 중 · 실제 결제 없음) ── */
   function applyProModalText() {
     const max = (window.RetroPro && window.RetroPro.secretFreeLimit) || 3;
-    if (proTitle) proTitle.textContent = proReasonKey === 'secret-limit' ? t('pro.unlockTitle') : proReasonKey === 'ai' ? t('ai.proOnlyTitle') : t('pro.brandTitle');
+    if (proTitle) proTitle.textContent = proReasonKey === 'secret-limit' ? t('pro.unlockTitle') : t('pro.brandTitle');
     if (proReasonEl) {
       if (proReasonKey === 'secret-limit') { proReasonEl.hidden = false; proReasonEl.textContent = t('pro.secretLimitDesc', max); }
-      else if (proReasonKey === 'ai') { proReasonEl.hidden = false; proReasonEl.textContent = t('ai.proDesc'); }
       else { proReasonEl.hidden = true; proReasonEl.textContent = ''; }
     }
     updateProNotifyBtn();
@@ -8623,33 +9297,6 @@
     proNotifyBtn.classList.toggle('is-on', on);
     proNotifyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
-
-  if (aiToolBtn) aiToolBtn.addEventListener('click', openAiStudio);
-  if (aiClose) aiClose.addEventListener('click', closeAiStudio);
-  if (aiBackdrop) aiBackdrop.addEventListener('click', (e) => { if (e.target === aiBackdrop) closeAiStudio(); });
-  if (aiProBtn) aiProBtn.addEventListener('click', () => openProModal('ai'));
-  if (aiDetailClose) aiDetailClose.addEventListener('click', closeAiDetail);
-  if (aiDetailBackdrop) aiDetailBackdrop.addEventListener('click', (e) => { if (e.target === aiDetailBackdrop) closeAiDetail(); });
-  if (aiDetailProBtn) aiDetailProBtn.addEventListener('click', () => openProModal('ai'));
-  if (aiPickBtn && aiFileInput) aiPickBtn.addEventListener('click', () => aiFileInput.click());
-  if (aiFileInput) aiFileInput.addEventListener('change', () => {
-    const f = aiFileInput.files && aiFileInput.files[0];
-    aiFileInput.value = '';
-    if (!f) return;
-    if (!/^image\//.test(f.type || '')) { toast(t('ai.emptyFile'), 2400); return; }
-    resetAiPreview();
-    aiPreviewUrl = URL.createObjectURL(f);
-    if (aiPreviewImg) aiPreviewImg.src = aiPreviewUrl;
-    if (aiPreview) aiPreview.hidden = false;
-  });
-  if (aiNotifyBtn) aiNotifyBtn.addEventListener('click', () => {
-    if (!window.RetroPro || !aiDetailItem) return;
-    const key = 'ai:' + aiDetailItem.id;
-    const on = !window.RetroPro.isNotified(key);
-    window.RetroPro.setNotify(key, on);
-    updateAiNotifyBtn();
-    toast(on ? t('ai.notifyOnToast') : t('ai.notifyOffToast'), 2600);
-  });
   if (proNotifyBtn) proNotifyBtn.addEventListener('click', () => {
     if (!window.RetroPro) return;
     const on = !window.RetroPro.isNotified('pro');
@@ -8972,7 +9619,6 @@
     renderGeoUi();
     buildAiList();
     if (aiDetailItem) renderAiDetail();
-    updateAiNotifyBtn();
     applyProModalText();
   }
 
@@ -9170,7 +9816,16 @@
         raw: !!(pipe && pipe.raw), fx: Object.assign({}, state.fx), grade: Object.assign({}, state.grade), stamp: state.stamp, logo: state.wm.logoOn }),
       secret: () => ({ enabled: secret.enabled, unlocked: secret.unlocked, hasPin: !!secretLoadMeta(), count: secret.items.length }),
       pro: () => (window.RetroPro ? { ready: window.RetroPro.ready, freeLimit: window.RetroPro.secretFreeLimit, secretCount: window.RetroPro.state.secretCount, canSaveSecret: window.RetroPro.canSaveSecret(), isPro: window.RetroPro.isPro(), checkout: window.RetroPro.requestCheckout('monthly') } : null),
-      ai: () => (window.RetroAIStudio ? { ready: window.RetroAIStudio.ready, apiConnected: window.RetroAIStudio.apiConnected, items: window.RetroAIStudio.items.map((x) => x.id) } : null),
+      ai: () => (window.RetroAIStudio ? {
+        ready: window.RetroAIStudio.ready, apiConnected: window.RetroAIStudio.apiConnected, mode: window.RetroAIStudio.mode,
+        version: window.RetroAIStudio.version, items: window.RetroAIStudio.items.map((x) => x.id),
+        stillcutPresets: window.RetroAIStudio.stillcutPresets, relightPresets: window.RetroAIStudio.relightPresets,
+        open: !!(aiDetailItem), tool: aiW.tool, busy: aiW.busy, hasResult: !!aiW.result,
+        baseDims: aiW.base ? [aiW.base.width, aiW.base.height] : null, resultDims: aiW.result ? [aiW.result.width, aiW.result.height] : null,
+        resultMeta: aiW.resultMeta, compare: +aiW.compare.toFixed(3), brush: aiW.brush, strokes: aiW.strokes.length,
+        preset: aiW.preset, ranPreset: aiW.ranPreset,
+        relight: { preset: aiW.rpreset, intensity: aiW.intensity, x: +aiW.lx.toFixed(3), y: +aiW.ly.toFixed(3) }
+      } : null),
     };
   }
 
