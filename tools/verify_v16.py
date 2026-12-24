@@ -928,9 +928,9 @@ def main():
             else:
                 ok = ok and st['moodHidden']
             if mid == 'portrait':
-                ok = ok and st['grain'] == '24' and st['exposure'] == '15'
+                ok = ok and st['grain'] == '0' and st['exposure'] == '15'
             if mid == 'snow':
-                ok = ok and st['grain'] == '18' and st['exposure'] == '10'
+                ok = ok and st['grain'] == '0' and st['exposure'] == '10'
             all_ok = all_ok and ok
             details.append(f"{mid}:{st['filter']}:{sg['h']}")
         check('10종 원터치 적용 — 칩을 탭하면 필름·그레인·노출·빛샘·비네트·할레이션이 한 번에 바뀌고 미리보기 즉시 반영(10종 모두 다른 결과·390×844 안)',

@@ -96,8 +96,16 @@
      화면 물리 픽셀(최대 1080폭)을 목표로 최소 0.9(972×1296) · 최대 1.0(1080×1440)으로 상향. */
   const LIVE_SCALE_FS = 0.9;
   const LIVE_SCALE_FS_MAX = 1.0;
-  const LIVE_CRISP_TUNE = 'v20';   // 파이프라인 캐시 무효화용 버전 태그
-  const CRISP_DETAIL = 0.4;        // v20 — 언샤프 강도(0.4 = v19 0.24의 약 1.7배)로 또렷한 디테일
+  const LIVE_CRISP_TUNE = 'v21';   // 파이프라인 캐시 무효화용 버전 태그
+  /* v21 — 노이즈 완전 제거(클린 화질): 언샤프는 코어링(임계값)으로 평면 노이즈를 건너뛰고
+     뚜렷한 엣지에만 절제된 강도로. 평면 미세 노이즈는 가볍게 눌러 매끈하게. */
+  const CRISP_DETAIL = 0.18;       // v21 — 명확한 엣지에만 적용하는 절제된 언샤프 강도(0.4 → 0.18)
+  const CRISP_CORE_LO = 10;        // |detail| 이 이 값 이하 = 평면(노이즈) 구간 → 샤픈 0 · 노이즈 감쇠
+  const CRISP_CORE_HI = 22;        // |detail| 이 이 값 이상 = 뚜렷한 엣지 → 완전 강도(그 사이는 부드럽게 전환)
+  const DENOISE_BASE = 0.32;       // v21 — 평면 미세 노이즈 감쇠 기본값(2px 간격 8-이웃 평균으로 블렌드)
+  const DENOISE_PER_GAIN = 0.80;   // 루마 LUT 이득이 노이즈를 키운 만큼 감쇠도 함께 올린다(과보정·대비·밝기)
+  const DENOISE_MAX = 1.0;         // 최대 = 2px 간격 8-이웃 평균으로 완전히 블렌드(평면에서만)
+  const GRAIN_CLEAN = 0.18;        // v21 — 필름 그레인 렌더링 가중치(0.42 → 0.18, 아주 곱고 깨끗한 미세 질감만)
   const MAX_ROLL = 24;
   const LS_PREFS = 'retroon_prefs_v1';
   const LEAK_LABEL = { none: '없음', left: '왼쪽', right: '오른쪽', top: '상단', diag: '대각선', random: '랜덤' };
@@ -111,29 +119,30 @@
   /* 🎨 환경별 아트 모드 (Scene Art Presets) 10종 — 환경만 탭하면 필름·효과·보정이 한 번에 예술적으로 적용된다.
      overlay: 'snow' | 'rain' | 'sunny' | 'glow' — renderScene 에서 회화풍 소프트 오버레이를 그린다. */
   const ART_MOOD_DEFAULT = 45;
-  /* v20 — 크리스프 튜닝: 모든 아트 모드의 과한 bloom·halation·grain·뿌연 안개(낮은 대비·들뜬 블랙)를 절제하고
-     맑은 대비 + 또렷한 디테일로. 인물(youth 30)만 에지 보존 피부결 정돈을 유지한다. */
+  /* v21 — 클린 화질: 모든 아트 모드 10종의 렌더링 그레인 = 0 (노이즈를 단 1도 얹지 않는다).
+     사용자가 보정 탭에서 그레인 슬라이더를 직접 올릴 때만 그레인이 작동한다.
+     bloom·halation·들뜬 블랙은 v20처럼 절제 유지, 인물(youth 30)만 에지 보존 피부결 정돈. */
   const ART_MODES = [
     { id: 'portrait', icon: '👤', name: '인물', nameEn: 'Portrait', nameJa: 'ポートレート', filter: 'cream',
-      fx: { grain: 24, leak: 'none', vignette: 8, bloom: 8, halation: 6 }, grade: { exposure: 15, contrast: 0, saturation: 2, temperature: 8, youth: 30 } },
+      fx: { grain: 0, leak: 'none', vignette: 8, bloom: 8, halation: 6 }, grade: { exposure: 15, contrast: 0, saturation: 2, temperature: 8, youth: 30 } },
     { id: 'night', icon: '🌙', name: '야경', nameEn: 'Night', nameJa: '夜景', filter: 'seoul',
-      fx: { grain: 20, leak: 'none', vignette: 28, bloom: 8, halation: 4 }, grade: { exposure: -15, contrast: 26, saturation: 4, temperature: -8, youth: 0 } },
+      fx: { grain: 0, leak: 'none', vignette: 28, bloom: 8, halation: 4 }, grade: { exposure: -15, contrast: 26, saturation: 4, temperature: -8, youth: 0 } },
     { id: 'cafe', icon: '☕', name: '카페', nameEn: 'Cafe', nameJa: 'カフェ', filter: 'cafe400',
-      fx: { grain: 12, leak: 'none', vignette: 10, bloom: 8, halation: 0 }, grade: { exposure: 12, contrast: 2, saturation: 6, temperature: 16, youth: 0 } },
+      fx: { grain: 0, leak: 'none', vignette: 10, bloom: 8, halation: 0 }, grade: { exposure: 12, contrast: 2, saturation: 6, temperature: 16, youth: 0 } },
     { id: 'food', icon: '🍽', name: '음식', nameEn: 'Food', nameJa: 'フード', filter: 'dispo800',
-      fx: { grain: 10, leak: 'none', vignette: 12, bloom: 4, halation: 0 }, grade: { exposure: 10, contrast: 20, saturation: 14, temperature: 12, youth: 0 } },
+      fx: { grain: 0, leak: 'none', vignette: 12, bloom: 4, halation: 0 }, grade: { exposure: 10, contrast: 20, saturation: 14, temperature: 12, youth: 0 } },
     { id: 'sunset', icon: '🌅', name: '노을', nameEn: 'Sunset', nameJa: '夕焼け', filter: 'sunset160', overlay: 'glow',
-      fx: { grain: 14, leak: 'right', vignette: 16, bloom: 10, halation: 6 }, grade: { exposure: 6, contrast: 10, saturation: 14, temperature: 20, youth: 0 } },
+      fx: { grain: 0, leak: 'right', vignette: 16, bloom: 10, halation: 6 }, grade: { exposure: 6, contrast: 10, saturation: 14, temperature: 20, youth: 0 } },
     { id: 'rainy', icon: '🌧', name: '비 감성', nameEn: 'Rainy', nameJa: '雨エモ', filter: 'seoul', overlay: 'rain',
-      fx: { grain: 14, leak: 'none', vignette: 20, bloom: 6, halation: 0 }, grade: { exposure: -8, contrast: 16, saturation: -6, temperature: -20, youth: 0 } },
+      fx: { grain: 0, leak: 'none', vignette: 20, bloom: 6, halation: 0 }, grade: { exposure: -8, contrast: 16, saturation: -6, temperature: -20, youth: 0 } },
     { id: 'travel', icon: '🌊', name: '여행', nameEn: 'Travel', nameJa: '旅', filter: 'summer',
-      fx: { grain: 8, leak: 'none', vignette: 8, bloom: 6, halation: 0 }, grade: { exposure: 14, contrast: 6, saturation: 10, temperature: -4, youth: 0 } },
+      fx: { grain: 0, leak: 'none', vignette: 8, bloom: 6, halation: 0 }, grade: { exposure: 14, contrast: 6, saturation: 10, temperature: -4, youth: 0 } },
     { id: 'neon', icon: '🏙', name: '네온', nameEn: 'Neon Noir', nameJa: 'ネオン', filter: 'hongdae',
-      fx: { grain: 16, leak: 'top', vignette: 18, bloom: 10, halation: 6 }, grade: { exposure: -6, contrast: 28, saturation: 20, temperature: -22, youth: 0 } },
+      fx: { grain: 0, leak: 'top', vignette: 18, bloom: 10, halation: 6 }, grade: { exposure: -6, contrast: 28, saturation: 20, temperature: -22, youth: 0 } },
     { id: 'snow', icon: '❄️', name: '눈 감성', nameEn: 'Snow', nameJa: '雪エモ', filter: 'europe', overlay: 'snow',
-      fx: { grain: 18, leak: 'none', vignette: 8, bloom: 6, halation: 4 }, grade: { exposure: 10, contrast: 2, saturation: -6, temperature: -14, youth: 0 } },
+      fx: { grain: 0, leak: 'none', vignette: 8, bloom: 6, halation: 4 }, grade: { exposure: 10, contrast: 2, saturation: -6, temperature: -14, youth: 0 } },
     { id: 'sunny', icon: '☀️', name: '맑은 날', nameEn: 'Sunny', nameJa: '晴れの日', filter: 'summer', overlay: 'sunny',
-      fx: { grain: 8, leak: 'none', vignette: 6, bloom: 6, halation: 2 }, grade: { exposure: 15, contrast: 6, saturation: 8, temperature: 4, youth: 0 } },
+      fx: { grain: 0, leak: 'none', vignette: 6, bloom: 6, halation: 2 }, grade: { exposure: 15, contrast: 6, saturation: 8, temperature: 4, youth: 0 } },
   ];
 
   /* ════════════════════════════ 다국어 (KO / EN / JA) ════════════════════════════ */
@@ -1730,6 +1739,13 @@
       }
     }
 
+    /* v21 — 루마 LUT(노출·대비·감마·게인)의 중간톤 기울기 = 평면 노이즈 증폭 배율.
+       좁은 구간(±12)의 기울기를 밝기대별로 재어 가장 큰 값을 쓴다(하이라이트 클리핑에 흔들리지 않게).
+       이 배율이 클수록 평면 감쇠(denoise)도 함께 올려 결과 노이즈가 원본을 넘지 않게 한다. */
+    const lumLut = (i) => 0.299 * luts[0][i] + 0.587 * luts[1][i] + 0.114 * luts[2][i];
+    const slopeAt = (x) => (lumLut(x + 12) - lumLut(x - 12)) / 24;
+    const lumaGain = clamp(Math.max(slopeAt(96), slopeAt(128), slopeAt(160), slopeAt(200)), 0.5, 3);
+
     const grainV = clamp(fx.grain, 0, 100);
     const vignetteV = clamp(fx.vignette, 0, 100);
     const bloomV = clamp(fx.bloom, 0, 100);
@@ -1738,6 +1754,9 @@
     const raw = f.id === 'none' && !state.art && sat === 1 && exp === 0 && conRaw === 0 && temp === 0 && tint === 0 && fade === 0
       && !(adj.youth || 0) && grainV <= 0 && vignetteV <= 0 && bloomV <= 0 && halationV <= 0
       && (!state.leakSide || state.leakSide === 'none');
+
+    /* v21 — 평면 미세 노이즈 감쇠: LUT 이득이 1보다 크면(대비·노출 상향) 그만큼 감쇠도 올린다. 무보정 원본은 0. */
+    const denoiseV = raw ? 0 : clamp(DENOISE_BASE + Math.max(0, lumaGain - 1) * DENOISE_PER_GAIN, 0, DENOISE_MAX);
 
     pipe = {
       m: M, luts,
@@ -1748,7 +1767,9 @@
       leakSide: state.leakSide,
       mono: sat < 0.06,
       raw,
-      crisp: raw ? 0 : CRISP_DETAIL,   // v20 — 무보정 원본은 0(픽셀 그대로), 필터 적용 시 또렷한 디테일 보강
+      crisp: raw ? 0 : CRISP_DETAIL,     // v21 — 무보정 원본은 0, 필터 적용 시 뚜렷한 엣지에만 절제된 언샤프
+      denoise: denoiseV,                 // v21 — 평면(코어링 구간) 미세 노이즈 감쇠
+      lumaGain,                          // v21 — 루마 LUT 이득(진단용)
     };
   }
 
@@ -1773,15 +1794,29 @@
     ctx2d.putImageData(img, 0, 0);
   }
 
-  /* v20 — 크리스프(초선명) 파이프라인: 컬러 그레이드(LUT) + 디테일 언샤프를
-     한 번의 getImageData / putImageData 로 합쳐 처리한다. (v19은 두 번 읽고 쓰며 버퍼를 매 프레임 할당 → 느리고 뭉갬)
-     · 색감·명암은 LUT 그대로, 윤곽의 고주파만 되살려 필터를 눌러도 원본보다 또렷하게.
-     · src 버퍼는 크기별로 한 번만 만들어 재사용한다(라이브 GC 부담 0). */
+  /* v21 — 클린 화질(노이즈 완전 제거) 파이프라인:
+     컬러 그레이드(LUT) + 코어링(coring) 언샤프 + 평면 미세 노이즈 감쇠를 한 번의 패스로 처리한다.
+     · 코어링 게이트 |detail| 은 그레이드 전 원본 픽셀(그린 채널)로 판단 → 대비 강한 필터에서도 게이트가 부풀지 않는다.
+     · |detail| ≤ CRISP_CORE_LO (피부·하늘·벽 등 평면 노이즈 구간) → 샤픈 0, 2px 간격 8-이웃 평균 쪽으로 블렌드(denoise).
+       (간격 2px 인 이유: 카메라·다운스케일로 이웃 픽셀 노이즈가 상관돼 있어, 2px 떨어진 표본을 평균해야 노이즈가 실제로 줄어든다.)
+     · |detail| ≥ CRISP_CORE_HI (눈·머리카락·윤곽 등 뚜렷한 엣지) → CRISP_DETAIL(0.18) 만큼만 또렷하게.
+     · 그 사이는 소프트 코어링으로 부드럽게 전환해 경계에 이중 윤곽이 생기지 않는다.
+     · 원본·그레이드 스냅샷 버퍼는 크기별로 한 번만 만들어 재사용한다(라이브 GC 부담 0). */
   let detailSrcBuf = null;
+  let detailGradBuf = null;
   function applyGradeDetail(ctx2d, w, h) {
     const img = ctx2d.getImageData(0, 0, w, h);
     const d = img.data;
     const n = d.length;
+    const sharpen = pipe.crisp || 0;
+    const denoise = pipe.denoise || 0;
+    const refine = (sharpen > 0 || denoise > 0) && w >= 4 && h >= 4;
+    let srcRaw = null;
+    if (refine) {
+      if (!detailSrcBuf || detailSrcBuf.length < n) detailSrcBuf = new Uint8ClampedArray(n);
+      srcRaw = detailSrcBuf;
+      srcRaw.set(d);   // 그레이드 전 원본 — 코어링 게이트 전용
+    }
     const m = pipe.m;
     const m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7], m8 = m[8];
     const lr = pipe.luts[0], lg = pipe.luts[1], lb = pipe.luts[2];
@@ -1797,25 +1832,42 @@
       d[i + 1] = lg[gg];
       d[i + 2] = lb[bb];
     }
-    const crisp = pipe.crisp || 0;
-    if (crisp > 0 && w >= 4 && h >= 4) {
-      if (!detailSrcBuf || detailSrcBuf.length < n) detailSrcBuf = new Uint8ClampedArray(n);
-      const src = detailSrcBuf;
-      src.set(d);
-      const thresh = 2;
-      const stride = w * 4;
-      for (let y = 1; y < h - 1; y++) {
-        let i = (y * w + 1) * 4;
-        for (let x = 1; x < w - 1; x++, i += 4) {
-          const up = i - stride, dn = i + stride;
+    if (refine) {
+      if (!detailGradBuf || detailGradBuf.length < n) detailGradBuf = new Uint8ClampedArray(n);
+      const srcG = detailGradBuf;
+      srcG.set(d);   // 그레이드 후 스냅샷 — 이웃 평균을 이미 수정된 픽셀에서 읽지 않도록(방향성 번짐 방지)
+      const stride = w * 4, stride2 = stride * 2;
+      const inv = 1 / (CRISP_CORE_HI - CRISP_CORE_LO);
+      for (let y = 2; y < h - 2; y++) {
+        let i = (y * w + 2) * 4;
+        for (let x = 2; x < w - 2; x++, i += 4) {
+          const up = i - stride, dn = i + stride, lf = i - 4, rt = i + 4;
+          const upL = up - 4, upR = up + 4, dnL = dn - 4, dnR = dn + 4;
+          const up2 = i - stride2, dn2 = i + stride2;
+          /* 코어링 게이트 — 그레이드 전 원본 그린 채널의 2px 간격 8-이웃 평균 대비 디테일 */
+          let dg = srcRaw[i + 1] - (srcRaw[up2 - 8 + 1] + srcRaw[up2 + 1] + srcRaw[up2 + 8 + 1] + srcRaw[i - 8 + 1] + srcRaw[i + 8 + 1]
+            + srcRaw[dn2 - 8 + 1] + srcRaw[dn2 + 1] + srcRaw[dn2 + 8 + 1]) * 0.125;
+          if (dg < 0) dg = -dg;
+          let wE = (dg - CRISP_CORE_LO) * inv;
+          wE = wE < 0 ? 0 : wE > 1 ? 1 : wE;
+          const ks = sharpen * wE, kd = denoise * (1 - wE);
+          if (ks <= 0.0005 && kd <= 0.0005) continue;
+          /* 평면(코어) → kd 만큼 2px 간격 8-이웃 평균으로 블렌드(노이즈 감쇠)
+             엣지 → ks 만큼 인접 8-이웃 평균 대비 디테일을 더해 또렷하게 (그 사이는 연속 전환) */
           for (let c = 0; c < 3; c++) {
-            const center = src[i + c];
-            const blur = (src[up + c] + src[dn + c] + src[i - 4 + c] + src[i + 4 + c] + center * 2) / 6;
-            const diff = center - blur;
-            if (diff > thresh || diff < -thresh) {
-              const v = center + diff * crisp;
-              d[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+            const c0 = srcG[i + c];
+            let v = c0;
+            if (ks > 0.0005) {
+              const b1 = (srcG[upL + c] + srcG[up + c] + srcG[upR + c] + srcG[lf + c] + srcG[rt + c]
+                + srcG[dnL + c] + srcG[dn + c] + srcG[dnR + c]) * 0.125;
+              v += (c0 - b1) * ks;
             }
+            if (kd > 0.0005) {
+              const b2 = (srcG[up2 - 8 + c] + srcG[up2 + c] + srcG[up2 + 8 + c] + srcG[i - 8 + c] + srcG[i + 8 + c]
+                + srcG[dn2 - 8 + c] + srcG[dn2 + c] + srcG[dn2 + 8 + c]) * 0.125;
+              v += (b2 - c0) * kd;
+            }
+            d[i + c] = v;
           }
         }
       }
@@ -2349,8 +2401,8 @@
     const ox = (noiseIdx * 37) % 192, oy = (noiseIdx * 59) % 192;
     ctx2d.translate(L.px - ox, L.py - oy);
     ctx2d.globalCompositeOperation = 'overlay';
-    /* v20 — 그레인을 절제(0.7→0.42)해 입자는 은은하게, 디테일은 깨끗하게 */
-    ctx2d.globalAlpha = a * 0.42;
+    /* v21 — 필름 그레인도 아주 곱고 깨끗한 미세 질감만(0.42→0.18). 아트 모드 10종은 grain=0 이라 이 함수가 아예 그리지 않는다. */
+    ctx2d.globalAlpha = a * GRAIN_CLEAN;
     ctx2d.fillStyle = pat;
     ctx2d.fillRect(0, 0, L.pw + 192, L.ph + 192);
     ctx2d.restore();
@@ -5481,7 +5533,7 @@
       else drawCover(wctx, src, 0, 0, L.pw, L.ph, src.mirror);
       if (!compare) {
         if (pipe && pipe.raw) { /* v18 — 무보정 원본은 소스 픽셀 그대로 (색보정·동안·디테일 샤픈 0) */ }
-        /* v20 — 한 번의 픽셀 패스로 그레이드+디테일 언샤프 → 그 위에 동안 보정(있을 때만) */
+        /* v21 — 한 번의 픽셀 패스로 그레이드 + 코어링 언샤프 + 평면 노이즈 감쇠 → 그 위에 동안 보정(있을 때만) */
         else { applyGradeDetail(wctx, L.pw, L.ph); applyYouth(wctx, L.pw, L.ph); }
       }
     } else {
@@ -8971,6 +9023,7 @@
       geoRegionFromCoords,
       state: () => ({ live: state.live, facing: state.facing, compare: state.compare, source: state.source.kind, filter: state.filterId, art: state.art, ratio: state.ratio, previewW: preview.width, previewH: preview.height,
         liveMs: +liveFrameMs.toFixed(1), liveFrames: liveFrameCount, liveScale: liveScale(),
+        crisp: pipe ? +(+pipe.crisp || 0).toFixed(3) : 0, denoise: pipe ? +(+(pipe.denoise || 0)).toFixed(3) : 0, lumaGain: pipe ? +(+(pipe.lumaGain || 0)).toFixed(3) : 0,
         fullscreen: document.body.classList.contains('is-live-fullscreen'),
         sourceDims: state.source.kind === 'captured' ? [state.source.canvas.width, state.source.canvas.height] : (state.source.kind === 'album' ? [state.source.w, state.source.h] : null),
         raw: !!(pipe && pipe.raw), fx: Object.assign({}, state.fx), grade: Object.assign({}, state.grade), stamp: state.stamp, logo: state.wm.logoOn }),
